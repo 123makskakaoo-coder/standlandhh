@@ -1,144 +1,195 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07090e">
-<title>Standland — турниры, Swiss-сетки и ставки</title>
+<meta name="theme-color" content="#f2ecdf">
+<title>Standland — лига, сетки, ставки</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07090e;--bg2:#0b0f16;--card:#0e141d;--card2:#111927;--line:rgba(255,255,255,.07);--tx:#e9eef7;--mut:#8b96a8;--a1:#7c5cff;--a2:#22d3ee;--gold:#ffc933;--ok:#3ddc84;--bad:#ff5c7a;--r:14px}
+:root{--paper:#f2ecdf;--card:#fffdf7;--ink:#15130f;--mut:#6f675a;--line:#d9d0bd;--red:#d93a1f;--teal:#0e6b5a;--gold:#9a6a00;--goldbg:#ffe9a8}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.55 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 420px at 15% -10%,rgba(124,92,255,.16),transparent 60%),radial-gradient(800px 380px at 90% -5%,rgba(34,211,238,.10),transparent 55%);z-index:0}
-a{color:var(--tx);text-decoration:none;transition:.15s}a:hover{color:var(--a2)}
-header{position:sticky;top:0;z-index:50;background:rgba(7,9,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.hw{max-width:1120px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 16px}
-.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:19px;letter-spacing:1.5px;white-space:nowrap}
-.logo .lb{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--a1),var(--a2));font-size:12px;letter-spacing:0;color:#fff;box-shadow:0 0 18px rgba(124,92,255,.45)}
-.logo b{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
-nav{display:flex;gap:2px;white-space:nowrap;flex:1;overflow-x:auto}
-nav a{padding:8px 13px;border-radius:9px;font-weight:700;font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut)}
-nav a:hover{background:rgba(255,255,255,.05);color:#fff}nav a.on{color:#fff;background:linear-gradient(135deg,rgba(124,92,255,.35),rgba(34,211,238,.22));box-shadow:inset 0 0 0 1px rgba(124,92,255,.4)}
-.wallet{display:flex;align-items:center;gap:7px;background:rgba(255,201,51,.08);border:1px solid rgba(255,201,51,.25);color:var(--gold);font-weight:800;padding:7px 12px;border-radius:10px;white-space:nowrap;font-size:13px}
-.sync{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);flex:0 0 auto}
-.sync.off{background:var(--bad);box-shadow:0 0 8px var(--bad)}
-.sync.mid{background:var(--gold);box-shadow:0 0 8px var(--gold)}
-main{max-width:1120px;margin:20px auto 40px;padding:0 16px;position:relative;z-index:1}
-h1,h2{margin:0 0 14px;font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#fff;display:flex;align-items:center;gap:9px}
-h2:before{content:"";width:4px;height:16px;border-radius:2px;background:linear-gradient(180deg,var(--a1),var(--a2))}
-.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;padding:40px 36px;margin-bottom:20px;display:flex;justify-content:space-between;gap:26px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,#12162a 0%,#0d1119 55%,#101c22 100%)}
-.hero:before{content:"";position:absolute;right:-140px;top:-140px;width:430px;height:430px;border-radius:50%;background:radial-gradient(circle,rgba(124,92,255,.35),transparent 65%)}
-.hero:after{content:"";position:absolute;left:-80px;bottom:-160px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.18),transparent 65%)}
-.kicker{display:inline-block;font-size:11px;font-weight:800;letter-spacing:2.5px;color:var(--a2);border:1px solid rgba(34,211,238,.35);border-radius:20px;padding:4px 11px;margin-bottom:14px}
-.hero h1{font-size:40px;line-height:1.08;letter-spacing:-.5px;text-transform:none;display:block;margin:0 0 12px;position:relative;z-index:1}
-.grad{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--mut);max-width:430px;margin:0 0 20px;position:relative;z-index:1}
-.hero-btns{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
-.hero-stats{display:flex;gap:14px;flex-wrap:wrap;position:relative;z-index:1}
-.stat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:108px;text-align:center}
-.stat b{display:block;font-size:24px;font-weight:900;background:linear-gradient(90deg,#fff,#9aa7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
-.box{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:18px}
-.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 "IBM Plex Sans",Inter,system-ui,sans-serif;min-height:100vh;background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(21,19,15,.035) 31px 32px)}
+a{color:var(--ink);text-decoration:none;transition:.12s}a:hover{color:var(--red)}
+header{position:sticky;top:0;z-index:50;background:rgba(242,236,223,.96);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+.hw{max-width:1150px;margin:auto;display:flex;align-items:center;gap:14px;padding:9px 16px}
+.logo{display:flex;align-items:center;gap:9px;font:400 24px "Bebas Neue";letter-spacing:1.5px;white-space:nowrap;color:var(--ink)}
+.logo .lb{width:32px;height:32px;background:var(--ink);color:var(--card);display:grid;place-items:center;font:700 11px "IBM Plex Mono";letter-spacing:0;border-radius:3px;box-shadow:3px 3px 0 var(--red)}
+.logo b{color:var(--red);font-weight:400}
+nav{display:flex;flex:1;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{padding:10px 10px 8px;font:700 10.5px "IBM Plex Mono";letter-spacing:.7px;text-transform:uppercase;color:var(--mut);border-bottom:3px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a.on{color:var(--ink);border-bottom-color:var(--red)}
+.wallet{border:2px solid var(--ink);background:var(--goldbg);font:700 12px "IBM Plex Mono";padding:6px 9px;border-radius:3px;white-space:nowrap;box-shadow:2px 2px 0 var(--ink)}
+.sync{width:9px;height:9px;background:var(--teal);border:1px solid var(--ink);flex:0 0 auto;border-radius:1px}
+.sync.off{background:var(--red)}.sync.mid{background:var(--gold)}
+main{max-width:1150px;margin:22px auto 46px;padding:0 16px;position:relative;z-index:1}
+h2{font:400 22px "Bebas Neue";letter-spacing:1px;text-transform:uppercase;margin:0 0 14px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+h2:before{content:"■";color:var(--red);font-size:11px;line-height:1}
+.hero{border:2px solid var(--ink);background:var(--card);box-shadow:7px 7px 0 var(--ink);padding:32px 30px 26px;margin-bottom:26px;position:relative;display:flex;gap:26px;justify-content:space-between;align-items:center;flex-wrap:wrap;overflow:hidden}
+.hero:before{content:"";position:absolute;right:0;top:0;bottom:0;width:10px;background:repeating-linear-gradient(-45deg,var(--ink) 0 9px,var(--red) 9px 18px)}
+.hero:after{content:"СЕЗОН 26/27";position:absolute;top:16px;right:28px;font:700 9px "IBM Plex Mono";letter-spacing:2px;color:var(--mut);border:1.5px solid var(--mut);padding:2px 7px;transform:rotate(2deg)}
+.kicker{display:inline-block;font:700 9.5px "IBM Plex Mono";letter-spacing:2px;color:var(--card);background:var(--red);padding:4px 9px;transform:rotate(-1deg)}
+.hero h1{font:400 clamp(34px,6vw,58px)/.96 "Bebas Neue";letter-spacing:.5px;margin:14px 0 10px;position:relative;z-index:1}
+.hero h1 span{color:var(--red)}
+.hero p{color:var(--mut);max-width:440px;margin:0 0 18px;position:relative;z-index:1}
+.hero-btns{display:flex;gap:9px;flex-wrap:wrap;position:relative;z-index:1}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.stat{border:2px solid var(--ink);background:var(--card);padding:11px 14px;min-width:104px;text-align:center;box-shadow:3px 3px 0 rgba(21,19,15,.2)}
+.stat b{display:block;font:700 19px "IBM Plex Mono"}
+.stat span{font:700 8.5px "IBM Plex Mono";letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
+.box{background:var(--card);border:2px solid var(--ink);padding:20px;margin-bottom:22px;box-shadow:5px 5px 0 rgba(21,19,15,.12)}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}
 table{width:100%;border-collapse:collapse}
-th{color:var(--mut);font-size:10px;letter-spacing:.9px;text-transform:uppercase;text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);font-weight:700}
-td{padding:9px 8px;border-bottom:1px solid rgba(255,255,255,.045);vertical-align:middle}
-tbody tr:last-child td{border:0}tr:hover td{background:rgba(255,255,255,.025)}
-.av{display:inline-flex;align-items:center;justify-content:center;border-radius:9px;vertical-align:middle;box-shadow:0 0 0 1px rgba(255,255,255,.12);flex:0 0 auto}
-.t{display:flex;align-items:center;gap:10px;font-weight:700}
-.pts{color:var(--mut);font-size:12px}.num{color:var(--mut);width:46px;font-weight:700}
-.n1{color:var(--gold)}.n2{color:#cfd6df}.n3{color:#d08a4e}.n1,.n2,.n3{font-size:15px}
-input,select,button,textarea{font:inherit;background:#0a0e15;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:10px 12px;max-width:100%;transition:.15s}
-input{width:100%}input:focus,select:focus{outline:0;border-color:var(--a1);box-shadow:0 0 0 3px rgba(124,92,255,.2)}
-label{display:block;margin:15px 0 6px;color:var(--mut);font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
-button,.btn{background:linear-gradient(135deg,var(--a1),#5b3ff0);color:#fff;border:0;font-weight:800;cursor:pointer;padding:10px 18px;border-radius:10px;display:inline-block;font-size:13px;letter-spacing:.3px}
-button:hover,.btn:hover{filter:brightness(1.12);color:#fff;transform:translateY(-1px)}
-button:disabled{background:#262c38;color:#69707d;cursor:default;transform:none;filter:none}
-.btn2{background:linear-gradient(135deg,#1b2740,#14202e);box-shadow:inset 0 0 0 1px rgba(34,211,238,.35);color:var(--a2)}
-.btn-ghost{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--mut)}
+th{font:700 9px "IBM Plex Mono";letter-spacing:1px;text-transform:uppercase;text-align:left;padding:7px 8px;border-bottom:2px solid var(--ink);color:var(--mut)}
+td{padding:8px;border-bottom:1px dashed var(--line);vertical-align:middle}
+tbody tr:last-child td{border:0}
+tr:hover td{background:rgba(21,19,15,.025)}
+.av{display:inline-flex;align-items:center;justify-content:center;border-radius:3px;vertical-align:middle;border:1.5px solid var(--ink);flex:0 0 auto}
+.t{display:flex;align-items:center;gap:10px;font-weight:600}
+.pts{color:var(--mut);font-size:12px;font-family:"IBM Plex Mono"}
+.num{color:var(--mut);width:46px;font-weight:700;font-family:"IBM Plex Mono";font-size:12px}
+.n1{color:var(--red)}.n2{color:var(--ink)}.n3{color:var(--gold)}
+input,select,button,textarea{font:inherit;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:3px;padding:9px 11px;max-width:100%;transition:.12s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ink)}
+input[type=number]{font-family:"IBM Plex Mono"}
+label{display:block;margin:15px 0 6px;color:var(--mut);font:700 9.5px "IBM Plex Mono";letter-spacing:1px;text-transform:uppercase}
+textarea{width:100%;min-height:74px;resize:vertical}
+button,.btn{font:700 11px "IBM Plex Mono";letter-spacing:.8px;text-transform:uppercase;background:var(--ink);color:var(--card);border:2px solid var(--ink);border-radius:3px;padding:10px 15px;cursor:pointer;box-shadow:3px 3px 0 rgba(21,19,15,.25);display:inline-block}
+button:hover,.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 rgba(21,19,15,.3);color:var(--card)}
+button:disabled{opacity:.4;box-shadow:none;transform:none;cursor:not-allowed}
+button:disabled:hover{transform:none;box-shadow:none}
+.btn2{background:var(--card);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.btn2:hover{color:var(--ink)}
+.btn-red{background:var(--red);border-color:var(--red)}
+.btn-ghost{background:transparent;border-color:transparent;box-shadow:none;color:var(--mut)}
+.btn-ghost:hover{color:var(--ink);box-shadow:none;transform:none}
 .wide{width:100%;text-align:center}
-.linkbtn{background:none;box-shadow:none;color:var(--mut);font-weight:600;font-size:12px;padding:8px}
-.linkbtn:hover{color:#fff}
-.gal{display:flex;flex-wrap:wrap;gap:8px}.gal .av{cursor:pointer;border:2px solid transparent}.gal .av:hover{transform:scale(1.07)}.gal .sel{border-color:var(--a1);box-shadow:0 0 0 3px rgba(124,92,255,.3)}
-.err{color:var(--bad);font-size:12px;min-height:16px;margin-top:8px}.okm{color:var(--ok)}
-.rrow{display:flex;gap:8px;align-items:center;margin:6px 0}.rrow span{min-width:100px;font-weight:700}
-.tag{display:inline-block;background:linear-gradient(135deg,rgba(124,92,255,.3),rgba(34,211,238,.2));border:1px solid rgba(124,92,255,.35);color:#cfd4ff;font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;letter-spacing:.5px;text-transform:uppercase;vertical-align:middle}
-.tag.gold{background:rgba(255,201,51,.12);border-color:rgba(255,201,51,.35);color:var(--gold)}
-.tag.live{background:rgba(61,220,132,.12);border-color:rgba(61,220,132,.4);color:var(--ok)}
-.tag.done{background:rgba(255,255,255,.06);border-color:var(--line);color:var(--mut)}
-.tag.me{background:rgba(34,211,238,.15);border-color:rgba(34,211,238,.4);color:var(--a2)}
-.gold{color:var(--gold);font-weight:800}
-.pg{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.pg button{padding:6px 12px;background:#1a2130;font-weight:600;font-size:12px}.pg .on{background:linear-gradient(135deg,var(--a1),#5b3ff0)}
-.pl{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.045);gap:10px}.pl:last-child{border:0}
+.linkbtn{background:none;border:0;box-shadow:none;color:var(--mut);font:700 10.5px "IBM Plex Mono";letter-spacing:.5px;padding:7px;text-transform:uppercase;cursor:pointer}
+.linkbtn:hover{color:var(--red);transform:none;box-shadow:none}
+.gal{display:flex;flex-wrap:wrap;gap:8px}
+.gal .av{cursor:pointer;border:2px solid var(--line)}
+.gal .av:hover{transform:scale(1.06)}
+.gal .sel{border-color:var(--red)}
+.err{color:var(--red);font:700 11px "IBM Plex Mono";min-height:16px;margin-top:8px}
+.okm{color:var(--teal)}
+.rrow{display:flex;gap:8px;align-items:center;margin:6px 0}
+.rrow span{min-width:100px;font-weight:600}
+.tag{display:inline-block;font:700 9px "IBM Plex Mono";letter-spacing:.8px;text-transform:uppercase;border:1.5px solid var(--ink);padding:2px 6px;background:var(--card);color:var(--ink);vertical-align:middle;border-radius:1px}
+.tag.gold{background:var(--goldbg)}
+.tag.live{background:#dcefe7;border-color:var(--teal);color:var(--teal)}
+.tag.done{background:#e8e2d4;color:var(--mut);border-color:var(--line)}
+.tag.me{background:#fde3dc;border-color:var(--red);color:var(--red)}
+.tag.adm{background:var(--red);color:var(--card);border-color:var(--red)}
+.gold{color:var(--gold);font-weight:700;font-family:"IBM Plex Mono"}
+.pg{display:flex;gap:5px;flex-wrap:wrap;margin-top:14px}
+.pg button{padding:5px 10px;background:var(--card);color:var(--ink);box-shadow:none;border-color:var(--line)}
+.pg .on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.pl{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);gap:10px}
+.pl:last-child{border:0}
 .tour{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
-.tcard{background:linear-gradient(160deg,var(--card2),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px;transition:.2s}
-.tcard:hover{border-color:rgba(124,92,255,.4);box-shadow:0 8px 30px rgba(0,0,0,.35)}
-.tcard h3{margin:8px 0 4px;font-size:17px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-.step b{display:block;margin:10px 0 4px}.step p{margin:0;color:var(--mut);font-size:13px}
-.step .n{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--a1),var(--a2));display:grid;place-items:center;font-weight:900;color:#fff}
-.bk{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px;align-items:flex-start}
-.bkcol{min-width:215px;flex:0 0 auto}
-.bkcol h4{margin:0 0 8px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);display:flex;gap:6px;align-items:center;white-space:nowrap}
-.mcard{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:8px;margin-bottom:8px;font-size:13px}
-.mtop{display:flex;justify-content:space-between;color:var(--mut);font-size:10px;letter-spacing:.6px;text-transform:uppercase;margin-bottom:5px}
-.mtop .live{color:var(--ok);font-weight:700}
-.mrow{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 5px;border-radius:7px}
-.mrow+.mrow{margin-top:2px}
-.mrow.win{background:rgba(61,220,132,.10)}
-.mrow.win .mt-name b{color:var(--ok)}
-.mrow.lose{opacity:.55}
-.mt-name{display:flex;align-items:center;gap:7px;min-width:0}
-.mt-name b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
-.o-btn{background:#101a2c;box-shadow:inset 0 0 0 1px rgba(34,211,238,.3);color:var(--a2);font-weight:800;font-size:12px;padding:4px 9px;border-radius:7px;min-width:46px}
-.o-btn:hover{background:rgba(34,211,238,.15);transform:none}
-.mc-win{color:var(--ok);font-weight:900;padding-right:4px}
+.tcard{background:var(--card);border:2px solid var(--ink);padding:16px;margin-bottom:13px;box-shadow:4px 4px 0 rgba(21,19,15,.14);transition:.15s}
+.tcard:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 rgba(21,19,15,.2)}
+.tcard h3{margin:8px 0 3px;font:400 21px "Bebas Neue";letter-spacing:.8px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--card);border:2px solid var(--ink);padding:16px;box-shadow:3px 3px 0 rgba(21,19,15,.14)}
+.step b{display:block;margin:9px 0 3px;font:400 18px "Bebas Neue";letter-spacing:.6px}
+.step p{margin:0;color:var(--mut);font-size:12.5px}
+.step .n{width:30px;height:30px;background:var(--ink);color:var(--card);display:grid;place-items:center;font:700 12px "IBM Plex Mono";box-shadow:2px 2px 0 var(--red)}
+.bk{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 16px;align-items:flex-start}
+.bkcol{min-width:225px;flex:0 0 auto}
+.bkcol h4{margin:0 0 9px;font:700 9.5px "IBM Plex Mono";letter-spacing:1px;text-transform:uppercase;background:var(--ink);color:var(--card);padding:6px 8px;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.mcard{background:var(--card);border:1.5px solid var(--ink);padding:8px;margin-bottom:10px;box-shadow:3px 3px 0 rgba(21,19,15,.16)}
+.mtop{display:flex;justify-content:space-between;font:700 8.5px "IBM Plex Mono";letter-spacing:.8px;text-transform:uppercase;color:var(--mut);margin-bottom:5px}
+.mtop .live{color:var(--teal)}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 5px}
+.mrow+.mrow{border-top:1px dashed var(--line)}
+.mrow.win{background:#e4f2ec;box-shadow:inset 3px 0 0 var(--teal)}
+.mrow.win .mt-name b{color:var(--teal)}
+.mrow.lose{opacity:.5}
+.mt-name{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+.mt-name b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:112px;font-size:12.5px}
+.pct{font:700 9px "IBM Plex Mono";color:var(--mut)}
+.o-btn{font:700 10.5px "IBM Plex Mono";background:var(--card);box-shadow:none;border:1.5px solid var(--ink);color:var(--ink);padding:3px 6px;border-radius:2px;min-width:44px;text-transform:none;letter-spacing:0}
+.o-btn:hover{background:var(--goldbg);color:var(--ink);transform:none;box-shadow:none}
+.pick{font:700 11px "IBM Plex Mono";background:var(--teal);border:1.5px solid var(--teal);color:#fff;padding:3px 6px;box-shadow:none;border-radius:2px}
+.pick:hover{background:#0a5647;transform:none;box-shadow:none}
+.mc-win{color:var(--teal);font-weight:900;padding-right:3px}
 .bye{color:var(--mut);font-style:italic}
-.stg td{padding:7px 8px;font-size:13px}
-.sidebtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
-.sidebtns button{background:#101623;box-shadow:inset 0 0 0 1px var(--line);padding:12px;display:flex;flex-direction:column;gap:2px;font-size:12px;border-radius:11px;color:var(--tx)}
-.sidebtns button b{font-size:16px;color:var(--a2)}
-.sidebtns button.sel{box-shadow:inset 0 0 0 2px var(--a1);background:rgba(124,92,255,.14)}
+.stg td{padding:6px 8px;font-size:13px}
+.sidebtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.sidebtns button{display:flex;flex-direction:column;gap:1px;padding:10px;background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none;text-transform:none;letter-spacing:0}
+.sidebtns button b{font:700 18px "IBM Plex Mono";color:var(--teal);letter-spacing:0;text-transform:none}
+.sidebtns button .sp{font:700 8.5px "IBM Plex Mono";color:var(--mut);letter-spacing:1px;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sidebtns button:hover{transform:none;box-shadow:none;border-color:var(--ink)}
+.sidebtns button.sel{border-color:var(--ink);background:var(--goldbg)}
 .chips{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.chips button{padding:6px 11px;font-size:12px;background:#161d2b;color:var(--mut);font-weight:700}
-.chips button:hover{color:#fff}
+.chips button{padding:5px 9px;font-size:10px;background:var(--card);color:var(--mut);box-shadow:none;border-color:var(--line)}
+.chips button:hover{color:var(--ink);border-color:var(--ink);transform:none;box-shadow:none}
 #modal{position:fixed;inset:0;z-index:100;display:none}
 #modal.show{display:block}
-.ovl{position:absolute;inset:0;background:rgba(3,5,9,.72);backdrop-filter:blur(3px)}
-.msheet{position:relative;max-width:420px;margin:9vh auto 0;background:linear-gradient(180deg,#121a28,#0b0f16);border:1px solid rgba(124,92,255,.35);border-radius:18px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .18s ease}
-@keyframes pop{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
-.msheet h3{margin:0 0 4px;font-size:17px}.msheet h3 i{color:var(--mut);font-style:normal;font-weight:400;font-size:12px;margin:0 4px}
-.sub{color:var(--mut);font-size:12px;margin:4px 0 12px}
-#toasts{position:fixed;right:18px;bottom:18px;z-index:200;display:flex;flex-direction:column;gap:8px}
-.toast{background:#121a26;border:1px solid rgba(61,220,132,.45);color:#d9ffe9;padding:11px 16px;border-radius:11px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:pop .2s ease}
-.toast.err{border-color:rgba(255,92,122,.5);color:#ffd9e0}
+.ovl{position:absolute;inset:0;background:rgba(21,19,15,.6)}
+.msheet{position:relative;max-width:430px;margin:8vh auto 0;background:var(--card);border:2px solid var(--ink);padding:22px;box-shadow:10px 10px 0 var(--ink);animation:pop .15s ease}
+@keyframes pop{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.msheet h3{margin:0 0 4px;font:400 21px "Bebas Neue";letter-spacing:.5px}
+.msheet h3 i{color:var(--mut);font-style:normal;font-weight:400;font-size:13px;margin:0 4px}
+.sub{color:var(--mut);font-size:12px;margin:4px 0 10px}
+#toasts{position:fixed;right:16px;bottom:16px;z-index:200;display:flex;flex-direction:column;gap:8px;max-width:calc(100vw - 40px)}
+.toast{background:var(--ink);color:var(--card);border:2px solid var(--ink);padding:10px 14px;font:600 12px "IBM Plex Mono";box-shadow:4px 4px 0 rgba(217,58,31,.8);animation:pop .18s ease}
+.toast.err{box-shadow:4px 4px 0 rgba(217,58,31,1)}
 .toast.out{opacity:0;transition:.4s}
 .muted{color:var(--mut)}
 .center{text-align:center}
-footer{text-align:center;color:var(--mut);font-size:12px;padding:26px 16px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;position:relative;z-index:1}
+footer{text-align:center;color:var(--mut);font-size:11px;font-family:"IBM Plex Mono";padding:24px 16px 70px;border-top:2px solid var(--ink);display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;position:relative;z-index:1}
 .reglist{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
-.regitem{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:13px;font-weight:600}
-.regitem .seed{margin-left:auto;color:var(--mut);font-size:11px;font-weight:700}
-.phasebar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.champ{background:linear-gradient(135deg,rgba(255,201,51,.12),rgba(255,201,51,.03));border:1px solid rgba(255,201,51,.35);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.betsrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.045);flex-wrap:wrap}
-.res-win{color:var(--ok);font-weight:800}.res-lose{color:var(--bad);font-weight:800}.res-wait{color:var(--gold);font-weight:700}
-@media(max-width:860px){.grid2{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.hero h1{font-size:30px}.hero{padding:26px 20px}.hide{display:none}}
-@media(max-width:560px){nav a{padding:7px 9px;font-size:11px}.logo{font-size:16px}.hero-stats{width:100%}.stat{flex:1}}
+.regitem{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);padding:6px 9px;font-size:12.5px;font-weight:600}
+.regitem .seed{margin-left:auto;color:var(--mut);font:700 10px "IBM Plex Mono"}
+.phasebar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.champ{background:var(--goldbg);border:2px solid var(--ink);padding:13px 15px;display:flex;align-items:center;gap:12px;margin-bottom:14px;box-shadow:3px 3px 0 var(--ink)}
+.betsrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+.res-win{color:var(--teal);font-weight:700;font-family:"IBM Plex Mono"}
+.res-lose{color:var(--red);font-weight:700;font-family:"IBM Plex Mono"}
+.res-wait{color:var(--gold);font-weight:700;font-family:"IBM Plex Mono"}
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px;margin:14px 0}
+.scard{border:2px solid var(--ink);background:var(--card);padding:14px;box-shadow:4px 4px 0 rgba(21,19,15,.15);display:flex;flex-direction:column;gap:8px}
+.scard .stop{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.scard .price{font:700 16px "IBM Plex Mono";white-space:nowrap}
+.scard p{margin:0;color:var(--mut);font-size:12px}
+.scard .sbonus{font:700 10px "IBM Plex Mono";color:var(--teal);letter-spacing:.5px}
+.scard.cheat{background:#1b1712;color:var(--card)}
+.scard.cheat p{color:#b7ad9a}
+.scard.cheat .tag{border-color:var(--card);background:transparent;color:var(--card)}
+.scard.cheat .price{color:var(--goldbg)}
+.scard.cheat button{background:var(--red);border-color:var(--red);box-shadow:3px 3px 0 rgba(255,233,168,.35)}
+.msg{border:1.5px solid var(--ink);background:var(--card);padding:12px 14px;margin-bottom:10px;box-shadow:3px 3px 0 rgba(21,19,15,.14)}
+.msg.off{border-left:8px solid var(--red)}
+.mhead{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font:700 10.5px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.4px}
+.mhead .arr{color:var(--red)}
+.mhead time{margin-left:auto;color:var(--mut);font-weight:400;font-size:9.5px;text-transform:none}
+.msg p{margin:8px 0 0;font-size:13.5px}
+.compose{border:2px dashed var(--ink);padding:14px;margin-top:12px;display:grid;gap:8px}
+.compose .crow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.compose .crow select{flex:1;min-width:150px}
+.fab{position:fixed;right:14px;bottom:14px;z-index:80;display:none;background:var(--ink);color:var(--card);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--red);padding:12px 14px;font:700 10.5px "IBM Plex Mono";letter-spacing:1px;text-transform:uppercase}
+.fab:hover{color:var(--card)}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.hero h1{font-size:34px}.hero{padding:24px 18px 20px}.hero:after{display:none}.hide{display:none}}
+@media(max-width:760px){.fab{display:block}}
+@media(max-width:560px){nav a{padding:9px 7px 7px;font-size:9.5px}.logo{font-size:20px}.hero-stats{width:100%}.stat{flex:1;min-width:0}.wallet{font-size:11px;padding:5px 7px}.hw{gap:8px}main{padding:0 12px}}
 </style></head><body>
 <header><div class="hw">
-<a class="logo" href="#/"><span class="lb">SL</span>STAND<b>LAND</b></a>
-<nav id="nav"><a href="#/" data-p="">Главная</a><a href="#/rank" data-p="rank">Рейтинг</a><a href="#/tours" data-p="tours">Турниры</a><a href="#/bets" data-p="bets">Ставки</a><a href="#/create" data-p="create">Создать команду</a></nav>
-<div class="wallet">💰 <span id="wal">0 G</span></div><span class="sync" id="sync"></span>
+<a class="logo" href="#/"><span class="lb">SL</span>STAND<b>LAND</b> <span class="tag adm" id="adm" style="display:none">ADMIN</span></a>
+<nav id="nav"><a href="#/" data-p="">Главная</a><a href="#/rank" data-p="rank">Рейтинг</a><a href="#/tours" data-p="tours">Турниры</a><a href="#/bets" data-p="bets">Ставки</a><a href="#/shop" data-p="shop">Магазин</a><a href="#/msgs" data-p="msgs">Сообщения</a><a href="#/create" data-p="create">Создать</a></nav>
+<div class="wallet"><span id="wal">0 G</span></div><span class="sync" id="sync"></span>
 </div></header>
 <main id="app"><div class="box muted">Загрузка…</div></main>
-<footer>© Standland 2026 · Swiss-сетки, плей-офф и ставки · голда — игровая валюта</footer>
+<footer>© Standland 2026/27 · сетки, кефы, магазин игроков · голда — игровая валюта · <a href="#" data-admin id="admbtn">админ</a></footer>
+<a class="fab" href="#/">⌂ Главное меню</a>
 <div id="modal"></div><div id="toasts"></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fm=n=>Math.round(+n||0).toLocaleString('ru-RU');
+const pctTxt=p=>Math.min(99,Math.max(1,Math.round(p*100)))+'%';
 const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -148,21 +199,27 @@ const AV=[['🐺','#3b4a6b'],['🦅','#6b3b3b'],['🔥','#a8431a'],['⚡','#8a7a
 const ROLES=['Капитан','Снайпер','Люркер','Опенфрагер','Саппорт'];
 const av=(a,s=28)=>{if(typeof a==='string')return `<img class="av" src="${a}" style="width:${s}px;height:${s}px;object-fit:cover">`;const x=AV[(+a||0)%AV.length];return `<span class="av" style="width:${s}px;height:${s}px;background:${x[1]};font-size:${Math.round(s*.55)}px">${x[0]}</span>`};
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const EXTRA=[{name:'Australis',av:8,pts:2062,pl:[{n:'jks',r:'Капитан'},{n:'liazz',r:'Снайпер'},{n:'aliStair',r:'Люркер'},{n:'INS',r:'Опенфрагер'},{n:'vexite',r:'Саппорт'}]}];
 const BASE=(()=>{const r=rng(2026),P=['Red','Black','Iron','Wild','Dark','Storm','Cyber','Alpha','Neo','Toxic','Ghost','Royal','Frost','Nova','Rage','Steel','Hyper','Lucky','Silent','Mad','Gold','Night','Fury','Void','Rapid','Hard','Blaze','Lunar','Solar','Zero'];
 const S=['Wolves','Hawks','Squad','Esports','Gaming','Kings','Legion','Titans','Dragons','Snipers','Rush','Crew','Army','Pack','Order','Gang','Club','Team','Raiders','Vipers','Bulls','Foxes','Riders','Born','Unit'];
 const N=['s1mple','kira','nex','zorg','vlad','tr1ck','ghost','dron','mask','faze','kolt','ryzen','bolt','lynx','shadow','zeno','pulse','crow','fenix','sharp','dusk','mirage','flick','smoke','nuke','inferno','oreo','pasha','denis','arlen','tiger','wasp','jinx','karma','echo','blitz','hunt','venom','rook','vega','cobra','flash','ninja','dima','max','lord','storm','tomb','axe','ice'];
-const used=new Set(),out=[];for(let i=0;i<763;i++){let n,k=0;do{n=P[Math.floor(r()*P.length)]+' '+S[Math.floor(r()*S.length)];if(++k>20)n+=' '+(i+1)}while(used.has(n));used.add(n);
+const used=new Set(),gen=[];for(let i=0;i<763;i++){let n,k=0;do{n=P[Math.floor(r()*P.length)]+' '+S[Math.floor(r()*S.length)];if(++k>20)n+=' '+(i+1)}while(used.has(n));used.add(n);
 const pts=Math.round(2000*Math.pow(1-i/764,2))+5,ro=[...ROLES].sort(()=>r()-.5),nk=new Set();while(nk.size<5)nk.add(N[Math.floor(r()*N.length)]+(r()<.4?Math.floor(r()*99):''));
-out.push({name:n,av:Math.floor(r()*12),pts,pl:[...nk].map((x,j)=>({n:x,r:ro[j]}))})}return out})();
+gen.push({name:n,av:Math.floor(r()*12),pts,pl:[...nk].map((x,j)=>({n:x,r:ro[j]}))})}return [...EXTRA,...gen]})();
 
 // ---------- общее состояние (MQTT retained) ----------
 const TOPIC='standland/state/sl26_7f3a9c2e';
 const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
-let SD=normDoc(ld('sl_doc',null)),syncState='connecting',dirty=false,W=ld('sl_wallet',10000),BETS=ld('sl_bets',[]),myIds=ld('sl_myteams',[]);
+function seedMsgs(){const ts=Date.UTC(2026,10,29,15,0);return[
+ {id:'seed-pgl',from:'PGL Syndicated Major 2027',fromRef:null,to:'b:0',text:'Australis, вы допущены до закрытых квалификаций PGL Syndicated Major 2027 на 1 stage. Окно проведения: 12–14 января 2027. Подтвердите участие ответным сообщением в этой вкладке.',ts,off:1},
+ {id:'seed-322',from:BASE[1].name,fromRef:'b:1',to:'b:0',text:'Australis, скоро матч. Может 322?)) Цена договорная.',ts:ts+3600e3}]}
+function normDoc(d){d=d&&typeof d==='object'?d:{};
+ return {v:3,teams:Array.isArray(d.teams)?d.teams:[],regs:d.regs&&typeof d.regs==='object'?d.regs:{},tours:d.tours&&typeof d.tours==='object'?d.tours:{},msgs:Array.isArray(d.msgs)&&d.msgs.length?d.msgs:seedMsgs(),adj:d.adj&&typeof d.adj==='object'?d.adj:{}}}
+let SD=normDoc(ld('sl_doc',null)),syncState='connecting',dirty=false,W=ld('sl_wallet',10000),BETS=ld('sl_bets',[]),myIds=ld('sl_myteams',[]),ADM=!!ld('sl_admin',0);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-let MQ=null,mqTry=0,gotState=false,waiters=[],mqConnecting=false;
-function normDoc(d){d=d&&typeof d==='object'?d:{};return {v:2,teams:Array.isArray(d.teams)?d.teams:[],regs:d.regs&&typeof d.regs==='object'?d.regs:{},tours:d.tours&&typeof d.tours==='object'?d.tours:{}}}
-function paintHeader(){const w=$('#wal');if(w)w.textContent=fm(W)+' G';const s=$('#sync');if(s){s.className='sync'+(syncState==='on'?'':syncState==='connecting'?' mid':' off');s.title=syncState==='on'?'Синхронизировано со всеми':syncState==='connecting'?'Подключение к общей сети…':'Нет связи — изменения временно видны только вам'}}
+let MQ=null,mqTry=0,gotState=false,waiters=[],mqConnecting=false,busy=false;
+function paintHeader(){const w=$('#wal');if(w)w.textContent=fm(W)+' G';const s=$('#sync');if(s){s.className='sync'+(syncState==='on'?'':syncState==='connecting'?' mid':' off');s.title=syncState==='on'?'Синхронизировано со всеми':syncState==='connecting'?'Подключение к общей сети…':'Нет связи — изменения временно видны только вам'}
+ const a=$('#adm'),ab=$('#admbtn');if(a)a.style.display=ADM?'':'none';if(ab)ab.textContent=ADM?'админ ✓':'админ'}
 function toast(msg,type){const d=document.createElement('div');d.className='toast'+(type?' '+type:'');d.textContent=msg;$('#toasts').appendChild(d);setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),450)},3400)}
 async function ensureLib(){if(window.mqtt)return true;
  return new Promise(res=>{const s=document.createElement('script');s.src='https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js';s.onload=()=>res(!!window.mqtt);
@@ -193,31 +250,43 @@ async function pushShared(){dirty=true;sv('sl_doc',SD);
 async function mutate(fn){fn(SD);await pushShared()}
 
 // ---------- команды ----------
-const refTeam=r=>{if(!r)return null;const p=String(r).split(':');if(p[0]==='b'){const t=BASE[+p[1]];return t?{ref:r,name:t.name,av:t.av,pts:t.pts,pl:t.pl}:null}if(p[0]==='u'&&SD){const t=SD.teams.find(x=>x.id===p[1]);if(t)return {ref:r,name:t.name,av:t.av,pts:t.pts||1,pl:t.pl||[]}}return null};
+const refTeam=r=>{if(!r)return null;const p=String(r).split(':'),adj=(SD&&SD.adj&&SD.adj[r])||0;
+ if(p[0]==='b'){const t=BASE[+p[1]];return t?{ref:r,name:t.name,av:t.av,pts:t.pts+adj,pl:t.pl}:null}
+ if(p[0]==='u'&&SD){const t=SD.teams.find(x=>x.id===p[1]);if(t)return {ref:r,name:t.name,av:t.av,pts:(t.pts||1)+adj,pl:t.pl||[],buys:t.buys||[]}}return null};
 const myTeamRefs=()=>(SD?SD.teams:[]).filter(t=>myIds.includes(t.id)).map(t=>'u:'+t.id);
 const allCount=()=>BASE.length+(SD?SD.teams.length:0);
-const rankOf=ref=>{if(!SD)return 0;const b=String(ref).startsWith('b:');return b?(+ref.split(':')[1]+1):(BASE.length+SD.teams.findIndex(t=>'u:'+t.id===ref)+1)};
+function allRefs(){const out=BASE.map((_,i)=>'b:'+i);if(SD)SD.teams.forEach(t=>out.push('u:'+t.id));
+ const pt=r=>{const t=refTeam(r);return t?t.pts:0},nm=r=>{const t=refTeam(r);return t?t.name:''};
+ return out.sort((a,b)=>pt(b)-pt(a)||nm(a).localeCompare(nm(b))||(a<b?-1:1))}
+const rankOf=ref=>allRefs().indexOf(ref)+1;
 function teamLink(ref,size=28){const t=refTeam(ref);if(!t)return '<span class="muted">—</span>';const mine=String(ref).startsWith('u:')&&myIds.includes(ref.slice(2));return `<a class="t" href="#/team/${ref}">${av(t.av,size)}<span>${esc(t.name)}</span>${mine?' <span class="tag me">моя</span>':''}</a>`}
 
 // ---------- турниры ----------
-const LIM={11:770,10:700,9:670,8:600,7:560,6:510,5:380,4:300,3:200,2:100,1:40};
-const TOURS=[{id:1,name:'Standland Open Cup',tier:11,prize:20000,date:'10 декабря 2026'},{id:2,name:'Winter Gold Rush',tier:11,prize:20000,date:'14 декабря 2026'},{id:3,name:'Dust Dawn Cup',tier:11,prize:15000,date:'18 декабря 2026'},{id:4,name:'Mirage Masters Lite',tier:10,prize:15000,date:'22 декабря 2026'},{id:5,name:'Golden Inferno Cup',tier:10,prize:30000,date:'27 декабря 2026'}];
-function seedRefs(t){const r=rng(7300+t.id*97),lim=Math.min(LIM[t.tier],BASE.length),seen=new Set(),out=[];let g=0;while(out.length<15&&g++<9000){const i=Math.floor(r()*lim);if(seen.has(i))continue;seen.add(i);out.push('b:'+i)}return out}
+const TOURS=[
+ {id:1,name:'Standland Open Cup',tl:'T3',lim:380,prize:25000,date:'10 дек 2026'},
+ {id:2,name:'Winter Gold Rush',tl:'T2',lim:200,prize:40000,date:'14 дек 2026'},
+ {id:3,name:'Dust Dawn Cup',tl:'T4',lim:600,prize:12000,date:'18 дек 2026'},
+ {id:4,name:'Mirage Masters Lite',tl:'T5',lim:770,prize:8000,date:'22 дек 2026'},
+ {id:5,name:'Golden Inferno Cup',tl:'T3',lim:380,prize:25000,date:'27 дек 2026'},
+ {id:6,name:'Standland Tier 1 Invitational',tl:'T1',lim:40,prize:80000,date:'3 янв 2027'},
+ {id:7,name:'Open Qualifier · Major 2027',tl:'КВАЛ',lim:770,prize:5000,date:'6 янв 2027'},
+ {id:8,name:'PGL Syndicated Major 2027',tl:'MAJOR',lim:9999,prize:150000,date:'15 янв 2027',empty:true}];
+function seedRefs(t){if(t.empty)return[];const r=rng(7300+t.id*97),lim=Math.min(t.lim||BASE.length,BASE.length),seen=new Set(),out=[];let g=0;while(out.length<15&&g++<9000){const i=Math.floor(r()*lim);if(seen.has(i))continue;seen.add(i);out.push('b:'+i)}return out}
 function T(tid){return (SD&&SD.tours[tid])||{phase:'reg',sr:[],po:{}}}
-function regsOf(tid){const t=TOURS.find(x=>x.id==tid);if(!t)return [];const seen=new Set(),out=[];for(const r of seedRefs(t).concat((SD.regs[tid]||[]))){if(!seen.has(r)&&refTeam(r)){seen.add(r);out.push(r)}}return out}
-function phaseLabel(Td){switch(Td.phase){case 'reg':return 'Регистрация';case 'swiss':return `Swiss · раунд ${Td.swR||1} из ${Td.rounds||3}`;case 'qf':return 'Плей-офф · 1/4';case 'sf':return 'Плей-офф · 1/2';case 'fin':return 'Финал';case 'done':return 'Завершён';default:return 'Регистрация'}}
-function phaseTag(ph){return ph==='done'?'<span class="tag done">Завершён</span>':ph==='reg'?'<span class="tag">Регистрация</span>':'<span class="tag live">Идёт</span>'}
+function regsOf(tid){const t=TOURS.find(x=>x.id==tid);if(!t)return[];const seen=new Set(),out=[];for(const r of seedRefs(t).concat((SD.regs[tid]||[]))){if(!seen.has(r)&&refTeam(r)){seen.add(r);out.push(r)}}return out}
+function phaseLabel(Td){switch(Td.phase){case 'swiss':return `Swiss · раунд ${Td.swR||1} из ${Td.rounds||3}`;case 'qf':return 'Плей-офф · 1/4';case 'sf':return 'Плей-офф · 1/2';case 'fin':return 'Финал';case 'done':return 'Завершён';default:return 'Регистрация'}}
+function phaseTag(ph){return ph==='done'?'<span class="tag done">Завершён</span>':(!ph||ph==='reg')?'<span class="tag">Регистрация</span>':'<span class="tag live">Идёт</span>'}
 const rlabel=a=>a==='qf'?'1/4 финала':a==='sf'?'1/2 финала':a==='f'?'Финал':a==='tp'?'Матч за 3-е место':a.startsWith('sr')?'Swiss · раунд '+(+a.slice(2)+1):a;
-function tourMatches(tid){const Td=SD.tours[tid];if(!Td)return[];const out=[];
-(Td.sr||[]).forEach((rd,ri)=>(rd||[]).forEach((m,i)=>out.push({m,key:tid+'|sr'+ri+'|'+i,tid,arr:'sr'+ri,idx:i})));
-['qf','sf','f','tp'].forEach(a=>((Td.po&&Td.po[a])||[]).forEach((m,i)=>out.push({m,key:tid+'|'+a+'|'+i,tid,arr:a,idx:i})));
-return out}
+function tourMatches(tid){const Td=SD&&SD.tours[tid];if(!Td)return[];const out=[];
+ (Td.sr||[]).forEach((rd,ri)=>(rd||[]).forEach((m,i)=>out.push({m,key:tid+'|sr'+ri+'|'+i,tid,arr:'sr'+ri,idx:i})));
+ ['qf','sf','f','tp'].forEach(a=>((Td.po&&Td.po[a])||[]).forEach((m,i)=>out.push({m,key:tid+'|'+a+'|'+i,tid,arr:a,idx:i})));
+ return out}
 const matchByKey=k=>{for(const t of TOURS){for(const x of tourMatches(t.id))if(x.key===k)return x}return null};
-const odds=(m)=>{const A=refTeam(m.a),B=refTeam(m.b);const p=1/(1+Math.pow(10,((B?B.pts:1)-(A?A.pts:1))/400));return [Math.max(1.03,Math.min(25,(1/Math.max(p,.04))*.94)),Math.max(1.03,Math.min(25,(1/Math.max(1-p,.04))*.94))]};
-const simMatch=m=>{const A=refTeam(m.a),B=refTeam(m.b);if(!B){m.w='A';return}const p=1/(1+Math.pow(10,(B.pts-A.pts)/400));m.w=Math.random()<p?'A':'B'};
+function mInfo(m){const A=refTeam(m.a),B=refTeam(m.b);const pA=1/(1+Math.pow(10,((B?B.pts:1)-(A?A.pts:1))/400));
+ return {pA,pB:1-pA,oA:Math.max(1.03,Math.min(25,(1/Math.max(pA,.04))*.94)),oB:Math.max(1.03,Math.min(25,(1/Math.max(1-pA,.04))*.94))}}
 function standings(tid){const map=new Map();for(const r of regsOf(tid)){const t=refTeam(r);map.set(r,{ref:r,pts:t?t.pts:1,wins:0,bd:0})}
-for(const x of tourMatches(tid)){if(x.arr.startsWith('sr')&&x.m.w){const w=x.m.w==='A'?x.m.a:x.m.b,l=x.m.w==='A'?x.m.b:x.m.a;if(map.has(w))map.get(w).wins++;if(l&&map.has(l))map.get(l).bd--;}}
-return [...map.values()].sort((a,b)=>b.wins-a.wins||b.pts-a.pts||b.bd-a.bd)}
+ for(const x of tourMatches(tid)){if(x.arr.startsWith('sr')&&x.m.w){const w=x.m.w==='A'?x.m.a:x.m.b,l=x.m.w==='A'?x.m.b:x.m.a;if(map.has(w))map.get(w).wins++;if(l&&map.has(l))map.get(l).bd--;}}
+ return [...map.values()].sort((a,b)=>b.wins-a.wins||b.pts-a.pts||b.bd-a.bd)}
 function pairSwiss(ents,played){const rest=[...ents],out=[];while(rest.length>1){const a=rest.shift();let j=rest.findIndex(b=>!played.has(a.ref+'|'+b.ref)&&!played.has(b.ref+'|'+a.ref));if(j<0)j=0;const b=rest.splice(j,1)[0];out.push({a:a.ref,b:b.ref,w:null})}if(rest.length===1)out.push({a:rest[0].ref,b:null,w:'A'});return out}
 function playedPairs(tid){const s=new Set();for(const x of tourMatches(tid)){if(x.arr.startsWith('sr')&&x.m.b){s.add(x.m.a+'|'+x.m.b);s.add(x.m.b+'|'+x.m.a)}}return s}
 function startPlayoffs(tid){const Td=SD.tours[tid],st=standings(tid),size=st.length>=8?8:st.length>=4?4:2,seeds=st.slice(0,size).map(e=>e.ref);Td.po={size};
@@ -225,35 +294,67 @@ function startPlayoffs(tid){const Td=SD.tours[tid],st=standings(tid),size=st.len
  if(size===8){Td.po.qf=mk([[0,7],[3,4],[1,6],[2,5]]);Td.phase='qf'}
  else if(size===4){Td.po.sf=mk([[0,3],[1,2]]);Td.phase='sf'}
  else {Td.po.f=mk([[0,1]]);Td.phase='fin'}}
-async function act(fn,okMsg){await mutate(fn);if(okMsg)toast(okMsg);route()}
+const loser=m=>m.w==='A'?m.b:m.a;
+function curArr(tid){const Td=SD.tours[tid];if(!Td)return null;const ph=Td.phase;
+ if(ph==='swiss')return {list:(Td.sr||[])[Td.swR-1]||[]};
+ if(ph==='qf')return {list:(Td.po&&Td.po.qf)||[]};
+ if(ph==='sf')return {list:(Td.po&&Td.po.sf)||[]};
+ if(ph==='fin')return {list:[...((Td.po&&Td.po.f)||[]),...((Td.po&&Td.po.tp)||[])]};
+ return null}
+function roundDone(tid){const c=curArr(tid);return !!c&&c.list.length>0&&c.list.every(m=>m.w)}
+function nextLabel(tid){const Td=SD.tours[tid];if(!Td)return'';const ph=Td.phase;
+ if(ph==='swiss')return Td.swR<Td.rounds?'Следующий Swiss-раунд':'Начать плей-офф';
+ if(ph==='qf')return 'Создать полуфиналы';if(ph==='sf')return 'Финал и матч за 3-е';if(ph==='fin')return 'Завершить и начислить очки';return ''}
+function award(d,tid){const t=TOURS.find(x=>x.id==tid),Td=d.tours[tid];if(!t||!Td||Td.awarded||!Td.po)return 0;Td.awarded=true;
+ const pl={},f=(Td.po.f||[])[0];if(!f)return 0;pl[f.w==='A'?f.a:f.b]=1;pl[f.w==='A'?f.b:f.a]=2;
+ const tp=(Td.po.tp||[])[0];if(tp){pl[tp.w==='A'?tp.a:tp.b]=3;pl[tp.w==='A'?tp.b:tp.a]=4}
+ (Td.po.qf||[]).forEach(m=>{const l=loser(m);if(l&&!pl[l])pl[l]=5});
+ (Td.po.sf||[]).forEach(m=>{const l=loser(m);if(l&&!pl[l])pl[l]=5});
+ const PTS={1:150,2:100,3:70,4:50,5:25};d.adj=d.adj||{};let gain=0;
+ for(const r in pl){d.adj[r]=(d.adj[r]||0)+PTS[pl[r]];
+  if(String(r).startsWith('u:')&&myIds.includes(r.slice(2))){const p=pl[r];gain+=Math.round(t.prize*(p===1?.6:p===2?.25:p===3?.1:p===4?.05:.02))}}
+ Td.places=pl;return gain}
+async function setWinner(key,side){if(!ADM||busy)return;const x=matchByKey(key);if(!x||x.m.w!=null)return;busy=true;
+ try{await mutate(()=>{const y=matchByKey(key);if(y&&y.m.w==null)y.m.w=side});toast('Результат сохранён — очки и ставки пересчитаны');route()}finally{busy=false}}
+async function advance(tid){if(!ADM||busy)return;if(!roundDone(tid)){toast('Сначала отметьте победителей во всех матчах раунда','err');return}busy=true;
+ try{let gain=0;
+  await mutate(d=>{const Td=d.tours[tid];if(!Td)return;const ph=Td.phase;
+   if(ph==='swiss'){if(Td.swR<Td.rounds){const st=standings(tid),played=playedPairs(tid);Td.sr.push(pairSwiss(st,played));Td.swR++}else startPlayoffs(tid)}
+   else if(ph==='qf'){const w=Td.po.qf.map(m=>m.w==='A'?m.a:m.b);Td.po.sf=[{a:w[0],b:w[1],w:null},{a:w[2],b:w[3],w:null}];Td.phase='sf'}
+   else if(ph==='sf'){const w=Td.po.sf.map(m=>m.w==='A'?m.a:m.b);Td.po.f=[{a:w[0],b:w[1],w:null}];Td.po.tp=[{a:loser(Td.po.sf[0]),b:loser(Td.po.sf[1]),w:null}];Td.phase='fin'}
+   else if(ph==='fin'){Td.phase='done';const f=Td.po.f[0];Td.champ=f.w==='A'?f.a:f.b;gain=award(d,tid)}});
+  settleBets();
+  if(gain>0){W+=gain;sv('sl_wallet',W);paintHeader();toast('Призовые за место: +'+fm(gain)+' G')}
+  const Td=SD.tours[tid];if(Td&&Td.phase==='done'){const c=refTeam(Td.champ);toast('Турнир завершён! Победитель: '+(c?c.name:'')+' · +150 VRS')}
+  route()}finally{busy=false}}
 
 // ---------- ставки ----------
 const clampBet=st=>Math.max(10,Math.min(1000000,Math.round(st)));
 function settleBets(){if(!SD)return;const win={};for(const t of TOURS){for(const x of tourMatches(t.id)){if(x.m.w)win[x.key]=x.m.w}}
-let changed=false,payout=0;BETS.forEach(b=>{if(b.res)return;const w=win[b.key];if(!w)return;b.res=w===b.side?'win':'lose';if(b.res==='win'){const p=Math.round(b.stake*b.odds);W+=p;payout+=p}changed=true});
-if(changed){sv('sl_bets',BETS);sv('sl_wallet',W);if(payout>0)toast('Ставка выиграла! +'+fm(payout)+' G')}}
+ let changed=false,payout=0;BETS.forEach(b=>{if(b.res)return;const w=win[b.key];if(!w)return;b.res=w===b.side?'win':'lose';if(b.res==='win'){const p=Math.round(b.stake*b.odds);W+=p;payout+=p}changed=true});
+ if(changed){sv('sl_bets',BETS);sv('sl_wallet',W);if(payout>0)toast('Ставка выиграла! +'+fm(payout)+' G')}}
 function placeBet(key,side){const x=matchByKey(key);if(!x||x.m.b==null){toast('Матч уже недоступен','err');return}
  const st=clampBet(+$('#stake').value||0);if(st<10){toast('Минимальная ставка 10 G','err');return}
  if(st>W){toast('Недостаточно голды: баланс '+fm(W)+' G','err');return}
- const A=refTeam(x.m.a),B=refTeam(x.m.b),[oA,oB]=odds(x.m),o=side==='A'?oA:oB;
+ const A=refTeam(x.m.a),B=refTeam(x.m.b),inf=mInfo(x.m),o=side==='A'?inf.oA:inf.oB;
  W-=st;sv('sl_wallet',W);
  BETS.push({key,tid:x.tid,side,stake:st,odds:o,ts:Date.now(),an:A?A.name:'?',bn:B?B.name:'?',rl:rlabel(x.arr),res:null});
  sv('sl_bets',BETS);closeModal();paintHeader();
  toast(`Ставка ${fm(st)} G на ${side==='A'?(A?A.name:''):(B?B.name:'')} принята · кеф ${o.toFixed(2)}`);
  route()}
 function openBet(key,side){const x=matchByKey(key);if(!x||x.m.b==null){toast('Ставки на этот матч закрыты','err');return}
- const A=refTeam(x.m.a),B=refTeam(x.m.b),[oA,oB]=odds(x.m),t=TOURS.find(q=>q.id==x.tid);let cur=side==='B'?'B':'A';
+ const A=refTeam(x.m.a),B=refTeam(x.m.b),inf=mInfo(x.m),t=TOURS.find(q=>q.id==x.tid);let cur=side==='B'?'B':'A';
  const last=ld('sl_laststake',100);
  const m=$('#modal');m.innerHTML=`<div class="ovl" data-close></div><div class="msheet">
  <h3>${esc(A?A.name:'?')} <i>vs</i> ${esc(B?B.name:'?')}</h3>
  <p class="sub">${esc(t?t.name:'')} · ${rlabel(x.arr)} · Bo1</p>
- <div class="sidebtns"><button id="sbA"><span>${esc(A?A.name:'?')}</span><b>${oA.toFixed(2)}</b></button><button id="sbB"><span>${esc(B?B.name:'?')}</span><b>${oB.toFixed(2)}</b></button></div>
+ <div class="sidebtns"><button id="sbA" type="button"><span class="sp">${esc(A?A.name:'?')} · ${pctTxt(inf.pA)}</span><b>${inf.oA.toFixed(2)}</b></button><button id="sbB" type="button"><span class="sp">${esc(B?B.name:'?')} · ${pctTxt(inf.pB)}</span><b>${inf.oB.toFixed(2)}</b></button></div>
  <label>Сумма ставки, G</label><input id="stake" type="number" min="10" step="10" value="${last}">
- <div class="chips"><button data-amt="100">100</button><button data-amt="500">500</button><button data-amt="1000">1 000</button><button data-amt="5000">5 000</button><button data-amt="${Math.max(10,W)}">всё (${fm(Math.max(10,W))})</button></div>
+ <div class="chips"><button type="button" data-amt="100">100</button><button type="button" data-amt="500">500</button><button type="button" data-amt="1000">1 000</button><button type="button" data-amt="5000">5 000</button><button type="button" data-amt="${Math.max(10,W)}">всё (${fm(Math.max(10,W))})</button></div>
  <p class="sub" id="bcalc"></p>
- <button class="btn wide" id="pbet">Поставить</button><button class="linkbtn" data-close>Отмена</button></div>`;
+ <button class="btn wide" id="pbet" type="button">Поставить</button><button class="linkbtn" type="button" data-close>Отмена</button></div>`;
  m.classList.add('show');
- const upd=()=>{const o=cur==='A'?oA:oB;$('#sbA').classList.toggle('sel',cur==='A');$('#sbB').classList.toggle('sel',cur==='B');const st=clampBet(+$('#stake').value||0);$('#bcalc').innerHTML=`Баланс: <b class="gold">${fm(W)} G</b> · кеф ${o.toFixed(2)} · выигрыш: <b class="gold">${fm(Math.round(st*o))} G</b>`;$('#pbet').textContent='Поставить '+fm(st)+' G'};
+ const upd=()=>{const o=cur==='A'?inf.oA:inf.oB;$('#sbA').classList.toggle('sel',cur==='A');$('#sbB').classList.toggle('sel',cur==='B');const st=clampBet(+$('#stake').value||0);$('#bcalc').innerHTML=`Баланс: <b class="gold">${fm(W)} G</b> · кеф ${o.toFixed(2)} · выигрыш: <b class="gold">${fm(Math.round(st*o))} G</b>`;$('#pbet').textContent='Поставить '+fm(st)+' G'};
  $('#sbA').onclick=()=>{cur='A';upd()};$('#sbB').onclick=()=>{cur='B';upd()};
  $('#stake').oninput=upd;
  m.querySelectorAll('[data-amt]').forEach(b=>b.onclick=()=>{$('#stake').value=b.dataset.amt;upd()});
@@ -263,41 +364,43 @@ function closeModal(){const m=$('#modal');m.classList.remove('show');m.innerHTML
 
 // ---------- отрисовка ----------
 const thead='<tr><th>#</th><th>Команда</th><th>VRS</th><th class="hide">Состав</th></tr>';
-let page=0,q='';
+let page=0,q='',sel=0,roles=[],custom=null;
 function ringRow(ref,i){const t=refTeam(ref);return `<tr><td class="num n${i<3?i+1:0}">#${i+1}</td><td>${teamLink(ref)}</td><td class="pts">${fm(t.pts)} очк.</td><td class="hide pts">${(t.pl||[]).map(p=>esc(p.n)).join(', ')}</td></tr>`}
-function allRefs(){const out=BASE.map((_,i)=>'b:'+i);if(SD)SD.teams.forEach(t=>out.push('u:'+t.id));return out}
 function home(){const n=allCount();return `
 <div class="hero"><div>
-<div class="kicker">КИБЕРСПОРТ-АРЕНА</div>
-<h1>Твоя команда.<br>Твой турнир.<br><span class="grad">Твоя ставка.</span></h1>
-<p>Создай команду и попади в мировой рейтинг, пройди Swiss-сетку до плей-офф и поставь голду на матчи с живыми кефами.</p>
-<div class="hero-btns"><a class="btn" href="#/create">Создать команду</a><a class="btn btn2" href="#/tours">К турнирам</a><a class="btn btn-ghost" href="#/bets">Ставки</a></div></div>
+<span class="kicker">КИБЕРСПОРТ-ЛИГА · КЕФЫ · МАГАЗИН</span>
+<h1>Собери состав.<br>Войди в сетку.<br><span>Сними куш.</span></h1>
+<p>Мировой рейтинг, Swiss-сетки с плей-офф, ставки на голду с живыми кефами, магазин игроков и переговоры команд — всё в одном месте.</p>
+<div class="hero-btns"><a class="btn" href="#/create">Создать команду</a><a class="btn btn2" href="#/tours">К турнирам</a><a class="btn btn2" href="#/shop">Магазин</a><a class="btn btn-ghost" href="#/msgs">Сообщения</a></div></div>
 <div class="hero-stats"><div class="stat"><b>${n}</b><span>команд</span></div><div class="stat"><b>${TOURS.length}</b><span>турниров</span></div><div class="stat"><b>${fm(TOURS.reduce((a,t)=>a+t.prize,0))}</b><span>G призовых</span></div></div></div>
 <div class="grid2"><div class="box"><h2>Топ-15 рейтинга</h2><table>${thead}${allRefs().slice(0,15).map((r,i)=>ringRow(r,i)).join('')}</table><p><a href="#/rank" class="btn btn2">Весь рейтинг (${n})</a></p></div>
-<div class="box"><h2>Ближайшие турниры</h2>${TOURS.map(t=>`<div class="pl"><a href="#/tour/${t.id}"><b>${esc(t.name)}</b><br><span class="pts">${t.date} · ${phaseLabel(T(t.id))}</span></a><span class="center"><span class="tag">Тир ${t.tier}</span><br><span class="gold">${fm(t.prize)} G</span></span></div>`).join('')}
+<div class="box"><h2>Турниры</h2>${TOURS.map(t=>`<div class="pl"><a href="#/tour/${t.id}"><b>${esc(t.name)}</b><br><span class="pts">${t.date} · ${phaseLabel(T(t.id))}</span></a><span class="center"><span class="tag">${esc(t.tl)}</span><br><span class="gold">${fm(t.prize)} G</span></span></div>`).join('')}
 <p><a href="#/tours" class="btn btn2">Все турниры и сетки</a></p></div></div>
-<div class="steps"><div class="step"><div class="n">1</div><b>Создай команду</b><p>Заполни состав из 5 игроков — команда сразу появится в мировом рейтинге у всех.</p></div>
-<div class="step"><div class="n">2</div><b>Зарегистрируйся на турнир</b><p>Твоя команда попадает в сетку Swiss. Сетку, результаты и финалы видят все.</p></div>
-<div class="step"><div class="n">3</div><b>Ставь голду</b><p>Открывай вкладку «Ставки», выбирай матч и вписывай сумму. Кеф зависит от рейтинга: андердог — дороже.</p></div></div>`}
+<div class="steps"><div class="step"><div class="n">1</div><b>Создай команду</b><p>Пять игроков — и команда сразу появляется в рейтинге у всех.</p></div>
+<div class="step"><div class="n">2</div><b>Пройди сетку</b><p>Swiss-раунды, плей-офф, матч за 3-е место. Очки VRS приносит каждое место.</p></div>
+<div class="step"><div class="n">3</div><b>Ставь и усиливайся</b><p>Кефы и проценты на победу считаются от рейтинга. Голду трать на игроков в магазине.</p></div></div>`}
 function rank(){if(!SD)return '<div class="box muted">Загрузка…</div>';
  const refs=allRefs();const L=refs.map((r,i)=>[r,i]).filter(([r])=>{if(!q)return true;const t=refTeam(r);return t&&(t.name.toLowerCase().includes(q)||(t.pl||[]).some(p=>p.n.toLowerCase().includes(q)))});
  const pages=Math.max(1,Math.ceil(L.length/50));if(page>=pages)page=0;
  return `<div class="box"><h2>Мировой рейтинг VRS</h2><input id="q" placeholder="Поиск команды или игрока" value="${esc(q)}"><table>${thead}${L.slice(page*50,page*50+50).map(([r,i])=>ringRow(r,i)).join('')}</table>
  <div class="pg">${Array.from({length:pages},(_,k)=>`<button class="${k==page?'on':''}" data-pg="${k}">${k+1}</button>`).join('')}</div></div>`}
 function teamPage(ref){const t=refTeam(ref);if(!t)return '<div class="box">Команда не найдена</div>';
- const rk=rankOf(ref),mine=String(ref).startsWith('u:')&&myIds.includes(ref.slice(2));
+ const rk=rankOf(ref),mine=String(ref).startsWith('u:')&&myIds.includes(ref.slice(2)),buys=t.buys||[],sumB=buys.reduce((a,x)=>a+(x.bonus||0),0),adj=(SD.adj&&SD.adj[ref])||0,base=Math.max(1,t.pts-sumB-adj);
  return `<div class="box"><div class="t" style="font-size:22px">${av(t.av,64)}<span>${esc(t.name)}</span> ${mine?'<span class="tag me">моя команда</span>':''}</div>
- <p class="muted">Место в рейтинге: <b class="gold">#${rk}</b> · Очки VRS: <b class="gold">${fm(t.pts)}</b></p>
+ <p class="muted">Место в рейтинге: <b class="gold">#${rk}</b> · Очки VRS: <b class="gold">${fm(t.pts)}</b><br><span class="pts">база ${fm(base)}${sumB?' + усиления '+fm(sumB):''}${adj?' + турниры '+fm(adj):''}</span></p>
  <h2>Состав</h2>${(t.pl||[]).map(p=>`<div class="pl"><b>${esc(p.n)}</b><span class="pts">${esc(p.r)}</span></div>`).join('')||'<p class="muted">Состав скрыт</p>'}
- <p><a class="btn btn2" href="#/rank">Назад к рейтингу</a> ${mine?'':'<a class="btn btn-ghost" href="#/create">Создать свою</a>'}</p></div>`}
+ ${buys.length?`<h2>Купленные игроки</h2>${buys.map(b=>`<div class="pl"><b>${esc(b.n)}</b><span class="pts">${esc(b.tier)} · +${fm(b.bonus||0)} VRS</span></div>`).join('')}`:''}
+ <p><a class="btn btn2" href="#/rank">Назад к рейтингу</a> <a class="btn btn2" href="#/shop">Магазин игроков</a></p></div>`}
 function tours(){return `<div class="box"><h2>Турниры сезона</h2>${TOURS.map(t=>{const Td=T(t.id),cnt=regsOf(t.id).length;
- return `<div class="tcard"><div class="tour"><div><span class="tag">Тир ${t.tier}</span> <span class="gold">${fm(t.prize)} голды</span> ${phaseTag(Td.phase)}
- <h3>${esc(t.name)}</h3><span class="pts">${t.date} · участников: ${cnt} · мин. место #${LIM[t.tier]}</span></div>
+ return `<div class="tcard"><div class="tour"><div><span class="tag">${esc(t.tl)}</span> <span class="gold">${fm(t.prize)} голды</span> ${phaseTag(Td.phase)}
+ <h3>${esc(t.name)}</h3><span class="pts">${t.date} · участников: ${cnt} · ${t.lim>=BASE.length?'открыт для всех':'Lim #'+t.lim}${t.empty?' · закрытые квалы':''}</span></div>
  <div class="center"><a class="btn" href="#/tour/${t.id}">Открыть сетку</a></div></div></div>`}).join('')}
- <h2>Требования по тирам</h2><table><tr><th>Тир</th><th>Мин. место в рейтинге</th></tr>${Object.keys(LIM).sort((a,b)=>b-a).map(k=>`<tr><td>Тир ${k}</td><td>#${LIM[k]}</td></tr>`).join('')}</table></div>`}
-function mcard(tid,arr,idx,m){const A=refTeam(m.a),B=refTeam(m.b),open=m.w==null&&B,key=tid+'|'+arr+'|'+idx;const [oA,oB]=open?odds(m):[0,0];
- const row=(t,side,o)=>t?`<div class="mrow ${m.w===side?'win':''} ${m.w&&m.w!==side?'lose':''}"><span class="mt-name">${av(t.av,20)}<b>${esc(t.name)}</b></span>${open?`<button class="o-btn" data-bet="${key}" data-side="${side}">${o.toFixed(2)}</button>`:(m.w===side?'<span class="mc-win">✓</span>':'')}</div>`:`<div class="mrow"><span class="mt-name bye">— bye —</span></div>`;
- return `<div class="mcard"><div class="mtop"><span>Матч ${idx+1}</span>${open?'<span class="live">ставки открыты</span>':m.w?'<span>итог</span>':'<span>ожидание</span>'}</div>${row(A,'A',oA)}${row(B,'B',oB)}</div>`}
+ <h2>Тиры</h2><table><tr><th>Тир</th><th>Мин. место в рейтинге</th><th>Призовой</th></tr>${TOURS.map(t=>`<tr><td><span class="tag">${esc(t.tl)}</span></td><td>${t.lim>=BASE.length?'без ограничений':'#'+t.lim}</td><td class="gold">${fm(t.prize)} G</td></tr>`).join('')}</table></div>`}
+function mcard(tid,arr,idx,m){const A=refTeam(m.a),B=refTeam(m.b),open=m.w==null&&B,key=tid+'|'+arr+'|'+idx;const inf=open?mInfo(m):null;
+ const pick=side=>ADM&&open?`<button class="pick" type="button" data-win="${key}" data-side="${side}" title="Отметить победителя">✓</button>`:'';
+ const row=(t,side)=>{if(!t)return `<div class="mrow"><span class="mt-name bye">— bye —</span></div>`;
+  return `<div class="mrow ${m.w===side?'win':''} ${m.w&&m.w!==side?'lose':''}"><span class="mt-name">${av(t.av,20)}<b>${esc(t.name)}</b>${open?`<span class="pct">${pctTxt(side==='A'?inf.pA:inf.pB)}</span>`:''}</span>${open?`<button class="o-btn" type="button" data-bet="${key}" data-side="${side}">${(side==='A'?inf.oA:inf.oB).toFixed(2)}</button>`:(m.w===side?'<span class="mc-win">✓</span>':'')}${pick(side)}</div>`};
+ return `<div class="mcard"><div class="mtop"><span>Матч ${idx+1}</span>${open?'<span class="live">ставки открыты</span>':m.w?'<span>итог</span>':'<span>ожидание</span>'}</div>${row(A,'A')}${row(B,'B')}</div>`}
 function bracket(tid){const Td=SD.tours[tid];if(!Td)return '';const cols=[];
  (Td.sr||[]).forEach((rd,ri)=>cols.push(`<div class="bkcol"><h4>Swiss · раунд ${ri+1}${Td.phase==='swiss'&&ri===(Td.swR-1)?' <span class="tag live">идёт</span>':''}</h4>${(rd||[]).map((m,i)=>mcard(tid,'sr'+ri,i,m)).join('')}</div>`));
  const po=Td.po||{};
@@ -311,48 +414,87 @@ function tourPage(tid){const t=TOURS.find(x=>x.id==tid);if(!t||!SD)return '<div 
  const canReg=ph==='reg'&&mine.length>0,canDraw=ph==='reg'&&regs.length>=4;
  const st=ph!=='reg'?standings(tid):null;
  const champ=Td&&Td.champ?refTeam(Td.champ):null;
+ const live=['swiss','qf','sf','fin'].includes(ph);
  return `<div class="box">
- <div class="tour" style="margin-bottom:8px"><div><span class="tag">Тир ${t.tier}</span> <span class="gold">${fm(t.prize)} голды</span> ${Td?phaseTag(ph):phaseTag('reg')}
- <h3 style="margin:8px 0 2px;font-size:22px">${esc(t.name)}</h3><span class="pts">${t.date} · ${regs.length} участников · Lim #${LIM[t.tier]}</span></div>
+ <div class="tour" style="margin-bottom:8px"><div><span class="tag">${esc(t.tl)}</span> <span class="gold">${fm(t.prize)} голды</span> ${Td?phaseTag(ph):phaseTag('reg')}
+ <h3 style="margin:8px 0 2px;font:400 24px 'Bebas Neue';letter-spacing:.6px">${esc(t.name)}</h3><span class="pts">${t.date} · ${regs.length} участников · ${t.lim>=BASE.length?'для всех':'Lim #'+t.lim}</span></div>
  <div class="center"><a class="btn btn2" href="#/tours">Все турниры</a></div></div>
- ${champ?`<div class="champ">🏆 <div><b>Победитель: ${esc(champ.name)}</b><br><span class="pts">Приз ${fm(t.prize)} голды · сетка завершена</span></div></div>`:''}
+ ${champ?`<div class="champ">🏆 <div><b>Победитель: ${esc(champ.name)}</b><br><span class="pts">Приз ${fm(t.prize)} голды · +150 VRS · сетка завершена</span></div></div>`:''}
+ ${t.empty&&!regs.length?'<p class="muted">Пока никто не зарегистрирован: сюда попадают только прошедшие закрытые квалификации.</p>':''}
  <div class="phasebar">
-  <div>${ph==='reg'?`${canReg?`<select id="regsel">${mine.map(r=>{const x=refTeam(r);return `<option value="${r}">${esc(x.name)} (#${rankOf(r)})</option>`}).join('')}</select> `:''}<button ${canReg?'':'disabled'} data-reg="${tid}">Зарегистрировать команду</button>
-  <button ${canDraw?'':'disabled'} data-draw="${tid}">Жеребьёвка и старт</button>${!mine.length?' <a href="#/create" class="linkbtn">сначала создайте команду →</a>':''}`:''}
-  ${ph==='swiss'?`<button data-play="${tid}">Сыграть раунд ${Td.swR}</button>`:''}
-  ${ph==='qf'?`<button data-play="${tid}">Сыграть 1/4 финала</button>`:''}
-  ${ph==='sf'?`<button data-play="${tid}">Сыграть 1/2 финала</button>`:''}
-  ${ph==='fin'?`<button data-play="${tid}">Сыграть финал${Td.po&&Td.po.tp?' и матч за 3-е':''}</button>`:''}
-  ${ph==='done'?`<a class="btn" href="#/bets">Сделать ставку на другие матчи</a>`:''}
+  <div>${ph==='reg'?`${canReg?`<select id="regsel">${mine.map(r=>{const x=refTeam(r);return `<option value="${r}">${esc(x.name)} (#${rankOf(r)})</option>`}).join('')}</select> `:''}<button type="button" ${canReg?'':'disabled'} data-reg="${tid}">Зарегистрировать</button>
+  <button type="button" ${canDraw?'':'disabled'} data-draw="${tid}">Жеребьёвка и старт</button>${!mine.length?' <a href="#/create" class="linkbtn">сначала создайте команду →</a>':''}`:''}
+  ${ADM&&live?`<button type="button" ${roundDone(tid)?'':'disabled'} data-adv="${tid}">${nextLabel(tid)}</button>`:''}
+  ${!ADM&&live?'<span class="muted" style="font-size:12px">Победителей раундов отмечает администратор.</span>':''}
+  ${ph==='done'?`<a class="btn" href="#/bets">Ставки на другие матчи</a>`:''}
   <span class="err" id="terr"></span></div>
-  <div class="muted" style="font-size:12px">${ph==='reg'?'Команды видны всем сразу после регистрации. Жеребьёвка: Swiss-сетка (3 раунда) и плей-офф топ-8 с матчем за 3-е место.':'Кнопки раундов может нажимать любой — результат сразу видят все. Ставки — во вкладке «Ставки».'}</div>
+  <div class="muted" style="font-size:12px">${ph==='reg'?'Команды видны всем сразу после регистрации. Жеребьёвка: Swiss-сетка и плей-офф с матчем за 3-е место.':ADM?'Админ-режим: нажмите ✓ у команды, чтобы отметить победителя, затем кнопку следующего раунда.':'Результаты и очки вводит администратор — всё сразу видно всем.'}</div>
  </div>
  <h2>Сетка</h2>${bracket(tid)}
  ${st&&ph!=='reg'?`<h2 style="margin-top:18px">Таблица Swiss</h2><table class="stg"><tr><th>#</th><th>Команда</th><th>Победы</th><th>VRS</th></tr>${st.map((e,i)=>`<tr><td class="num">${i+1}</td><td>${teamLink(e.ref,22)}</td><td><b>${e.wins}</b></td><td class="pts">${fm(e.pts)}</td></tr>`).join('')}</table>`:''}
+ ${Td&&Td.places?`<p class="muted" style="font-size:12px;margin-top:12px">Очки VRS за места: 1-е +150 · 2-е +100 · 3-е +70 · 4-е +50 · 1/4 +25</p>`:''}
  <h2 style="margin-top:18px">Участники (${regs.length})</h2>
  <div class="reglist">${regs.map((r,i)=>{const x=refTeam(r);return `<div class="regitem">${av(x.av,22)}<span>${esc(x.name)}</span><span class="seed">#${i+1}</span></div>`}).join('')}</div>
- ${ph==='reg'?`<p style="margin-top:14px"><button class="linkbtn" data-reset="${tid}">Сбросить турнир</button></p>`:''}</div>`}
+ ${ph==='reg'&&ADM?`<p style="margin-top:12px"><button class="linkbtn" type="button" data-reset="${tid}">Сбросить турнир</button></p>`:''}</div>`}
 function bets(){if(!SD)return '<div class="box muted">Загрузка…</div>';
  const opens=[];for(const t of TOURS)for(const x of tourMatches(t.id))if(x.m.w==null&&x.m.b)opens.push(x);
  const openBets=BETS.filter(b=>!b.res).length;
- return `<div class="box"><div class="tour"><div><h2 style="margin:0">Кошелёк</h2><span class="pts">Голда для ставок (локально для этого устройства)</span></div>
+ return `<div class="box"><div class="tour"><div><h2 style="margin:0">Кошелёк</h2><span class="pts">Голда для ставок и магазина (на этом устройстве)</span></div>
  <div class="hero-stats"><div class="stat"><b>${fm(W)} G</b><span>баланс</span></div><div class="stat"><b>${openBets}</b><span>активных</span></div><div class="stat"><b>${BETS.length}</b><span>всего ставок</span></div></div></div>
- <p class="muted" style="font-size:12px;margin-bottom:0">Кеф считается по рейтингу VRS: чем выше место соперника, тем меньше кеф; чем ниже — тем больше. Нажми на кеф рядом с командой — откроется окно ставки.</p></div>
- <div class="box"><h2>Открытые матчи</h2>${opens.length?TOURS.map(t=>{const mlist=opens.filter(x=>x.tid==t.id);if(!mlist.length)return '';return `<h3 style="font-size:14px;margin:14px 0 8px">${esc(t.name)} <span class="tag">Тир ${t.tier}</span></h3><div class="bk">${mlist.map(x=>`<div class="bkcol" style="min-width:230px">${mcard(t.id,x.arr,x.idx,x.m)}</div>`).join('')}</div>`}).join(''):'<p class="muted">Сейчас нет открытых матчей. Как только пройдёт жеребьёвка турнира — ставки появятся здесь.</p>'}</div>
- <div class="box"><h2>Мои ставки</h2>${BETS.length?`<div>${[...BETS].reverse().map(b=>{const res=b.res==='win'?'<span class="res-win">выигрыш +'+fm(Math.round(b.stake*b.odds))+' G</span>':b.res==='lose'?'<span class="res-lose">проигрыш</span>':'<span class="res-wait">ждёт результата · потенциально '+fm(Math.round(b.stake*b.odds))+' G</span>';
+ <p class="muted" style="font-size:12px;margin-bottom:0">Кеф и процент на победу считаются от рейтинга VRS: выше место — ниже кеф, ниже место — выше кеф. Нажми на число у команды, чтобы поставить.</p></div>
+ <div class="box"><h2>Открытые матчи</h2>${opens.length?TOURS.map(t=>{const mlist=opens.filter(x=>x.tid==t.id);if(!mlist.length)return '';return `<h3 style="font:400 18px 'Bebas Neue';margin:14px 0 8px">${esc(t.name)} <span class="tag">${esc(t.tl)}</span></h3><div class="bk">${mlist.map(x=>`<div class="bkcol" style="min-width:235px">${mcard(t.id,x.arr,x.idx,x.m)}</div>`).join('')}</div>`}).join(''):'<p class="muted">Сейчас нет открытых матчей. Как только пройдёт жеребьёвка — матчи появятся здесь.</p>'}</div>
+ <div class="box"><h2>Мои ставки</h2>${BETS.length?`<div>${[...BETS].reverse().map(b=>{const res=b.res==='win'?'<span class="res-win">выигрыш +'+fm(Math.round(b.stake*b.odds))+' G</span>':b.res==='lose'?'<span class="res-lose">проигрыш</span>':'<span class="res-wait">ждёт · потенциально '+fm(Math.round(b.stake*b.odds))+' G</span>';
  const tn=TOURS.find(t=>t.id==b.tid);return `<div class="betsrow"><div><b>${esc(b.an)}</b> vs <b>${esc(b.bn)}</b><br><span class="pts">${esc(tn?tn.name:'')} · ${esc(b.rl||'')} · ставка на ${esc(b.side==='A'?b.an:b.bn)}</span></div><div class="center">${fm(b.stake)} G × ${(+b.odds).toFixed(2)}<br>${res}</div></div>`}).join('')}</div>`:'<p class="muted">Пока нет ставок.</p>'}</div>`}
+const SHOP=[
+ {k:'easy',t:'Лёгкий',p:1000,b:8,d:'Новичок с паба. Иногда попадает в голову.',names:['vanya','kolya','den4ik','sanek','tolik','kirill','artem','slava']},
+ {k:'med',t:'Средний',p:5000,b:35,d:'Стабильный тир-3 игрок, не сыпется на пистолетке.',names:['fl1p','zorte','kolor','manki','seized','tatar','stark','kazy']},
+ {k:'hard',t:'Сложный',p:40000,b:180,d:'Тир-1 навык: читает раскидки и держит клатчи.',names:['electroNic','perfecto','chopper','magixx','donk','sh1ro','zont1x','kyousuke']},
+ {k:'expert',t:'Эксперт',p:90000,b:420,d:'Топ-5 мира. Забирает раунды в одиночку.',names:['ZywOo','NiKo','m0NESY','ropz','frozen','broky','apEX','Spinx']},
+ {k:'cheat',t:'Читер',p:140000,b:800,d:'Не спрашивайте, что у него с мышкой. Просто работает.',names:['aimbot3000','wallhackov','WH_LORD','spinbot','trigger.bot','awp_ai','rage_666','silent.aim']}];
+function shop(){if(!SD)return '<div class="box muted">Загрузка…</div>';
+ const mine=SD.teams.filter(t=>myIds.includes(t.id)),today=new Date().toDateString(),canB=ld('sl_daily','')!==today;
+ const allBuys=[];mine.forEach(t=>(t.buys||[]).forEach(b=>allBuys.push({team:t.name,...b})));
+ return `<div class="box"><div class="tour"><div><span class="kicker">ТРАНСФЕРЫ</span><h2 style="margin:10px 0 4px">Купить игроков</h2><span class="pts">Каждый игрок даёт очки VRS команде — её сразу видно выше в рейтинге у всех.</span></div>
+ <div class="item"><button type="button" ${canB?'':'disabled'} data-bonus>Бонус арены +2 500 G</button><div class="pts" style="margin-top:6px;text-align:right">баланс ${fm(W)} G</div></div></div>
+ ${mine.length?`<label>Кому покупаем</label><select id="shopteam">${mine.map(t=>{const r='u:'+t.id;return `<option value="${t.id}">${esc(t.name)} · #${rankOf(r)}</option>`}).join('')}</select>`:'<p><a href="#/create" class="btn btn2">Сначала создайте команду</a></p>'}
+ <div class="shopgrid">${SHOP.map(s=>`<div class="scard ${s.k}"><div class="stop"><span class="tag">${s.t}</span><span class="price">${fm(s.p)} G</span></div><p>${s.d}</p><div class="sbonus">+${fm(s.b)} VRS</div><button type="button" data-buy="${s.k}" ${mine.length?'':'disabled'}>Купить</button></div>`).join('')}</div>
+ ${allBuys.length?`<h2>Твои трансферы</h2>${allBuys.map(b=>`<div class="pl"><span><b>${esc(b.n)}</b> <span class="tag">${esc(b.tier)}</span></span><span class="pts">${esc(b.team)} · ${fm(b.p)} G</span></div>`).join('')}`:''}
+ <p class="muted" style="font-size:12px">Голду можно выиграть ставками и призовыми за турниры — призовые зачисляются, если твоя команда попала в плей-офф.</p></div>`}
+async function buyPlayer(k){const s=SHOP.find(x=>x.k===k);if(!s||busy)return;const selEl=$('#shopteam');
+ if(!selEl){toast('Сначала создайте команду','err');return}
+ if(W<s.p){toast('Не хватает голды: нужно '+fm(s.p)+' G','err');return}
+ const id=selEl.value;busy=true;try{
+  const nm=s.names[Math.floor(Math.random()*s.names.length)]+(Math.random()<.5?Math.floor(Math.random()*90+10):'');
+  let ok=false;await mutate(d=>{const t=d.teams.find(x=>x.id===id);if(!t)return;ok=true;t.pts=(t.pts||1)+s.b;t.buys=t.buys||[];t.buys.push({n:nm,tier:s.t,p:s.p,bonus:s.b,ts:Date.now()})});
+  if(!ok){toast('Команда не найдена','err');return}
+  W-=s.p;sv('sl_wallet',W);paintHeader();toast(`${nm} (${s.t}) подписан · +${fm(s.b)} VRS`);route()}finally{busy=false}}
+function dailyBonus(){const k='sl_daily',today=new Date().toDateString();if(ld(k,'')===today){toast('Бонус на сегодня уже получен','err');return}W+=2500;sv('sl_wallet',W);sv(k,today);paintHeader();toast('Бонус арены: +2 500 G');route()}
+function msgs(){if(!SD)return '<div class="box muted">Загрузка…</div>';
+ const mine=SD.teams.filter(t=>myIds.includes(t.id)),recips=allRefs().slice(0,60),list=[...SD.msgs].sort((a,b)=>b.ts-a.ts);
+ const tn=r=>r==='*'?'Всем':(refTeam(r)||{}).name||r;
+ return `<div class="box"><div class="tour"><div><span class="kicker">ПЕРЕГОВОРЫ</span><h2 style="margin:10px 0 4px">Сообщения команд</h2><span class="pts">Сообщения видят все. Australis уже получили предложение по матчу и письмо от PGL.</span></div><button type="button" class="btn2" data-m322>Написать Australis: «Может 322?))»</button></div>
+ ${mine.length?`<div class="compose"><div class="crow"><select id="msgfrom">${mine.map(t=>`<option value="u:${t.id}">От: ${esc(t.name)}</option>`).join('')}</select><select id="msgto">${recips.map(r=>{const t=refTeam(r);return `<option value="${r}" ${r==='b:0'?'selected':''}>Кому: ${esc(t.name)}</option>`}).join('')}</select></div>
+ <textarea id="msgtxt" maxlength="280" placeholder="Текст сообщения (до 280 символов)"></textarea>
+ <div class="crow"><button type="button" data-send>Отправить</button><span class="pts">Цена договорная — это про переговоры, а не про честную игру 😉</span></div></div>`:'<p><a href="#/create" class="btn btn2">Создайте команду, чтобы писать</a></p>'}
+ </div>
+ <div class="box"><h2>Лента</h2>${list.map(m=>`<div class="msg ${m.off?'off':''}"><div class="mhead"><b>${esc(m.from)}</b><span class="arr">→</span><b>${esc(tn(m.to))}</b>${m.off?'<span class="tag me">официально</span>':''}${m.to==='b:0'?'<span class="tag">Australis</span>':''}<time>${new Date(m.ts).toLocaleString('ru-RU',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</time></div><p>${esc(m.text)}</p></div>`).join('')||'<p class="muted">Пока тихо.</p>'}</div>`}
+async function sendMsg(){if(!SD||busy)return;const f=$('#msgfrom'),to=$('#msgto'),tx=$('#msgtxt');if(!f||!to||!tx)return;
+ const text=tx.value.trim();if(!text){toast('Введите текст','err');return}
+ const t=refTeam(f.value);if(!t){toast('Сначала создайте команду','err');return}
+ busy=true;try{await mutate(d=>{d.msgs=d.msgs&&d.msgs.length?d.msgs:seedMsgs();d.msgs.push({id:uid(),from:t.name,fromRef:f.value,to:to.value,text,ts:Date.now()})});
+  toast('Сообщение отправлено — его видят все');route()}finally{busy=false}}
+function quick322(){const to=$('#msgto'),tx=$('#msgtxt');if(!to||!tx)return;to.value='b:0';tx.value='Может 322?)) Цена договорная';tx.focus();toast('Текст готов — нажмите «Отправить»')}
 function create(){return `<div class="box"><h2>Создать команду</h2><p class="muted">Команда сразу появится в мировом рейтинге и будет видна всем. Название должно быть уникальным.</p>
 <label>Название команды (2–14 символов)</label><input id="cn" maxlength="14">
-<label>Аватарка</label><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div id="pv">${av(sel,64)}</div><label class="btn btn2" style="margin:0;text-transform:none;color:#fff;font-size:13px">📷 Загрузить фото<input id="cf" type="file" accept="image/*" hidden></label></div>
+<label>Аватарка</label><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div id="pv">${av(sel,64)}</div><label class="btn btn2" style="margin:0;text-transform:none;font-family:'IBM Plex Mono';font-size:11px">📷 Загрузить фото<input id="cf" type="file" accept="image/*" hidden></label></div>
 <label>Или готовые аватарки</label><div class="gal">${AV.map((a,i)=>`<span data-av="${i}" class="av ${i==sel?'sel':''}" style="width:46px;height:46px;background:${a[1]};font-size:24px">${a[0]}</span>`).join('')}</div>
 <label>Состав: 5 ников через запятую</label><input id="cp" placeholder="s1mple, kira, nex, zorg, vlad">
 <label>Роли игроков</label><div id="rl" class="pts">Сначала введите состав</div>
 <label>Почта (для участника)</label><input id="ce" type="email" placeholder="you@mail.com">
 <div class="err" id="ce2"></div><button id="go" class="wide">Создать команду и попасть в рейтинг</button></div>`}
-let sel=0,roles=[],custom=null,busy=false;
 const nicks=()=>($('#cp')?$('#cp').value.split(',').map(s=>s.trim()).filter(Boolean):[]);
 function drawRoles(){const n=nicks(),rl=$('#rl');if(!rl)return;rl.innerHTML=n.length?n.map((x,i)=>`<div class="rrow"><span>${esc(x)}</span><select data-r="${i}">${ROLES.map((r,k)=>`<option ${(roles[i]??i)==k?'selected':''} value="${k}">${r}</option>`).join('')}</select></div>`).join(''):'Сначала введите состав'}
- async function submitTeam(){if(busy)return;const e=$('#ce2');e.className='err';const name=$('#cn').value.trim(),n=nicks(),mail=$('#ce').value.trim();
+async function submitTeam(){if(busy)return;const e=$('#ce2');e.className='err';const name=$('#cn').value.trim(),n=nicks(),mail=$('#ce').value.trim();
  if(name.length<2||name.length>14)return e.textContent='Название: от 2 до 14 символов';
  await loadShared();
  if(allRefs().some(r=>{const t=refTeam(r);return t&&t.name.toLowerCase()===name.toLowerCase()}))return e.textContent='Такое название уже занято';
@@ -362,34 +504,29 @@ function drawRoles(){const n=nicks(),rl=$('#rl');if(!rl)return;rl.innerHTML=n.le
  const rs=$$('[data-r]').map(s=>+s.value);if(new Set(rs).size!=5)return e.textContent='У каждого игрока должна быть своя роль';
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))return e.textContent='Введите корректную почту';
  const id=uid();busy=true;
- try{await mutate(d=>{d.teams.push({id,name,av:custom||sel,pts:1,pl:n.map((x,i)=>({n:x,r:ROLES[rs[i]]})),ts:Date.now()})});
+ try{await mutate(d=>{d.teams.push({id,name,av:custom||sel,pts:1,pl:n.map((x,i)=>({n:x,r:ROLES[rs[i]]})),ts:Date.now(),buys:[]})});
  myIds.push(id);sv('sl_myteams',myIds);toast('Команда создана и добавлена в рейтинг');location.hash='#/team/u:'+id}
  finally{busy=false}}
 async function register(tid){if(busy)return;const t=TOURS.find(x=>x.id==tid),selEl=$('#regsel');if(!selEl)return;const ref=selEl.value;const err=$('#terr');err.className='err';
- const rk=rankOf(ref);if(rk>LIM[t.tier])return err.textContent=`Место #${rk} — минимум #${LIM[t.tier]} для тира ${t.tier}`;
+ const rk=rankOf(ref);if(rk>t.lim)return err.textContent=`Место #${rk} — минимум #${t.lim} для ${t.tl}`;
  busy=true;try{await mutate(d=>{d.regs[tid]=d.regs[tid]||[];if(!d.regs[tid].includes(ref))d.regs[tid].push(ref)});toast('Команда зарегистрирована — она теперь видна в сетке у всех');route()}finally{busy=false}}
 async function draw(tid){if(busy)return;busy=true;try{
  await mutate(d=>{const Td=d.tours[tid]=d.tours[tid]||{};if(Td.phase&&Td.phase!=='reg')return;
  const regs=regsOf(tid);if(regs.length<4)throw 0;
  const ents=regs.map(r=>{const t=refTeam(r);return {ref:r,pts:t?t.pts:1}}).sort((a,b)=>b.pts-a.pts);
  const size=ents.length;const r1=[];for(let i=0;i<Math.floor(size/2);i++)r1.push({a:ents[i].ref,b:ents[size-1-i].ref,w:null});if(size%2)r1.push({a:ents[Math.floor(size/2)].ref,b:null,w:'A'});
- Td.phase='swiss';Td.rounds=size>=8?3:size>=4?2:1;Td.swR=1;Td.sr=[r1];Td.po={};Td.champ=null});
+ Td.phase='swiss';Td.rounds=size>=8?3:size>=4?2:1;Td.swR=1;Td.sr=[r1];Td.po={};Td.champ=null;Td.awarded=false;Td.places=null});
  toast('Жеребьёвка готова — Swiss-сетка видна всем, ставки открыты');location.hash='#/tour/'+tid;route()}
  catch(e){toast('Нужно минимум 4 участника','err')}finally{busy=false}}
-async function play(tid){if(busy)return;busy=true;try{
- await mutate(d=>{const Td=d.tours[tid];if(!Td)return;const ph=Td.phase;
- if(ph==='swiss'){const rd=Td.sr[Td.swR-1];if(!rd)return;rd.forEach(m=>{if(m.w==null)simMatch(m)});
-  if(Td.swR<Td.rounds){const st=standings(tid),played=playedPairs(tid);Td.sr.push(pairSwiss(st,played));Td.swR++}else{startPlayoffs(tid)}}
- else if(ph==='qf'){Td.po.qf.forEach(m=>{if(m.w==null)simMatch(m)});const w=Td.po.qf.map(m=>m.w==='A'?m.a:m.b);Td.po.sf=[{a:w[0],b:w[1],w:null},{a:w[2],b:w[3],w:null}];Td.phase='sf'}
- else if(ph==='sf'){Td.po.sf.forEach(m=>{if(m.w==null)simMatch(m)});const w=Td.po.sf.map(m=>m.w==='A'?m.a:m.b);Td.po.f=[{a:w[0],b:w[1],w:null}];Td.po.tp=[{a:Td.po.sf[0].w==='A'?Td.po.sf[0].b:Td.po.sf[0].a,b:Td.po.sf[1].w==='A'?Td.po.sf[1].b:Td.po.sf[1].a,w:null}];Td.phase='fin'}
- else if(ph==='fin'){Td.po.f.forEach(m=>{if(m.w==null)simMatch(m)});if(Td.po.tp)Td.po.tp.forEach(m=>{if(m.w==null)simMatch(m)});Td.phase='done';const f=Td.po.f[0];Td.champ=f.w==='A'?f.a:f.b}});
- settleBets();const Td=SD.tours[tid];if(Td&&Td.phase==='done'){const c=refTeam(Td.champ);toast('Турнир завершён! Победитель: '+(c?c.name:''))}route()}finally{busy=false}}
-async function resetTour(tid){if(!confirm('Сбросить сетку и результаты этого турнира?'))return;await mutate(d=>{delete d.tours[tid]});toast('Турнир сброшен');route()}
+async function resetTour(tid){if(!ADM)return;if(!confirm('Сбросить сетку и результаты этого турнира?'))return;await mutate(d=>{delete d.tours[tid]});toast('Турнир сброшен');route()}
+function toggleAdmin(){if(ADM){ADM=false;sv('sl_admin',0);toast('Админ-режим выключен');paintHeader();route();return}
+ const p=prompt('Пароль администратора');if(p===null)return;
+ if(p.trim()==='322'){ADM=true;sv('sl_admin',1);toast('Админ-режим включён');paintHeader();route()}else toast('Неверный пароль','err')}
 
 // ---------- роутер ----------
 function route(){const h=location.hash.replace(/^#\/?/,'').split('/'),p=h[0]||'home';const a=$('#app');if(!a)return;
  $$('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.p===(p==='home'?'':p==='team'?'rank':p==='tour'?'tours':p)));
- const map={home,rank,tours,bets,create};
+ const map={home,rank,tours,bets,shop,msgs,create};
  if(p==='team')a.innerHTML=teamPage(h[1]);
  else if(p==='tour')a.innerHTML=tourPage(+h[1]);
  else a.innerHTML=(map[p]||home)();
@@ -397,13 +534,19 @@ function route(){const h=location.hash.replace(/^#\/?/,'').split('/'),p=h[0]||'h
 document.addEventListener('click',e=>{
  const t=e.target,el=s=>t.closest(s);
  if(el('[data-close]')){closeModal();return}
+ if(el('[data-admin]')){e.preventDefault();toggleAdmin();return}
  const bet=el('[data-bet]');if(bet){openBet(bet.dataset.bet,bet.dataset.side);return}
+ const win=el('[data-win]');if(win){setWinner(win.dataset.win,win.dataset.side);return}
+ const adv=el('[data-adv]');if(adv){advance(+adv.dataset.adv);return}
  const pg=el('[data-pg]');if(pg){page=+pg.dataset.pg;$('#app').innerHTML=rank();return}
  const avt=el('[data-av]');if(avt){sel=+avt.dataset.av;custom=null;const pv=$('#pv');if(pv)pv.innerHTML=av(sel,64);$$('[data-av]').forEach(x=>x.classList.toggle('sel',x.dataset.av==sel));return}
  const reg=el('[data-reg]');if(reg){register(+reg.dataset.reg);return}
  const dr=el('[data-draw]');if(dr){draw(+dr.dataset.draw);return}
- const pl=el('[data-play]');if(pl){play(+pl.dataset.play);return}
  const rs=el('[data-reset]');if(rs){resetTour(+rs.dataset.reset);return}
+ const by=el('[data-buy]');if(by){buyPlayer(by.dataset.buy);return}
+ if(el('[data-bonus]')){dailyBonus();return}
+ if(el('[data-send]')){sendMsg();return}
+ if(el('[data-m322]')){quick322();return}
  if(t.id==='go'){submitTeam();return}
 });
 document.addEventListener('input',e=>{
