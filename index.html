@@ -150,6 +150,12 @@ footer{text-align:center;color:var(--mut);font-size:11px;font-family:"IBM Plex M
 .res-win{color:var(--teal);font-weight:700;font-family:"IBM Plex Mono"}
 .res-lose{color:var(--red);font-weight:700;font-family:"IBM Plex Mono"}
 .res-wait{color:var(--gold);font-weight:700;font-family:"IBM Plex Mono"}
+.amrow{display:flex;align-items:center;gap:9px;padding:7px 4px}
+.amrow+.amrow{border-top:1px dashed var(--line)}
+.amrow b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.amrow.win{background:#e4f2ec;box-shadow:inset 3px 0 0 var(--teal)}
+.amrow.win b{color:var(--teal)}
+.amrow .pick{min-width:82px}
 .shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px;margin:14px 0}
 .scard{border:2px solid var(--ink);background:var(--card);padding:14px;box-shadow:4px 4px 0 rgba(21,19,15,.15);display:flex;flex-direction:column;gap:8px}
 .scard .stop{display:flex;justify-content:space-between;align-items:center;gap:6px}
@@ -178,7 +184,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;font-family:"IBM Plex M
 </style></head><body>
 <header><div class="hw">
 <a class="logo" href="#/"><span class="lb">SL</span>STAND<b>LAND</b> <span class="tag adm" id="adm" style="display:none">ADMIN</span></a>
-<nav id="nav"><a href="#/" data-p="">Главная</a><a href="#/rank" data-p="rank">Рейтинг</a><a href="#/tours" data-p="tours">Турниры</a><a href="#/bets" data-p="bets">Ставки</a><a href="#/shop" data-p="shop">Магазин</a><a href="#/msgs" data-p="msgs">Сообщения</a><a href="#/create" data-p="create">Создать</a></nav>
+<nav id="nav"><a href="#/" data-p="">Главная</a><a href="#/rank" data-p="rank">Рейтинг</a><a href="#/tours" data-p="tours">Турниры</a><a href="#/bets" data-p="bets">Ставки</a><a href="#/shop" data-p="shop">Магазин</a><a href="#/msgs" data-p="msgs">Сообщения</a><a href="#/create" data-p="create">Создать</a><a href="#/admin" data-p="admin">Админ</a></nav>
 <div class="wallet"><span id="wal">0 G</span></div><span class="sync" id="sync"></span>
 </div></header>
 <main id="app"><div class="box muted">Загрузка…</div></main>
@@ -314,8 +320,8 @@ function award(d,tid){const t=TOURS.find(x=>x.id==tid),Td=d.tours[tid];if(!t||!T
  for(const r in pl){d.adj[r]=(d.adj[r]||0)+PTS[pl[r]];
   if(String(r).startsWith('u:')&&myIds.includes(r.slice(2))){const p=pl[r];gain+=Math.round(t.prize*(p===1?.6:p===2?.25:p===3?.1:p===4?.05:.02))}}
  Td.places=pl;return gain}
-async function setWinner(key,side){if(!ADM||busy)return;const x=matchByKey(key);if(!x||x.m.w!=null)return;busy=true;
- try{await mutate(()=>{const y=matchByKey(key);if(y&&y.m.w==null)y.m.w=side});toast('Результат сохранён — очки и ставки пересчитаны');route()}finally{busy=false}}
+async function setWinner(key,side,force){if(!ADM||busy)return;const x=matchByKey(key);if(!x||(!force&&x.m.w!=null))return;busy=true;
+ try{await mutate(()=>{const y=matchByKey(key);if(y&&(force||y.m.w==null))y.m.w=side});toast('Результат сохранён — очки и ставки пересчитаны');route()}finally{busy=false}}
 async function advance(tid){if(!ADM||busy)return;if(!roundDone(tid)){toast('Сначала отметьте победителей во всех матчах раунда','err');return}busy=true;
  try{let gain=0;
   await mutate(d=>{const Td=d.tours[tid];if(!Td)return;const ph=Td.phase;
@@ -425,7 +431,7 @@ function tourPage(tid){const t=TOURS.find(x=>x.id==tid);if(!t||!SD)return '<div 
   <div>${ph==='reg'?`${canReg?`<select id="regsel">${mine.map(r=>{const x=refTeam(r);return `<option value="${r}">${esc(x.name)} (#${rankOf(r)})</option>`}).join('')}</select> `:''}<button type="button" ${canReg?'':'disabled'} data-reg="${tid}">Зарегистрировать</button>
   <button type="button" ${canDraw?'':'disabled'} data-draw="${tid}">Жеребьёвка и старт</button>${!mine.length?' <a href="#/create" class="linkbtn">сначала создайте команду →</a>':''}`:''}
   ${ADM&&live?`<button type="button" ${roundDone(tid)?'':'disabled'} data-adv="${tid}">${nextLabel(tid)}</button>`:''}
-  ${!ADM&&live?'<span class="muted" style="font-size:12px">Победителей раундов отмечает администратор.</span>':''}
+  ${!ADM&&live?'<span class="muted" style="font-size:12px">Победителей раундов отмечает администратор. <a href="#/admin" class="linkbtn" style="font-size:10.5px">войти как админ</a></span>':''}
   ${ph==='done'?`<a class="btn" href="#/bets">Ставки на другие матчи</a>`:''}
   <span class="err" id="terr"></span></div>
   <div class="muted" style="font-size:12px">${ph==='reg'?'Команды видны всем сразу после регистрации. Жеребьёвка: Swiss-сетка и плей-офф с матчем за 3-е место.':ADM?'Админ-режим: нажмите ✓ у команды, чтобы отметить победителя, затем кнопку следующего раунда.':'Результаты и очки вводит администратор — всё сразу видно всем.'}</div>
@@ -519,14 +525,46 @@ async function draw(tid){if(busy)return;busy=true;try{
  toast('Жеребьёвка готова — Swiss-сетка видна всем, ставки открыты');location.hash='#/tour/'+tid;route()}
  catch(e){toast('Нужно минимум 4 участника','err')}finally{busy=false}}
 async function resetTour(tid){if(!ADM)return;if(!confirm('Сбросить сетку и результаты этого турнира?'))return;await mutate(d=>{delete d.tours[tid]});toast('Турнир сброшен');route()}
-function toggleAdmin(){if(ADM){ADM=false;sv('sl_admin',0);toast('Админ-режим выключен');paintHeader();route();return}
+async function resetRound(tid){if(!ADM||busy)return;if(!confirm('Сбросить отметки победителей текущего раунда?'))return;busy=true;
+ try{await mutate(()=>{const c=curArr(tid);if(c)c.list.forEach(m=>{if(m.b!=null)m.w=null})});toast('Отметки текущего раунда сброшены');route()}finally{busy=false}}
+function toggleAdmin(){if(ADM){logoutAdmin();return}
  const p=prompt('Пароль администратора');if(p===null)return;
  if(p.trim()==='322'){ADM=true;sv('sl_admin',1);toast('Админ-режим включён');paintHeader();route()}else toast('Неверный пароль','err')}
+function loginAdmin(){const inp=$('#admpass'),err=$('#admerr');if(!inp)return;
+ if(inp.value.trim()==='322'){ADM=true;sv('sl_admin',1);toast('Админ-режим включён');paintHeader();route()}
+ else{if(err)err.textContent='Неверный пароль';inp.focus()}}
+function logoutAdmin(){ADM=false;sv('sl_admin',0);toast('Админ-режим выключен');paintHeader();route()}
+
+// ---------- админ-панель ----------
+function adminMatch(tid,arr,i,m){const A=refTeam(m.a),B=refTeam(m.b),key=tid+'|'+arr+'|'+i;
+ const lbl=arr==='f'?'Финал':arr==='tp'?'За 3-е место':arr.startsWith('sr')?'Матч '+(i+1):rlabel(arr)+' · матч '+(i+1);
+ const row=(t,side)=>{if(!t)return `<div class="amrow"><span class="muted" style="font-size:12px">— bye —</span></div>`;
+  const w=m.w===side;
+  return `<div class="amrow ${w?'win':''}">${av(t.av,22)}<b>${esc(t.name)}</b>${m.b?`<button class="pick" type="button" data-win="${key}" data-side="${side}" data-force="1">${w?'✓ победил':'победа'}</button>`:(w?'<span class="tag live">проходит</span>':'')}</div>`};
+ return `<div class="mcard"><div class="mtop"><span>${lbl}</span><span>${m.w?'можно исправить':'ждёт решения'}</span></div>${row(A,'A')}${row(B,'B')}</div>`}
+function adminTour(t){const Td=SD.tours[t.id],ph=Td?Td.phase:'reg',regs=regsOf(t.id);
+ const head=`<div class="tour"><div><span class="tag">${esc(t.tl)}</span> <span class="gold">${fm(t.prize)} G</span> ${phaseTag(ph)}<h3 style="margin:8px 0 2px;font:400 21px 'Bebas Neue'">${esc(t.name)}</h3><span class="pts">${t.date} · участников: ${regs.length}</span></div><div class="center"><a class="btn btn2" href="#/tour/${t.id}">Открыть сетку</a>${ph!=='reg'?` <button class="linkbtn" type="button" data-reset="${t.id}">сбросить турнир</button>`:''}</div></div>`;
+ let body='';
+ if(ph==='reg'){body=`<div class="phasebar" style="margin-top:12px"><span class="pts">Жеребьёвка доступна от 4 участников (сейчас ${regs.length}).</span><button type="button" ${regs.length>=4?'':'disabled'} data-draw="${t.id}">Жеребьёвка и старт</button></div>`}
+ else if(ph==='done'){const c=Td.champ?refTeam(Td.champ):null;body=`<div class="champ" style="margin-top:12px">🏆 <div><b>Победитель: ${esc(c?c.name:'—')}</b><br><span class="pts">Турнир завершён · очки VRS начислены</span></div></div>`}
+ else{let ms=[];
+  if(ph==='swiss')ms=(Td.sr[Td.swR-1]||[]).map((m,i)=>({m,arr:'sr'+(Td.swR-1),i}));
+  else if(ph==='qf'||ph==='sf')ms=((Td.po&&Td.po[ph])||[]).map((m,i)=>({m,arr:ph,i}));
+  else if(ph==='fin')ms=[...((Td.po&&Td.po.f)||[]).map((m,i)=>({m,arr:'f',i})),...((Td.po&&Td.po.tp)||[]).map((m,i)=>({m,arr:'tp',i}))];
+  const done=ms.filter(x=>x.m.w).length,total=ms.length;
+  body=`<div class="phasebar" style="margin-top:12px"><div><b>${esc(phaseLabel(Td))}</b> <span class="pts">· отмечено ${done} из ${total}</span></div><div><button type="button" ${done===total&&total>0?'':'disabled'} data-adv="${t.id}">${nextLabel(t.id)}</button> <button class="linkbtn" type="button" data-rround="${t.id}">сбросить отметки</button></div></div>
+  ${ms.map(x=>adminMatch(t.id,x.arr,x.i,x.m)).join('')||'<p class="muted">Матчи ещё не созданы.</p>'}`}
+ return `<div class="box">${head}${body}</div>`}
+function adminPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';
+ if(!ADM)return `<div class="box"><span class="kicker">ТОЛЬКО ДЛЯ АДМИНИСТРАТОРА</span><h2 style="margin:12px 0 6px">Вход в админку</h2><p class="muted" style="margin:0 0 14px">Победителей раундов отмечает администратор. Введите пароль, чтобы открыть панель управления турнирами.</p>
+ <div style="max-width:320px"><label>Пароль администратора</label><input id="admpass" type="password" placeholder="••••" autocomplete="off"><div class="err" id="admerr"></div><button class="wide" id="admlogin" type="button">Войти в админ-панель</button></div></div>`;
+ return `<div class="box"><div class="phasebar" style="margin-bottom:6px"><div><span class="kicker">АДМИН-ПАНЕЛЬ</span><h2 style="margin:12px 0 0">Управление турнирами</h2></div><div class="center"><span class="tag adm">АДМИН</span><br><button class="btn2" style="margin-top:8px" type="button" data-logout>Выйти</button></div></div><p class="pts" style="margin:0">Отметьте победителей текущего раунда и нажмите кнопку следующего. Изменения сразу видны всем игрокам.</p></div>
+ ${TOURS.map(adminTour).join('')}`}
 
 // ---------- роутер ----------
 function route(){const h=location.hash.replace(/^#\/?/,'').split('/'),p=h[0]||'home';const a=$('#app');if(!a)return;
  $$('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.p===(p==='home'?'':p==='team'?'rank':p==='tour'?'tours':p)));
- const map={home,rank,tours,bets,shop,msgs,create};
+ const map={home,rank,tours,bets,shop,msgs,create,admin:adminPage};
  if(p==='team')a.innerHTML=teamPage(h[1]);
  else if(p==='tour')a.innerHTML=tourPage(+h[1]);
  else a.innerHTML=(map[p]||home)();
@@ -535,8 +573,11 @@ document.addEventListener('click',e=>{
  const t=e.target,el=s=>t.closest(s);
  if(el('[data-close]')){closeModal();return}
  if(el('[data-admin]')){e.preventDefault();toggleAdmin();return}
+ if(el('[data-logout]')){logoutAdmin();return}
+ if(t.id==='admlogin'){loginAdmin();return}
  const bet=el('[data-bet]');if(bet){openBet(bet.dataset.bet,bet.dataset.side);return}
- const win=el('[data-win]');if(win){setWinner(win.dataset.win,win.dataset.side);return}
+ const win=el('[data-win]');if(win){setWinner(win.dataset.win,win.dataset.side,'force' in win.dataset);return}
+ const rr=el('[data-rround]');if(rr){resetRound(+rr.dataset.rround);return}
  const adv=el('[data-adv]');if(adv){advance(+adv.dataset.adv);return}
  const pg=el('[data-pg]');if(pg){page=+pg.dataset.pg;$('#app').innerHTML=rank();return}
  const avt=el('[data-av]');if(avt){sel=+avt.dataset.av;custom=null;const pv=$('#pv');if(pv)pv.innerHTML=av(sel,64);$$('[data-av]').forEach(x=>x.classList.toggle('sel',x.dataset.av==sel));return}
@@ -557,7 +598,7 @@ document.addEventListener('change',e=>{if(e.target.id!=='cf')return;const f=e.ta
  im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,96,96);custom=c.toDataURL('image/jpeg',.7);URL.revokeObjectURL(u);
  const pv=$('#pv');if(pv)pv.innerHTML=av(custom,64);$$('[data-av]').forEach(x=>x.classList.remove('sel'))};
  im.onerror=()=>{const e2=$('#ce2');if(e2)e2.textContent='Не удалось открыть картинку'};im.src=u});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();else if(e.key==='Enter'&&e.target.id==='admpass')loginAdmin()});
 window.addEventListener('hashchange',route);
 mqConnect();
 loadShared().then(route);
