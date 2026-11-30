@@ -115,6 +115,34 @@ button:disabled:hover{transform:none;box-shadow:none}
 .pick{font:700 11px "IBM Plex Mono";background:var(--teal);border:1.5px solid var(--teal);color:#fff;padding:3px 6px;box-shadow:none;border-radius:2px}
 .pick:hover{background:#0a5647;transform:none;box-shadow:none}
 .mc-win{color:var(--teal);font-weight:900;padding-right:3px}
+.pbk{display:flex;gap:30px;overflow-x:auto;padding:6px 2px 16px;align-items:flex-start;position:relative}
+.pbkcol{min-width:205px;flex:0 0 auto;position:relative}
+.pbkcol h4{margin:0 0 10px;font:700 9px "IBM Plex Mono";letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.pmatch{background:var(--card);border:1.5px solid var(--ink);padding:5px;margin-bottom:12px;box-shadow:3px 3px 0 rgba(21,19,15,.16);position:relative;z-index:1}
+.prow{display:flex;align-items:center;gap:7px;padding:5px 4px;border-top:1px dashed var(--line)}
+.pmatch .prow:first-child{border-top:0}
+.prow b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;font-weight:600}
+.prow.tbd b{color:var(--mut);font-style:italic;font-family:"IBM Plex Mono";font-size:12px}
+.prow.tbd .av{background:transparent;border-style:dashed;border-color:var(--line);color:var(--mut)}
+.prow.win{background:#e4f2ec;box-shadow:inset 3px 0 0 var(--teal)}
+.prow.win b{color:var(--teal)}
+.prow.lose{opacity:.55}
+.prow .pct{font:700 9px "IBM Plex Mono";color:var(--mut)}
+.parrow{font:700 8px "IBM Plex Mono";margin-left:1px}
+.parrow.up{color:var(--teal)}
+.parrow.down{color:var(--red)}
+.pblines{z-index:0}
+.pbk-sub{font:700 9.5px "IBM Plex Mono";letter-spacing:1px;text-transform:uppercase;margin:20px 0 12px;color:var(--ink);border-top:1px dashed var(--line);padding-top:16px}
+.pbkwrap.cmpt .prow .av,.pbkwrap.cmpt .prow .pct,.pbkwrap.cmpt .prow .parrow{display:none}
+.pbkwrap.cmpt .pbkcol{min-width:150px}
+.pbkwrap.cmpt .pmatch{padding:3px;margin-bottom:8px;box-shadow:2px 2px 0 rgba(21,19,15,.1)}
+.pbkwrap.cmpt .pbk{gap:22px}
+.pmatch.qual{background:#e4f2ec;border-color:var(--teal)}
+.pmatch.elim{background:#fde3dc;border-color:var(--red)}
+.pmatch.qual .prow,.pmatch.elim .prow{border-top:0}
+.prow-tag{margin-left:auto;font:700 8px "IBM Plex Mono";letter-spacing:.6px;text-transform:uppercase;color:var(--mut)}
+.pmatch.qual .prow-tag{color:var(--teal)}
+.pmatch.elim .prow-tag{color:var(--red)}
 .bye{color:var(--mut);font-style:italic}
 .stg td{padding:6px 8px;font-size:13px}
 .sidebtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
@@ -407,13 +435,69 @@ function mcard(tid,arr,idx,m){const A=refTeam(m.a),B=refTeam(m.b),open=m.w==null
  const row=(t,side)=>{if(!t)return `<div class="mrow"><span class="mt-name bye">— bye —</span></div>`;
   return `<div class="mrow ${m.w===side?'win':''} ${m.w&&m.w!==side?'lose':''}"><span class="mt-name">${av(t.av,20)}<b>${esc(t.name)}</b>${open?`<span class="pct">${pctTxt(side==='A'?inf.pA:inf.pB)}</span>`:''}</span>${open?`<button class="o-btn" type="button" data-bet="${key}" data-side="${side}">${(side==='A'?inf.oA:inf.oB).toFixed(2)}</button>`:(m.w===side?'<span class="mc-win">✓</span>':'')}${pick(side)}</div>`};
  return `<div class="mcard"><div class="mtop"><span>Матч ${idx+1}</span>${open?'<span class="live">ставки открыты</span>':m.w?'<span>итог</span>':'<span>ожидание</span>'}</div>${row(A,'A')}${row(B,'B')}</div>`}
-function bracket(tid){const Td=SD.tours[tid];if(!Td)return '';const cols=[];
- (Td.sr||[]).forEach((rd,ri)=>cols.push(`<div class="bkcol"><h4>Swiss · раунд ${ri+1}${Td.phase==='swiss'&&ri===(Td.swR-1)?' <span class="tag live">идёт</span>':''}</h4>${(rd||[]).map((m,i)=>mcard(tid,'sr'+ri,i,m)).join('')}</div>`));
- const po=Td.po||{};
- if(po.qf)cols.push(`<div class="bkcol"><h4>1/4 финала${Td.phase==='qf'?' <span class="tag live">ставки</span>':''}</h4>${po.qf.map((m,i)=>mcard(tid,'qf',i,m)).join('')}</div>`);
- if(po.sf)cols.push(`<div class="bkcol"><h4>1/2 финала${Td.phase==='sf'?' <span class="tag live">ставки</span>':''}</h4>${po.sf.map((m,i)=>mcard(tid,'sf',i,m)).join('')}</div>`);
- if(po.f)cols.push(`<div class="bkcol"><h4>Финал</h4>${po.f.map((m,i)=>mcard(tid,'f',i,m)).join('')}${po.tp?`<h4 style="margin-top:14px">За 3-е место</h4>${po.tp.map((m,i)=>mcard(tid,'tp',i,m)).join('')}`:''}</div>`);
- return cols.length?`<div class="bk">${cols.join('')}</div>`:'<p class="muted">Сетка появится после жеребьёвки.</p>'}
+// ---------- турнирная сетка ----------
+let compactB=false;
+function recBefore(tid,ref,r){const Td=SD.tours[tid];let w=0,l=0;
+ for(let i=0;i<r;i++)for(const m of ((Td.sr||[])[i]||[])){
+  if(m.b==null){if(m.w==='A'&&m.a===ref)w++;continue}
+  if(m.w==null)continue;
+  if(m.a===ref)(m.w==='A'?w++:l++);else if(m.b===ref)(m.w==='B'?w++:l++);
+ }return{w,l}}
+function binom(n,k){let r=1;for(let i=0;i<k;i++)r*=(n-i)/(i+1);return r}
+function teamRow(tid,arr,idx,m,side,arrows){const ref=side==='A'?m.a:m.b,t=refTeam(ref),hasB=!!refTeam(m.b),open=hasB&&m.w==null,key=tid+'|'+arr+'|'+idx;
+ if(!t)return `<div class="prow tbd"><span class="av" style="width:20px;height:20px;font-size:11px">?</span><b>TBD</b></div>`;
+ const w=m.w===side,cls=w?'win':(m.w?'lose':''),inf=open?mInfo(m):null;
+ let right='';
+ if(open){right=`<span class="pct">${pctTxt(side==='A'?inf.pA:inf.pB)}</span><button class="o-btn" type="button" data-bet="${key}" data-side="${side}">${(side==='A'?inf.oA:inf.oB).toFixed(2)}</button>`;
+  if(ADM)right+=`<button class="pick" type="button" data-win="${key}" data-side="${side}" title="Отметить победителя">✓</button>`}
+ else if(w)right='<span class="mc-win">✓</span>';
+ const arrow=arrows&&m.w?`<span class="parrow ${w?'up':'down'}">${w?'▲':'▼'}</span>`:'';
+ return `<div class="prow ${cls}">${av(t.av,20)}<b>${esc(t.name)}</b>${right}${arrow}</div>`}
+function bMatch(tid,arr,idx,m,arrows){const hasB=!!refTeam(m.b);
+ return `<div class="pmatch">${teamRow(tid,arr,idx,m,'A',arrows)}${hasB?teamRow(tid,arr,idx,m,'B',arrows):'<div class="prow tbd"><span class="av" style="width:20px;height:20px;font-size:11px">?</span><b>bye</b></div>'}</div>`}
+function tbdCard(){return '<div class="pmatch"><div class="prow tbd"><span class="av" style="width:20px;height:20px;font-size:11px">?</span><b>TBD</b></div><div class="prow tbd"><span class="av" style="width:20px;height:20px;font-size:11px">?</span><b>TBD</b></div></div>'}
+function swissBracket(tid){const Td=SD.tours[tid];if(!Td||!Td.sr||!Td.sr.length)return '';
+ const n=regsOf(tid).length,rounds=Td.rounds||3,cols=[];
+ for(let r=0;r<rounds;r++){const rd=Td.sr[r];
+  for(let w=r;w>=0;w--){const key=w+':'+(r-w);let cards=[];
+   if(rd)rd.forEach((m,i)=>{const rc=recBefore(tid,m.a,r);if(rc.w+':'+rc.l===key)cards.push(bMatch(tid,'sr'+r,i,m,true))});
+   else if(Td.phase==='swiss'){const cnt=Math.round(n*binom(r,w)/Math.pow(2,r+1));for(let i=0;i<cnt;i++)cards.push(tbdCard())}
+   if(rd||cards.length)cols.push(`<div class="pbkcol"><h4>${key}${Td.phase==='swiss'&&r===(Td.swR-1)&&rd?' · идёт':''}</h4>${cards.join('')||'<p class="muted" style="font-size:11px">—</p>'}</div>`);
+  }}
+ if(Td.sr.length>=rounds){const refs=[...new Set(Td.sr.flat().flatMap(m=>[m.a,m.b]).filter(Boolean))];
+  const st=standings(tid).filter(e=>refs.includes(e.ref)),size=st.length>=8?8:st.length>=4?4:2;
+  const quals=Td.po&&Td.po.size?new Set([...(Td.po.qf||[]),...(Td.po.sf||[]),...(Td.po.f||[]),...(Td.po.tp||[])].flatMap(m=>[m.a,m.b]).filter(Boolean)):new Set(st.slice(0,size).map(e=>e.ref));
+  for(let w=rounds;w>=0;w--){const key=w+':'+(rounds-w);
+   const cards=refs.map(ref=>{const rc=recBefore(tid,ref,rounds);if(rc.w!==w)return '';const t=refTeam(ref);if(!t)return '';
+    const ok=quals.has(ref);
+    return `<div class="pmatch ${ok?'qual':'elim'}"><div class="prow ${ok?'win':'lose'}">${av(t.av,20)}<b>${esc(t.name)}</b><span class="prow-tag">${ok?'плей-офф':'выбыл'}</span></div></div>`}).join('');
+   if(cards)cols.push(`<div class="pbkcol"><h4>${key}</h4>${cards}</div>`)}}
+ return cols.length?`<div class="pbkwrap ${compactB?'cmpt':''}"><div class="pbk">${cols.join('')}</div></div>`:''}
+function playoffBracket(tid){const Td=T(tid),po=Td.po||{},ph=Td.phase;
+ const size=po.size||8,cols=[];
+ const col=(title,arr,count,name)=>{const cards=arr?arr.map((m,i)=>bMatch(tid,name,i,m,false)):Array.from({length:count},()=>tbdCard());
+  return `<div class="pbkcol"><h4>${title}</h4>${cards.join('')}</div>`};
+ if(size===8)cols.push(col('Четвертьфиналы',po.qf,4,'qf'));
+ if(size>=4)cols.push(col('Полуфиналы',po.sf,2,'sf'));
+ cols.push(col('Гранд-финал',po.f,1,'f'));
+ return `<div class="pbkwrap ${compactB?'cmpt':''}"><div class="pbk" id="pbk">${cols.join('')}</div></div>`}
+function drawPBLines(){const bk=$('#pbk');if(!bk)return;const old=bk.querySelector('svg.pblines');if(old)old.remove();
+ const cols=[...bk.children].filter(c=>c.classList.contains('pbkcol'));if(cols.length<2)return;
+ const cardsOf=c=>[...c.children].filter(x=>x.classList.contains('pmatch'));
+ let paths='';
+ for(let i=0;i<cols.length-1;i++){const src=cardsOf(cols[i]),dst=cardsOf(cols[i+1]);
+  dst.forEach((d,j)=>{const s1=src[2*j],s2=src[2*j+1];if(!s1||!s2)return;
+   const y1=s1.offsetTop+s1.offsetHeight/2,y2=s2.offsetTop+s2.offsetHeight/2,ym=d.offsetTop+d.offsetHeight/2;
+   const x1=s1.offsetLeft+s1.offsetWidth+1,x2=s2.offsetLeft+s2.offsetWidth+1,xd=d.offsetLeft-1,xm=Math.round((Math.max(x1,x2)+xd)/2);
+   paths+=`<polyline points="${x1},${y1} ${xm},${y1} ${xm},${y2} ${x2},${y2}" fill="none" stroke="var(--line)" stroke-width="1.5"/><polyline points="${xm},${ym} ${xd},${ym}" fill="none" stroke="var(--line)" stroke-width="1.5"/>`})}
+ if(!paths)return;
+ bk.insertAdjacentHTML('afterbegin',`<svg class="pblines" width="${bk.scrollWidth}" height="${bk.scrollHeight}" style="position:absolute;left:0;top:0;pointer-events:none">${paths}</svg>`)}
+function thirdPlace(tid){const Td=SD.tours[tid],tp=(Td&&Td.po&&Td.po.tp&&Td.po.tp[0])||null;
+ return `<h4 class="pbk-sub">Матч за 3-е место, решающий исход</h4><div class="pbkwrap ${compactB?'cmpt':''}"><div class="pbk"><div class="pbkcol"><h4>Дополнительный раунд</h4>${tp?bMatch(tid,'tp',0,tp,false):tbdCard()}</div></div></div>`}
+function bracket(tid){const Td=T(tid);
+ return `<p class="muted" style="font-size:11.5px;margin:0 0 12px">Зелёные стрелки — победители идут вверх по счёту, красные — проигравшие падают вниз.</p>
+ ${(Td.sr&&Td.sr.length)?`<h2 style="font-size:16px;margin-bottom:10px">Swiss</h2>${swissBracket(tid)}`:''}
+ <h2 style="font-size:16px;margin:18px 0 10px">Плей-офф</h2>${playoffBracket(tid)}${thirdPlace(tid)}`}
 function tourPage(tid){const t=TOURS.find(x=>x.id==tid);if(!t||!SD)return '<div class="box">Турнир не найден</div>';
  const Td=SD.tours[tid],regs=regsOf(tid),ph=Td?Td.phase:'reg';
  const mine=myTeamRefs().filter(r=>!regs.includes(r));
@@ -436,7 +520,7 @@ function tourPage(tid){const t=TOURS.find(x=>x.id==tid);if(!t||!SD)return '<div 
   <span class="err" id="terr"></span></div>
   <div class="muted" style="font-size:12px">${ph==='reg'?'Команды видны всем сразу после регистрации. Жеребьёвка: Swiss-сетка и плей-офф с матчем за 3-е место.':ADM?'Админ-режим: нажмите ✓ у команды, чтобы отметить победителя, затем кнопку следующего раунда.':'Результаты и очки вводит администратор — всё сразу видно всем.'}</div>
  </div>
- <h2>Сетка</h2>${bracket(tid)}
+ <div class="phasebar" style="margin-top:18px"><h2 style="margin:0">Сетка</h2><button class="btn2" type="button" data-cmp style="padding:7px 11px;font-size:10px">${compactB?'Обычный вид':'Краткий вид'}</button></div>${bracket(tid)}
  ${st&&ph!=='reg'?`<h2 style="margin-top:18px">Таблица Swiss</h2><table class="stg"><tr><th>#</th><th>Команда</th><th>Победы</th><th>VRS</th></tr>${st.map((e,i)=>`<tr><td class="num">${i+1}</td><td>${teamLink(e.ref,22)}</td><td><b>${e.wins}</b></td><td class="pts">${fm(e.pts)}</td></tr>`).join('')}</table>`:''}
  ${Td&&Td.places?`<p class="muted" style="font-size:12px;margin-top:12px">Очки VRS за места: 1-е +150 · 2-е +100 · 3-е +70 · 4-е +50 · 1/4 +25</p>`:''}
  <h2 style="margin-top:18px">Участники (${regs.length})</h2>
@@ -568,7 +652,7 @@ function route(){const h=location.hash.replace(/^#\/?/,'').split('/'),p=h[0]||'h
  if(p==='team')a.innerHTML=teamPage(h[1]);
  else if(p==='tour')a.innerHTML=tourPage(+h[1]);
  else a.innerHTML=(map[p]||home)();
- paintHeader();window.scrollTo(0,0)}
+ paintHeader();if(p==='tour')drawPBLines();window.scrollTo(0,0)}
 document.addEventListener('click',e=>{
  const t=e.target,el=s=>t.closest(s);
  if(el('[data-close]')){closeModal();return}
@@ -584,6 +668,7 @@ document.addEventListener('click',e=>{
  const reg=el('[data-reg]');if(reg){register(+reg.dataset.reg);return}
  const dr=el('[data-draw]');if(dr){draw(+dr.dataset.draw);return}
  const rs=el('[data-reset]');if(rs){resetTour(+rs.dataset.reset);return}
+ if(el('[data-cmp]')){compactB=!compactB;route();return}
  const by=el('[data-buy]');if(by){buyPlayer(by.dataset.buy);return}
  if(el('[data-bonus]')){dailyBonus();return}
  if(el('[data-send]')){sendMsg();return}
@@ -600,6 +685,8 @@ document.addEventListener('change',e=>{if(e.target.id!=='cf')return;const f=e.ta
  im.onerror=()=>{const e2=$('#ce2');if(e2)e2.textContent='Не удалось открыть картинку'};im.src=u});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();else if(e.key==='Enter'&&e.target.id==='admpass')loginAdmin()});
 window.addEventListener('hashchange',route);
+window.addEventListener('resize',()=>{if($('#pbk'))drawPBLines()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if($('#pbk'))drawPBLines()});
 mqConnect();
 loadShared().then(route);
 setInterval(()=>{if(document.visibilityState==='visible'&&(!MQ||!MQ.connected))mqConnect()},15000);
