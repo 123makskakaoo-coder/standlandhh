@@ -415,7 +415,7 @@ function seedMsgs(){const ts=Date.UTC(2026,10,29,15,0),m=(i,from,ref,to,text,ext
  m('k',BASE[12].name,'b:12','b:0','Ваш логотип красивый. Это единственное, что можно сказать без сарказма.'),
  m('l',BASE[13].name,'b:13','b:0','Astralis, есть контракт на 300к? Шутка. Есть контракт на 322.'),
  m('n',BASE[14].name,'b:14','b:0','По слухам, PGL зовёт вас в закрытые квалы. По слухам, вы всё ещё не ответили.'),
- m('o','Standland',null,'*','Трансферное окно открыто: покупки усиливают команду максимум на +100 VRS и никогда не поднимут выше #50 — подниматься выше можно только турнирами.'),
+ m('o','Standland',null,'*','Трансферное окно открыто: каждая покупка даёт +10 VRS без лимитов и потолка — единственное ограничение это голда.'),
  m('aus','Astralis','b:0','*','Спасибо каждому, кто написал. 322 не продаётся. Но 322 с кешбэком — обсудим.))'),
  m('q1','Открытая квалификация #1',null,'*','Квалификация #1 на Major стартует 6 января: допускаются команды вне топ-400. Топ-2 получают путёвку в закрытые квалы.'),
 ];}
@@ -431,12 +431,31 @@ function migrateV4(d){if(d.v>=4)return;const teams=d.teams||[],baseOf=r=>{if(Str
 function migrateV5(d){if(d.v>=5)return;const fix=s=>String(s).replace(/Australis/g,'Astralis');(d.msgs||[]).forEach(m=>{if(m.from)m.from=fix(m.from);if(m.text)m.text=fix(m.text)});d.v=5}
 function migrateV6(d){if(d.v>=6)return;if(d.adj)for(const k in d.adj)if(String(k).startsWith('b:'))delete d.adj[k];d.v=6}
 function migrateV7(d){if(d.v>=7)return;if(d.tours&&d.tours[8])delete d.tours[8];d.v=7}
+function migrateV8(d){if(d.v>=8)return;
+ const teams=d.teams||[];
+ teams.forEach(t=>{const ref='u:'+t.id,adj=(d.adj&&d.adj[ref])||0,sum=buySum(t),n=(t.buys||[]).length;
+  const base=Math.max(1,(t.pts||1)-sum-adj);
+  (t.buys||[]).forEach(b=>b.bonus=10);
+  t.pts=Math.max(1,Math.round(base+10*n+adj))});
+ const ast=teams.find(t=>String(t.name).toLowerCase()==='astralis');
+ if(ast){
+  const ref='u:'+ast.id,adj=(d.adj&&d.adj[ref])||0,cur=Math.max(1,ast.pts)+adj;
+  const pts=r=>{if(String(r).startsWith('b:')){const t=BASE[+String(r).slice(2)];return t?t.pts+((d.adj&&d.adj[r])||0):0}
+   const u=teams.find(x=>'u:'+x.id===r);return u?Math.max(1,u.pts)+((d.adj&&d.adj[r])||0):0};
+  const others=BASE.map((_,i)=>'b:'+i).concat(teams.map(t=>'u:'+t.id)).filter(r=>r!==ref).sort((a,b)=>pts(b)-pts(a));
+  if(others.length>29){const tgt=pts(others[29])+1;if(cur<tgt)ast.pts=Math.max(1,ast.pts+(tgt-cur))}
+ }
+ d.v=8}
+function migrateV9(d){if(d.v>=9)return;const m=(d.msgs||[]).find(x=>x.id==='seed-o'||x.id==='o');
+ if(m)m.text='Трансферное окно открыто: каждая покупка даёт +10 VRS без лимитов и потолка — единственное ограничение это голда.';d.v=9}
+function migrateV10(d){if(d.v>=10)return;const m=(d.msgs||[]).find(x=>x.id==='seed-o'||x.id==='o');
+ if(m)m.text='Трансферное окно открыто: каждая покупка даёт +10 VRS без лимитов и потолка — единственное ограничение это голда.';d.v=10}
 function normDoc(d){d=d&&typeof d==='object'?d:{};
  const doc={v:+(d.v||0),teams:Array.isArray(d.teams)?d.teams:[],regs:d.regs&&typeof d.regs==='object'?d.regs:{},tours:d.tours&&typeof d.tours==='object'?d.tours:{},msgs:Array.isArray(d.msgs)?d.msgs:[],adj:d.adj&&typeof d.adj==='object'?d.adj:{}};
  const seed=seedMsgs();
  if(!doc.msgs.length)doc.msgs=seed;
  else if(doc.v<4){const have=new Set(doc.msgs.map(m=>m.id));seed.forEach(s=>{if(!have.has(s.id))doc.msgs.push(s)})}
- migrateV4(doc);migrateV5(doc);migrateV6(doc);migrateV7(doc);return doc}
+ migrateV4(doc);migrateV5(doc);migrateV6(doc);migrateV7(doc);migrateV8(doc);migrateV9(doc);migrateV10(doc);return doc}
 let SD=normDoc(ld('sl_doc',null)),syncState='connecting',dirty=false,W=ld('sl_wallet',10000),BETS=ld('sl_bets',[]),myIds=ld('sl_myteams',[]),ADM=!!ld('sl_admin',0);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let MQ=null,mqTry=0,gotState=false,waiters=[],mqConnecting=false,busy=false;
@@ -502,8 +521,6 @@ const TOURS=[
 const bandTxt=t=>`#${fm(t.band[0])}–#${fm(t.band[1])}`;
 function seedRefs(t){const bw=t.band?t.band[1]-t.band[0]+1:BASE.length,drift=SD?Math.min(SD.teams.length,Math.max(0,Math.floor((bw-16)/2))):0,lo=Math.max(0,(t.band?t.band[0]:1)-1),hi=Math.min(BASE.length-1,(t.band?t.band[1]:BASE.length)-1-drift);if(hi<lo)return[];
  const r=rng(7300+t.id*97),span=hi-lo+1,seen=new Set(),out=[];let g=0;while(out.length<15&&g++<9000){const i=lo+Math.floor(r()*span);if(seen.has(i))continue;seen.add(i);out.push('b:'+i)}return out}
-function rank50Pts(){if(!SD)return 0;const arr=allRefs().map(r=>{const t=refTeam(r);if(!t)return 1;const u=String(r).startsWith('u:')?SD.teams.find(x=>'u:'+x.id===r):null;return t.pts-(u?buySum(u):0)}).sort((a,b)=>b-a);
- return arr.length>49?arr[49]:(arr.length?arr[arr.length-1]:0)}
 function T(tid){return (SD&&SD.tours[tid])||{phase:'reg',sr:[],po:{}}}
 function regsOf(tid){const t=TOURS.find(x=>x.id==tid);if(!t)return[];const seen=new Set(),out=[];
  const ok=r=>{if(t.closed||!t.band||String(r).startsWith('b:'))return true;const rk=rankOf(r);return rk>=t.band[0]&&rk<=t.band[1]};
@@ -680,9 +697,12 @@ const thead='<tr><th>#</th><th>Команда</th><th>VRS</th><th class="hide">�
 let page=0,q='',sel=0,roles=[],custom=null;
 function ringRow(ref,i){const t=refTeam(ref);return `<tr><td class="num n${i<3?i+1:0}">#${i+1}</td><td>${teamLink(ref)}</td><td class="pts">${fm(t.pts)} очк.</td><td class="hide pts">${(t.pl||[]).map(p=>esc(p.n)).join(', ')}</td></tr>`}
 const RUMORS=[
+ 'Магазин снял лимиты: каждый подписанный игрок даёт +10 VRS. Теперь всё упирается только в голду.',
+ 'Astralis из юзерского рейтинга поднялись на #30. В комментариях уже шутят про «покупку места в топе».',
+ 'Поговаривают, что кто-то скупил весь магазин и теперь ищет, где взять пятого игрока в стартовый состав.',
  'Говорят, Astralis отказались от 322, но попросили вписать в договор «моральную компенсацию».',
  'В тир-3 турнирах больше не будет топ-10 команд. Одному клубу это уже не нравится.',
- 'Магазин больше не пускает выше #50 — скупать весь тир-1 состав смысла нет.',
+ 'В магазине снова появился «Читер». Покупатели просят не проверять его мышку.',
  'Закрытые квалы Major 2027: поговаривают, что последнее место в топ-40 — самое нервное.',
  'Наш аналитик считает, что 3:0 в Swiss — это не везение, а жадность.',
  'Кто-то поставил всю голду на T5-андердога. Мы не осуждаем. Мы наблюдаем.',
@@ -705,7 +725,7 @@ function home(){const n=allCount();return `
 <p><a href="#/tours" class="btn btn2">Все турниры и сетки (${TOURS.length})</a></p></div></div>
 <div class="steps"><div class="step"><div class="n">1</div><b>Создай команду</b><p>Пять игроков — и команда сразу появляется в рейтинге у всех.</p></div>
 <div class="step"><div class="n">2</div><b>Пройди сетку</b><p>Квалификации → Swiss до 3 побед → плей-офф. Каждый тир — свой диапазон мест.</p></div>
-<div class="step"><div class="n">3</div><b>Ставь и усиливайся</b><p>Кефы и проценты считаются от рейтинга. Покупки дают до +100 VRS и не выше #50.</p></div></div>`}
+<div class="step"><div class="n">3</div><b>Ставь и усиливайся</b><p>Кефы и проценты считаются от рейтинга. Каждая покупка игрока — +10 VRS, без лимитов.</p></div></div>`}
 function rank(){if(!SD)return '<div class="box muted">Загрузка…</div>';
  const refs=allRefs();const L=refs.map((r,i)=>[r,i]).filter(([r])=>{if(!q)return true;const t=refTeam(r);return t&&(t.name.toLowerCase().includes(q)||(t.pl||[]).some(p=>p.n.toLowerCase().includes(q)))});
  const pages=Math.max(1,Math.ceil(L.length/50));if(page>=pages)page=0;
@@ -714,7 +734,7 @@ function rank(){if(!SD)return '<div class="box muted">Загрузка…</div>'
 function teamPage(ref){const t=refTeam(ref);if(!t)return '<div class="box">Команда не найдена</div>';
  const rk=rankOf(ref),mine=String(ref).startsWith('u:')&&myIds.includes(ref.slice(2)),buys=t.buys||[],sumB=buys.reduce((a,x)=>a+(x.bonus||0),0),adj=(SD.adj&&SD.adj[ref])||0,base=Math.max(1,t.pts-sumB-adj);
  return `<div class="box"><div class="t" style="font-size:22px">${av(t.av,64)}<span>${esc(t.name)}</span> ${mine?'<span class="tag me">моя команда</span>':''}</div>
- <p class="muted">Место в рейтинге: <b class="gold">#${rk}</b> · Очки VRS: <b class="gold">${fm(t.pts)}</b><br><span class="pts">база ${fm(base)}${sumB?' + усиления '+fm(sumB)+' (лимит 100)':''}${adj?' + турниры '+fm(adj):''}</span></p>
+ <p class="muted">Место в рейтинге: <b class="gold">#${rk}</b> · Очки VRS: <b class="gold">${fm(t.pts)}</b><br><span class="pts">база ${fm(base)}${sumB?' + усиления '+fm(sumB):''}${adj?' + турниры '+fm(adj):''}</span></p>
  <h2>Состав</h2>${(t.pl||[]).map(p=>`<div class="pl"><b>${esc(p.n)}</b><span class="pts">${esc(p.r)}</span></div>`).join('')||'<p class="muted">Состав скрыт</p>'}
  ${buys.length?`<h2>Купленные игроки</h2>${buys.map(b=>`<div class="pl"><b>${esc(b.n)}</b><span class="pts">${esc(b.tier)} · +${fm(b.bonus||0)} VRS</span></div>`).join('')}`:''}
  <p><a class="btn btn2" href="#/rank">Назад к рейтингу</a> <a class="btn btn2" href="#/shop">Магазин игроков</a></p></div>`}
@@ -723,7 +743,7 @@ function tours(){return `<div class="box"><h2>Турниры сезона</h2><p
  <h3>${esc(t.name)}</h3><span class="pts">${t.date} · ${t.id===MG?'32 команды · 3 стадии Swiss + плей-офф':`участников: ${cnt} · ${t.closed?'закрытый · только приглашённые':bandTxt(t)}`}</span></div>
  <div class="center"><a class="btn" href="#/tour/${t.id}">Открыть сетку</a></div></div></div>`}).join('')}
  <h2>Тиры и допуск</h2><table><tr><th>Тир</th><th>Кто допущен</th><th>Призовой</th></tr>${TOURS.map(t=>`<tr><td><span class="tag">${esc(t.tl)}</span></td><td class="pts">${t.closed?'закрытый · приглашения и квалификации':bandTxt(t)}</td><td class="gold">${fm(t.prize)} G</td></tr>`).join('')}</table>
- <p class="muted" style="font-size:11.5px;margin:10px 0 0">Магазин: покупки дают максимум +100 VRS суммарно и не поднимают команду выше #50. Выше — только победы в турнирах.</p></div>`}
+ <p class="muted" style="font-size:11.5px;margin:10px 0 0">Магазин: каждая покупка даёт +10 VRS, лимитов и потолка нет — единственное ограничение это голда.</p></div>`}
 function mcard(tid,arr,idx,m){const A=refTeam(m.a),B=refTeam(m.b),open=m.w==null&&B,key=tid+'|'+arr+'|'+idx;const inf=open?mInfo(m):null;
  const pick=side=>ADM&&open?`<button class="pick" type="button" data-win="${key}" data-side="${side}" title="Отметить победителя">✓</button>`:'';
  const row=(t,side)=>{if(!t)return `<div class="mrow"><span class="mt-name bye">— bye —</span></div>`;
@@ -912,36 +932,32 @@ function bets(){if(!SD)return '<div class="box muted">Загрузка…</div>'
  <div class="box"><h2>Мои ставки</h2>${BETS.length?`<div>${[...BETS].reverse().map(b=>{const res=b.res==='win'?'<span class="res-win">выигрыш +'+fm(Math.round(b.stake*b.odds))+' G</span>':b.res==='lose'?'<span class="res-lose">проигрыш</span>':'<span class="res-wait">ждёт · потенциально '+fm(Math.round(b.stake*b.odds))+' G</span>';
  const tn=TOURS.find(t=>t.id==b.tid);return `<div class="betsrow"><div><b>${esc(b.an)}</b> vs <b>${esc(b.bn)}</b><br><span class="pts">${esc(tn?tn.name:'')} · ${esc(b.rl||'')} · ставка на ${esc(b.side==='A'?b.an:b.bn)}</span></div><div class="center">${fm(b.stake)} G × ${(+b.odds).toFixed(2)}<br>${res}</div></div>`}).join('')}</div>`:'<p class="muted">Пока нет ставок.</p>'}</div>`}
 const SHOP=[
- {k:'easy',t:'Лёгкий',p:1000,b:8,d:'Новичок с паба. Иногда попадает в голову.',names:['vanya','kolya','den4ik','sanek','tolik','kirill','artem','slava']},
- {k:'med',t:'Средний',p:5000,b:35,d:'Стабильный тир-3 игрок, не сыпется на пистолетке.',names:['fl1p','zorte','kolor','manki','seized','tatar','stark','kazy']},
- {k:'hard',t:'Сложный',p:40000,b:180,d:'Тир-1 навык: читает раскидки и держит клатчи.',names:['electroNic','perfecto','chopper','magixx','donk','sh1ro','zont1x','kyousuke']},
- {k:'expert',t:'Эксперт',p:90000,b:420,d:'Топ-5 мира. Забирает раунды в одиночку.',names:['ZywOo','NiKo','m0NESY','ropz','frozen','broky','apEX','Spinx']},
- {k:'cheat',t:'Читер',p:140000,b:800,d:'Не спрашивайте, что у него с мышкой. Просто работает.',names:['aimbot3000','wallhackov','WH_LORD','spinbot','trigger.bot','awp_ai','rage_666','silent.aim']}];
-function capInfo(t){if(!t)return {sum:0,max:0,left:0,pct:100};const ref='u:'+t.id,adj=(SD.adj&&SD.adj[ref])||0,sum=buySum(t),base=Math.max(1,(t.pts||1)-sum-adj);
- const max=Math.max(0,Math.min(100,Math.round(rank50Pts()-base-adj))),left=Math.max(0,max-sum),pct=max?Math.min(100,Math.round(sum/max*100)):100;return {sum,max,left,pct}}
-function shopInfo(id){const t=SD.teams.find(x=>x.id===id);if(!t)return'';const c=capInfo(t);
- return `Усиление покупками: <b class="gold">${fm(c.sum)} / ${fm(c.max)} VRS</b> · осталось ${fm(c.left)} · выше #50 лимит не пустит<div class="capbar"><i style="width:${c.pct}%"></i></div>`}
+ {k:'easy',t:'Лёгкий',p:1000,b:10,d:'Новичок с паба. Иногда попадает в голову.',names:['vanya','kolya','den4ik','sanek','tolik','kirill','artem','slava']},
+ {k:'med',t:'Средний',p:5000,b:10,d:'Стабильный тир-3 игрок, не сыпется на пистолетке.',names:['fl1p','zorte','kolor','manki','seized','tatar','stark','kazy']},
+ {k:'hard',t:'Сложный',p:40000,b:10,d:'Тир-1 навык: читает раскидки и держит клатчи.',names:['electroNic','perfecto','chopper','magixx','donk','sh1ro','zont1x','kyousuke']},
+ {k:'expert',t:'Эксперт',p:90000,b:10,d:'Топ-5 мира. Забирает раунды в одиночку.',names:['ZywOo','NiKo','m0NESY','ropz','frozen','broky','apEX','Spinx']},
+ {k:'cheat',t:'Читер',p:140000,b:10,d:'Не спрашивайте, что у него с мышкой. Просто работает.',names:['aimbot3000','wallhackov','WH_LORD','spinbot','trigger.bot','awp_ai','rage_666','silent.aim']}];
+function shopInfo(id){const t=SD.teams.find(x=>x.id===id);if(!t)return'';const sum=buySum(t);
+ return `Каждая покупка: <b class="gold">+10 VRS</b> · усилено покупками ${fm(sum)} VRS · лимитов нет`}
 function shop(){if(!SD)return '<div class="box muted">Загрузка…</div>';
  const mine=SD.teams.filter(t=>myIds.includes(t.id)),today=new Date().toDateString(),canB=ld('sl_daily','')!==today;
  const allBuys=[];mine.forEach(t=>(t.buys||[]).forEach(b=>allBuys.push({team:t.name,...b})));
- return `<div class="box"><div class="tour"><div><span class="kicker">ТРАНСФЕРЫ</span><h2 style="margin:10px 0 4px">Купить игроков</h2><span class="pts">Покупки дают VRS, но всего не больше +100 и никогда не поднимают команду выше #50. Выше — только через турниры.</span></div>
+ return `<div class="box"><div class="tour"><div><span class="kicker">ТРАНСФЕРЫ</span><h2 style="margin:10px 0 4px">Купить игроков</h2><span class="pts">Каждая покупка даёт +10 VRS — любого тира, без лимитов и потолка. Сколько купишь — столько и получишь.</span></div>
  <div class="item"><button type="button" ${canB?'':'disabled'} data-bonus>Бонус арены +2 500 G</button><div class="pts" style="margin-top:6px;text-align:right">баланс ${fm(W)} G</div></div></div>
  ${mine.length?`<label>Кому покупаем</label><select id="shopteam">${mine.map(t=>{const r='u:'+t.id;return `<option value="${t.id}">${esc(t.name)} · #${rankOf(r)}</option>`}).join('')}</select><div class="pts" id="shopinfo" style="margin-top:8px">${shopInfo(mine[0].id)}</div>`:'<p><a href="#/create" class="btn btn2">Сначала создайте команду</a></p>'}
- <div class="shopgrid">${SHOP.map(s=>`<div class="scard ${s.k}"><div class="stop"><span class="tag">${s.t}</span><span class="price">${fm(s.p)} G</span></div><p>${s.d}</p><div class="sbonus">до +${fm(s.b)} VRS</div><button type="button" data-buy="${s.k}" ${mine.length?'':'disabled'}>Купить</button></div>`).join('')}</div>
+ <div class="shopgrid">${SHOP.map(s=>`<div class="scard ${s.k}"><div class="stop"><span class="tag">${s.t}</span><span class="price">${fm(s.p)} G</span></div><p>${s.d}</p><div class="sbonus">+${fm(s.b)} VRS</div><button type="button" data-buy="${s.k}" ${mine.length?'':'disabled'}>Купить</button></div>`).join('')}</div>
  ${allBuys.length?`<h2>Твои трансферы</h2>${allBuys.map(b=>`<div class="pl"><span><b>${esc(b.n)}</b> <span class="tag">${esc(b.tier)}</span></span><span class="pts">${esc(b.team)} · ${fm(b.p)} G · +${fm(b.bonus||0)} VRS</span></div>`).join('')}`:''}
  <p class="muted" style="font-size:12px">Голду можно выиграть ставками и призовыми за турниры — призовые зачисляются, если твоя команда попала в плей-офф.</p></div>`}
 async function buyPlayer(k){const s=SHOP.find(x=>x.k===k);if(!s||busy)return;const selEl=$('#shopteam');
  if(!selEl){toast('Сначала создайте команду','err');return}
  const t0=SD.teams.find(x=>x.id===selEl.value);if(!t0){toast('Команда не найдена','err');return}
- const c=capInfo(t0);
- if(c.left<=0){toast(c.sum>=100?'Лимит усиления исчерпан: покупки дают максимум +100 VRS':'Команда уже на потолке #50 — покупки не поднимут её в рейтинге','err');return}
  if(W<s.p){toast('Не хватает голды: нужно '+fm(s.p)+' G','err');return}
- const add=Math.min(s.b,c.left);
+ const add=10;
  busy=true;try{
   const nm=s.names[Math.floor(Math.random()*s.names.length)]+(Math.random()<.5?Math.floor(Math.random()*90+10):'');
   let ok=false;await mutate(d=>{const t=d.teams.find(x=>x.id===selEl.value);if(!t)return;ok=true;t.pts=(t.pts||1)+add;t.buys=t.buys||[];t.buys.push({n:nm,tier:s.t,p:s.p,bonus:add,ts:Date.now()})});
   if(!ok){toast('Команда не найдена','err');return}
-  W-=s.p;sv('sl_wallet',W);paintHeader();toast(`${nm} (${s.t}) подписан · +${fm(add)} VRS${add<s.b?' — сработал лимит +100 / #50':''}`);route()}finally{busy=false}}
+  W-=s.p;sv('sl_wallet',W);paintHeader();toast(`${nm} (${s.t}) подписан · +${add} VRS`);route()}finally{busy=false}}
 function dailyBonus(){const k='sl_daily',today=new Date().toDateString();if(ld(k,'')===today){toast('Бонус на сегодня уже получен','err');return}W+=2500;sv('sl_wallet',W);sv(k,today);paintHeader();toast('Бонус арены: +2 500 G');route()}
 function msgs(){if(!SD)return '<div class="box muted">Загрузка…</div>';
  const mine=SD.teams.filter(t=>myIds.includes(t.id)),recips=allRefs().slice(0,60),list=[...SD.msgs].sort((a,b)=>b.ts-a.ts);
