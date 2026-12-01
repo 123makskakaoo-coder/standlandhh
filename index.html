@@ -1004,15 +1004,47 @@ function mgStageTable(n){const Td=SD.tours[MG],mg=Td.mg,R=mg.rounds[n]||[],fld=m
  const order=['3:0','3:1','3:2','2:3','1:3','0:3'];
  return `<div class="mgsum">${order.filter(k=>g[k]).map(k=>{const ok=swRec(R,g[k][0]).w>=3;return `<div class="swgrp ${ok?'fq':'el'}"><h4>${k} · ${ok?'прошли':'выбыли'}</h4>${g[k].map(r=>{const t=refTeam(r);return t?`<div class="steam ${ok?'qual':'elim'}">${av(t.av,22)}<b>${esc(t.name)}</b></div>`:''}).join('')}</div>`}).join('')}</div>`}
 function swRecAt(R,ref,upto){let w=0,l=0;for(let i=0;i<Math.min(upto,R.length);i++)(R[i]||[]).forEach(m=>{if(!m||!m.b||!m.w)return;if(m.a===ref)(m.w==='A'?w++:l++);else if(m.b===ref)(m.w==='B'?w++:l++)});return{w,l}}
-function stageGrid(tid,n){const Td=SD.tours[tid],R=(Td.mg&&Td.mg.rounds[n])||[];if(!R.length)return '';
- const fld=(Td.mg.field[n]||[]),over=mgStageOver(fld,R),finalCards=[];
- fld.forEach(ref=>{const c=swRec(R,ref);if(!(over||c.w>=3||c.l>=3))return;
+// Прогноз будущих колонок Swiss-стадии (16 команд, до 3 побед) от текущего состояния
+function mgPlan(fld,R,size){
+ const cnt={},fin0={};
+ const addC=(w,l)=>{if(w>=3||l>=3){const k=Math.min(w,3)+':'+Math.min(l,3);fin0[k]=(fin0[k]||0)+1}else{const k=w+':'+l;cnt[k]=(cnt[k]||0)+1}};
+ if(!R.length)cnt['0:0']=size;
+ else{const last=R[R.length-1],pend=new Set();
+  last.forEach(m=>{if(m&&m.b&&!m.w){const rc=swRecAt(R,m.a,R.length-1);pend.add(m.a);pend.add(m.b);addC(rc.w+1,rc.l);addC(rc.w,rc.l+1)}});
+  fld.forEach(ref=>{if(pend.has(ref))return;const c=swRec(R,ref);if(c.w<3&&c.l<3)addC(c.w,c.l)})}
+ const out=[];let c=cnt,nf=fin0;
+ for(let i=0;i<8;i++){const g={},nn={},next={};
+  for(const k in nf){g[k]=g[k]||{m:0,t:0};g[k].t+=nf[k]}
+  for(const k in c){const [w,l]=k.split(':').map(Number),n=c[k],mm=Math.floor(n/2),odd=n%2;
+   if(mm){g[k]=g[k]||{m:0,t:0};g[k].m+=mm}
+   const put=(ww,ll,q)=>{if(!q)return;const kk=ww+':'+ll;if(ww>=3||ll>=3)nn[kk]=(nn[kk]||0)+q;else next[kk]=(next[kk]||0)+q};
+   put(w+1,l,mm+odd);put(w,l+1,mm)}
+  out.push(g);c=next;nf=nn;
+  if(!Object.keys(c).length&&!Object.keys(nf).length)break}
+ return out}
+// Карточка-превью (без ставок) — пара известна, но матч ещё не создан
+function swPreview(m){const half=ref=>{const t=refTeam(ref);return t?`<div class="shalf" title="${esc(t.name)}">${av(t.av,24)}<b>${esc(t.name)}</b></div>`:'<div class="shalf tbd"><span class="av" style="width:24px;height:24px;font-size:11px">—</span><b>bye</b></div>'};
+ return `<div class="smatch">${half(m.a)}<span class="svs">vs</span>${half(m.b)}${swArrows}</div>`}
+// Сетка стадии n: показывается ВСЕГДА — и до старта (TBD), и в процессе, и после завершения
+function stageGrid(tid,n){const Td=SD.tours[tid],mg=Td&&Td.mg,size=16;
+ const R=(mg&&mg.rounds[n])||[],started=R.length>0;
+ let fld=(mg&&mg.field[n])||[],preview=null;
+ if(!started&&n===1){const s=(mg&&mg.sets)||majorSets();fld=s.s1;preview=mgPair(s.s1,[],true)}
+ const over=started&&mgStageOver(fld,R),finalCards=[];
+ if(started)fld.forEach(ref=>{const c=swRec(R,ref);if(!(over||c.w>=3||c.l>=3))return;
   const r=(over&&c.w<3&&c.l<3)?R.length:c.w+c.l;
   finalCards.push({r,key:Math.min(c.w,3)+':'+Math.min(c.l,3),ref,rec:c.w+':'+c.l,ok:c.w>=3})});
- const maxR=Math.max(R.length-1,...finalCards.map(f=>f.r));
+ const plan=over?[]:mgPlan(fld,R,size);
+ const maxR=Math.max(R.length-1,...finalCards.map(f=>f.r),R.length+plan.length-1);
  const rounds=[];
  for(let r=0;r<=maxR;r++){const gmap=new Map(),get=k=>{if(!gmap.has(k))gmap.set(k,{key:k,cards:[],qual:null,mixed:false});return gmap.get(k)};
   if(r<R.length)R[r].forEach((m,i)=>{if(!m.a)return;const rc=swRecAt(R,m.a,r);get(Math.min(rc.w,3)+':'+Math.min(rc.l,3)).cards.push(swMatch(tid,'m'+n+'r'+r,i,m))});
+  else if(plan[r-R.length]){const g=plan[r-R.length];
+   for(const k in g){const gg=get(k);
+    if(r===0&&preview&&k==='0:0')preview.forEach(m=>gg.cards.push(swPreview(m)));
+    else for(let i=0;i<(g[k].m||0);i++)gg.cards.push(swTbd());
+    const ok=+k.split(':')[0]>=3,act=finalCards.filter(f=>f.r===r&&f.key===k).length,tq=Math.max(0,(g[k].t||0)-act);
+    for(let i=0;i<tq;i++){gg.cards.push(swTbdTeam(k,ok));gg.qual=ok}}}
   finalCards.filter(f=>f.r===r).forEach(f=>{const g=get(f.key);if(g.qual===null)g.qual=f.ok;else if(g.qual!==f.ok)g.mixed=true;g.cards.push(swTeam(refTeam(f.ref),f.ok,f.rec))});
   const keys=[...gmap.keys()].sort((a,b)=>+b.split(':')[0]-+a.split(':')[0]||+a.split(':')[1]-+b.split(':')[1]);
   const html=keys.map(k=>{const g=gmap.get(k),cls=g.mixed||g.qual===null?'':(g.qual?'fq':'el');return `<div class="swgrp ${cls}"><h4>${k}</h4>${g.cards.join('')}</div>`}).join('');
@@ -1030,14 +1062,18 @@ function majorPath(Td){const mg=Td&&Td.mg,ph=Td&&Td.phase,done=ph==='done';
  ${card(3,'Stage 3','23–26 янв · +8 легенд (#1–8)')}
  ${card(4,'Плей-офф','27–29 янв · 8 команд · Bo3 на вылет')}
  </div>`}
-function majorView(tid){const Td=SD.tours[tid];
- if(!Td||!Td.mg)return `<p class="muted" style="font-size:12px">Major ещё не начат: 32 команды распределены по рейтингу — #17–32 в Stage 1, #9–16 во Stage 2, #1–8 в Stage 3.</p>`;
- const mg=Td.mg;let html='';
- for(let n=1;n<=3;n++){const R=mg.rounds[n]||[],fld=mg.field[n]||[];if(!R.length)continue;
-  const over=mgStageOver(fld,R),cur=Td.phase==='swiss'&&mg.stage===n;
-  if(over)html+=`<h2 style="font-size:16px;margin:18px 0 10px">Stage ${n} · завершён</h2>`+stageGrid(tid,n)+mgStageTable(n);
-  else if(cur)html+=`<h2 style="font-size:16px;margin:18px 0 10px">Stage ${n} · Swiss · раунд ${Td.swR||R.length}</h2>`+stageGrid(tid,n)}
- if(['qf','sf','fin','done'].includes(Td.phase))html+=`<h2 style="font-size:16px;margin:18px 0 10px">Плей-офф</h2>`+playoffBracket(tid);
+function majorView(tid){const Td=SD.tours[tid],mg=Td&&Td.mg;let html='';
+ const sets=(mg&&mg.sets)||majorSets();
+ const nm=r=>{const t=refTeam(r);return t?esc(t.name):''};
+ for(let n=1;n<=3;n++){
+  const R=(mg&&mg.rounds[n])||[],fld=(mg&&mg.field[n])||[];
+  const started=R.length>0,over=started&&mgStageOver(fld,R),cur=!!mg&&Td.phase==='swiss'&&mg.stage===n;
+  const status=over?'завершён':cur?'идёт · раунд '+(Td.swR||R.length):'ждёт';
+  const cls=over?'fq':cur?'':'';
+  const note=!started&&n>1?`<p class="muted" style="font-size:11.5px;margin:0 0 8px">${n===2?'8 претендентов #9–16 уже приглашены':'8 легенд #1–8 уже приглашены'}: ${(n===2?sets.c2:sets.l3).map(nm).join(', ')}. Ещё 8 мест займут команды, прошедшие Stage ${n-1}.</p>`:'';
+  html+=`<h2 style="font-size:16px;margin:${n===1?6:22}px 0 8px">Stage ${n} · Swiss до 3 побед <span class="tag" style="vertical-align:middle;margin-left:6px">${status}</span></h2>${note}`+stageGrid(tid,n)+(over?mgStageTable(n):'')}
+ const po=['qf','sf','fin','done'].includes(Td&&Td.phase);
+ html+=`<h2 style="font-size:16px;margin:22px 0 10px">Плей-офф · топ-8 Stage 3</h2>`+(po?playoffBracket(tid):'<div class="pbkwrap '+(compactB?'cmpt':'')+'"><div class="pbk" id="pbk"><div class="pbkcol"><h4>Четвертьфиналы</h4>'+tbdCard().repeat(4)+'</div><div class="pbkcol"><h4>Полуфиналы</h4>'+tbdCard().repeat(2)+'</div><div class="pbkcol"><h4>Гранд-финал</h4>'+tbdCard()+'</div></div></div>');
  return html}
 function playCine(c){const old=$('#cine');if(old)old.remove();const d=document.createElement('div');d.id='cine';
  const champ=String(c.k).startsWith('champ');let inner='';
@@ -1111,7 +1147,7 @@ function tourPage(tid){const t=TOURS.find(x=>x.id==tid);if(!t||!SD)return '<div 
   <span class="err" id="terr"></span></div>
   <div class="muted" style="font-size:12px">${hint}</div>
  </div>
- <div class="phasebar" style="margin-top:18px"><h2 style="margin:0">${isMg?'Стадии':'Сетка'}</h2>${isMg?'':`<button class="btn2" type="button" data-cmp style="padding:7px 11px;font-size:10px">${compactB?'Обычный вид':'Краткий вид'}</button>`}</div>${bracket(tid)}
+ <div class="phasebar" style="margin-top:18px"><h2 style="margin:0">${isMg?'Стадии':'Сетка'}</h2><button class="btn2" type="button" data-cmp style="padding:7px 11px;font-size:10px">${compactB?'Обычный вид':'Краткий вид'}</button></div>${bracket(tid)}
  ${st&&ph!=='reg'?`<h2 style="margin-top:18px">Таблица Swiss</h2><table class="stg"><tr><th>#</th><th>Команда</th><th>Победы</th><th>Пор.</th><th>VRS</th></tr>${st.map((e,i)=>`<tr><td class="num">${i+1}</td><td>${teamLink(e.ref,22)}</td><td><b>${e.wins}</b></td><td>${e.losses||0}</td><td class="pts">${fm(e.pts)}</td></tr>`).join('')}</table>`:''}
  ${Td&&Td.places?`<p class="muted" style="font-size:12px;margin-top:12px">Очки VRS за места: 1-е +150 · 2-е +100 · 3-е +70 · 4-е +50 · 1/4 +25</p>`:''}
  ${isMg?`<h2 style="margin-top:18px">Участники</h2>${majorParticipants(Td)}`:`<h2 style="margin-top:18px">Участники (${regs.length})</h2>
