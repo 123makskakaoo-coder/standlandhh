@@ -190,9 +190,9 @@ button:disabled:hover{transform:none;box-shadow:none}
 .chips button{padding:5px 9px;font-size:10px;background:var(--card);color:var(--mut);box-shadow:none;border-color:var(--line)}
 .chips button:hover{color:var(--ink);border-color:var(--ink);transform:none;box-shadow:none}
 #modal{position:fixed;inset:0;z-index:100;display:none}
-#modal.show{display:block}
-.ovl{position:absolute;inset:0;background:rgba(21,19,15,.6)}
-.msheet{position:relative;max-width:430px;margin:8vh auto 0;background:var(--card);border:2px solid var(--ink);padding:22px;box-shadow:10px 10px 0 var(--ink);animation:pop .15s ease}
+#modal.show{display:block;overflow-y:auto}
+.ovl{position:fixed;inset:0;background:rgba(21,19,15,.6)}
+.msheet{position:relative;max-width:430px;margin:5vh auto 5vh;background:var(--card);border:2px solid var(--ink);padding:22px;box-shadow:10px 10px 0 var(--ink);animation:pop .15s ease}
 @keyframes pop{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
 .msheet h3{margin:0 0 4px;font:400 21px "Bebas Neue";letter-spacing:.5px}
 .msheet h3 i{color:var(--mut);font-style:normal;font-weight:400;font-size:13px;margin:0 4px}
@@ -391,6 +391,37 @@ nav a:hover{background:rgba(255,255,255,.045);color:var(--ink)}
 @keyframes cinePop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
 .conf{position:absolute;top:-24px;width:8px;height:14px;border-radius:2px;animation-name:confFall;animation-timing-function:linear;animation-fill-mode:both;z-index:1}
 @keyframes confFall{to{transform:translateY(112vh) rotate(760deg)}}
+
+/* ===== читеры / профиль / VS ===== */
+.cheat-tag{background:linear-gradient(90deg,#ff2d55,#ff9a3a)!important;color:#fff!important;border-color:transparent!important;animation:cheatPulse 1.6s infinite}
+@keyframes cheatPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,45,85,.55)}50%{box-shadow:0 0 14px 3px rgba(255,45,85,.5)}}
+.pl.cheater{border-color:rgba(255,45,85,.5);background:linear-gradient(90deg,rgba(255,45,85,.13),transparent 70%)}
+.pl.cheater>div:first-child>b{text-shadow:1px 0 rgba(255,45,85,.7),-1px 0 rgba(0,229,255,.5);animation:glitch 2.4s infinite}
+@keyframes glitch{0%,92%,100%{transform:none}94%{transform:translateX(1.5px)}96%{transform:translateX(-1.5px)}98%{transform:translateX(1px)}}
+.pacts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chb{display:inline-block;margin-left:5px;padding:0 5px;border-radius:8px;font:700 10px "IBM Plex Mono";background:rgba(255,45,85,.18);color:#ff8fa5;border:1px solid rgba(255,45,85,.45)}
+.prof{display:grid;grid-template-columns:minmax(220px,260px) 1fr;gap:18px;align-items:center}
+.radarsvg{width:100%;height:auto;display:block}
+.radar{max-width:280px;width:100%}
+
+.pbar{display:grid;grid-template-columns:104px 1fr 34px;align-items:center;gap:10px;margin:6px 0;font:600 11px "IBM Plex Mono";color:var(--mut)}
+.pbar b{color:var(--ink,#e8ecf8);text-align:right}
+.meter{height:7px;border-radius:5px;background:rgba(140,155,200,.18);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#ffc44d,#ff5c3a)}
+.meter.s i{background:linear-gradient(90deg,#6d8dff,#2fd6a8)}
+.pbar.cheatm.ok .meter i{background:#2fd6a8}.pbar.cheatm.warn .meter i{background:#ffc44d}.pbar.cheatm.bad .meter i{background:linear-gradient(90deg,#ff5c3a,#ff2d55)}
+.vshead{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;align-items:center;text-align:center;margin-bottom:6px}
+.vshead>div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.vswin span{font:400 22px "Bebas Neue";letter-spacing:.8px}
+.vsbar{height:8px;border-radius:5px;background:rgba(109,141,255,.35);overflow:hidden;width:100%}
+.vsbar i{display:block;height:100%;background:#ffc44d}
+.vsbar.r{background:rgba(140,155,200,.15);direction:rtl}.vsbar.r i{background:#6d8dff}
+.vsbar.big{height:12px}
+.vsrow{display:grid;grid-template-columns:62px 1fr 96px 1fr 62px;align-items:center;gap:8px;margin:7px 0;font:600 11.5px "IBM Plex Mono"}
+.vsrow b{text-align:center;color:var(--mut)}.vsrow b.lead{color:#ffc44d}
+.vslab{text-align:center;color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:.6px}
+.vsodds{display:flex;justify-content:space-between;gap:10px;margin:12px 0;font:600 11.5px "IBM Plex Mono";color:var(--mut)}
+@media(max-width:640px){.prof{grid-template-columns:1fr}.vsrow{grid-template-columns:44px 1fr 70px 1fr 44px;gap:5px}}
 </style></head><body>
 <header><div class="hw">
 <a class="logo" href="#/"><span class="lb">SL</span>STAND<b>LAND</b> <span class="tag adm" id="adm" style="display:none">ADMIN</span></a>
@@ -620,7 +651,7 @@ function tourMatches(tid){const Td=SD&&SD.tours[tid];if(!Td)return[];const out=[
  ['qf','sf','f','tp'].forEach(a=>((Td.po&&Td.po[a])||[]).forEach((m,i)=>out.push({m,key:tid+'|'+a+'|'+i,tid,arr:a,idx:i})));
  return out}
 const matchByKey=k=>{for(const t of TOURS){for(const x of tourMatches(t.id))if(x.key===k)return x}return null};
-function mInfo(m){const A=refTeam(m.a),B=refTeam(m.b);const pA=1/(1+Math.pow(10,((B?B.pts:1)-(A?A.pts:1))/400));
+function mInfo(m){const A=refTeam(m.a),B=refTeam(m.b);const pA=1/(1+Math.pow(10,((B?B.pts+cheatPwr(m.b):1)-(A?A.pts+cheatPwr(m.a):1))/400));
  return {pA,pB:1-pA,oA:Math.max(1.03,Math.min(25,(1/Math.max(pA,.04))*.94)),oB:Math.max(1.03,Math.min(25,(1/Math.max(1-pA,.04))*.94))}}
 function standings(tid){const map=new Map();for(const r of regsOf(tid)){const t=refTeam(r);map.set(r,{ref:r,pts:t?t.pts:1,wins:0,losses:0,bd:0})}
  for(const x of tourMatches(tid)){if(x.arr.startsWith('sr')&&x.m.w){const w=x.m.w==='A'?x.m.a:x.m.b,l=x.m.w==='A'?x.m.b:x.m.a;if(map.has(w))map.get(w).wins++;if(l&&map.has(l)){map.get(l).losses++;map.get(l).bd--}}}
@@ -782,7 +813,7 @@ function closeModal(){const m=$('#modal');m.classList.remove('show');m.innerHTML
 // ---------- отрисовка ----------
 const thead='<tr><th>#</th><th>Команда</th><th>VRS</th><th class="hide">Состав</th></tr>';
 let page=0,q='',sel=0,roles=[],custom=null;
-function ringRow(ref,i){const t=refTeam(ref);return `<tr><td class="num n${i<3?i+1:0}">#${i+1}</td><td>${teamLink(ref)}</td><td class="pts">${fm(t.pts)} очк.</td><td class="hide pts">${(t.pl||[]).map(p=>esc(p.n)).join(', ')}</td></tr>`}
+function ringRow(ref,i){const t=refTeam(ref);return `<tr><td class="num n${i<3?i+1:0}">#${i+1}</td><td>${teamLink(ref)} ${cheatBadge(ref)}</td><td class="pts">${fm(t.pts)} очк.</td><td class="hide pts">${(t.pl||[]).map(p=>esc(p.n)).join(', ')}</td></tr>`}
 const RUMORS=[
  'Магазин снял лимиты: каждый подписанный игрок даёт +10 VRS. Теперь всё упирается только в голду.',
  'Astralis из юзерского рейтинга поднялись на #30. В комментариях уже шутят про «покупку места в топе».',
@@ -822,29 +853,92 @@ function rank(){if(!SD)return '<div class="box muted">Загрузка…</div>'
  <div class="pg">${Array.from({length:pages},(_,k)=>`<button class="${k==page?'on':''}" data-pg="${k}">${k+1}</button>`).join('')}</div></div>`}
 const TIER_PRICE={'Лёгкий':5000,'Средний':15000,'Сложный':45000,'Эксперт':120000,'Читер':100000};
 const TIER_STARS={'Лёгкий':2,'Средний':3,'Сложный':4,'Эксперт':5,'Читер':5};
-function playerTier(ref,idx){const rk=rankOf(ref);
+function baseTier(ref,idx){const rk=rankOf(ref);
  const A=rk<=8?['Эксперт','Эксперт','Сложный','Эксперт','Сложный']:rk<=32?['Сложный','Эксперт','Сложный','Средний','Сложный']:rk<=120?['Средний','Сложный','Средний','Средний','Лёгкий']:rk<=300?['Средний','Лёгкий','Средний','Лёгкий','Лёгкий']:['Лёгкий','Лёгкий','Средний','Лёгкий','Лёгкий'];
  return A[idx%A.length]}
 function buyoutPrice(ref,tier,idx){const rk=rankOf(ref),mult=rk<=8?1.8:rk<=32?1.4:rk<=120?1:rk<=300?.8:.6,base=TIER_PRICE[tier]||10000;return Math.round(base*mult*(1+(idx%3)*.05)/500)*500}
+// ================= ЧИТЕРЫ, ПРОФИЛЬ, VS =================
+const TIER_LIST=['Лёгкий','Средний','Сложный','Эксперт','Читер'];
+const CHEAT_PWR=45;
+function hh(str){let h=2166136261;str=String(str);for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function cheatSlot(ref){const q=String(ref).split(':');if(q[0]!=='b')return -1;const i=+q[1];
+ const chance=i<8?.45:i<32?.28:i<120?.14:.05,h=hh('chit'+i);
+ return (h%1000)/1000<chance?(h>>>10)%5:-1}
+function isCheaterRaw(ref,idx){const t=refTeam(ref),p=t&&t.pl&&t.pl[idx];if(!p)return false;
+ if(p.t&&TIER_LIST.includes(p.t))return p.t==='Читер';return cheatSlot(ref)===idx}
+const isCheater=(ref,idx)=>isCheaterRaw(ref,idx);
+function cheatCount(ref){let n=0;for(let i=0;i<5;i++)if(isCheater(ref,i))n++;return n}
+const cheatPwr=ref=>ref?CHEAT_PWR*cheatCount(ref):0;
+function playerTier(ref,idx){const t=refTeam(ref),p=t&&t.pl&&t.pl[idx];
+ if(p&&p.t&&TIER_LIST.includes(p.t))return p.t;
+ if(cheatSlot(ref)===idx)return 'Читер';
+ return baseTier(ref,idx)}
+function cheatBadge(ref){const n=cheatCount(ref);return n?`<span class="chb" title="Читеров в составе: ${n} · +${n*CHEAT_PWR} к силе">🕵${n>1?n:''}</span>`:''}
+function aiFlavor(tier){return {'Лёгкий':'Парень старательный, но ещё сыроват.','Средний':'Стабильный игрок, без сюрпризов.','Сложный':'Тир-1 навык — такие на дороге не валяются.','Эксперт':'Мировой уровень. Торг уместен, но аккуратно.','Читер':'Мышка у него… особенная. Мы ничего не знаем. И вы тоже.'}[tier]||''}
+const AX=['Аим','Клатч','Лидерство','Утилити','Стабильность'];
+function teamSkills(ref){const t=refTeam(ref),pl=(t&&t.pl)||[];
+ const val=i=>{const p=pl[i];if(!p)return 2;if(isCheater(ref,i))return 5.5;return TIER_STARS[playerTier(ref,i)]||3};
+ const all=pl.map((_,i)=>i),by=rs=>{const ix=all.filter(i=>rs.includes(pl[i].r));return ix.length?ix:all};
+ const avg=ix=>ix.length?ix.reduce((a,i)=>a+val(i),0)/ix.length:2;
+ const j=a=>((hh(ref+a)%100)/100-.5)*.6,cl=v=>Math.max(1,Math.min(5.5,v));
+ const vs=all.map(val);
+ return [cl(avg(by(['Снайпер','Опенфрагер']))+j('a')),cl(avg(by(['Люркер']))+j('c')),cl(avg(by(['Капитан']))+j('l')),cl(avg(by(['Саппорт']))+j('u')),cl((vs.length?Math.min(...vs)*.5+avg(all)*.5:2)+j('s'))]}
+function radarSvg(series){const S=250,c=S/2,R=86,n=5,max=5.5;
+ const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n,r=R*v/max;return [c+Math.cos(a)*r,c+Math.sin(a)*r]};
+ const ring=k=>AX.map((_,i)=>pt(i,max*k).map(x=>x.toFixed(1)).join(',')).join(' ');
+ const spokes=AX.map((_,i)=>{const q=pt(i,max);return `<line x1="${c}" y1="${c}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="rgba(140,155,200,.22)"/>`}).join('');
+ const lab=AX.map((a,i)=>{const q=pt(i,max*1.2);return `<text x="${q[0].toFixed(1)}" y="${(q[1]+3).toFixed(1)}" text-anchor="middle" font-size="9.5" font-family="IBM Plex Mono" fill="#9aa6c8">${a}</text>`}).join('');
+ const polys=series.map(z=>`<polygon points="${z.v.map((v,i)=>pt(i,v).map(x=>x.toFixed(1)).join(',')).join(' ')}" fill="${z.c}" fill-opacity=".22" stroke="${z.c}" stroke-width="2" stroke-linejoin="round"/>`).join('');
+ return `<svg viewBox="0 0 ${S} ${S}" class="radarsvg" role="img" aria-label="Профиль навыков">${[.25,.5,.75,1].map(k=>`<polygon points="${ring(k)}" fill="none" stroke="rgba(140,155,200,.22)"/>`).join('')}${spokes}${polys}${lab}</svg>`}
+function profileBlock(ref){const sk=teamSkills(ref),n=cheatCount(ref),avg=sk.reduce((a,b)=>a+b,0)/5,t=refTeam(ref);
+ const lvl=n===0?['чистая команда','ok']:n===1?['подозрительный аим','warn']:['команда читеров','bad'];
+ return `<h2 style="margin-top:18px">Профиль команды</h2><div class="prof"><div class="radar">${radarSvg([{v:sk,c:'#ffc44d'}])}</div>
+ <div class="profinfo"><div class="pbar"><span>Навыки</span><div class="meter"><i style="width:${Math.round(avg/5.5*100)}%"></i></div><b>${avg.toFixed(1)}</b></div>
+ ${sk.map((v,i)=>`<div class="pbar"><span>${AX[i]}</span><div class="meter s"><i style="width:${Math.round(v/5.5*100)}%"></i></div><b>${v.toFixed(1)}</b></div>`).join('')}
+ <div class="pbar cheatm ${lvl[1]}"><span>Читер-индекс</span><div class="meter"><i style="width:${n*20}%"></i></div><b>${n}/5</b></div>
+ <p class="pts" style="margin:6px 0 0">${lvl[0]} · сила в матчах <b class="gold">${fm((t?t.pts:0)+n*CHEAT_PWR)}</b>${n?` (VRS ${fm(t.pts)} + ${n*CHEAT_PWR} за читеров)`:''}</p></div></div>`}
+function rosterHtml(ref,t,mine){return (t.pl||[]).map((p,i)=>{const tier=playerTier(ref,i),ch=tier==='Читер',st=TIER_STARS[tier]||3,pr=buyoutPrice(ref,tier,i);
+ const tag=ch?'<span class="tag cheat-tag">🕵 ЧИТЕР</span>':'';
+ let act='';
+ if(!mine&&p.n)act=`<button class="buybtn" type="button" data-buyout="${ref}|${i}">Выкупить</button>`;
+ return `<div class="pl ${ch?'cheater':''}"><div><b>${esc(p.n)}</b> <span class="tag">${esc(p.r)}</span> ${tag}<div class="tierline"><span class="tierstar">${'★'.repeat(st)}${'☆'.repeat(5-st)}</span><span class="pts">${tier} · выкуп ~${fm(pr)} G</span></div></div><div class="pacts">${act}</div></div>`}).join('')||'<p class="muted">Состав скрыт</p>'}
+// ---------- VS: сравнение команд ----------
+function openVs(ref){vsRef=ref;const mine=myTeamRefs();renderVs(ref,mine.find(r=>r!==ref)||allRefs().find(r=>r!==ref))}
+function renderVs(a,b){const A=refTeam(a),B=refTeam(b);if(!A||!B)return;
+ const mi=mInfo({a,b}),skA=teamSkills(a),skB=teamSkills(b),cA=cheatCount(a),cB=cheatCount(b);
+ const opts=[...new Set([...myTeamRefs(),...allRefs().slice(0,80),b])].filter(r=>r!==a);
+ const row=(lab,x,y,f)=>{const tot=(+x)+(+y)||1;return `<div class="vsrow"><b class="${x>y?'lead':''}">${f(x)}</b><div class="vsbar"><i style="width:${Math.round(x/tot*100)}%"></i></div><span class="vslab">${lab}</span><div class="vsbar r"><i style="width:${Math.round(y/tot*100)}%"></i></div><b class="${y>x?'lead':''}">${f(y)}</b></div>`};
+ const m=$('#modal');
+ m.innerHTML=`<div class="ovl" data-close></div><div class="msheet" style="max-width:640px"><h3>⚔ ${esc(A.name)} <i>vs</i> ${esc(B.name)}</h3>
+ <div class="crow2" style="margin-bottom:10px"><select id="vssel" style="flex:1">${opts.map(r=>{const t=refTeam(r);return `<option value="${r}" ${r===b?'selected':''}>#${rankOf(r)} ${esc(t.name)}</option>`}).join('')}</select></div>
+ <div class="vshead"><div>${av(A.av,54)}<b>${esc(A.name)}</b><span class="pts">#${rankOf(a)}</span></div><div class="vswin"><div class="vsbar big"><i style="width:${Math.round(mi.pA*100)}%"></i></div><span>${pctTxt(mi.pA)} · ${pctTxt(mi.pB)}</span><span class="pts">шанс на победу в матче</span></div><div>${av(B.av,54)}<b>${esc(B.name)}</b><span class="pts">#${rankOf(b)}</span></div></div>
+ <div class="radar" style="margin:0 auto">${radarSvg([{v:skA,c:'#ffc44d'},{v:skB,c:'#6d8dff'}])}</div>
+ ${row('VRS',A.pts,B.pts,fm)}${row('Сила в матче',A.pts+cA*CHEAT_PWR,B.pts+cB*CHEAT_PWR,fm)}${row('Читеры',cA,cB,x=>x)}${AX.map((n,i)=>row(n,skA[i],skB[i],x=>x.toFixed(1))).join('')}
+ <div class="vsodds"><span>Кеф ${esc(A.name)} <b class="gold">${mi.oA.toFixed(2)}</b></span><span>Кеф ${esc(B.name)} <b class="gold">${mi.oB.toFixed(2)}</b></span></div>
+ <button class="linkbtn" type="button" data-close>Закрыть</button></div>`;
+ m.classList.add('show')}
 function teamPage(ref){const t=refTeam(ref);if(!t)return '<div class="box">Команда не найдена</div>';
  const rk=rankOf(ref),mine=String(ref).startsWith('u:')&&myIds.includes(ref.slice(2)),buys=t.buys||[],sumB=buys.reduce((a,x)=>a+(x.bonus||0),0),adj=(SD.adj&&SD.adj[ref])||0,base=Math.max(1,t.pts-sumB-adj);
  const isEditing=editingTeam===ref;
  return `<div class="box"><div class="t" style="font-size:22px">${av(t.av,64)}<span>${esc(t.name)}</span> ${mine?'<span class="tag me">моя команда</span>':''}</div>
  <p class="muted">Место в рейтинге: <b class="gold">#${rk}</b> · Очки VRS: <b class="gold">${fm(t.pts)}</b><br><span class="pts">база ${fm(base)}${sumB?' + усиления '+fm(sumB):''}${adj?' + турниры '+fm(adj):''}</span></p>
  ${mine?`<div class="phasebar" style="margin-bottom:12px"><button type="button" class="btn" data-edit-team="${ref}">${isEditing?'Сохранить':'Редактировать команду'}</button> ${isEditing?'<button type="button" class="btn2" data-cancel-edit>Отмена</button>':''}</div>`:''}
- <h2>Состав</h2>${isEditing?editTeamForm(t,ref):(t.pl||[]).map((p,i)=>{const tier=playerTier(ref,i),st=TIER_STARS[tier]||3,pr=buyoutPrice(ref,tier,i);
-  return `<div class="pl"><div><b>${esc(p.n)}</b> <span class="tag">${esc(p.r)}</span><div class="tierline"><span class="tierstar">${'★'.repeat(st)}${'☆'.repeat(5-st)}</span><span class="pts">${tier} · выкуп ~${fm(pr)} G</span></div></div>${mine||!p.n?'':`<button class="buybtn" type="button" data-buyout="${ref}|${i}">Выкупить</button>`}</div>`}).join('')||'<p class="muted">Состав скрыт</p>'}
+ <h2>Состав</h2>${isEditing?editTeamForm(t,ref):rosterHtml(ref,t,mine)}
+ ${isEditing?'':profileBlock(ref)}
  ${buys.length?`<h2>Выкупленные игроки</h2>${buys.map(b=>`<div class="pl"><b>${esc(b.n)}</b><span class="pts">${esc(b.tier)} · +${fm(b.bonus||0)} VRS</span></div>`).join('')}`:''}
  <p><a class="btn btn2" href="#/rank">Назад к рейтингу</a> <a class="btn btn2" href="#/shop">Магазин игроков</a> <button type="button" class="btn" data-vs="${ref}" style="margin-left:8px">⚔ VS</button></p></div>`}
 let CHAT=null;
 let editingTeam=null;
 let vsRef=null;
-function editTeamForm(t,ref){const pl=t.pl||[];return `<div style="display:flex;flex-direction:column;gap:12px">${pl.map((p,i)=>`<div class="pl" style="gap:8px"><input value="${esc(p.n)}" data-en="${i}" placeholder="Ник" style="flex:1;max-width:180px"><select data-er="${i}">${ROLES.map((r,k)=>`<option ${k===ROLES.indexOf(p.r)?'selected':''} value="${k}">${r}</option>`).join('')}</select><span class="pts">сложность: ${playerTier(ref,i)}</span></div>`).join('')}</div>
+function editTeamForm(t,ref){const pl=t.pl||[];return `<p class="muted" style="font-size:12px;margin:0 0 10px">Ник, роль и сложность каждого игрока. <b class="gold">Читер</b> даёт +${CHEAT_PWR} к силе в матчах, Не больше 2 читеров в команде.</p><div style="display:flex;flex-direction:column;gap:12px">${pl.map((p,i)=>`<div class="pl" style="gap:8px;flex-wrap:wrap"><input value="${esc(p.n)}" data-en="${i}" maxlength="16" placeholder="Ник" style="flex:1;min-width:110px;max-width:180px"><select data-er="${i}">${ROLES.map((r,k)=>`<option ${k===ROLES.indexOf(p.r)?'selected':''} value="${k}">${r}</option>`).join('')}</select><select data-et="${i}">${TIER_LIST.map(x=>`<option ${x===playerTier(ref,i)?'selected':''}>${x}</option>`).join('')}</select></div>`).join('')}</div>
  <div class="phasebar" style="margin-top:8px"><button type="button" class="btn" data-save-edit="${ref}">Сохранить состав</button> <button class="btn2" type="button" data-cancel-edit>Отмена</button></div>`}
 function saveEdit(ref){const id=String(ref).split(':')[1];if(!id)return;
- const updates={};$$('[data-en]').forEach((inp,i)=>{updates[`pl.${i}.n`]=inp.value.trim()});
- $$('[data-er]').forEach((sel,i)=>{updates[`pl.${i}.r`]=ROLES[+sel.value]});
- editingTeam=null;mutate(d=>{const t=d.teams.find(x=>x.id===id);if(!t)return;for(const k in updates){const [a,b]=k.split('.');t[a][+b]=updates[k]}});route()}
+ const nicks=$$('[data-en]').map(i=>i.value.trim()),roles=$$('[data-er]').map(x=>ROLES[+x.value]),tiers=$$('[data-et]').map(x=>x.value);
+ if(nicks.some(n=>!n)){toast('Ник не может быть пустым','err');return}
+ if(tiers.filter(x=>x==='Читер').length>2){toast('Не больше 2 читеров в команде','err');return}
+ editingTeam=null;
+ mutate(d=>{const t=d.teams.find(x=>x.id===id);if(!t)return;t.pl=(t.pl||[]).map((p,i)=>({...p,n:nicks[i]!==undefined?nicks[i]:p.n,r:roles[i]||p.r,t:tiers[i]||p.t}));});
+ toast('Состав сохранён');route()}
 function chatSay(who,text){if(!CHAT)return;CHAT.logs.push({who,text});const b=$('#chatbox');if(!b)return;b.insertAdjacentHTML('beforeend',`<div class="cmsg"><span class="who">${esc(who)}</span>${esc(text)}</div>`);b.scrollTop=b.scrollHeight}
 function chatActs(){const el=$('#chatacts');if(!el||!CHAT)return;
  el.innerHTML=CHAT.accepted?`<button type="button" data-pay>Заплатить ${fm(CHAT.cur)} G</button>`:`<button class="btn2" type="button" data-accept>Согласиться · ${fm(CHAT.cur)} G</button><button class="btn2" type="button" data-haggle>Торг −10%</button>`}
@@ -904,7 +998,7 @@ function tours(){const list=TOURS.filter(t=>tourF==='ALL'||(tourF==='MAJOR'?t.tl
 function mcard(tid,arr,idx,m){const A=refTeam(m.a),B=refTeam(m.b),open=m.w==null&&B,key=tid+'|'+arr+'|'+idx;const inf=open?mInfo(m):null;
  const pick=side=>ADM&&open?`<button class="pick" type="button" data-win="${key}" data-side="${side}" title="Отметить победителя">✓</button>`:'';
  const row=(t,side)=>{if(!t)return `<div class="mrow"><span class="mt-name bye">— bye —</span></div>`;
-  return `<div class="mrow ${m.w===side?'win':''} ${m.w&&m.w!==side?'lose':''}"><span class="mt-name">${av(t.av,20)}<b>${esc(t.name)}</b>${open?`<span class="pct">${pctTxt(side==='A'?inf.pA:inf.pB)}</span>`:''}</span>${open?`<button class="o-btn" type="button" data-bet="${key}" data-side="${side}">${(side==='A'?inf.oA:inf.oB).toFixed(2)}</button>`:(m.w===side?'<span class="mc-win">✓</span>':'')}${pick(side)}</div>`};
+  return `<div class="mrow ${m.w===side?'win':''} ${m.w&&m.w!==side?'lose':''}"><span class="mt-name">${av(t.av,20)}<b>${esc(t.name)}</b>${cheatBadge(side==='A'?m.a:m.b)}${open?`<span class="pct">${pctTxt(side==='A'?inf.pA:inf.pB)}</span>`:''}</span>${open?`<button class="o-btn" type="button" data-bet="${key}" data-side="${side}">${(side==='A'?inf.oA:inf.oB).toFixed(2)}</button>`:(m.w===side?'<span class="mc-win">✓</span>':'')}${pick(side)}</div>`};
  return `<div class="mcard"><div class="mtop"><span>Матч ${idx+1}</span>${open?'<span class="live">ставки открыты</span>':m.w?'<span>итог</span>':'<span>ожидание</span>'}</div>${row(A,'A')}${row(B,'B')}</div>`}
 // ---------- турнирная сетка ----------
 let compactB=true;
@@ -1337,6 +1431,7 @@ document.addEventListener('click',e=>{
  const bo=el('[data-buyout]');if(bo){const [br,bix]=bo.dataset.buyout.split('|');openBuyout(br,+bix);return}
  const et=el('[data-edit-team]');if(et){editingTeam=et.dataset.editTeam;route();return}
  if(el('[data-cancel-edit]')){editingTeam=null;route();return}
+ const vsb=el('[data-vs]');if(vsb){openVs(vsb.dataset.vs);return}
  const se=el('[data-save-edit]');if(se){saveEdit(se.dataset.saveEdit);return}
  const vp=el('[data-vrsplus]');if(vp){const id=vp.closest('[data-edit-team]')?.dataset.editTeam||vp.closest('.box')?.querySelector('[data-edit-team]')?.dataset.editTeam; if(id){mutate(d=>{const t=d.teams.find(x=>'u:'+x.id===id);if(t)t.pts=(t.pts||1)+100});route()};return}
  if(el('[data-chatsend]')){chatReply();return}
@@ -1353,6 +1448,7 @@ document.addEventListener('input',e=>{
  else if(e.target.id==='cp'){roles=$$('[data-r]').map(s=>+s.value);drawRoles()}
 });
 document.addEventListener('change',e=>{
+ if(e.target.id==='vssel'){if(vsRef)renderVs(vsRef,e.target.value);return}
  if(e.target.id==='shopteam'){const i=$('#shopinfo');if(i)i.innerHTML=shopInfo(e.target.value);return}
  if(e.target.id!=='cf')return;const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);
  im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,96,96);custom=c.toDataURL('image/jpeg',.7);URL.revokeObjectURL(u);
