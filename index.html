@@ -835,9 +835,10 @@ function teamPage(ref){const t=refTeam(ref);if(!t)return '<div class="box">Ко�
  <h2>Состав</h2>${isEditing?editTeamForm(t,ref):(t.pl||[]).map((p,i)=>{const tier=playerTier(ref,i),st=TIER_STARS[tier]||3,pr=buyoutPrice(ref,tier,i);
   return `<div class="pl"><div><b>${esc(p.n)}</b> <span class="tag">${esc(p.r)}</span><div class="tierline"><span class="tierstar">${'★'.repeat(st)}${'☆'.repeat(5-st)}</span><span class="pts">${tier} · выкуп ~${fm(pr)} G</span></div></div>${mine||!p.n?'':`<button class="buybtn" type="button" data-buyout="${ref}|${i}">Выкупить</button>`}</div>`}).join('')||'<p class="muted">Состав скрыт</p>'}
  ${buys.length?`<h2>Выкупленные игроки</h2>${buys.map(b=>`<div class="pl"><b>${esc(b.n)}</b><span class="pts">${esc(b.tier)} · +${fm(b.bonus||0)} VRS</span></div>`).join('')}`:''}
- <p><a class="btn btn2" href="#/rank">Назад к рейтингу</a> <a class="btn btn2" href="#/shop">Магазин игроков</a></p></div>`}
+ <p><a class="btn btn2" href="#/rank">Назад к рейтингу</a> <a class="btn btn2" href="#/shop">Магазин игроков</a> <button type="button" class="btn" data-vs="${ref}" style="margin-left:8px">⚔ VS</button></p></div>`}
 let CHAT=null;
 let editingTeam=null;
+let vsRef=null;
 function editTeamForm(t,ref){const pl=t.pl||[];return `<div style="display:flex;flex-direction:column;gap:12px">${pl.map((p,i)=>`<div class="pl" style="gap:8px"><input value="${esc(p.n)}" data-en="${i}" placeholder="Ник" style="flex:1;max-width:180px"><select data-er="${i}">${ROLES.map((r,k)=>`<option ${k===ROLES.indexOf(p.r)?'selected':''} value="${k}">${r}</option>`).join('')}</select><span class="pts">сложность: ${playerTier(ref,i)}</span></div>`).join('')}</div>
  <div class="phasebar" style="margin-top:8px"><button type="button" class="btn" data-save-edit="${ref}">Сохранить состав</button> <button class="btn2" type="button" data-cancel-edit>Отмена</button></div>`}
 function saveEdit(ref){const id=String(ref).split(':')[1];if(!id)return;
