@@ -325,6 +325,8 @@ footer{border-top:1px solid var(--line)}
 .stage .win{color:var(--gold);font-weight:700;font-size:12px;margin-top:6px;display:block}
 .stage.on{border-color:rgba(255,196,77,.55);box-shadow:0 0 0 1px rgba(255,196,77,.25),0 14px 34px rgba(0,0,0,.4)}
 .stage.arr:after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--mut);font-weight:700}
+.mgsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;margin:12px 0}
+.mgsum .swgrp{gap:6px}
 @media(max-width:700px){.stage.arr:after{display:none}}
 .rumor{display:flex;gap:12px;align-items:center;border:1px dashed var(--line);border-radius:14px;padding:12px 16px;margin:0 0 22px;background:rgba(255,196,77,.05);font-size:13px;flex-wrap:wrap}
 .rumor b{color:var(--gold);font:700 9.5px "IBM Plex Mono";letter-spacing:1.4px;text-transform:uppercase;white-space:nowrap}
@@ -428,12 +430,13 @@ function migrateV4(d){if(d.v>=4)return;const teams=d.teams||[],baseOf=r=>{if(Str
   t.pts=base+eff+adj});d.v=4}
 function migrateV5(d){if(d.v>=5)return;const fix=s=>String(s).replace(/Australis/g,'Astralis');(d.msgs||[]).forEach(m=>{if(m.from)m.from=fix(m.from);if(m.text)m.text=fix(m.text)});d.v=5}
 function migrateV6(d){if(d.v>=6)return;if(d.adj)for(const k in d.adj)if(String(k).startsWith('b:'))delete d.adj[k];d.v=6}
+function migrateV7(d){if(d.v>=7)return;if(d.tours&&d.tours[8])delete d.tours[8];d.v=7}
 function normDoc(d){d=d&&typeof d==='object'?d:{};
  const doc={v:+(d.v||0),teams:Array.isArray(d.teams)?d.teams:[],regs:d.regs&&typeof d.regs==='object'?d.regs:{},tours:d.tours&&typeof d.tours==='object'?d.tours:{},msgs:Array.isArray(d.msgs)?d.msgs:[],adj:d.adj&&typeof d.adj==='object'?d.adj:{}};
  const seed=seedMsgs();
  if(!doc.msgs.length)doc.msgs=seed;
  else if(doc.v<4){const have=new Set(doc.msgs.map(m=>m.id));seed.forEach(s=>{if(!have.has(s.id))doc.msgs.push(s)})}
- migrateV4(doc);migrateV5(doc);migrateV6(doc);return doc}
+ migrateV4(doc);migrateV5(doc);migrateV6(doc);migrateV7(doc);return doc}
 let SD=normDoc(ld('sl_doc',null)),syncState='connecting',dirty=false,W=ld('sl_wallet',10000),BETS=ld('sl_bets',[]),myIds=ld('sl_myteams',[]),ADM=!!ld('sl_admin',0);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let MQ=null,mqTry=0,gotState=false,waiters=[],mqConnecting=false,busy=false;
@@ -489,7 +492,7 @@ const TOURS=[
  {id:5,name:'Golden Inferno Cup',tl:'T3',band:[201,380],prize:25000,date:'27 дек 2026'},
  {id:6,name:'Standland Tier 1 Invitational',tl:'T1',band:[1,40],prize:80000,date:'3 янв 2027'},
  {id:7,name:'Открытая квалификация #1 · Major 2027',tl:'КВАЛ',band:[401,764],prize:5000,date:'6 янв 2027',feed:12},
- {id:8,name:'PGL Syndicated Major 2027',tl:'MAJOR',band:[1,40],prize:150000,date:'15 янв 2027',closed:true},
+ {id:8,name:'PGL Syndicated Major 2027',tl:'MAJOR',band:[1,40],prize:150000,date:'15–29 янв 2027',closed:true,major:true},
  {id:9,name:'Neon Divide Cup',tl:'T3',band:[201,380],prize:30000,date:'12 дек 2026'},
  {id:10,name:'Chrome Circuit',tl:'T2',band:[41,200],prize:45000,date:'17 дек 2026'},
  {id:11,name:'Aurora Masters',tl:'T1',band:[1,40],prize:90000,date:'9 янв 2027'},
@@ -505,12 +508,13 @@ function T(tid){return (SD&&SD.tours[tid])||{phase:'reg',sr:[],po:{}}}
 function regsOf(tid){const t=TOURS.find(x=>x.id==tid);if(!t)return[];const seen=new Set(),out=[];
  const ok=r=>{if(t.closed||!t.band||String(r).startsWith('b:'))return true;const rk=rankOf(r);return rk>=t.band[0]&&rk<=t.band[1]};
  for(const r of seedRefs(t).concat((SD.regs[tid]||[]))){if(!seen.has(r)&&refTeam(r)&&ok(r)){seen.add(r);out.push(r)}}return out}
-function phaseLabel(Td){switch(Td.phase){case 'swiss':return `Swiss · раунд ${Td.swR||1}`;case 'qf':return 'Плей-офф · 1/4';case 'sf':return 'Плей-офф · 1/2';case 'fin':return 'Финал';case 'done':return 'Завершён';default:return 'Регистрация'}}
+function phaseLabel(Td){const ph=Td.phase;if(ph==='swiss'&&Td.mg)return `Stage ${Td.mg.stage} · Swiss · раунд ${Td.swR||1}`;switch(ph){case 'swiss':return `Swiss · раунд ${Td.swR||1}`;case 'qf':return 'Плей-офф · 1/4';case 'sf':return 'Плей-офф · 1/2';case 'fin':return 'Финал';case 'done':return 'Завершён';default:return 'Регистрация'}}
 function phaseTag(ph){return ph==='done'?'<span class="tag done">Завершён</span>':(!ph||ph==='reg')?'<span class="tag">Регистрация</span>':'<span class="tag live">Идёт</span>'}
 const tourPhaseTag=(t,Td)=>(t.closed&&(!Td||!Td.phase||Td.phase==='reg'))?'<span class="tag">Приглашения</span>':phaseTag(Td?Td.phase:'reg');
-const rlabel=a=>a==='qf'?'1/4 финала':a==='sf'?'1/2 финала':a==='f'?'Финал':a==='tp'?'Матч за 3-е место':a.startsWith('sr')?'Swiss · раунд '+(+a.slice(2)+1):a;
+const rlabel=a=>{const mj=/^m(\d)r(\d+)$/.exec(a);if(mj)return 'Stage '+mj[1]+' · Swiss · раунд '+(+mj[2]+1);return a==='qf'?'1/4 финала':a==='sf'?'1/2 финала':a==='f'?'Финал':a==='tp'?'Матч за 3-е место':a.startsWith('sr')?'Swiss · раунд '+(+a.slice(2)+1):a};
 function tourMatches(tid){const Td=SD&&SD.tours[tid];if(!Td)return[];const out=[];
- (Td.sr||[]).forEach((rd,ri)=>(rd||[]).forEach((m,i)=>out.push({m,key:tid+'|sr'+ri+'|'+i,tid,arr:'sr'+ri,idx:i})));
+ if(tid===MG&&Td.mg){for(const s in Td.mg.rounds)(Td.mg.rounds[s]||[]).forEach((rd,ri)=>(rd||[]).forEach((m,i)=>out.push({m,key:tid+'|m'+s+'r'+ri+'|'+i,tid,arr:'m'+s+'r'+ri,idx:i})))}
+ else (Td.sr||[]).forEach((rd,ri)=>(rd||[]).forEach((m,i)=>out.push({m,key:tid+'|sr'+ri+'|'+i,tid,arr:'sr'+ri,idx:i})));
  ['qf','sf','f','tp'].forEach(a=>((Td.po&&Td.po[a])||[]).forEach((m,i)=>out.push({m,key:tid+'|'+a+'|'+i,tid,arr:a,idx:i})));
  return out}
 const matchByKey=k=>{for(const t of TOURS){for(const x of tourMatches(t.id))if(x.key===k)return x}return null};
@@ -522,8 +526,13 @@ function standings(tid){const map=new Map();for(const r of regsOf(tid)){const t=
 function playedPairs(tid){const s=new Set();for(const x of tourMatches(tid)){if(x.arr.startsWith('sr')&&x.m.b){s.add(x.m.a+'|'+x.m.b);s.add(x.m.b+'|'+x.m.a)}}return s}
 function swissActive(tid){const Td=SD.tours[tid],sr=(Td&&Td.sr)||[],refs=[...new Set(sr.flat().flatMap(m=>[m.a,m.b]).filter(Boolean))];
  return refs.filter(ref=>{const rc=recBefore(tid,ref,sr.length);return rc.w<3&&rc.l<3})}
-function mkSwissRound(tid,active){const Td=SD.tours[tid],played=playedPairs(tid),r=Td.sr.length,groups=new Map();
- for(const ref of active){const rc=recBefore(tid,ref,r),k=rc.w+':'+rc.l;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(ref)}
+function swRec(R,ref){let w=0,l=0;R.forEach(rd=>rd.forEach(m=>{if(!m||!m.b||!m.w)return;if(m.a===ref)(m.w==='A'?w++:l++);else if(m.b===ref)(m.w==='B'?w++:l++)}));return {w,l}}
+function mgPair(field,rounds,first){
+ if(first||!rounds.length){const e=field.map(r=>({r,p:(refTeam(r)||{}).pts||1})).sort((a,b)=>b.p-a.p),out=[];
+  for(let i=0;i<Math.floor(e.length/2);i++)out.push({a:e[i].r,b:e[e.length-1-i].r,w:null});if(e.length%2)out.push({a:e[Math.floor(e.length/2)].r,b:null,w:'A'});return out}
+ const played=new Set();rounds.forEach(rd=>rd.forEach(m=>{if(m.b){played.add(m.a+'|'+m.b);played.add(m.b+'|'+m.a)}}));
+ const act=field.filter(r=>{const c=swRec(rounds,r);return c.w<3&&c.l<3});
+ const groups=new Map();act.forEach(r=>{const c=swRec(rounds,r),k=c.w+':'+c.l;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)});
  const keys=[...groups.keys()].sort((a,b)=>+b.split(':')[0]-+a.split(':')[0]),out=[],left=[];
  for(const k of keys){const rest=groups.get(k).slice();
   while(rest.length>1){const a=rest.shift();let j=rest.findIndex(b=>!played.has(a+'|'+b));if(j<0)j=0;const b=rest.splice(j,1)[0];out.push({a,b,w:null});played.add(a+'|'+b);played.add(b+'|'+a)}
@@ -531,6 +540,7 @@ function mkSwissRound(tid,active){const Td=SD.tours[tid],played=playedPairs(tid)
  while(left.length>1)out.push({a:left.shift(),b:left.shift(),w:null});
  if(left.length)out.push({a:left[0],b:null,w:'A'});
  return out}
+function mkSwissRound(tid,active){return mgPair(active,(SD.tours[tid]||{}).sr||[])}
 function startPlayoffs(tid){const Td=SD.tours[tid],st=standings(tid);
  const refs=[...new Set(((Td.sr)||[]).flat().flatMap(m=>[m.a,m.b]).filter(Boolean))],last=((Td.sr)||[]).length;
  const recOf=r=>recBefore(tid,r,last),order=new Map(st.map((e,i)=>[e.ref,i]));
@@ -544,8 +554,55 @@ function startPlayoffs(tid){const Td=SD.tours[tid],st=standings(tid);
  if(size===8){Td.po.qf=mk([[0,7],[3,4],[1,6],[2,5]]);Td.phase='qf'}
  else if(size===4){Td.po.sf=mk([[0,3],[1,2]]);Td.phase='sf'}
  else {Td.po.f=mk([[0,1]]);Td.phase='fin'}}
+// ---------- Major: Stage 1 → Stage 2 → Stage 3 (Swiss 16) → плей-офф ----------
+const MG=8;
+const mgStageOver=(fld,R)=>fld.every(r=>{const c=swRec(R,r);return c.w>=3||c.l>=3});
+const mgAdv=(fld,R)=>fld.filter(r=>swRec(R,r).w>=3).sort((a,b)=>{const x=swRec(R,a),y=swRec(R,b);return x.l-y.l||((refTeam(b)||{}).pts||1)-((refTeam(a)||{}).pts||1)});
+function majorSets(){
+ const forced=[...new Set(((SD&&SD.regs&&SD.regs[MG])||[]).filter(r=>refTeam(r)))].slice(0,16);
+ const ranked=allRefs().filter(r=>!forced.includes(r));
+ return {s1:[...forced,...ranked.slice(16,32-forced.length)].slice(0,16),c2:ranked.slice(8,16),l3:ranked.slice(0,8)}}
+async function mgStart(tid){if(busy)return;busy=true;
+ try{await mutate(d=>{const Td=d.tours[tid]=d.tours[tid]||{};if(Td.mg)return;
+   const s=majorSets();
+   Td.phase='swiss';Td.swR=1;Td.po={};Td.champ=null;Td.awarded=false;Td.places=null;
+   Td.mg={sets:s,stage:1,field:{1:s.s1,2:[],3:[]},rounds:{1:[],2:[],3:[]},adv:{},inv:{2:s.c2,3:s.l3}};
+   Td.mg.rounds[1]=[mgPair(s.s1,[],true)]});
+  toast('Major стартовал: Stage 1 · Swiss, 16 команд — топ-8 идут дальше');location.hash='#/tour/'+tid;route()}finally{busy=false}}
+function mgAdvance(d,tid,Td){const ph=Td.phase,mg=Td.mg;
+ if(ph==='swiss'){const n=mg.stage,R=mg.rounds[n]||[],last=R[R.length-1];
+  if(!last||!last.every(m=>m.w))return 0;
+  if(!mgStageOver(mg.field[n],R)){R.push(mgPair(mg.field[n],R));Td.swR=R.length;return 0}
+  mg.adv[n]=mgAdv(mg.field[n],R);
+  if(n<3){const nn=n+1,fld=mg.adv[n].concat(mg.inv[nn]||[]);mg.field[nn]=fld;mg.rounds[nn]=[mgPair(fld,[],true)];mg.stage=nn;Td.swR=1;return 0}
+  const seeds=mg.adv[3],pairs=[[0,7],[3,4],[1,6],[2,5]];
+  Td.po={size:8,qf:pairs.map(([i,j])=>({a:seeds[i],b:seeds[j],w:null}))};Td.phase='qf';mg.stage=0;return 0}
+ if(ph==='qf'){const w=Td.po.qf.map(m=>m.w==='A'?m.a:m.b);Td.po.sf=[{a:w[0],b:w[1],w:null},{a:w[2],b:w[3],w:null}];Td.phase='sf';return 0}
+ if(ph==='sf'){const w=Td.po.sf.map(m=>m.w==='A'?m.a:m.b);Td.po.f=[{a:w[0],b:w[1],w:null}];Td.phase='fin';return 0}
+ if(ph==='fin'){const f=Td.po.f[0];if(!f||!f.w)return 0;Td.phase='done';Td.champ=f.w==='A'?f.a:f.b;return award(d,tid)}
+ return 0}
+async function simStage(tid){if(!ADM||busy)return;if(!SD||!SD.tours[tid]||!SD.tours[tid].mg)return;busy=true;
+ try{let gain=0;
+  await mutate(d=>{const Td=d.tours[tid];if(!Td||!Td.mg)return;const mg=Td.mg;
+   if(Td.phase==='swiss'){const n=mg.stage;let guard=0;
+    while(Td.phase==='swiss'&&mg.stage===n&&guard++<9){
+     const R=mg.rounds[n];if(!R.length){R.push(mgPair(mg.field[n],[],true));Td.swR=1}
+     const rd=R[R.length-1];
+     rd.forEach(m=>{if(m.b==null)m.w='A';else if(m.w==null){const inf=mInfo(m);m.w=Math.random()<inf.pA?'A':'B'}});
+     if(mgStageOver(mg.field[n],R)){gain+=mgAdvance(d,tid,Td);break}
+     R.push(mgPair(mg.field[n],R));Td.swR=R.length}
+   }else if(['qf','sf','fin'].includes(Td.phase)){let guard=0;
+    while(Td.phase!=='done'&&guard++<6){const key=Td.phase==='fin'?'f':Td.phase,list=Td.po[key]||[];list.forEach(m=>{if(m.w==null){const inf=mInfo(m);m.w=Math.random()<inf.pA?'A':'B'}});gain+=mgAdvance(d,tid,Td)}
+   }});
+  settleBets();
+  if(gain>0){W+=gain;sv('sl_wallet',W);paintHeader()}
+  const Td=SD.tours[tid],c=Td&&Td.champ?refTeam(Td.champ):null;
+  if(Td&&Td.phase==='done'&&c)toast('Major завершён! Победитель: '+c.name+' · +150 VRS');
+  else toast('Результаты сохранены — стадия видна всем');
+  route()}finally{busy=false}}
 const loser=m=>m.w==='A'?m.b:m.a;
 function curArr(tid){const Td=SD.tours[tid];if(!Td)return null;const ph=Td.phase;
+ if(tid===MG&&Td.mg&&ph==='swiss'){const R=Td.mg.rounds[Td.mg.stage]||[];return {list:R[Td.swR-1]||R[R.length-1]||[]}}
  if(ph==='swiss')return {list:(Td.sr||[])[Td.swR-1]||[]};
  if(ph==='qf')return {list:(Td.po&&Td.po.qf)||[]};
  if(ph==='sf')return {list:(Td.po&&Td.po.sf)||[]};
@@ -553,6 +610,8 @@ function curArr(tid){const Td=SD.tours[tid];if(!Td)return null;const ph=Td.phase
  return null}
 function roundDone(tid){const c=curArr(tid);return !!c&&c.list.length>0&&c.list.every(m=>m.w)}
 function nextLabel(tid){const Td=SD.tours[tid];if(!Td)return'';const ph=Td.phase;
+ if(tid===MG&&Td.mg&&ph==='swiss'){const n=Td.mg.stage,R=Td.mg.rounds[n]||[];if(!mgStageOver(Td.mg.field[n],R))return 'Следующий Swiss-раунд';return n<3?'Перейти в Stage '+(n+1):'Начать плей-офф'}
+ if(tid===MG&&Td.mg&&ph==='sf')return 'Финал';
  if(ph==='swiss')return swissActive(tid).length>1?'Следующий Swiss-раунд':'Начать плей-офф';
  if(ph==='qf')return 'Создать полуфиналы';if(ph==='sf')return 'Финал и матч за 3-е';if(ph==='fin')return 'Завершить и начислить очки';return ''}
 function award(d,tid){const t=TOURS.find(x=>x.id==tid),Td=d.tours[tid];if(!t||!Td||Td.awarded||!Td.po)return 0;Td.awarded=true;
@@ -572,6 +631,7 @@ function promote(d,tid){const t=TOURS.find(x=>x.id===tid);if(!t||!t.feed)return;
 async function advance(tid){if(!ADM||busy)return;if(!roundDone(tid)){toast('Сначала отметьте победителей во всех матчах раунда','err');return}busy=true;
  try{let gain=0;
   await mutate(d=>{const Td=d.tours[tid];if(!Td)return;const ph=Td.phase;
+   if(tid===MG&&Td.mg){gain+=mgAdvance(d,tid,Td);return}
    if(ph==='swiss'){const act=swissActive(tid);if(act.length>1&&(Td.sr||[]).length<6){Td.sr.push(mkSwissRound(tid,act));Td.swR=((Td.swR||1)+1)}else startPlayoffs(tid)}
    else if(ph==='qf'){const w=Td.po.qf.map(m=>m.w==='A'?m.a:m.b);Td.po.sf=[{a:w[0],b:w[1],w:null},{a:w[2],b:w[3],w:null}];Td.phase='sf'}
    else if(ph==='sf'){const w=Td.po.sf.map(m=>m.w==='A'?m.a:m.b);Td.po.f=[{a:w[0],b:w[1],w:null}];Td.po.tp=[{a:loser(Td.po.sf[0]),b:loser(Td.po.sf[1]),w:null}];Td.phase='fin'}
@@ -660,7 +720,7 @@ function teamPage(ref){const t=refTeam(ref);if(!t)return '<div class="box">Ко�
  <p><a class="btn btn2" href="#/rank">Назад к рейтингу</a> <a class="btn btn2" href="#/shop">Магазин игроков</a></p></div>`}
 function tours(){return `<div class="box"><h2>Турниры сезона</h2><p class="muted" style="font-size:12px;margin:-6px 0 14px">Каждый турнир — только для своего тира: в тир-3 не попасть из топ-10, а на Major — только через открытые и закрытые квалификации.</p>${TOURS.map(t=>{const Td=T(t.id),cnt=regsOf(t.id).length;
  return `<div class="tcard"><div class="tour"><div><span class="tag">${esc(t.tl)}</span> <span class="gold">${fm(t.prize)} голды</span> ${tourPhaseTag(t,Td)} ${t.feed?'<span class="tag live">путёвка дальше</span>':''}
- <h3>${esc(t.name)}</h3><span class="pts">${t.date} · участников: ${cnt} · ${t.closed?'закрытый · только приглашённые':bandTxt(t)}</span></div>
+ <h3>${esc(t.name)}</h3><span class="pts">${t.date} · ${t.id===MG?'32 команды · 3 стадии Swiss + плей-офф':`участников: ${cnt} · ${t.closed?'закрытый · только приглашённые':bandTxt(t)}`}</span></div>
  <div class="center"><a class="btn" href="#/tour/${t.id}">Открыть сетку</a></div></div></div>`}).join('')}
  <h2>Тиры и допуск</h2><table><tr><th>Тир</th><th>Кто допущен</th><th>Призовой</th></tr>${TOURS.map(t=>`<tr><td><span class="tag">${esc(t.tl)}</span></td><td class="pts">${t.closed?'закрытый · приглашения и квалификации':bandTxt(t)}</td><td class="gold">${fm(t.prize)} G</td></tr>`).join('')}</table>
  <p class="muted" style="font-size:11.5px;margin:10px 0 0">Магазин: покупки дают максимум +100 VRS суммарно и не поднимают команду выше #50. Выше — только победы в турнирах.</p></div>`}
@@ -761,7 +821,42 @@ function drawPBLines(){const bk=$('#pbk');if(!bk)return;const old=bk.querySelect
  bk.insertAdjacentHTML('afterbegin',`<svg class="pblines" width="${bk.scrollWidth}" height="${bk.scrollHeight}" style="position:absolute;left:0;top:0;pointer-events:none">${paths}</svg>`)}
 function thirdPlace(tid){const Td=SD.tours[tid],tp=(Td&&Td.po&&Td.po.tp&&Td.po.tp[0])||null;
  return `<h4 class="pbk-sub">Матч за 3-е место, решающий исход</h4><div class="pbkwrap ${compactB?'cmpt':''}"><div class="pbk"><div class="pbkcol"><h4>Дополнительный раунд</h4>${tp?bMatch(tid,'tp',0,tp,false):tbdCard()}</div></div></div>`}
+function mgStageTable(n){const Td=SD.tours[MG],mg=Td.mg,R=mg.rounds[n]||[],fld=mg.field[n]||[];
+ if(!R.length||!fld.length)return'';
+ const g={};fld.forEach(r=>{const c=swRec(R,r),k=Math.min(c.w,3)+':'+Math.min(c.l,3);(g[k]=g[k]||[]).push(r)});
+ const order=['3:0','3:1','3:2','2:3','1:3','0:3'];
+ return `<div class="mgsum">${order.filter(k=>g[k]).map(k=>{const ok=swRec(R,g[k][0]).w>=3;return `<div class="swgrp ${ok?'fq':'el'}"><h4>${k} · ${ok?'прошли':'выбыли'}</h4>${g[k].map(r=>{const t=refTeam(r);return t?`<div class="steam ${ok?'qual':'elim'}">${av(t.av,22)}<b>${esc(t.name)}</b></div>`:''}).join('')}</div>`}).join('')}</div>`}
+function mgRoundCards(tid){const Td=SD.tours[tid],mg=Td.mg,n=mg.stage,R=mg.rounds[n]||[],ri=R.length-1,rd=R[ri]||[];
+ if(!rd.length)return'';
+ const arr='m'+n+'r'+ri;
+ return `<div class="bk">${rd.map((m,i)=>`<div class="bkcol" style="min-width:235px">${mcard(tid,arr,i,m)}</div>`).join('')}</div>`}
+function majorPath(Td){const mg=Td&&Td.mg,ph=Td&&Td.phase,done=ph==='done';
+ const st=n=>{if(!mg)return {txt:'ждёт',on:false};
+  if(n<4){if(done)return {txt:'завершён',on:false};if(mg.stage>n)return {txt:'пройден',on:false};if(mg.stage===n&&ph==='swiss')return {txt:'идёт',on:true};return {txt:'ждёт',on:false}}
+  return {txt:done?'завершён':['qf','sf','fin'].includes(ph)?'идёт':'ждёт',on:['qf','sf','fin'].includes(ph)}};
+ const card=(n,title,desc)=>{const s=st(n),adv=mg&&mg.adv[n]?mg.adv[n].length:0;
+  return `<div class="stage${s.on?' on':''}${n<4?' arr':''}"><span class="st">${s.txt}</span><h5>${title}</h5><span class="pts" style="font-size:11px">${desc}</span>${n<4&&adv?`<span class="win">✓ ${adv} из 16 прошли</span>`:''}</div>`};
+ return `<h2 style="font-size:16px;margin:18px 0 4px">Формат Major: три стадии Swiss + плей-офф</h2><div class="stagepath">
+ ${card(1,'Stage 1','15–18 янв · 16 команд · топ-8 дальше')}
+ ${card(2,'Stage 2','19–22 янв · +8 претендентов')}
+ ${card(3,'Stage 3','23–26 янв · +8 легенд')}
+ ${card(4,'Плей-офф','27–29 янв · 8 команд · Bo3 на вылет')}
+ </div>`}
+function majorView(tid){const Td=SD.tours[tid];
+ if(!Td||!Td.mg)return `<p class="muted" style="font-size:12px">Major ещё не начат: 16 команд в Stage 1, 8 претендентов ждут во Stage 2, 8 легенд — в Stage 3.</p>`;
+ const mg=Td.mg;let html='';
+ for(let n=1;n<=3;n++){const R=mg.rounds[n]||[],fld=mg.field[n]||[];if(!R.length)continue;
+  const over=mgStageOver(fld,R),cur=Td.phase==='swiss'&&mg.stage===n;
+  if(over)html+=`<h2 style="font-size:16px;margin:18px 0 10px">Stage ${n} · завершён</h2>`+mgStageTable(n);
+  else if(cur)html+=`<h2 style="font-size:16px;margin:18px 0 10px">Stage ${n} · Swiss · раунд ${Td.swR||R.length}</h2>`+mgRoundCards(tid)+mgStageTable(n)}
+ if(['qf','sf','fin','done'].includes(Td.phase))html+=`<h2 style="font-size:16px;margin:18px 0 10px">Плей-офф</h2>`+playoffBracket(tid);
+ return html}
+function majorParticipants(Td){const s=(Td&&Td.mg&&Td.mg.sets)||majorSets();
+ const row=r=>{const t=refTeam(r);return t?`<div class="regitem">${av(t.av,22)}<span>${esc(t.name)}</span><span class="seed">#${rankOf(r)}</span></div>`:''};
+ const grp=(title,arr)=>`<h3 style="font:400 17px 'Bebas Neue';margin:14px 0 8px">${title} <span class="pts" style="font-size:10.5px">${arr.length}</span></h3><div class="reglist">${arr.map(row).join('')}</div>`;
+ return grp('Легенды · старт в Stage 3',s.l3)+grp('Претенденты · старт в Stage 2',s.c2)+grp('Stage 1 · квалификация и приглашения',s.s1)}
 function bracket(tid){const Td=T(tid);
+ if(tid===MG)return `<p class="muted" style="font-size:11.5px;margin:0 0 12px">Stage 1 → Stage 2 → Stage 3: в каждой стадии 16 команд, Swiss до 3 побед. 3:0, 3:1 и 3:2 идут дальше, 0:3, 1:3 и 2:3 выбывают. Топ-8 Stage 3 играют плей-офф Bo3 на вылет.</p>${majorView(tid)}`;
  return `<p class="muted" style="font-size:11.5px;margin:0 0 12px">Swiss до 3 побед: 3:0, 3:1 и 3:2 выходят в плей-офф, 0:3, 1:3 и 2:3 выбывают. Зелёные стрелки — победитель идёт вверх по счёту, красные — проигравший падает вниз.</p>
  ${(Td.sr&&Td.sr.length)?`<h2 style="font-size:16px;margin-bottom:10px">Swiss</h2>${swissBracket(tid)}`:''}
  <h2 style="font-size:16px;margin:18px 0 10px">Плей-офф</h2>${playoffBracket(tid)}${thirdPlace(tid)}`}
@@ -773,37 +868,40 @@ function stagesBlock(tid){tid=+tid;if(![7,8,12,14].includes(tid))return '';
  ${card(1,'Открытая квалификация #1','КВАЛ · только #401–#764',q1,tid===7)}
  ${card(2,'Открытая квалификация #2','КВАЛ · только #401–#764',q2,tid===14)}
  ${card(3,'Закрытые квалы','приглашения топ-40 + финалисты открытых',cl,tid===12)}
- ${card(4,'PGL Syndicated Major 2027','Swiss до 3 побед → Плей-офф',mj,tid===8)}
+ ${card(4,'PGL Syndicated Major 2027','3 стадии Swiss · топ-8 → плей-офф',mj,tid===8)}
  </div><p class="muted" style="font-size:11.5px;margin:6px 0 0">Победитель и финалист каждой открытой квалификации автоматически попадают в закрытые квалы, лучшие из закрытых — на Major. Все стадии играются по той же Swiss-сетке до 3 побед.</p>`}
 function tourPage(tid){const t=TOURS.find(x=>x.id==tid);if(!t||!SD)return '<div class="box">Турнир не найден</div>';
- const Td=SD.tours[tid],regs=regsOf(tid),ph=Td?Td.phase:'reg';
+ const Td=SD.tours[tid],regs=regsOf(tid),ph=Td?Td.phase:'reg',isMg=tid===MG;
  const mine=myTeamRefs().filter(r=>!regs.includes(r));
  const canReg=ph==='reg'&&mine.length>0&&!t.closed,canDraw=ph==='reg'&&regs.length>=4;
- const st=ph!=='reg'?standings(tid):null;
+ const st=ph!=='reg'&&!isMg?standings(tid):null;
  const champ=Td&&Td.champ?refTeam(Td.champ):null;
  const live=['swiss','qf','sf','fin'].includes(ph);
+ const sub=isMg?'закрытый · 3 стадии Swiss + плей-офф':(t.closed?'закрытый · приглашения':bandTxt(t));
+ const hint=ph==='reg'?(isMg?'Закрытый турнир: 16 команд в Stage 1, 8 претендентов добавляются во Stage 2, 8 легенд — во Stage 3. Топ-8 каждой стадии идут дальше.':(t.closed?'Закрытый турнир: участники по приглашениям и из квалификаций. Жеребьёвка — Swiss до 3 побед и плей-офф.':'Команды видны всем сразу после регистрации. Жеребьёвка: Swiss до 3 побед и плей-офф с матчем за 3-е место.')):ADM?'Админ-режим: отметьте победителей раунда (✓) и нажмите кнопку дальше, либо «Симулировать».':'Результаты и очки вводит администратор — всё сразу видно всем.';
  return `<div class="box">
  <div class="tour" style="margin-bottom:8px"><div><span class="tag">${esc(t.tl)}</span> <span class="gold">${fm(t.prize)} голды</span> ${tourPhaseTag(t,Td)}
- <h3 style="margin:8px 0 2px;font:400 24px 'Bebas Neue';letter-spacing:.6px">${esc(t.name)}</h3><span class="pts">${t.date} · ${regs.length} участников · ${t.closed?'закрытый · приглашения':bandTxt(t)}</span></div>
+ <h3 style="margin:8px 0 2px;font:400 24px 'Bebas Neue';letter-spacing:.6px">${esc(t.name)}</h3><span class="pts">${t.date} · ${isMg?'32 команды':regs.length+' участников'} · ${sub}</span></div>
  <div class="center"><a class="btn btn2" href="#/tours">Все турниры</a></div></div>
  ${champ?`<div class="champ">🏆 <div><b>Победитель: ${esc(champ.name)}</b><br><span class="pts">Приз ${fm(t.prize)} голды · +150 VRS · сетка завершена</span></div></div>`:''}
- ${stagesBlock(tid)}
- ${t.closed&&!regs.length?'<p class="muted" style="font-size:12px">Закрытый турнир: участники приходят по приглашению и из квалификаций.</p>':''}
+ ${isMg?majorPath(Td):stagesBlock(tid)}
+ ${!isMg&&t.closed&&!regs.length?'<p class="muted" style="font-size:12px">Закрытый турнир: участники приходят по приглашению и из квалификаций.</p>':''}
  <div class="phasebar">
-  <div>${ph==='reg'?`${t.closed?'':`${canReg?`<select id="regsel">${mine.map(r=>{const x=refTeam(r);return `<option value="${r}">${esc(x.name)} (#${rankOf(r)})</option>`}).join('')}</select> `:''}<button type="button" ${canReg?'':'disabled'} data-reg="${tid}">Зарегистрировать</button> `}
-  <button type="button" ${canDraw?'':'disabled'} data-draw="${tid}">Жеребьёвка и старт</button>${!mine.length&&!t.closed?' <a href="#/create" class="linkbtn">сначала создайте команду →</a>':''}`:''}
+  <div>${ph==='reg'?(isMg?`<button type="button" data-mstart="${tid}">Начать Major</button>`:`${t.closed?'':`${canReg?`<select id="regsel">${mine.map(r=>{const x=refTeam(r);return `<option value="${r}">${esc(x.name)} (#${rankOf(r)})</option>`}).join('')}</select> `:''}<button type="button" ${canReg?'':'disabled'} data-reg="${tid}">Зарегистрировать</button> `}
+  <button type="button" ${canDraw?'':'disabled'} data-draw="${tid}">Жеребьёвка и старт</button>${!mine.length&&!t.closed?' <a href="#/create" class="linkbtn">сначала создайте команду →</a>':''}`):''}
   ${ADM&&live?`<button type="button" ${roundDone(tid)?'':'disabled'} data-adv="${tid}">${nextLabel(tid)}</button>`:''}
+  ${ADM&&live&&isMg?`<button type="button" class="btn2" data-sim="${tid}">Симулировать ${ph==='swiss'?'стадию':'плей-офф'}</button>`:''}
   ${!ADM&&live?'<span class="muted" style="font-size:12px">Победителей раундов отмечает администратор. <a href="#/admin" class="linkbtn" style="font-size:10.5px">войти как админ</a></span>':''}
   ${ph==='done'?`<a class="btn" href="#/bets">Ставки на другие матчи</a>`:''}
   <span class="err" id="terr"></span></div>
-  <div class="muted" style="font-size:12px">${ph==='reg'?(t.closed?'Закрытый турнир: участники по приглашениям и из квалификаций. Жеребьёвка — Swiss до 3 побед и плей-офф.':'Команды видны всем сразу после регистрации. Жеребьёвка: Swiss до 3 побед и плей-офф с матчем за 3-е место.'):ADM?'Админ-режим: нажмите ✓ у команды, чтобы отметить победителя, затем кнопку следующего раунда.':'Результаты и очки вводит администратор — всё сразу видно всем.'}</div>
+  <div class="muted" style="font-size:12px">${hint}</div>
  </div>
- <div class="phasebar" style="margin-top:18px"><h2 style="margin:0">Сетка</h2><button class="btn2" type="button" data-cmp style="padding:7px 11px;font-size:10px">${compactB?'Обычный вид':'Краткий вид'}</button></div>${bracket(tid)}
+ <div class="phasebar" style="margin-top:18px"><h2 style="margin:0">${isMg?'Стадии':'Сетка'}</h2>${isMg?'':`<button class="btn2" type="button" data-cmp style="padding:7px 11px;font-size:10px">${compactB?'Обычный вид':'Краткий вид'}</button>`}</div>${bracket(tid)}
  ${st&&ph!=='reg'?`<h2 style="margin-top:18px">Таблица Swiss</h2><table class="stg"><tr><th>#</th><th>Команда</th><th>Победы</th><th>Пор.</th><th>VRS</th></tr>${st.map((e,i)=>`<tr><td class="num">${i+1}</td><td>${teamLink(e.ref,22)}</td><td><b>${e.wins}</b></td><td>${e.losses||0}</td><td class="pts">${fm(e.pts)}</td></tr>`).join('')}</table>`:''}
  ${Td&&Td.places?`<p class="muted" style="font-size:12px;margin-top:12px">Очки VRS за места: 1-е +150 · 2-е +100 · 3-е +70 · 4-е +50 · 1/4 +25</p>`:''}
- <h2 style="margin-top:18px">Участники (${regs.length})</h2>
- <div class="reglist">${regs.map((r,i)=>{const x=refTeam(r);return `<div class="regitem">${av(x.av,22)}<span>${esc(x.name)}</span><span class="seed">#${i+1}</span></div>`}).join('')}</div>
- ${ph==='reg'&&ADM?`<p style="margin-top:12px"><button class="linkbtn" type="button" data-reset="${tid}">Сбросить турнир</button></p>`:''}</div>`}
+ ${isMg?`<h2 style="margin-top:18px">Участники</h2>${majorParticipants(Td)}`:`<h2 style="margin-top:18px">Участники (${regs.length})</h2>
+ <div class="reglist">${regs.map((r,i)=>{const x=refTeam(r);return `<div class="regitem">${av(x.av,22)}<span>${esc(x.name)}</span><span class="seed">#${i+1}</span></div>`}).join('')}</div>`}
+ ${ph==='reg'&&ADM&&!isMg?`<p style="margin-top:12px"><button class="linkbtn" type="button" data-reset="${tid}">Сбросить турнир</button></p>`:''}</div>`}
 function bets(){if(!SD)return '<div class="box muted">Загрузка…</div>';
  const opens=[];for(const t of TOURS)for(const x of tourMatches(t.id))if(x.m.w==null&&x.m.b)opens.push(x);
  const openBets=BETS.filter(b=>!b.res).length;
@@ -915,16 +1013,16 @@ function adminMatch(tid,arr,i,m){const A=refTeam(m.a),B=refTeam(m.b),key=tid+'|'
   return `<div class="amrow ${w?'win':''}">${av(t.av,22)}<b>${esc(t.name)}</b>${m.b?`<button class="pick" type="button" data-win="${key}" data-side="${side}" data-force="1">${w?'✓ победил':'победа'}</button>`:(w?'<span class="tag live">проходит</span>':'')}</div>`};
  return `<div class="mcard"><div class="mtop"><span>${lbl}</span><span>${m.w?'можно исправить':'ждёт решения'}</span></div>${row(A,'A')}${row(B,'B')}</div>`}
 function adminTour(t){const Td=SD.tours[t.id],ph=Td?Td.phase:'reg',regs=regsOf(t.id);
- const head=`<div class="tour"><div><span class="tag">${esc(t.tl)}</span> <span class="gold">${fm(t.prize)} G</span> ${phaseTag(ph)}<h3 style="margin:8px 0 2px;font:400 21px 'Bebas Neue'">${esc(t.name)}</h3><span class="pts">${t.date} · участников: ${regs.length}</span></div><div class="center"><a class="btn btn2" href="#/tour/${t.id}">Открыть сетку</a>${ph!=='reg'?` <button class="linkbtn" type="button" data-reset="${t.id}">сбросить турнир</button>`:''}</div></div>`;
+ const head=`<div class="tour"><div><span class="tag">${esc(t.tl)}</span> <span class="gold">${fm(t.prize)} G</span> ${phaseTag(ph)}<h3 style="margin:8px 0 2px;font:400 21px 'Bebas Neue'">${esc(t.name)}</h3><span class="pts">${t.date} · ${t.id===MG?'32 команды · 3 стадии':`участников: ${regs.length}`}</span></div><div class="center"><a class="btn btn2" href="#/tour/${t.id}">Открыть сетку</a>${ph!=='reg'?` <button class="linkbtn" type="button" data-reset="${t.id}">сбросить турнир</button>`:''}</div></div>`;
  let body='';
- if(ph==='reg'){body=`<div class="phasebar" style="margin-top:12px"><span class="pts">Жеребьёвка доступна от 4 участников (сейчас ${regs.length}).</span><button type="button" ${regs.length>=4?'':'disabled'} data-draw="${t.id}">Жеребьёвка и старт</button></div>`}
+ if(ph==='reg'){body=t.id===MG?`<div class="phasebar" style="margin-top:12px"><span class="pts">Stage 1: 16 команд · Stage 2: +8 претендентов · Stage 3: +8 легенд.</span><button type="button" data-mstart="${t.id}">Начать Major</button></div>`:`<div class="phasebar" style="margin-top:12px"><span class="pts">Жеребьёвка доступна от 4 участников (сейчас ${regs.length}).</span><button type="button" ${regs.length>=4?'':'disabled'} data-draw="${t.id}">Жеребьёвка и старт</button></div>`}
  else if(ph==='done'){const c=Td.champ?refTeam(Td.champ):null;body=`<div class="champ" style="margin-top:12px">🏆 <div><b>Победитель: ${esc(c?c.name:'—')}</b><br><span class="pts">Турнир завершён · очки VRS начислены</span></div></div>`}
  else{let ms=[];
-  if(ph==='swiss')ms=(Td.sr[Td.swR-1]||[]).map((m,i)=>({m,arr:'sr'+(Td.swR-1),i}));
+  if(ph==='swiss')ms=t.id===MG&&Td.mg?(Td.mg.rounds[Td.mg.stage]?.[Td.mg.rounds[Td.mg.stage].length-1]||[]).map((m,i)=>({m,arr:'m'+Td.mg.stage+'r'+(Td.mg.rounds[Td.mg.stage].length-1),i})):(Td.sr[Td.swR-1]||[]).map((m,i)=>({m,arr:'sr'+(Td.swR-1),i}));
   else if(ph==='qf'||ph==='sf')ms=((Td.po&&Td.po[ph])||[]).map((m,i)=>({m,arr:ph,i}));
   else if(ph==='fin')ms=[...((Td.po&&Td.po.f)||[]).map((m,i)=>({m,arr:'f',i})),...((Td.po&&Td.po.tp)||[]).map((m,i)=>({m,arr:'tp',i}))];
   const done=ms.filter(x=>x.m.w).length,total=ms.length;
-  body=`<div class="phasebar" style="margin-top:12px"><div><b>${esc(phaseLabel(Td))}</b> <span class="pts">· отмечено ${done} из ${total}</span></div><div><button type="button" ${done===total&&total>0?'':'disabled'} data-adv="${t.id}">${nextLabel(t.id)}</button> <button class="linkbtn" type="button" data-rround="${t.id}">сбросить отметки</button></div></div>
+  body=`<div class="phasebar" style="margin-top:12px"><div><b>${esc(phaseLabel(Td))}</b> <span class="pts">· отмечено ${done} из ${total}</span></div><div><button type="button" ${done===total&&total>0?'':'disabled'} data-adv="${t.id}">${nextLabel(t.id)}</button>${t.id===MG?` <button type="button" class="btn2" data-sim="${t.id}">симулировать</button>`:''} <button class="linkbtn" type="button" data-rround="${t.id}">сбросить отметки</button></div></div>
   ${ms.map(x=>adminMatch(t.id,x.arr,x.i,x.m)).join('')||'<p class="muted">Матчи ещё не созданы.</p>'}`}
  return `<div class="box">${head}${body}</div>`}
 function adminPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';
@@ -951,6 +1049,8 @@ document.addEventListener('click',e=>{
  const win=el('[data-win]');if(win){setWinner(win.dataset.win,win.dataset.side,'force' in win.dataset);return}
  const rr=el('[data-rround]');if(rr){resetRound(+rr.dataset.rround);return}
  const adv=el('[data-adv]');if(adv){advance(+adv.dataset.adv);return}
+ const sim=el('[data-sim]');if(sim){simStage(+sim.dataset.sim);return}
+ const mst=el('[data-mstart]');if(mst){mgStart(+mst.dataset.mstart);return}
  const pg=el('[data-pg]');if(pg){page=+pg.dataset.pg;$('#app').innerHTML=rank();return}
  const avt=el('[data-av]');if(avt){sel=+avt.dataset.av;custom=null;const pv=$('#pv');if(pv)pv.innerHTML=av(sel,64);$$('[data-av]').forEach(x=>x.classList.toggle('sel',x.dataset.av==sel));return}
  const reg=el('[data-reg]');if(reg){register(+reg.dataset.reg);return}
