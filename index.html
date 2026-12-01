@@ -330,10 +330,71 @@ footer{border-top:1px solid var(--line)}
 @media(max-width:700px){.stage.arr:after{display:none}}
 .rumor{display:flex;gap:12px;align-items:center;border:1px dashed var(--line);border-radius:14px;padding:12px 16px;margin:0 0 22px;background:rgba(255,196,77,.05);font-size:13px;flex-wrap:wrap}
 .rumor b{color:var(--gold);font:700 9.5px "IBM Plex Mono";letter-spacing:1.4px;text-transform:uppercase;white-space:nowrap}
+/* ===== design refresh 2.0 ===== */
+.hero:before{animation:heroPulse 4.5s ease-in-out infinite}
+@keyframes heroPulse{0%,100%{opacity:.85;filter:saturate(1)}50%{opacity:1;filter:saturate(1.5) brightness(1.15)}}
+nav a{border-radius:9px 9px 0 0}
+nav a:hover{background:rgba(255,255,255,.045);color:var(--ink)}
+.tcard{position:relative;overflow:hidden}
+.tcard:after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line)}
+.tcard.tl-t1:after{background:linear-gradient(180deg,#ffc44d,#ff8a5c)}
+.tcard.tl-t2:after{background:linear-gradient(180deg,#6d8dff,#3c5cff)}
+.tcard.tl-t3:after{background:linear-gradient(180deg,#2fd6a8,#0e8a6a)}
+.tcard.tl-t4:after{background:linear-gradient(180deg,#b06dff,#6d3cd6)}
+.tcard.tl-t5:after{background:linear-gradient(180deg,#8d96ad,#4a5570)}
+.tcard.tl-major:after{background:linear-gradient(180deg,#ffc44d,#ff5c3a,#6d8dff);width:5px}
+.tcard.tl-qual:after{background:linear-gradient(180deg,#ff5c3a,#8a2c1a)}
+.odds{display:grid;gap:8px;margin:10px 0 2px}
+.oddrow{display:grid;grid-template-columns:24px minmax(120px,230px) 1fr 56px;align-items:center;gap:10px}
+.odalign{display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.obar{height:8px;border-radius:999px;background:#0f1425;overflow:hidden;border:1px solid var(--line)}
+.obar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a5c,#ffc44d);border-radius:999px;transition:width .6s ease}
+.opct{font:700 12px "IBM Plex Mono";color:var(--gold);text-align:right}
+.chatbox{max-height:290px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:6px 2px;margin:8px 0}
+.cmsg{max-width:88%;padding:8px 11px;border-radius:12px;background:#0f1425;border:1px solid var(--line);font-size:13px;align-self:flex-start;animation:pop .18s ease}
+.cmsg.me{align-self:flex-end;background:rgba(255,92,58,.16);border-color:rgba(255,92,58,.4)}
+.cmsg .who{display:block;font:700 8.5px "IBM Plex Mono";letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin-bottom:3px}
+.crow2{display:flex;gap:8px;margin-top:8px}
+.crow2 input{flex:1;min-width:0}
+.tierstar{color:var(--gold);letter-spacing:1px;font-size:11px}
+.tierline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:3px}
+.buybtn{padding:5px 10px!important;font-size:9.5px!important;box-shadow:none!important;border-radius:8px!important;background:#1b2340!important;color:var(--gold)!important;border:1px solid rgba(255,196,77,.45)!important}
+.buybtn:hover{background:rgba(255,196,77,.14)!important;transform:none!important}
+.newslist{display:grid;gap:12px}
+.newsitem{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:linear-gradient(180deg,#161d31,#121728);box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.newsitem h3{margin:7px 0 4px;font:400 20px "Bebas Neue";letter-spacing:.6px}
+.newsitem p{margin:0;color:var(--mut);font-size:13px}
+.newsitem .nd{font:700 9px "IBM Plex Mono";letter-spacing:1px;color:var(--mut);text-transform:uppercase}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 0}
+.bigstat{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:linear-gradient(180deg,#161d31,#111623)}
+.bigstat b{display:block;font:700 24px "IBM Plex Mono";color:var(--gold)}
+.bigstat span{font:700 8.5px "IBM Plex Mono";letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
+.filterchips{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 16px}
+.filterchips button{padding:6px 12px;font-size:10px;border-radius:999px;background:#0f1425;color:var(--mut);border:1px solid var(--line);box-shadow:none}
+.filterchips button:hover{color:var(--ink);transform:none;box-shadow:none}
+.filterchips button.on{background:linear-gradient(150deg,#ff8a5c,#ff5c3a);color:#141223;border:0}
+/* ===== Major cinematic ===== */
+#cine{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,rgba(35,46,80,.97),rgba(5,7,14,.985));animation:cineIn .35s ease;cursor:pointer;overflow:hidden;padding:20px}
+#cine.out{opacity:0;transition:opacity .45s}
+#cine:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.018) 3px 4px);pointer-events:none}
+.cwrap{text-align:center;position:relative;z-index:2;max-width:760px}
+.ck{font:700 10px "IBM Plex Mono";letter-spacing:4px;color:var(--gold);text-transform:uppercase;animation:cineUp .7s ease both}
+.ct{font:400 clamp(52px,11vw,116px)/.94 "Bebas Neue";letter-spacing:2px;margin:12px 0 8px;background:linear-gradient(120deg,#fff,#ffc44d 52%,#ff5c3a);-webkit-background-clip:text;background-clip:text;color:transparent;animation:cineUp .9s .12s ease both;text-shadow:0 0 60px rgba(255,196,77,.22)}
+.cs{color:var(--mut);font-size:14px;animation:cineUp .9s .26s ease both}
+.cav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;max-width:680px;margin:26px auto 0}
+.cav>span{display:flex;flex-direction:column;align-items:center;gap:5px;animation:cinePop .55s ease both}
+.cav i{font:600 9px "IBM Plex Mono";font-style:normal;color:var(--mut);max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cup{font-size:clamp(90px,18vw,150px);line-height:1;filter:drop-shadow(0 0 46px rgba(255,196,77,.85));animation:cupLift 2.4s cubic-bezier(.2,.85,.25,1) both}
+@keyframes cupLift{0%{transform:translateY(140px) scale(.35) rotate(-8deg);opacity:0}45%{transform:translateY(0) scale(1.16) rotate(2deg);opacity:1}62%{transform:translateY(-6px) scale(1) rotate(0)}100%{transform:translateY(-12px) scale(1.06)}}
+@keyframes cineIn{from{opacity:0}to{opacity:1}}
+@keyframes cineUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes cinePop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.conf{position:absolute;top:-24px;width:8px;height:14px;border-radius:2px;animation-name:confFall;animation-timing-function:linear;animation-fill-mode:both;z-index:1}
+@keyframes confFall{to{transform:translateY(112vh) rotate(760deg)}}
 </style></head><body>
 <header><div class="hw">
 <a class="logo" href="#/"><span class="lb">SL</span>STAND<b>LAND</b> <span class="tag adm" id="adm" style="display:none">ADMIN</span></a>
-<nav id="nav"><a href="#/" data-p="">Главная</a><a href="#/rank" data-p="rank">Рейтинг</a><a href="#/tours" data-p="tours">Турниры</a><a href="#/bets" data-p="bets">Ставки</a><a href="#/shop" data-p="shop">Магазин</a><a href="#/msgs" data-p="msgs">Сообщения</a><a href="#/create" data-p="create">Создать</a><a href="#/admin" data-p="admin">Админ</a></nav>
+<nav id="nav"><a href="#/" data-p="">Главная</a><a href="#/rank" data-p="rank">Рейтинг</a><a href="#/tours" data-p="tours">Турниры</a><a href="#/bets" data-p="bets">Ставки</a><a href="#/shop" data-p="shop">Магазин</a><a href="#/news" data-p="news">Новости</a><a href="#/stats" data-p="stats">Статистика</a><a href="#/msgs" data-p="msgs">Сообщения</a><a href="#/create" data-p="create">Создать</a><a href="#/admin" data-p="admin">Админ</a></nav>
 <div class="wallet"><span id="wal">0 G</span></div><span class="sync" id="sync"></span>
 </div></header>
 <main id="app"><div class="box muted">Загрузка…</div></main>
@@ -464,12 +525,13 @@ function migrateV11(d){if(d.v>=11)return;const teams=d.teams||[];
    const cur=P(ref);if(target>cur)inc(ref,target-cur)}
  }
  d.v=11}
+function migrateV12(d){if(d.v>=12)return;if(d.tours&&d.tours[8])delete d.tours[8];d.v=12}
 function normDoc(d){d=d&&typeof d==='object'?d:{};
  const doc={v:+(d.v||0),teams:Array.isArray(d.teams)?d.teams:[],regs:d.regs&&typeof d.regs==='object'?d.regs:{},tours:d.tours&&typeof d.tours==='object'?d.tours:{},msgs:Array.isArray(d.msgs)?d.msgs:[],adj:d.adj&&typeof d.adj==='object'?d.adj:{}};
  const seed=seedMsgs();
  if(!doc.msgs.length)doc.msgs=seed;
  else if(doc.v<4){const have=new Set(doc.msgs.map(m=>m.id));seed.forEach(s=>{if(!have.has(s.id))doc.msgs.push(s)})}
- migrateV4(doc);migrateV5(doc);migrateV6(doc);migrateV7(doc);migrateV8(doc);migrateV9(doc);migrateV10(doc);migrateV11(doc);return doc}
+ migrateV4(doc);migrateV5(doc);migrateV6(doc);migrateV7(doc);migrateV8(doc);migrateV9(doc);migrateV10(doc);migrateV11(doc);migrateV12(doc);return doc}
 let SD=normDoc(ld('sl_doc',null)),syncState='connecting',dirty=false,W=ld('sl_wallet',10000),BETS=ld('sl_bets',[]),myIds=ld('sl_myteams',[]),ADM=!!ld('sl_admin',0);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let MQ=null,mqTry=0,gotState=false,waiters=[],mqConnecting=false,busy=false;
@@ -531,7 +593,16 @@ const TOURS=[
  {id:11,name:'Aurora Masters',tl:'T1',band:[1,40],prize:90000,date:'9 янв 2027'},
  {id:12,name:'Закрытые квалификации · Major 2027',tl:'КВАЛ',band:[1,40],prize:6000,date:'10 янв 2027',closed:true,feed:8},
  {id:13,name:'Rust & Rage Open',tl:'T5',band:[601,764],prize:9000,date:'20 дек 2026'},
- {id:14,name:'Открытая квалификация #2 · Major 2027',tl:'КВАЛ',band:[401,764],prize:5000,date:'8 янв 2027',feed:12}];
+ {id:14,name:'Открытая квалификация #2 · Major 2027',tl:'КВАЛ',band:[401,764],prize:5000,date:'8 янв 2027',feed:12},
+ {id:15,name:'BLAST Rivals: Standland',tl:'T1',band:[1,40],prize:100000,date:'12 янв 2027'},
+ {id:16,name:'IEM Standland Katowice',tl:'T1',band:[1,40],prize:110000,date:'20 янв 2027'},
+ {id:17,name:'ESL Pro League · Standland Edition',tl:'T2',band:[41,200],prize:55000,date:'19 дек 2026'},
+ {id:18,name:'Thunderpick World Championship',tl:'T2',band:[41,200],prize:50000,date:'24 дек 2026'},
+ {id:19,name:'CCT Standland Series',tl:'T3',band:[201,380],prize:30000,date:'29 дек 2026'},
+ {id:20,name:'Skyesports Standland Masters',tl:'T4',band:[381,600],prize:15000,date:'16 дек 2026'},
+ {id:21,name:'United Masters League',tl:'T4',band:[381,600],prize:14000,date:'8 янв 2027'},
+ {id:22,name:'Gamers Club Liga',tl:'T5',band:[601,764],prize:10000,date:'25 дек 2026'},
+ {id:23,name:'FastCup Open Series',tl:'T5',band:[601,764],prize:9000,date:'11 янв 2027'}];
 const bandTxt=t=>`#${fm(t.band[0])}–#${fm(t.band[1])}`;
 function seedRefs(t){const bw=t.band?t.band[1]-t.band[0]+1:BASE.length,drift=SD?Math.min(SD.teams.length,Math.max(0,Math.floor((bw-16)/2))):0,lo=Math.max(0,(t.band?t.band[0]:1)-1),hi=Math.min(BASE.length-1,(t.band?t.band[1]:BASE.length)-1-drift);if(hi<lo)return[];
  const r=rng(7300+t.id*97),span=hi-lo+1,seen=new Set(),out=[];let g=0;while(out.length<15&&g++<9000){const i=lo+Math.floor(r()*span);if(seen.has(i))continue;seen.add(i);out.push('b:'+i)}return out}
@@ -590,9 +661,8 @@ const MG=8;
 const mgStageOver=(fld,R)=>fld.every(r=>{const c=swRec(R,r);return c.w>=3||c.l>=3});
 const mgAdv=(fld,R)=>fld.filter(r=>swRec(R,r).w>=3).sort((a,b)=>{const x=swRec(R,a),y=swRec(R,b);return x.l-y.l||((refTeam(b)||{}).pts||1)-((refTeam(a)||{}).pts||1)});
 function majorSets(){
- const forced=[...new Set(((SD&&SD.regs&&SD.regs[MG])||[]).filter(r=>refTeam(r)))].slice(0,16);
- const ranked=allRefs().filter(r=>!forced.includes(r));
- return {s1:[...forced,...ranked.slice(16,32-forced.length)].slice(0,16),c2:ranked.slice(8,16),l3:ranked.slice(0,8)}}
+ const ranked=allRefs();
+ return {s1:ranked.slice(16,32),c2:ranked.slice(8,16),l3:ranked.slice(0,8)}}
 async function mgStart(tid){if(busy)return;busy=true;
  try{await mutate(d=>{const Td=d.tours[tid]=d.tours[tid]||{};if(Td.mg)return;
    const s=majorSets();
@@ -605,12 +675,15 @@ function mgAdvance(d,tid,Td){const ph=Td.phase,mg=Td.mg;
   if(!last||!last.every(m=>m.w))return 0;
   if(!mgStageOver(mg.field[n],R)){R.push(mgPair(mg.field[n],R));Td.swR=R.length;return 0}
   mg.adv[n]=mgAdv(mg.field[n],R);
-  if(n<3){const nn=n+1,fld=mg.adv[n].concat(mg.inv[nn]||[]);mg.field[nn]=fld;mg.rounds[nn]=[mgPair(fld,[],true)];mg.stage=nn;Td.swR=1;return 0}
+  if(n<3){const nn=n+1,fld=mg.adv[n].concat(mg.inv[nn]||[]);mg.field[nn]=fld;mg.rounds[nn]=[mgPair(fld,[],true)];mg.stage=nn;Td.swR=1;
+   const ts=Date.now();mg.cine={k:'s'+nn+':'+ts,n:nn,adv:(mg.adv[n]||[]).slice(),ts};return 0}
   const seeds=mg.adv[3],pairs=[[0,7],[3,4],[1,6],[2,5]];
-  Td.po={size:8,qf:pairs.map(([i,j])=>({a:seeds[i],b:seeds[j],w:null}))};Td.phase='qf';mg.stage=0;return 0}
+  Td.po={size:8,qf:pairs.map(([i,j])=>({a:seeds[i],b:seeds[j],w:null}))};Td.phase='qf';mg.stage=0;
+  {const ts=Date.now();mg.cine={k:'po:'+ts,n:4,adv:seeds.slice(),ts}}return 0}
  if(ph==='qf'){const w=Td.po.qf.map(m=>m.w==='A'?m.a:m.b);Td.po.sf=[{a:w[0],b:w[1],w:null},{a:w[2],b:w[3],w:null}];Td.phase='sf';return 0}
  if(ph==='sf'){const w=Td.po.sf.map(m=>m.w==='A'?m.a:m.b);Td.po.f=[{a:w[0],b:w[1],w:null}];Td.phase='fin';return 0}
- if(ph==='fin'){const f=Td.po.f[0];if(!f||!f.w)return 0;Td.phase='done';Td.champ=f.w==='A'?f.a:f.b;return award(d,tid)}
+ if(ph==='fin'){const f=Td.po.f[0];if(!f||!f.w)return 0;Td.phase='done';Td.champ=f.w==='A'?f.a:f.b;
+  {const ts=Date.now();mg.cine={k:'champ:'+ts,champ:Td.champ,ts}}return award(d,tid)}
  return 0}
 async function simStage(tid){if(!ADM||busy)return;if(!SD||!SD.tours[tid]||!SD.tours[tid].mg)return;busy=true;
  try{let gain=0;
@@ -745,15 +818,74 @@ function rank(){if(!SD)return '<div class="box muted">Загрузка…</div>'
  const pages=Math.max(1,Math.ceil(L.length/50));if(page>=pages)page=0;
  return `<div class="box"><h2>Мировой рейтинг VRS</h2><input id="q" placeholder="Поиск команды или игрока" value="${esc(q)}"><table>${thead}${L.slice(page*50,page*50+50).map(([r,i])=>ringRow(r,i)).join('')}</table>
  <div class="pg">${Array.from({length:pages},(_,k)=>`<button class="${k==page?'on':''}" data-pg="${k}">${k+1}</button>`).join('')}</div></div>`}
+const TIER_PRICE={'Лёгкий':5000,'Средний':15000,'Сложный':45000,'Эксперт':120000,'Читер':100000};
+const TIER_STARS={'Лёгкий':2,'Средний':3,'Сложный':4,'Эксперт':5,'Читер':5};
+function playerTier(ref,idx){const rk=rankOf(ref);
+ const A=rk<=8?['Эксперт','Эксперт','Сложный','Эксперт','Сложный']:rk<=32?['Сложный','Эксперт','Сложный','Средний','Сложный']:rk<=120?['Средний','Сложный','Средний','Средний','Лёгкий']:rk<=300?['Средний','Лёгкий','Средний','Лёгкий','Лёгкий']:['Лёгкий','Лёгкий','Средний','Лёгкий','Лёгкий'];
+ return A[idx%A.length]}
+function buyoutPrice(ref,tier,idx){const rk=rankOf(ref),mult=rk<=8?1.8:rk<=32?1.4:rk<=120?1:rk<=300?.8:.6,base=TIER_PRICE[tier]||10000;return Math.round(base*mult*(1+(idx%3)*.05)/500)*500}
 function teamPage(ref){const t=refTeam(ref);if(!t)return '<div class="box">Команда не найдена</div>';
  const rk=rankOf(ref),mine=String(ref).startsWith('u:')&&myIds.includes(ref.slice(2)),buys=t.buys||[],sumB=buys.reduce((a,x)=>a+(x.bonus||0),0),adj=(SD.adj&&SD.adj[ref])||0,base=Math.max(1,t.pts-sumB-adj);
  return `<div class="box"><div class="t" style="font-size:22px">${av(t.av,64)}<span>${esc(t.name)}</span> ${mine?'<span class="tag me">моя команда</span>':''}</div>
  <p class="muted">Место в рейтинге: <b class="gold">#${rk}</b> · Очки VRS: <b class="gold">${fm(t.pts)}</b><br><span class="pts">база ${fm(base)}${sumB?' + усиления '+fm(sumB):''}${adj?' + турниры '+fm(adj):''}</span></p>
- <h2>Состав</h2>${(t.pl||[]).map(p=>`<div class="pl"><b>${esc(p.n)}</b><span class="pts">${esc(p.r)}</span></div>`).join('')||'<p class="muted">Состав скрыт</p>'}
- ${buys.length?`<h2>Купленные игроки</h2>${buys.map(b=>`<div class="pl"><b>${esc(b.n)}</b><span class="pts">${esc(b.tier)} · +${fm(b.bonus||0)} VRS</span></div>`).join('')}`:''}
+ <h2>Состав</h2>${(t.pl||[]).map((p,i)=>{const tier=playerTier(ref,i),st=TIER_STARS[tier]||3,pr=buyoutPrice(ref,tier,i);
+  return `<div class="pl"><div><b>${esc(p.n)}</b> <span class="tag">${esc(p.r)}</span><div class="tierline"><span class="tierstar">${'★'.repeat(st)}${'☆'.repeat(5-st)}</span><span class="pts">${tier} · выкуп ~${fm(pr)} G</span></div></div>${mine||!p.n?'':`<button class="buybtn" type="button" data-buyout="${ref}|${i}">Выкупить</button>`}</div>`}).join('')||'<p class="muted">Состав скрыт</p>'}
+ ${buys.length?`<h2>Выкупленные игроки</h2>${buys.map(b=>`<div class="pl"><b>${esc(b.n)}</b><span class="pts">${esc(b.tier)} · +${fm(b.bonus||0)} VRS</span></div>`).join('')}`:''}
  <p><a class="btn btn2" href="#/rank">Назад к рейтингу</a> <a class="btn btn2" href="#/shop">Магазин игроков</a></p></div>`}
-function tours(){return `<div class="box"><h2>Турниры сезона</h2><p class="muted" style="font-size:12px;margin:-6px 0 14px">Каждый турнир — только для своего тира: в тир-3 не попасть из топ-10, а на Major — только через открытые и закрытые квалификации.</p>${TOURS.map(t=>{const Td=T(t.id),cnt=regsOf(t.id).length;
- return `<div class="tcard"><div class="tour"><div><span class="tag">${esc(t.tl)}</span> <span class="gold">${fm(t.prize)} голды</span> ${tourPhaseTag(t,Td)} ${t.feed?'<span class="tag live">путёвка дальше</span>':''}
+let CHAT=null;
+function aiFlavor(tier){return {'Лёгкий':'Паб-стайл, но стабильный. Дёшево и сердито.','Средний':'Тир-3 уровень, на пистолетке не сыпется.','Сложный':'Тир-1 навык, клатчи читает. За такого не стыдно.','Эксперт':'Топ-5 мира. Такого отдаём только за серьёзные деньги.','Читер':'Про мышку не спрашивайте. Работает — и ладно.'}[tier]||'Игрок как игрок.'}
+function chatSay(who,text){if(!CHAT)return;CHAT.logs.push({who,text});const b=$('#chatbox');if(!b)return;b.insertAdjacentHTML('beforeend',`<div class="cmsg"><span class="who">${esc(who)}</span>${esc(text)}</div>`);b.scrollTop=b.scrollHeight}
+function chatActs(){const el=$('#chatacts');if(!el||!CHAT)return;
+ el.innerHTML=CHAT.accepted?`<button type="button" data-pay>Заплатить ${fm(CHAT.cur)} G</button>`:`<button class="btn2" type="button" data-accept>Согласиться · ${fm(CHAT.cur)} G</button><button class="btn2" type="button" data-haggle>Торг −10%</button>`}
+function openBuyout(ref,idx){const t=refTeam(ref);if(!t||!t.pl||!t.pl[idx])return;
+ if(!myIds.length){toast('Сначала создайте команду','err');return}
+ const p=t.pl[idx],tier=playerTier(ref,idx),ask=buyoutPrice(ref,tier,idx);
+ CHAT={ref,idx,p,tier,ask,cur:ask,accepted:false,haggled:false,logs:[]};
+ const m=$('#modal');
+ m.innerHTML=`<div class="ovl" data-close></div><div class="msheet" style="max-width:480px">
+ <h3>${esc(p.n)} <i>·</i> ${esc(t.name)}</h3>
+ <p class="sub">Роль: ${esc(p.r)} · сложность: <b class="gold">${tier}</b> · просят <b class="gold">${fm(ask)} G</b>. Цена договорная — торгуйтесь.</p>
+ <div class="chatbox" id="chatbox"></div>
+ <div class="crow2"><input id="chatmsg" maxlength="140" placeholder="Напишите команде..."><button type="button" data-chatsend style="white-space:nowrap">Отправить</button></div>
+ <div class="crow2" id="chatacts"></div>
+ <button class="linkbtn" type="button" data-close>Закрыть</button></div>`;
+ m.classList.add('show');
+ chatSay(t.name+' · менеджер','Здравствуйте. По игроку '+p.n+'? Цена договорная.');
+ setTimeout(()=>{if(CHAT&&CHAT.ref===ref)chatSay(t.name,'Ребята просят '+fm(ask)+' G. '+aiFlavor(tier))},700);
+ chatActs();
+ const inp=$('#chatmsg');if(inp){inp.focus();inp.onkeydown=e=>{if(e.key==='Enter')chatReply()}}
+}
+function chatReply(){const inp=$('#chatmsg');if(!inp||!CHAT)return;const txt=inp.value.trim();if(!txt)return;inp.value='';
+ const t=refTeam(CHAT.ref),nm=t?t.name:'Клуб';chatSay('Вы',txt);
+ const m=txt.replace(/\s/g,'').match(/(\d{3,})/);
+ setTimeout(()=>{if(!CHAT)return;
+  if(m){const off=+m[1];
+   if(off>=Math.round(CHAT.cur*.9)){CHAT.accepted=true;CHAT.cur=Math.min(CHAT.cur,off);chatSay(nm,'По рукам. '+CHAT.p.n+' ваш за '+fm(CHAT.cur)+' G.');chatActs();return}
+   const next=Math.max(off+1000,Math.round(CHAT.cur*.94/500)*500);
+   if(next<CHAT.cur){CHAT.cur=next;chatSay(nm,'Ниже '+fm(next)+' G не отдадим. Это уже почти в убыток.');chatActs();return}
+   chatSay(nm,'Смешно. Давайте серьёзнее — '+fm(CHAT.cur)+' G.');return}
+  chatSay(nm,CHAT.accepted?'Забирайте, пока не передумали.':['Цена договорная — назовите вашу.','Мы слушаем. Сколько предлагаете?','За такого дёшево не отдадим.','Можем поговорить о сумме. Начинайте.'][CHAT.logs.length%4])
+ },650)}
+function chatAccept(){if(!CHAT||CHAT.accepted)return;CHAT.accepted=true;const t=refTeam(CHAT.ref);chatSay(t?t.name:'Клуб','Договорились: '+fm(CHAT.cur)+' G.');chatActs()}
+function chatHaggle(){if(!CHAT)return;const t=refTeam(CHAT.ref),nm=t?t.name:'Клуб';
+ if(CHAT.haggled){chatSay(nm,'Хватит торговаться. '+fm(CHAT.cur)+' G — финал.');return}
+ CHAT.haggled=true;CHAT.cur=Math.round(CHAT.cur*.9/500)*500;
+ chatSay(nm,'Ладно, минус 10%: '+fm(CHAT.cur)+' G. Только потому что вы нам нравитесь.');chatActs()}
+async function payTransfer(){if(!CHAT||busy)return;const price=CHAT.cur;
+ if(W<price){toast('Не хватает голды: нужно '+fm(price)+' G','err');return}
+ const sel=SD.teams.find(t=>myIds.includes(t.id));if(!sel){toast('Сначала создайте команду','err');return}
+ const nm=CHAT.p.n,tier=CHAT.tier,ref=CHAT.ref;
+ busy=true;try{await mutate(d=>{const me=d.teams.find(t=>t.id===sel.id);if(!me)return;me.pts=(me.pts||1)+10;me.buys=me.buys||[];me.buys.push({n:nm,tier,p:price,bonus:10,ts:Date.now()})});
+  W-=price;sv('sl_wallet',W);paintHeader();
+  chatSay((refTeam(ref)||{}).name||'Клуб','Сделка закрыта. Удачи с '+nm+'.');
+  toast(nm+' выкуплен за '+fm(price)+' G · +10 VRS');
+  setTimeout(()=>{closeModal();route()},900)}finally{busy=false}}
+let tourF='ALL';
+function tours(){const list=TOURS.filter(t=>tourF==='ALL'||(tourF==='MAJOR'?t.tl==='MAJOR':tourF==='КВАЛ'?t.tl==='КВАЛ':t.tl===tourF));
+ return `<div class="box"><h2>Турниры сезона</h2><p class="muted" style="font-size:12px;margin:-6px 0 10px">Каждый турнир — только для своего тира: в тир-3 не попасть из топ-10, а на Major — только через открытые и закрытые квалификации. Всего ${TOURS.length} турниров.</p>
+ <div class="filterchips">${['ALL','T1','T2','T3','T4','T5','MAJOR','КВАЛ'].map(k=>`<button type="button" class="${tourF===k?'on':''}" data-tf="${k}">${k==='ALL'?'Все':k}</button>`).join('')}</div>
+ ${list.map(t=>{const Td=T(t.id),cnt=regsOf(t.id).length;
+ return `<div class="tcard tl-${(t.tl||'').toLowerCase()}"><div class="tour"><div><span class="tag">${esc(t.tl)}</span> <span class="gold">${fm(t.prize)} голды</span> ${tourPhaseTag(t,Td)} ${t.feed?'<span class="tag live">путёвка дальше</span>':''}
  <h3>${esc(t.name)}</h3><span class="pts">${t.date} · ${t.id===MG?'32 команды · 3 стадии Swiss + плей-офф':`участников: ${cnt} · ${t.closed?'закрытый · только приглашённые':bandTxt(t)}`}</span></div>
  <div class="center"><a class="btn" href="#/tour/${t.id}">Открыть сетку</a></div></div></div>`}).join('')}
  <h2>Тиры и допуск</h2><table><tr><th>Тир</th><th>Кто допущен</th><th>Призовой</th></tr>${TOURS.map(t=>`<tr><td><span class="tag">${esc(t.tl)}</span></td><td class="pts">${t.closed?'закрытый · приглашения и квалификации':bandTxt(t)}</td><td class="gold">${fm(t.prize)} G</td></tr>`).join('')}</table>
@@ -860,10 +992,21 @@ function mgStageTable(n){const Td=SD.tours[MG],mg=Td.mg,R=mg.rounds[n]||[],fld=m
  const g={};fld.forEach(r=>{const c=swRec(R,r),k=Math.min(c.w,3)+':'+Math.min(c.l,3);(g[k]=g[k]||[]).push(r)});
  const order=['3:0','3:1','3:2','2:3','1:3','0:3'];
  return `<div class="mgsum">${order.filter(k=>g[k]).map(k=>{const ok=swRec(R,g[k][0]).w>=3;return `<div class="swgrp ${ok?'fq':'el'}"><h4>${k} · ${ok?'прошли':'выбыли'}</h4>${g[k].map(r=>{const t=refTeam(r);return t?`<div class="steam ${ok?'qual':'elim'}">${av(t.av,22)}<b>${esc(t.name)}</b></div>`:''}).join('')}</div>`}).join('')}</div>`}
-function mgRoundCards(tid){const Td=SD.tours[tid],mg=Td.mg,n=mg.stage,R=mg.rounds[n]||[],ri=R.length-1,rd=R[ri]||[];
- if(!rd.length)return'';
- const arr='m'+n+'r'+ri;
- return `<div class="bk">${rd.map((m,i)=>`<div class="bkcol" style="min-width:235px">${mcard(tid,arr,i,m)}</div>`).join('')}</div>`}
+function swRecAt(R,ref,upto){let w=0,l=0;for(let i=0;i<Math.min(upto,R.length);i++)(R[i]||[]).forEach(m=>{if(!m||!m.b||!m.w)return;if(m.a===ref)(m.w==='A'?w++:l++);else if(m.b===ref)(m.w==='B'?w++:l++)});return{w,l}}
+function stageGrid(tid,n){const Td=SD.tours[tid],R=(Td.mg&&Td.mg.rounds[n])||[];if(!R.length)return '';
+ const fld=(Td.mg.field[n]||[]),over=mgStageOver(fld,R),finalCards=[];
+ fld.forEach(ref=>{const c=swRec(R,ref);if(!(over||c.w>=3||c.l>=3))return;
+  const r=(over&&c.w<3&&c.l<3)?R.length:c.w+c.l;
+  finalCards.push({r,key:Math.min(c.w,3)+':'+Math.min(c.l,3),ref,rec:c.w+':'+c.l,ok:c.w>=3})});
+ const maxR=Math.max(R.length-1,...finalCards.map(f=>f.r));
+ const rounds=[];
+ for(let r=0;r<=maxR;r++){const gmap=new Map(),get=k=>{if(!gmap.has(k))gmap.set(k,{key:k,cards:[],qual:null,mixed:false});return gmap.get(k)};
+  if(r<R.length)R[r].forEach((m,i)=>{if(!m.a)return;const rc=swRecAt(R,m.a,r);get(Math.min(rc.w,3)+':'+Math.min(rc.l,3)).cards.push(swMatch(tid,'m'+n+'r'+r,i,m))});
+  finalCards.filter(f=>f.r===r).forEach(f=>{const g=get(f.key);if(g.qual===null)g.qual=f.ok;else if(g.qual!==f.ok)g.mixed=true;g.cards.push(swTeam(refTeam(f.ref),f.ok,f.rec))});
+  const keys=[...gmap.keys()].sort((a,b)=>+b.split(':')[0]-+a.split(':')[0]||+a.split(':')[1]-+b.split(':')[1]);
+  const html=keys.map(k=>{const g=gmap.get(k),cls=g.mixed||g.qual===null?'':(g.qual?'fq':'el');return `<div class="swgrp ${cls}"><h4>${k}</h4>${g.cards.join('')}</div>`}).join('');
+  if(html)rounds.push(`<div class="swround">${html}</div>`)}
+ return rounds.length?`<div class="pbkwrap ${compactB?'cmpt':''}"><div class="swcols">${rounds.join('')}</div></div>`:''}
 function majorPath(Td){const mg=Td&&Td.mg,ph=Td&&Td.phase,done=ph==='done';
  const st=n=>{if(!mg)return {txt:'ждёт',on:false};
   if(n<4){if(done)return {txt:'завершён',on:false};if(mg.stage>n)return {txt:'пройден',on:false};if(mg.stage===n&&ph==='swiss')return {txt:'идёт',on:true};return {txt:'ждёт',on:false}}
@@ -871,26 +1014,42 @@ function majorPath(Td){const mg=Td&&Td.mg,ph=Td&&Td.phase,done=ph==='done';
  const card=(n,title,desc)=>{const s=st(n),adv=mg&&mg.adv[n]?mg.adv[n].length:0;
   return `<div class="stage${s.on?' on':''}${n<4?' arr':''}"><span class="st">${s.txt}</span><h5>${title}</h5><span class="pts" style="font-size:11px">${desc}</span>${n<4&&adv?`<span class="win">✓ ${adv} из 16 прошли</span>`:''}</div>`};
  return `<h2 style="font-size:16px;margin:18px 0 4px">Формат Major: три стадии Swiss + плей-офф</h2><div class="stagepath">
- ${card(1,'Stage 1','15–18 янв · 16 команд · топ-8 дальше')}
- ${card(2,'Stage 2','19–22 янв · +8 претендентов')}
- ${card(3,'Stage 3','23–26 янв · +8 легенд')}
+ ${card(1,'Stage 1','15–18 янв · 16 команд (#17–32) · топ-8 дальше')}
+ ${card(2,'Stage 2','19–22 янв · +8 претендентов (#9–16)')}
+ ${card(3,'Stage 3','23–26 янв · +8 легенд (#1–8)')}
  ${card(4,'Плей-офф','27–29 янв · 8 команд · Bo3 на вылет')}
  </div>`}
 function majorView(tid){const Td=SD.tours[tid];
- if(!Td||!Td.mg)return `<p class="muted" style="font-size:12px">Major ещё не начат: 16 команд в Stage 1, 8 претендентов ждут во Stage 2, 8 легенд — в Stage 3.</p>`;
+ if(!Td||!Td.mg)return `<p class="muted" style="font-size:12px">Major ещё не начат: 32 команды распределены по рейтингу — #17–32 в Stage 1, #9–16 во Stage 2, #1–8 в Stage 3.</p>`;
  const mg=Td.mg;let html='';
  for(let n=1;n<=3;n++){const R=mg.rounds[n]||[],fld=mg.field[n]||[];if(!R.length)continue;
   const over=mgStageOver(fld,R),cur=Td.phase==='swiss'&&mg.stage===n;
-  if(over)html+=`<h2 style="font-size:16px;margin:18px 0 10px">Stage ${n} · завершён</h2>`+mgStageTable(n);
-  else if(cur)html+=`<h2 style="font-size:16px;margin:18px 0 10px">Stage ${n} · Swiss · раунд ${Td.swR||R.length}</h2>`+mgRoundCards(tid)+mgStageTable(n)}
+  if(over)html+=`<h2 style="font-size:16px;margin:18px 0 10px">Stage ${n} · завершён</h2>`+stageGrid(tid,n)+mgStageTable(n);
+  else if(cur)html+=`<h2 style="font-size:16px;margin:18px 0 10px">Stage ${n} · Swiss · раунд ${Td.swR||R.length}</h2>`+stageGrid(tid,n)}
  if(['qf','sf','fin','done'].includes(Td.phase))html+=`<h2 style="font-size:16px;margin:18px 0 10px">Плей-офф</h2>`+playoffBracket(tid);
  return html}
+function playCine(c){const old=$('#cine');if(old)old.remove();const d=document.createElement('div');d.id='cine';
+ const champ=String(c.k).startsWith('champ');let inner='';
+ if(champ){const t=refTeam(c.champ),nm=t?t.name:'Чемпион';
+  inner=`<div class="cwrap"><div class="ck">PGL SYNDICATED MAJOR 2027</div><div class="cup">🏆</div><div class="ct">${esc(nm)}</div><div class="cs">поднимает кубок Major · чемпион сезона 26/27</div></div>`}
+ else{const st=c.n===4?'ПЛЕЙ-ОФФ':'STAGE '+c.n;
+  const sub=c.n===4?'Топ-8 Stage 3 выходят в плей-офф Bo3':('Stage '+(c.n-1)+' завершён · 8 команд прошли дальше');
+  const avs=(c.adv||[]).map((r,i)=>{const t=refTeam(r);return t?`<span style="animation-delay:${.35+i*.07}s">${av(t.av,46)}<i>${esc(t.name)}</i></span>`:''}).join('');
+  inner=`<div class="cwrap"><div class="ck">PGL SYNDICATED MAJOR 2027</div><div class="ct">${st}</div><div class="cs">${sub}</div><div class="cav">${avs}</div></div>`}
+ d.innerHTML=inner;document.body.appendChild(d);
+ if(champ){for(let i=0;i<80;i++){const s=document.createElement('span');s.className='conf';s.style.left=(Math.random()*100)+'%';s.style.background=['#ffc44d','#ff5c3a','#2fd6a8','#6d8dff','#ffffff'][i%5];s.style.animationDuration=(1.6+Math.random()*2.4)+'s';s.style.animationDelay=(Math.random()*1.4)+'s';d.appendChild(s)}}
+ setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),500)},champ?5600:4400);
+ d.onclick=()=>{d.remove()}}
+function maybeCine(){if(!SD)return;const Td=SD.tours[MG],mg=Td&&Td.mg;if(!mg||!mg.cine)return;
+ const seen=ld('sl_cine_seen',[]);if(seen.includes(mg.cine.k))return;
+ seen.push(mg.cine.k);sv('sl_cine_seen',seen.slice(-8));
+ setTimeout(()=>playCine(mg.cine),350)}
 function majorParticipants(Td){const s=(Td&&Td.mg&&Td.mg.sets)||majorSets();
  const row=r=>{const t=refTeam(r);return t?`<div class="regitem">${av(t.av,22)}<span>${esc(t.name)}</span><span class="seed">#${rankOf(r)}</span></div>`:''};
  const grp=(title,arr)=>`<h3 style="font:400 17px 'Bebas Neue';margin:14px 0 8px">${title} <span class="pts" style="font-size:10.5px">${arr.length}</span></h3><div class="reglist">${arr.map(row).join('')}</div>`;
- return grp('Легенды · старт в Stage 3',s.l3)+grp('Претенденты · старт в Stage 2',s.c2)+grp('Stage 1 · квалификация и приглашения',s.s1)}
+ return grp('Легенды · старт в Stage 3 · #1–8 рейтинга',s.l3)+grp('Претенденты · старт в Stage 2 · #9–16',s.c2)+grp('Stage 1 · 16 команд · #17–32',s.s1)}
 function bracket(tid){const Td=T(tid);
- if(tid===MG)return `<p class="muted" style="font-size:11.5px;margin:0 0 12px">Stage 1 → Stage 2 → Stage 3: в каждой стадии 16 команд, Swiss до 3 побед. 3:0, 3:1 и 3:2 идут дальше, 0:3, 1:3 и 2:3 выбывают. Топ-8 Stage 3 играют плей-офф Bo3 на вылет.</p>${majorView(tid)}`;
+ if(tid===MG)return `<p class="muted" style="font-size:11.5px;margin:0 0 12px">32 команды: #17–32 стартуют в Stage 1, #9–16 — в Stage 2, #1–8 — в Stage 3. В каждой стадии 16 команд и одна Swiss-сетка до 3 побед: 3:0, 3:1 и 3:2 идут дальше, 0:3, 1:3 и 2:3 выбывают. Топ-8 Stage 3 играют плей-офф Bo3.</p>${majorView(tid)}`;
  return `<p class="muted" style="font-size:11.5px;margin:0 0 12px">Swiss до 3 побед: 3:0, 3:1 и 3:2 выходят в плей-офф, 0:3, 1:3 и 2:3 выбывают. Зелёные стрелки — победитель идёт вверх по счёту, красные — проигравший падает вниз.</p>
  ${(Td.sr&&Td.sr.length)?`<h2 style="font-size:16px;margin-bottom:10px">Swiss</h2>${swissBracket(tid)}`:''}
  <h2 style="font-size:16px;margin:18px 0 10px">Плей-офф</h2>${playoffBracket(tid)}${thirdPlace(tid)}`}
@@ -904,6 +1063,16 @@ function stagesBlock(tid){tid=+tid;if(![7,8,12,14].includes(tid))return '';
  ${card(3,'Закрытые квалы','приглашения топ-40 + финалисты открытых',cl,tid===12)}
  ${card(4,'PGL Syndicated Major 2027','3 стадии Swiss · топ-8 → плей-офф',mj,tid===8)}
  </div><p class="muted" style="font-size:11.5px;margin:6px 0 0">Победитель и финалист каждой открытой квалификации автоматически попадают в закрытые квалы, лучшие из закрытых — на Major. Все стадии играются по той же Swiss-сетке до 3 побед.</p>`}
+function majorsAll(){const s=majorSets();return s.l3.concat(s.c2,s.s1)}
+function winChances(tid){const refs=tid===MG?majorsAll():regsOf(tid);
+ const list=refs.map(r=>{const t=refTeam(r);return {ref:r,pts:t?t.pts:1}}).filter(x=>x.ref);
+ if(list.length<2)return '';
+ const mx=Math.max(...list.map(x=>x.pts));
+ const ws=list.map(x=>({ref:x.ref,p:Math.pow(10,(x.pts-mx)/420)}));
+ const sum=ws.reduce((a,x)=>a+x.p,0);ws.forEach(x=>x.p=x.p/sum);ws.sort((a,b)=>b.p-a.p);
+ const top=ws.slice(0,6),maxP=top[0].p;
+ return `<h2 style="font-size:16px;margin:16px 0 2px">Шансы на победу</h2><p class="muted" style="font-size:11.5px;margin:0 0 6px">Модель по рейтингу VRS: чем выше команда в мировом рейтинге, тем больше шанс забрать титул.</p>
+ <div class="odds">${top.map((x,i)=>{const t=refTeam(x.ref);return `<div class="oddrow"><span class="num">${i+1}</span><span class="odalign">${av(t.av,20)}<span>${esc(t.name)}</span></span><span class="obar"><i style="width:${Math.max(4,Math.round(x.p/maxP*100))}%"></i></span><span class="opct">${pctTxt(x.p)}</span></div>`}).join('')}</div>`}
 function tourPage(tid){const t=TOURS.find(x=>x.id==tid);if(!t||!SD)return '<div class="box">Турнир не найден</div>';
  const Td=SD.tours[tid],regs=regsOf(tid),ph=Td?Td.phase:'reg',isMg=tid===MG;
  const mine=myTeamRefs().filter(r=>!regs.includes(r));
@@ -912,12 +1081,13 @@ function tourPage(tid){const t=TOURS.find(x=>x.id==tid);if(!t||!SD)return '<div 
  const champ=Td&&Td.champ?refTeam(Td.champ):null;
  const live=['swiss','qf','sf','fin'].includes(ph);
  const sub=isMg?'закрытый · 3 стадии Swiss + плей-офф':(t.closed?'закрытый · приглашения':bandTxt(t));
- const hint=ph==='reg'?(isMg?'Закрытый турнир: 16 команд в Stage 1, 8 претендентов добавляются во Stage 2, 8 легенд — во Stage 3. Топ-8 каждой стадии идут дальше.':(t.closed?'Закрытый турнир: участники по приглашениям и из квалификаций. Жеребьёвка — Swiss до 3 побед и плей-офф.':'Команды видны всем сразу после регистрации. Жеребьёвка: Swiss до 3 побед и плей-офф с матчем за 3-е место.')):ADM?'Админ-режим: отметьте победителей раунда (✓) и нажмите кнопку дальше, либо «Симулировать».':'Результаты и очки вводит администратор — всё сразу видно всем.';
+ const hint=ph==='reg'?(isMg?'32 команды: #17–32 стартуют в Stage 1, #9–16 — в Stage 2, #1–8 — в Stage 3. В каждой стадии 16 команд играют Swiss до 3 побед: 3:0, 3:1 и 3:2 идут дальше, 0:3, 1:3 и 2:3 выбывают.':(t.closed?'Закрытый турнир: участники по приглашениям и из квалификаций. Жеребьёвка — Swiss до 3 побед и плей-офф.':'Команды видны всем сразу после регистрации. Жеребьёвка: Swiss до 3 побед и плей-офф с матчем за 3-е место.')):ADM?'Админ-режим: отметьте победителей раунда (✓) и нажмите кнопку дальше, либо «Симулировать».':'Результаты и очки вводит администратор — всё сразу видно всем.';
  return `<div class="box">
  <div class="tour" style="margin-bottom:8px"><div><span class="tag">${esc(t.tl)}</span> <span class="gold">${fm(t.prize)} голды</span> ${tourPhaseTag(t,Td)}
  <h3 style="margin:8px 0 2px;font:400 24px 'Bebas Neue';letter-spacing:.6px">${esc(t.name)}</h3><span class="pts">${t.date} · ${isMg?'32 команды':regs.length+' участников'} · ${sub}</span></div>
  <div class="center"><a class="btn btn2" href="#/tours">Все турниры</a></div></div>
  ${champ?`<div class="champ">🏆 <div><b>Победитель: ${esc(champ.name)}</b><br><span class="pts">Приз ${fm(t.prize)} голды · +150 VRS · сетка завершена</span></div></div>`:''}
+ ${winChances(tid)}
  ${isMg?majorPath(Td):stagesBlock(tid)}
  ${!isMg&&t.closed&&!regs.length?'<p class="muted" style="font-size:12px">Закрытый турнир: участники приходят по приглашению и из квалификаций.</p>':''}
  <div class="phasebar">
@@ -1045,7 +1215,7 @@ function adminMatch(tid,arr,i,m){const A=refTeam(m.a),B=refTeam(m.b),key=tid+'|'
 function adminTour(t){const Td=SD.tours[t.id],ph=Td?Td.phase:'reg',regs=regsOf(t.id);
  const head=`<div class="tour"><div><span class="tag">${esc(t.tl)}</span> <span class="gold">${fm(t.prize)} G</span> ${phaseTag(ph)}<h3 style="margin:8px 0 2px;font:400 21px 'Bebas Neue'">${esc(t.name)}</h3><span class="pts">${t.date} · ${t.id===MG?'32 команды · 3 стадии':`участников: ${regs.length}`}</span></div><div class="center"><a class="btn btn2" href="#/tour/${t.id}">Открыть сетку</a>${ph!=='reg'?` <button class="linkbtn" type="button" data-reset="${t.id}">сбросить турнир</button>`:''}</div></div>`;
  let body='';
- if(ph==='reg'){body=t.id===MG?`<div class="phasebar" style="margin-top:12px"><span class="pts">Stage 1: 16 команд · Stage 2: +8 претендентов · Stage 3: +8 легенд.</span><button type="button" data-mstart="${t.id}">Начать Major</button></div>`:`<div class="phasebar" style="margin-top:12px"><span class="pts">Жеребьёвка доступна от 4 участников (сейчас ${regs.length}).</span><button type="button" ${regs.length>=4?'':'disabled'} data-draw="${t.id}">Жеребьёвка и старт</button></div>`}
+ if(ph==='reg'){body=t.id===MG?`<div class="phasebar" style="margin-top:12px"><span class="pts">Stage 1: #17–32 · Stage 2: #9–16 · Stage 3: #1–8. 32 команды, по 16 в каждой стадии.</span><button type="button" data-mstart="${t.id}">Начать Major</button></div>`:`<div class="phasebar" style="margin-top:12px"><span class="pts">Жеребьёвка доступна от 4 участников (сейчас ${regs.length}).</span><button type="button" ${regs.length>=4?'':'disabled'} data-draw="${t.id}">Жеребьёвка и старт</button></div>`}
  else if(ph==='done'){const c=Td.champ?refTeam(Td.champ):null;body=`<div class="champ" style="margin-top:12px">🏆 <div><b>Победитель: ${esc(c?c.name:'—')}</b><br><span class="pts">Турнир завершён · очки VRS начислены</span></div></div>`}
  else{let ms=[];
   if(ph==='swiss')ms=t.id===MG&&Td.mg?(Td.mg.rounds[Td.mg.stage]?.[Td.mg.rounds[Td.mg.stage].length-1]||[]).map((m,i)=>({m,arr:'m'+Td.mg.stage+'r'+(Td.mg.rounds[Td.mg.stage].length-1),i})):(Td.sr[Td.swR-1]||[]).map((m,i)=>({m,arr:'sr'+(Td.swR-1),i}));
@@ -1061,14 +1231,42 @@ function adminPage(){if(!SD)return '<div class="box muted">Загрузка…</
  return `<div class="box"><div class="phasebar" style="margin-bottom:6px"><div><span class="kicker">АДМИН-ПАНЕЛЬ</span><h2 style="margin:12px 0 0">Управление турнирами</h2></div><div class="center"><span class="tag adm">АДМИН</span><br><button class="btn2" style="margin-top:8px" type="button" data-logout>Выйти</button></div></div><p class="pts" style="margin:0">Отметьте победителей текущего раунда и нажмите кнопку следующего. Изменения сразу видны всем игрокам.</p></div>
  ${TOURS.map(adminTour).join('')}`}
 
+// ---------- новости и статистика ----------
+function newsPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';
+ const items=[],Td8=SD.tours[MG];
+ if(Td8&&Td8.mg){const mg=Td8.mg;
+  if(Td8.phase==='done'){const c=refTeam(Td8.champ);items.push({k:'MAJOR',t:'Кубок уезжает в '+(c?c.name:'—'),d:'PGL Syndicated Major 2027 завершён. Победитель забирает 150 000 G призовых и +150 VRS.'})}
+  else if(Td8.phase==='swiss'){const adv=Object.values(mg.adv||{}).reduce((a,x)=>a+(x?x.length:0),0);items.push({k:'MAJOR',t:'Major: идёт Stage '+mg.stage,d:'Уже разыграно '+adv+' из 24 путёвок между стадиями. Сетки всех стадий — на странице турнира.'})}
+  else if(['qf','sf','fin'].includes(Td8.phase)){items.push({k:'MAJOR',t:'Major: плей-офф',d:'Топ-8 Stage 3 рубятся Bo3 на вылет. Финал — 29 января 2027.'})}
+  else items.push({k:'MAJOR',t:'Major собран: 32 команды',d:'#1–8 стартуют в Stage 3, #9–16 — в Stage 2, #17–32 — в Stage 1. Стадии открывает администратор.'})}
+ TOURS.forEach(t=>{if(t.id===MG)return;const Td=SD.tours[t.id];if(Td&&Td.phase==='done'&&Td.champ){const c=refTeam(Td.champ);if(c)items.push({k:t.tl,t:'🏆 '+c.name+' выигрывает '+t.name,d:'Призовой фонд '+fm(t.prize)+' G · +150 VRS за первое место.'})}});
+ const top=refTeam(allRefs()[0]);if(top)items.push({k:'VRS',t:top.name+' удерживает #1',d:'Мировой рейтинг: '+fm(top.pts)+' очков VRS. Преследователи уже дышат в спину.'});
+ const mine=myTeamRefs().map(r=>({r,rk:rankOf(r)})).sort((a,b)=>a.rk-b.rk)[0];
+ if(mine){const t=refTeam(mine.r);if(t)items.push({k:'МОЯ КОМАНДА',t:t.name+' — #'+mine.rk,d:'Победы в турнирах дают VRS, магазин и выкупы добавляют ещё. Поднимайтесь выше.'})}
+ items.push({k:'СЛУХ ДНЯ',t:'Что шепчут в курилке',d:rumor()});
+ items.push({k:'АФИША',t:'Ближайшие старты',d:TOURS.filter(t=>!t.closed).slice(0,5).map(t=>t.name).join(' · ')+'. Регистрация — на странице турнира.'});
+ return `<div class="box"><span class="kicker">СВОДКА ЛИГИ</span><h2 style="margin:10px 0 4px">Новости Standland</h2><span class="pts">Что происходит в лиге прямо сейчас — лента собирается из состояния турниров.</span>
+ <div class="newslist" style="margin-top:16px">${items.map(x=>`<div class="newsitem"><span class="nd">${esc(x.k)}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div>`).join('')}</div></div>`}
+function statsPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';
+ const refs=allRefs(),top=refs.slice(0,10),players=allCount()*5;
+ const wins=new Map();
+ TOURS.forEach(t=>{const Td=SD.tours[t.id];if(Td&&Td.champ)wins.set(Td.champ,(wins.get(Td.champ)||0)+1)});
+ const wtop=[...wins.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5);
+ const champs=TOURS.map(t=>{const Td=SD.tours[t.id];return Td&&Td.champ?{t,c:refTeam(Td.champ)}:null}).filter(x=>x&&x.c);
+ const total=TOURS.reduce((a,t)=>a+t.prize,0);
+ return `<div class="box"><span class="kicker">АНАЛИТИКА</span><h2 style="margin:10px 0 6px">Статистика лиги</h2>
+ <div class="statgrid"><div class="bigstat"><b>${fm(allCount())}</b><span>команд</span></div><div class="bigstat"><b>${fm(players)}</b><span>игроков</span></div><div class="bigstat"><b>${TOURS.length}</b><span>турниров</span></div><div class="bigstat"><b>${fm(total)} G</b><span>призовых</span></div></div></div>
+ <div class="box"><h2>Топ-10 по VRS</h2><table><tr><th>#</th><th>Команда</th><th>VRS</th></tr>${top.map((r,i)=>{const t=refTeam(r);return `<tr><td class="num n${i<3?i+1:0}">#${i+1}</td><td>${teamLink(r,22)}</td><td class="gold">${fm(t.pts)}</td></tr>`}).join('')}</table></div>
+ <div class="grid2"><div class="box"><h2>Больше всех титулов</h2>${wtop.length?wtop.map(([r,n])=>{const t=refTeam(r);return t?`<div class="pl"><span>${av(t.av,22)} <b>${esc(t.name)}</b></span><span class="gold">${n} 🏆</span></div>`:''}).join(''):'<p class="muted">Титулов пока нет — турниры ещё не завершены.</p>'}</div>
+ <div class="box"><h2>Зал славы</h2>${champs.length?champs.map(x=>`<div class="pl"><span><b>${esc(x.c.name)}</b><br><span class="pts">${esc(x.t.name)}</span></span><span class="gold">${fm(x.t.prize)} G</span></div>`).join(''):'<p class="muted">Первые чемпионы появятся после завершения турниров.</p>'}</div></div>`}
 // ---------- роутер ----------
 function route(){const h=location.hash.replace(/^#\/?/,'').split('/'),p=h[0]||'home';const a=$('#app');if(!a)return;
  $$('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.p===(p==='home'?'':p==='team'?'rank':p==='tour'?'tours':p)));
- const map={home,rank,tours,bets,shop,msgs,create,admin:adminPage};
+ const map={home,rank,tours,bets,shop,msgs,create,admin:adminPage,news:newsPage,stats:statsPage};
  if(p==='team')a.innerHTML=teamPage(h[1]);
  else if(p==='tour')a.innerHTML=tourPage(+h[1]);
  else a.innerHTML=(map[p]||home)();
- paintHeader();if(p==='tour')drawPBLines();window.scrollTo(0,0)}
+ paintHeader();if(p==='tour')drawPBLines();maybeCine();window.scrollTo(0,0)}
 document.addEventListener('click',e=>{
  const t=e.target,el=s=>t.closest(s);
  if(el('[data-close]')){closeModal();return}
@@ -1087,7 +1285,13 @@ document.addEventListener('click',e=>{
  const dr=el('[data-draw]');if(dr){draw(+dr.dataset.draw);return}
  const rs=el('[data-reset]');if(rs){resetTour(+rs.dataset.reset);return}
  if(el('[data-cmp]')){compactB=!compactB;route();return}
+ const tf=el('[data-tf]');if(tf){tourF=tf.dataset.tf;route();return}
  const by=el('[data-buy]');if(by){buyPlayer(by.dataset.buy);return}
+ const bo=el('[data-buyout]');if(bo){const [br,bix]=bo.dataset.buyout.split('|');openBuyout(br,+bix);return}
+ if(el('[data-chatsend]')){chatReply();return}
+ if(el('[data-accept]')){chatAccept();return}
+ if(el('[data-haggle]')){chatHaggle();return}
+ if(el('[data-pay]')){payTransfer();return}
  if(el('[data-bonus]')){dailyBonus();return}
  if(el('[data-send]')){sendMsg();return}
  if(el('[data-m322]')){quick322();return}
