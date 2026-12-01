@@ -450,12 +450,26 @@ function migrateV9(d){if(d.v>=9)return;const m=(d.msgs||[]).find(x=>x.id==='seed
  if(m)m.text='Трансферное окно открыто: каждая покупка даёт +10 VRS без лимитов и потолка — единственное ограничение это голда.';d.v=9}
 function migrateV10(d){if(d.v>=10)return;const m=(d.msgs||[]).find(x=>x.id==='seed-o'||x.id==='o');
  if(m)m.text='Трансферное окно открыто: каждая покупка даёт +10 VRS без лимитов и потолка — единственное ограничение это голда.';d.v=10}
+function migrateV11(d){if(d.v>=11)return;const teams=d.teams||[];
+ const pick=teams.find(t=>/пкупупа/i.test(String(t.name)));
+ if(pick){
+  const ref='u:'+pick.id,adjOf=r=>(d.adj&&d.adj[r])||0;
+  const P=r=>{if(String(r).startsWith('b:')){const t=BASE[+String(r).slice(2)];return t?t.pts+adjOf(r):0}
+   const u=teams.find(x=>'u:'+x.id===r);return u?Math.max(1,u.pts)+adjOf(r):0};
+  const inc=(r,dd)=>{if(String(r).startsWith('b:')){d.adj=d.adj||{};d.adj[r]=adjOf(r)+dd}
+   else{const u=teams.find(x=>'u:'+x.id===r);if(u)u.pts=Math.max(1,u.pts+dd)}};
+  const others=BASE.map((_,i)=>'b:'+i).concat(teams.map(t=>'u:'+t.id)).filter(r=>r!==ref).sort((a,b)=>P(b)-P(a));
+  if(others.length>30){const above=others[29];let target=P(others[30])+1;
+   if(target>=P(above))inc(above,P(above)-target+1);
+   const cur=P(ref);if(target>cur)inc(ref,target-cur)}
+ }
+ d.v=11}
 function normDoc(d){d=d&&typeof d==='object'?d:{};
  const doc={v:+(d.v||0),teams:Array.isArray(d.teams)?d.teams:[],regs:d.regs&&typeof d.regs==='object'?d.regs:{},tours:d.tours&&typeof d.tours==='object'?d.tours:{},msgs:Array.isArray(d.msgs)?d.msgs:[],adj:d.adj&&typeof d.adj==='object'?d.adj:{}};
  const seed=seedMsgs();
  if(!doc.msgs.length)doc.msgs=seed;
  else if(doc.v<4){const have=new Set(doc.msgs.map(m=>m.id));seed.forEach(s=>{if(!have.has(s.id))doc.msgs.push(s)})}
- migrateV4(doc);migrateV5(doc);migrateV6(doc);migrateV7(doc);migrateV8(doc);migrateV9(doc);migrateV10(doc);return doc}
+ migrateV4(doc);migrateV5(doc);migrateV6(doc);migrateV7(doc);migrateV8(doc);migrateV9(doc);migrateV10(doc);migrateV11(doc);return doc}
 let SD=normDoc(ld('sl_doc',null)),syncState='connecting',dirty=false,W=ld('sl_wallet',10000),BETS=ld('sl_bets',[]),myIds=ld('sl_myteams',[]),ADM=!!ld('sl_admin',0);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let MQ=null,mqTry=0,gotState=false,waiters=[],mqConnecting=false,busy=false;
