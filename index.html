@@ -46,6 +46,7 @@ td{padding:8px;border-bottom:1px dashed var(--line);vertical-align:middle}
 tbody tr:last-child td{border:0}
 tr:hover td{background:rgba(21,19,15,.025)}
 .av{display:inline-flex;align-items:center;justify-content:center;border-radius:3px;vertical-align:middle;border:1.5px solid var(--ink);flex:0 0 auto}
+.av.lg{border-radius:8px;border:1px solid rgba(255,255,255,.3);font-family:"IBM Plex Mono";font-weight:700;letter-spacing:-.3px;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .t{display:flex;align-items:center;gap:10px;font-weight:600}
 .pts{color:var(--mut);font-size:12px;font-family:"IBM Plex Mono"}
 .num{color:var(--mut);width:46px;font-weight:700;font-family:"IBM Plex Mono";font-size:12px}
@@ -349,37 +350,71 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 // ---------- база команд ----------
 const AV=[['🐺','#3b4a6b'],['🦅','#6b3b3b'],['🔥','#a8431a'],['⚡','#8a7a12'],['💀','#444'],['🐉','#2f6b45'],['🦁','#9a6a1a'],['🛡️','#2c5a8a'],['🚀','#5a3b8a'],['👑','#8a6a12'],['🎯','#8a2c3b'],['🧊','#2c7a8a']];
 const ROLES=['Капитан','Снайпер','Люркер','Опенфрагер','Саппорт'];
-const av=(a,s=28)=>{if(typeof a==='string')return `<img class="av" src="${a}" style="width:${s}px;height:${s}px;object-fit:cover">`;const x=AV[(+a||0)%AV.length];return `<span class="av" style="width:${s}px;height:${s}px;background:${x[1]};font-size:${Math.round(s*.55)}px">${x[0]}</span>`};
+const av=(a,s=28)=>{if(a&&typeof a==='object'&&a.lg){const fs=Math.max(6,Math.round(s*(a.lg.length<=2?.52:a.lg.length===3?.42:a.lg.length===4?.36:.3)));return `<span class="av lg" style="width:${s}px;height:${s}px;background:linear-gradient(145deg,${a.c1},${a.c2});color:${a.fg||'#fff'};font-size:${fs}px">${esc(a.lg)}</span>`}
+ if(typeof a==='string')return `<img class="av" src="${a}" style="width:${s}px;height:${s}px;object-fit:cover">`;const x=AV[(+a||0)%AV.length];return `<span class="av" style="width:${s}px;height:${s}px;background:${x[1]};font-size:${Math.round(s*.55)}px">${x[0]}</span>`};
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const EXTRA=[{name:'Australis',av:8,pts:2062,pl:[{n:'jks',r:'Капитан'},{n:'liazz',r:'Снайпер'},{n:'aliStair',r:'Люркер'},{n:'INS',r:'Опенфрагер'},{n:'vexite',r:'Саппорт'}]}];
+const REAL=[
+ {name:'Astralis',av:{lg:'AST',c1:'#d01b2f',c2:'#4c0510',fg:'#fff'},pl:[{n:'dev1ce',r:'Снайпер'},{n:'stavn',r:'Опенфрагер'},{n:'jabbi',r:'Люркер'},{n:'Staehr',r:'Саппорт'},{n:'HooXi',r:'Капитан'}]},
+ {name:'NAVI',av:{lg:'NAVI',c1:'#ffd400',c2:'#c79a00',fg:'#15130f'},pl:[{n:'w0nderful',r:'Снайпер'},{n:'iM',r:'Опенфрагер'},{n:'jL',r:'Люркер'},{n:'b1t',r:'Саппорт'},{n:'aleksib',r:'Капитан'}]},
+ {name:'FaZe',av:{lg:'FAZE',c1:'#e2001a',c2:'#4a0008',fg:'#fff'},pl:[{n:'broky',r:'Снайпер'},{n:'frozen',r:'Опенфрагер'},{n:'EliGE',r:'Люркер'},{n:'rain',r:'Саппорт'},{n:'karrigan',r:'Капитан'}]},
+ {name:'G2',av:{lg:'G2',c1:'#e8e8e8',c2:'#9a9a9a',fg:'#15130f'},pl:[{n:'m0NESY',r:'Снайпер'},{n:'NiKo',r:'Опенфрагер'},{n:'malbsMd',r:'Люркер'},{n:'Snax',r:'Саппорт'},{n:'huNter-',r:'Капитан'}]},
+ {name:'Vitality',av:{lg:'VIT',c1:'#ffe600',c2:'#b8a400',fg:'#15130f'},pl:[{n:'ZywOo',r:'Снайпер'},{n:'flameZ',r:'Опенфрагер'},{n:'ropz',r:'Люркер'},{n:'mezii',r:'Саппорт'},{n:'apEX',r:'Капитан'}]},
+ {name:'Spirit',av:{lg:'SPR',c1:'#2c5cff',c2:'#0d1f6b',fg:'#fff'},pl:[{n:'sh1ro',r:'Снайпер'},{n:'donk',r:'Опенфрагер'},{n:'zont1x',r:'Люркер'},{n:'magixx',r:'Саппорт'},{n:'chopper',r:'Капитан'}]},
+ {name:'MOUZ',av:{lg:'MOUZ',c1:'#e30613',c2:'#3f0004',fg:'#fff'},pl:[{n:'torzsi',r:'Снайпер'},{n:'xertioN',r:'Опенфрагер'},{n:'Jimpphat',r:'Люркер'},{n:'Spinx',r:'Саппорт'},{n:'Brollan',r:'Капитан'}]},
+ {name:'The MongolZ',av:{lg:'MGZ',c1:'#f0b429',c2:'#0b1e3a',fg:'#fff'},pl:[{n:'Techno',r:'Снайпер'},{n:'910',r:'Опенфрагер'},{n:'mzinho',r:'Люркер'},{n:'Senzu',r:'Саппорт'},{n:'bLitz',r:'Капитан'}]},
+ {name:'Virtus.pro',av:{lg:'VP',c1:'#ff6b00',c2:'#571b00',fg:'#fff'},pl:[{n:'ICY',r:'Снайпер'},{n:'FL4MUS',r:'Опенфрагер'},{n:'fame',r:'Люркер'},{n:'electroNic',r:'Саппорт'},{n:'Jame',r:'Капитан'}]},
+ {name:'Liquid',av:{lg:'TL',c1:'#0a1a4f',c2:'#3c6cf0',fg:'#fff'},pl:[{n:'ultimate',r:'Снайпер'},{n:'NAF',r:'Опенфрагер'},{n:'Twistzz',r:'Люркер'},{n:'siuhy',r:'Саппорт'},{n:'Skullz',r:'Капитан'}]},
+ {name:'Heroic',av:{lg:'HER',c1:'#d81f26',c2:'#4a0508',fg:'#fff'},pl:[{n:'degster',r:'Снайпер'},{n:'NertZ',r:'Опенфрагер'},{n:'TeSeS',r:'Люркер'},{n:'sjuush',r:'Саппорт'},{n:'kyxsan',r:'Капитан'}]},
+ {name:'FURIA',av:{lg:'FUR',c1:'#141414',c2:'#3a3a3a',fg:'#fff'},pl:[{n:'molodoy',r:'Снайпер'},{n:'yuurih',r:'Опенфрагер'},{n:'YEKINDAR',r:'Люркер'},{n:'KSCERATO',r:'Саппорт'},{n:'FalleN',r:'Капитан'}]},
+ {name:'Eternal Fire',av:{lg:'EF',c1:'#ff3d00',c2:'#2a0b00',fg:'#fff'},pl:[{n:'woxic',r:'Снайпер'},{n:'XANTARES',r:'Опенфрагер'},{n:'Wicadia',r:'Люркер'},{n:'jottAAA',r:'Саппорт'},{n:'MAJ3R',r:'Капитан'}]},
+ {name:'Complexity',av:{lg:'COL',c1:'#0a3d91',c2:'#061a3f',fg:'#fff'},pl:[{n:'hallzerk',r:'Снайпер'},{n:'Grim',r:'Опенфрагер'},{n:'floppy',r:'Люркер'},{n:'cxzi',r:'Саппорт'},{n:'JT',r:'Капитан'}]},
+ {name:'Cloud9',av:{lg:'C9',c1:'#1e6dff',c2:'#0a1f4f',fg:'#fff'},pl:[{n:'kensi',r:'Снайпер'},{n:'Ax1Le',r:'Опенфрагер'},{n:'nafany',r:'Люркер'},{n:'interz',r:'Саппорт'},{n:'Boombl4',r:'Капитан'}]},
+ {name:'BIG',av:{lg:'BIG',c1:'#1b1b1b',c2:'#4a4a4a',fg:'#fff'},pl:[{n:'hyped',r:'Снайпер'},{n:'krimbo',r:'Опенфрагер'},{n:'JDC',r:'Люркер'},{n:'gr1ks',r:'Саппорт'},{n:'tabseN',r:'Капитан'}]},
+ {name:'fnatic',av:{lg:'FNC',c1:'#ff5900',c2:'#3a1600',fg:'#fff'},pl:[{n:'nawwk',r:'Снайпер'},{n:'jambo',r:'Опенфрагер'},{n:'matys',r:'Люркер'},{n:'blameF',r:'Саппорт'},{n:'KRIMZ',r:'Капитан'}]},
+ {name:'Ninjas in Pyjamas',av:{lg:'NIP',c1:'#00c26e',c2:'#062b1a',fg:'#fff'},pl:[{n:'r1nkle',r:'Снайпер'},{n:'ewjerkz',r:'Опенфрагер'},{n:'maxster',r:'Люркер'},{n:'rainy',r:'Саппорт'},{n:'xKacpersky',r:'Капитан'}]},
+ {name:'GamerLegion',av:{lg:'GL',c1:'#7a3cff',c2:'#1d0b45',fg:'#fff'},pl:[{n:'Tauson',r:'Снайпер'},{n:'REZ',r:'Опенфрагер'},{n:'ztr',r:'Люркер'},{n:'PR',r:'Саппорт'},{n:'Kursy',r:'Капитан'}]},
+ {name:'3DMAX',av:{lg:'3D',c1:'#3b3b3b',c2:'#101010',fg:'#fff'},pl:[{n:'Lucky',r:'Снайпер'},{n:'Djoko',r:'Опенфрагер'},{n:'Ex3rcice',r:'Люркер'},{n:'Graviti',r:'Саппорт'},{n:'Maka',r:'Капитан'}]},
+ {name:'SAW',av:{lg:'SAW',c1:'#d50000',c2:'#3a0000',fg:'#fff'},pl:[{n:'story',r:'Снайпер'},{n:'rmn',r:'Опенфрагер'},{n:'aragornN',r:'Люркер'},{n:'Just',r:'Саппорт'},{n:'MUTiRiS',r:'Капитан'}]},
+ {name:'paiN',av:{lg:'paiN',c1:'#e11d2e',c2:'#3d0308',fg:'#fff'},pl:[{n:'nqz',r:'Снайпер'},{n:'biguzera',r:'Опенфрагер'},{n:'snow',r:'Люркер'},{n:'kauez',r:'Саппорт'},{n:'dav1deuS',r:'Капитан'}]},
+ {name:'Imperial',av:{lg:'IMP',c1:'#00a651',c2:'#062b12',fg:'#fff'},pl:[{n:'noway',r:'Снайпер'},{n:'chelo',r:'Опенфрагер'},{n:'decenty',r:'Люркер'},{n:'Lucaozy',r:'Саппорт'},{n:'VINI',r:'Капитан'}]},
+ {name:'MIBR',av:{lg:'MIBR',c1:'#e0e0e0',c2:'#8a8a8a',fg:'#15130f'},pl:[{n:'insani',r:'Снайпер'},{n:'exit',r:'Опенфрагер'},{n:'brnz4n',r:'Люркер'},{n:'drop',r:'Саппорт'},{n:'zevy',r:'Капитан'}]},
+ {name:'Mafiozy eSports',av:{lg:'MAF',c1:'#9b4dff',c2:'#1b0a2e',fg:'#fff'},pl:[{n:'dress',r:'Снайпер'},{n:'ezio',r:'Опенфрагер'},{n:'incleas',r:'Люркер'},{n:'ReNiTe',r:'Саппорт'},{n:'strezu',r:'Капитан'}]},
+ {name:'CYBERSHOKE',av:{lg:'CSK',c1:'#00d1ff',c2:'#06222b',fg:'#fff'},pl:[{n:'blaster',r:'Снайпер'},{n:'l1rkuzz',r:'Опенфрагер'},{n:'RelayX',r:'Люркер'},{n:'naoto',r:'Саппорт'},{n:'sanya',r:'Капитан'}]},
+ {name:'Revial Gaming',av:{lg:'RVL',c1:'#17c964',c2:'#08220f',fg:'#fff'},pl:[{n:'todo',r:'Снайпер'},{n:'Tickrate',r:'Опенфрагер'},{n:'seijuro',r:'Люркер'},{n:'FoX',r:'Саппорт'},{n:'kr1st',r:'Капитан'}]},
+ {name:'VozWooden',av:{lg:'VW',c1:'#c58a46',c2:'#2a1a08',fg:'#fff'},pl:[{n:'qu1ns3',r:'Снайпер'},{n:'Ping',r:'Опенфрагер'},{n:'n2say',r:'Люркер'},{n:'faktak',r:'Саппорт'},{n:'keizzy',r:'Капитан'}]},
+ {name:'Aurora',av:{lg:'AUR',c1:'#ff2e63',c2:'#1a0710',fg:'#fff'},pl:[{n:'deko',r:'Снайпер'},{n:'Lack1',r:'Опенфрагер'},{n:'Norbert',r:'Люркер'},{n:'SELLTER',r:'Саппорт'},{n:'sense',r:'Капитан'}]},
+ {name:'AMKAL',av:{lg:'AMK',c1:'#ff4d94',c2:'#2a0614',fg:'#fff'},pl:[{n:'Forester',r:'Снайпер'},{n:'Krad',r:'Опенфрагер'},{n:'NickelBack',r:'Люркер'},{n:'TRAVIS',r:'Саппорт'},{n:'iDISBALANCE',r:'Капитан'}]},
+ {name:'PARIVISION',av:{lg:'PV',c1:'#ffd400',c2:'#4a3d00',fg:'#15130f'},pl:[{n:'nota',r:'Снайпер'},{n:'xiELO',r:'Опенфрагер'},{n:'zweih',r:'Люркер'},{n:'BELCHONOKK',r:'Саппорт'},{n:'Jerry',r:'Капитан'}]},
+ {name:'B8',av:{lg:'B8',c1:'#64ffda',c2:'#00312a',fg:'#06231f'},pl:[{n:'esenthial',r:'Снайпер'},{n:'alex666',r:'Опенфрагер'},{n:'npl',r:'Люркер'},{n:'kensizor',r:'Саппорт'},{n:'cptkurtka023',r:'Капитан'}]}];
 const BASE=(()=>{const r=rng(2026),P=['Red','Black','Iron','Wild','Dark','Storm','Cyber','Alpha','Neo','Toxic','Ghost','Royal','Frost','Nova','Rage','Steel','Hyper','Lucky','Silent','Mad','Gold','Night','Fury','Void','Rapid','Hard','Blaze','Lunar','Solar','Zero'];
 const S=['Wolves','Hawks','Squad','Esports','Gaming','Kings','Legion','Titans','Dragons','Snipers','Rush','Crew','Army','Pack','Order','Gang','Club','Team','Raiders','Vipers','Bulls','Foxes','Riders','Born','Unit'];
 const N=['s1mple','kira','nex','zorg','vlad','tr1ck','ghost','dron','mask','faze','kolt','ryzen','bolt','lynx','shadow','zeno','pulse','crow','fenix','sharp','dusk','mirage','flick','smoke','nuke','inferno','oreo','pasha','denis','arlen','tiger','wasp','jinx','karma','echo','blitz','hunt','venom','rook','vega','cobra','flash','ninja','dima','max','lord','storm','tomb','axe','ice'];
-const used=new Set(),gen=[];for(let i=0;i<763;i++){let n,k=0;do{n=P[Math.floor(r()*P.length)]+' '+S[Math.floor(r()*S.length)];if(++k>20)n+=' '+(i+1)}while(used.has(n));used.add(n);
+const used=new Set(),gen=[];for(let i=0;i<764;i++){let n,k=0;do{n=P[Math.floor(r()*P.length)]+' '+S[Math.floor(r()*S.length)];if(++k>20)n+=' '+(i+1)}while(used.has(n));used.add(n);
 const pts=Math.round(2000*Math.pow(1-i/764,2))+5,ro=[...ROLES].sort(()=>r()-.5),nk=new Set();while(nk.size<5)nk.add(N[Math.floor(r()*N.length)]+(r()<.4?Math.floor(r()*99):''));
-gen.push({name:n,av:Math.floor(r()*12),pts,pl:[...nk].map((x,j)=>({n:x,r:ro[j]}))})}return [...EXTRA,...gen]})();
+gen.push({name:n,av:Math.floor(r()*12),pts,pl:[...nk].map((x,j)=>({n:x,r:ro[j]}))})}
+return REAL.map((t,i)=>({name:t.name,av:t.av,pts:Math.round(2000*Math.pow(1-i/764,2))+5,pl:t.pl})).concat(gen.slice(32))})();
 
 // ---------- общее состояние (MQTT retained) ----------
 const TOPIC='standland/state/sl26_7f3a9c2e';
 const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 function seedMsgs(){const ts=Date.UTC(2026,10,29,15,0),m=(i,from,ref,to,text,extra={})=>({id:'seed-'+i,from,fromRef:ref,to,text,ts:ts+i*317e3,...extra});return[
- m('pgl','PGL Syndicated Major 2027',null,'b:0','Australis, вы допущены до закрытых квалификаций PGL Syndicated Major 2027 на 1 stage. Окно проведения: 12–14 января 2027. Подтвердите участие ответным сообщением в этой вкладке.',{off:1}),
- m('322',BASE[1].name,'b:1','b:0','Australis, скоро матч. Может 322?)) Цена договорная.'),
- m('a',BASE[2].name,'b:2','b:0','Привет, Australis. Посмотрели ваш пистолетный раунд на Dust2. Соболезнуем.'),
- m('b',BASE[3].name,'b:3','b:0','Australis, продайте jks. Отдадим два ящика скинов и уважение.'),
+ m('pgl','PGL Syndicated Major 2027',null,'b:0','Astralis, вы допущены до закрытых квалификаций PGL Syndicated Major 2027 на 1 stage. Окно проведения: 12–14 января 2027. Подтвердите участие ответным сообщением в этой вкладке.',{off:1}),
+ m('322',BASE[1].name,'b:1','b:0','Astralis, скоро матч. Может 322?)) Цена договорная.'),
+ m('a',BASE[2].name,'b:2','b:0','Привет, Astralis. Посмотрели ваш пистолетный раунд на Dust2. Соболезнуем.'),
+ m('b',BASE[3].name,'b:3','b:0','Astralis, продайте dev1ce. Отдадим два ящика скинов и уважение.'),
  m('c',BASE[4].name,'b:4','b:0','Вы собираетесь проходить открытые квалификации или сразу в Major, как обычно? =)'),
  m('d',BASE[5].name,'b:5','b:0','Наши аналитики посчитали: у вас 3.2% шанс взять пистолетку. Мы верим в чудо.'),
  m('e',BASE[6].name,'b:6','b:0','Предложение: 322, но с кешбэком и бесплатной заменой игрока.'),
- m('f',BASE[7].name,'b:7','b:0','Australis, ищем пятого. Не вы. Вы нам не подходите.'),
+ m('f',BASE[7].name,'b:7','b:0','Astralis, ищем пятого. Не вы. Вы нам не подходите.'),
  m('g',BASE[8].name,'b:8','b:0','Мы вчера обыграли тир-5 команду! Когда реванш с вами? Хотя лучше не надо.'),
- m('h',BASE[9].name,'b:9','b:0','Australis, менеджер опять не отвечает. Передайте: скрим в 19:00, не опаздывайте.'),
- m('i',BASE[10].name,'b:10','b:0','Видели Australis в закрытых квалах. Подтверждаю: это реально они. И реально страшно.'),
+ m('h',BASE[9].name,'b:9','b:0','Astralis, менеджер опять не отвечает. Передайте: скрим в 19:00, не опаздывайте.'),
+ m('i',BASE[10].name,'b:10','b:0','Видели Astralis в закрытых квалах. Подтверждаю: это реально они. И реально страшно.'),
  m('j',BASE[11].name,'b:11','b:0','Ставлю 10к голды на ваш вылет в Swiss. Кеф смешной, но принцип дороже.'),
  m('k',BASE[12].name,'b:12','b:0','Ваш логотип красивый. Это единственное, что можно сказать без сарказма.'),
- m('l',BASE[13].name,'b:13','b:0','Australis, есть контракт на 300к? Шутка. Есть контракт на 322.'),
+ m('l',BASE[13].name,'b:13','b:0','Astralis, есть контракт на 300к? Шутка. Есть контракт на 322.'),
  m('n',BASE[14].name,'b:14','b:0','По слухам, PGL зовёт вас в закрытые квалы. По слухам, вы всё ещё не ответили.'),
  m('o','Standland',null,'*','Трансферное окно открыто: покупки усиливают команду максимум на +100 VRS и никогда не поднимут выше #50 — подниматься выше можно только турнирами.'),
- m('aus','Australis','b:0','*','Спасибо каждому, кто написал. 322 не продаётся. Но 322 с кешбэком — обсудим.))'),
+ m('aus','Astralis','b:0','*','Спасибо каждому, кто написал. 322 не продаётся. Но 322 с кешбэком — обсудим.))'),
  m('q1','Открытая квалификация #1',null,'*','Квалификация #1 на Major стартует 6 января: допускаются команды вне топ-400. Топ-2 получают путёвку в закрытые квалы.'),
 ];}
 const buySum=t=>((t&&t.buys)||[]).reduce((a,x)=>a+(+(x.bonus)||0),0);
@@ -391,12 +426,14 @@ function migrateV4(d){if(d.v>=4)return;const teams=d.teams||[],baseOf=r=>{if(Str
   const cap=Math.max(0,Math.min(100,Math.round(p50-base-adj))),eff=Math.min(sum,cap);
   if(sum>0){let used=0;const bl=t.buys||[];bl.forEach((b,i)=>{const nb=i===bl.length-1?eff-used:Math.round(((+(b.bonus)||0)/sum)*eff);b.bonus=nb;used+=nb})}
   t.pts=base+eff+adj});d.v=4}
+function migrateV5(d){if(d.v>=5)return;const fix=s=>String(s).replace(/Australis/g,'Astralis');(d.msgs||[]).forEach(m=>{if(m.from)m.from=fix(m.from);if(m.text)m.text=fix(m.text)});d.v=5}
+function migrateV6(d){if(d.v>=6)return;if(d.adj)for(const k in d.adj)if(String(k).startsWith('b:'))delete d.adj[k];d.v=6}
 function normDoc(d){d=d&&typeof d==='object'?d:{};
  const doc={v:+(d.v||0),teams:Array.isArray(d.teams)?d.teams:[],regs:d.regs&&typeof d.regs==='object'?d.regs:{},tours:d.tours&&typeof d.tours==='object'?d.tours:{},msgs:Array.isArray(d.msgs)?d.msgs:[],adj:d.adj&&typeof d.adj==='object'?d.adj:{}};
  const seed=seedMsgs();
  if(!doc.msgs.length)doc.msgs=seed;
  else if(doc.v<4){const have=new Set(doc.msgs.map(m=>m.id));seed.forEach(s=>{if(!have.has(s.id))doc.msgs.push(s)})}
- migrateV4(doc);return doc}
+ migrateV4(doc);migrateV5(doc);migrateV6(doc);return doc}
 let SD=normDoc(ld('sl_doc',null)),syncState='connecting',dirty=false,W=ld('sl_wallet',10000),BETS=ld('sl_bets',[]),myIds=ld('sl_myteams',[]),ADM=!!ld('sl_admin',0);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let MQ=null,mqTry=0,gotState=false,waiters=[],mqConnecting=false,busy=false;
@@ -583,13 +620,13 @@ const thead='<tr><th>#</th><th>Команда</th><th>VRS</th><th class="hide">�
 let page=0,q='',sel=0,roles=[],custom=null;
 function ringRow(ref,i){const t=refTeam(ref);return `<tr><td class="num n${i<3?i+1:0}">#${i+1}</td><td>${teamLink(ref)}</td><td class="pts">${fm(t.pts)} очк.</td><td class="hide pts">${(t.pl||[]).map(p=>esc(p.n)).join(', ')}</td></tr>`}
 const RUMORS=[
- 'Говорят, Australis отказались от 322, но попросили вписать в договор «моральную компенсацию».',
+ 'Говорят, Astralis отказались от 322, но попросили вписать в договор «моральную компенсацию».',
  'В тир-3 турнирах больше не будет топ-10 команд. Одному клубу это уже не нравится.',
  'Магазин больше не пускает выше #50 — скупать весь тир-1 состав смысла нет.',
  'Закрытые квалы Major 2027: поговаривают, что последнее место в топ-40 — самое нервное.',
  'Наш аналитик считает, что 3:0 в Swiss — это не везение, а жадность.',
  'Кто-то поставил всю голду на T5-андердога. Мы не осуждаем. Мы наблюдаем.',
- 'jks, по слухам, устал от предложений «два ящика скинов».',
+ 'dev1ce, по слухам, устал от предложений «два ящика скинов».',
  'В открытые квалификации #1 и #2 заходят только те, кто вне топ-400. Там реально мясо.',
  'PGL обещают на Major сетку до 3 побед и ноль пощады.',
  'Бонус арены раздают раз в день. Некоторые уже живут на нём.'];
@@ -811,12 +848,13 @@ function dailyBonus(){const k='sl_daily',today=new Date().toDateString();if(ld(k
 function msgs(){if(!SD)return '<div class="box muted">Загрузка…</div>';
  const mine=SD.teams.filter(t=>myIds.includes(t.id)),recips=allRefs().slice(0,60),list=[...SD.msgs].sort((a,b)=>b.ts-a.ts);
  const tn=r=>r==='*'?'Всем':(refTeam(r)||{}).name||r;
- return `<div class="box"><div class="tour"><div><span class="kicker">ПЕРЕГОВОРЫ</span><h2 style="margin:10px 0 4px">Сообщения команд</h2><span class="pts">Australis завалили сообщениями: 322 предлагают все, от тир-5 до PGL. Сообщения видят все.</span></div><button type="button" class="btn2" data-m322>Написать Australis: «Может 322?))»</button></div>
+ const auName=(refTeam('b:0')||{}).name||'Astralis';
+ return `<div class="box"><div class="tour"><div><span class="kicker">ПЕРЕГОВОРЫ</span><h2 style="margin:10px 0 4px">Сообщения команд</h2><span class="pts">${esc(auName)} завалили сообщениями: 322 предлагают все, от тир-5 до PGL. Сообщения видят все.</span></div><button type="button" class="btn2" data-m322>Написать ${esc(auName)}: «Может 322?))»</button></div>
  ${mine.length?`<div class="compose"><div class="crow"><select id="msgfrom">${mine.map(t=>`<option value="u:${t.id}">От: ${esc(t.name)}</option>`).join('')}</select><select id="msgto">${recips.map(r=>{const t=refTeam(r);return `<option value="${r}" ${r==='b:0'?'selected':''}>Кому: ${esc(t.name)}</option>`}).join('')}</select></div>
  <textarea id="msgtxt" maxlength="280" placeholder="Текст сообщения (до 280 символов)"></textarea>
  <div class="crow"><button type="button" data-send>Отправить</button><span class="pts">Цена договорная — это про переговоры, а не про честную игру 😉</span></div></div>`:'<p><a href="#/create" class="btn btn2">Создайте команду, чтобы писать</a></p>'}
  </div>
- <div class="box"><h2>Лента</h2>${list.map(m=>`<div class="msg ${m.off?'off':''}"><div class="mhead"><b>${esc(m.from)}</b><span class="arr">→</span><b>${esc(tn(m.to))}</b>${m.off?'<span class="tag me">официально</span>':''}${m.to==='b:0'?'<span class="tag">Australis</span>':''}<time>${new Date(m.ts).toLocaleString('ru-RU',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</time></div><p>${esc(m.text)}</p></div>`).join('')||'<p class="muted">Пока тихо.</p>'}</div>`}
+ <div class="box"><h2>Лента</h2>${list.map(m=>`<div class="msg ${m.off?'off':''}"><div class="mhead"><b>${esc(m.from)}</b><span class="arr">→</span><b>${esc(tn(m.to))}</b>${m.off?'<span class="tag me">официально</span>':''}${m.to==='b:0'?`<span class="tag">${esc(auName)}</span>`:''}<time>${new Date(m.ts).toLocaleString('ru-RU',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</time></div><p>${esc(m.text)}</p></div>`).join('')||'<p class="muted">Пока тихо.</p>'}</div>`}
 async function sendMsg(){if(!SD||busy)return;const f=$('#msgfrom'),to=$('#msgto'),tx=$('#msgtxt');if(!f||!to||!tx)return;
  const text=tx.value.trim();if(!text){toast('Введите текст','err');return}
  const t=refTeam(f.value);if(!t){toast('Сначала создайте команду','err');return}
