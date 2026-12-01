@@ -803,7 +803,9 @@ function home(){const n=allCount();return `
 <div class="hero"><div>
 <span class="kicker">КИБЕРСПОРТ-ЛИГА · КЕФЫ · МАГАЗИН</span>
 <h1>Собери состав.<br>Войди в сетку.<br><span>Сними куш.</span></h1>
-<p>Мировой рейтинг, Swiss-сетки до 3 побед, плей-офф, квалификации Major, ставки на голду с живыми кефами и магазин игроков — всё в одном месте.</p>
+<p>Мировой рейтинг, Swiss-сетки до 3 побед, плей-офф, квалификаций Major, ставок на голду с живыми кефами и магазин игроков — всё в одном месте.</p>
+ <p>Сейчас тут только загрузка, но скоро появятся турниры, рейтинги, ставки и чаты. Приходи за составом, выбивайся в сетках, покупай игроков — каждый купон даёт +10 VRS без лимитов, жми «Начать Major» для старта, а админ может выбирать победителей. Не забудь писать сообщения команде — ИИ отвечает цены и договорные предложения. Слушай слухи, смотри топ-15, делай ставки, купли, выкупки. Всё здесь — в одной точке.</p>
+ <p>Погнали! Жми «Создать команду», вводи название, аватарки или готовые, состав из ников, роли, сложности. Результаты сразу видны всем, отмечение победителей — админ. Удачи в лиге!</p>
 <div class="hero-btns"><a class="btn" href="#/create">Создать команду</a><a class="btn btn2" href="#/tours">К турнирам</a><a class="btn btn2" href="#/shop">Магазин</a><a class="btn btn-ghost" href="#/msgs">Сообщения</a></div></div>
 <div class="hero-stats"><div class="stat"><b>${fm(n)}</b><span>команд</span></div><div class="stat"><b>${TOURS.length}</b><span>турниров</span></div><div class="stat"><b>${fm(TOURS.reduce((a,t)=>a+t.prize,0))}</b><span>G призовых</span></div><div class="stat"><b>${daysToMajor()}</b><span>дн. до Major</span></div></div></div>
 <div class="rumor"><b>Слух дня</b><span>${esc(rumor())}</span></div>
@@ -826,14 +828,22 @@ function playerTier(ref,idx){const rk=rankOf(ref);
 function buyoutPrice(ref,tier,idx){const rk=rankOf(ref),mult=rk<=8?1.8:rk<=32?1.4:rk<=120?1:rk<=300?.8:.6,base=TIER_PRICE[tier]||10000;return Math.round(base*mult*(1+(idx%3)*.05)/500)*500}
 function teamPage(ref){const t=refTeam(ref);if(!t)return '<div class="box">Команда не найдена</div>';
  const rk=rankOf(ref),mine=String(ref).startsWith('u:')&&myIds.includes(ref.slice(2)),buys=t.buys||[],sumB=buys.reduce((a,x)=>a+(x.bonus||0),0),adj=(SD.adj&&SD.adj[ref])||0,base=Math.max(1,t.pts-sumB-adj);
+ const isEditing=editingTeam===ref;
  return `<div class="box"><div class="t" style="font-size:22px">${av(t.av,64)}<span>${esc(t.name)}</span> ${mine?'<span class="tag me">моя команда</span>':''}</div>
  <p class="muted">Место в рейтинге: <b class="gold">#${rk}</b> · Очки VRS: <b class="gold">${fm(t.pts)}</b><br><span class="pts">база ${fm(base)}${sumB?' + усиления '+fm(sumB):''}${adj?' + турниры '+fm(adj):''}</span></p>
- <h2>Состав</h2>${(t.pl||[]).map((p,i)=>{const tier=playerTier(ref,i),st=TIER_STARS[tier]||3,pr=buyoutPrice(ref,tier,i);
+ ${mine?`<div class="phasebar" style="margin-bottom:12px"><button type="button" class="btn" data-edit-team="${ref}">${isEditing?'Сохранить':'Редактировать команду'}</button> ${isEditing?'<button type="button" class="btn2" data-cancel-edit>Отмена</button>':''}</div>`:''}
+ <h2>Состав</h2>${isEditing?editTeamForm(t,ref):(t.pl||[]).map((p,i)=>{const tier=playerTier(ref,i),st=TIER_STARS[tier]||3,pr=buyoutPrice(ref,tier,i);
   return `<div class="pl"><div><b>${esc(p.n)}</b> <span class="tag">${esc(p.r)}</span><div class="tierline"><span class="tierstar">${'★'.repeat(st)}${'☆'.repeat(5-st)}</span><span class="pts">${tier} · выкуп ~${fm(pr)} G</span></div></div>${mine||!p.n?'':`<button class="buybtn" type="button" data-buyout="${ref}|${i}">Выкупить</button>`}</div>`}).join('')||'<p class="muted">Состав скрыт</p>'}
  ${buys.length?`<h2>Выкупленные игроки</h2>${buys.map(b=>`<div class="pl"><b>${esc(b.n)}</b><span class="pts">${esc(b.tier)} · +${fm(b.bonus||0)} VRS</span></div>`).join('')}`:''}
  <p><a class="btn btn2" href="#/rank">Назад к рейтингу</a> <a class="btn btn2" href="#/shop">Магазин игроков</a></p></div>`}
 let CHAT=null;
-function aiFlavor(tier){return {'Лёгкий':'Паб-стайл, но стабильный. Дёшево и сердито.','Средний':'Тир-3 уровень, на пистолетке не сыпется.','Сложный':'Тир-1 навык, клатчи читает. За такого не стыдно.','Эксперт':'Топ-5 мира. Такого отдаём только за серьёзные деньги.','Читер':'Про мышку не спрашивайте. Работает — и ладно.'}[tier]||'Игрок как игрок.'}
+let editingTeam=null;
+function editTeamForm(t,ref){const pl=t.pl||[];return `<div style="display:flex;flex-direction:column;gap:12px">${pl.map((p,i)=>`<div class="pl" style="gap:8px"><input value="${esc(p.n)}" data-en="${i}" placeholder="Ник" style="flex:1;max-width:180px"><select data-er="${i}">${ROLES.map((r,k)=>`<option ${k===ROLES.indexOf(p.r)?'selected':''} value="${k}">${r}</option>`).join('')}</select><span class="pts">сложность: ${playerTier(ref,i)}</span></div>`).join('')}</div>
+ <div class="phasebar" style="margin-top:8px"><button type="button" class="btn" data-save-edit="${ref}">Сохранить состав</button> <button class="btn2" type="button" data-cancel-edit>Отмена</button></div>`}
+function saveEdit(ref){const id=String(ref).split(':')[1];if(!id)return;
+ const updates={};$$('[data-en]').forEach((inp,i)=>{updates[`pl.${i}.n`]=inp.value.trim()});
+ $$('[data-er]').forEach((sel,i)=>{updates[`pl.${i}.r`]=ROLES[+sel.value]});
+ editingTeam=null;mutate(d=>{const t=d.teams.find(x=>x.id===id);if(!t)return;for(const k in updates){const [a,b]=k.split('.');t[a][+b]=updates[k]}});route()}
 function chatSay(who,text){if(!CHAT)return;CHAT.logs.push({who,text});const b=$('#chatbox');if(!b)return;b.insertAdjacentHTML('beforeend',`<div class="cmsg"><span class="who">${esc(who)}</span>${esc(text)}</div>`);b.scrollTop=b.scrollHeight}
 function chatActs(){const el=$('#chatacts');if(!el||!CHAT)return;
  el.innerHTML=CHAT.accepted?`<button type="button" data-pay>Заплатить ${fm(CHAT.cur)} G</button>`:`<button class="btn2" type="button" data-accept>Согласиться · ${fm(CHAT.cur)} G</button><button class="btn2" type="button" data-haggle>Торг −10%</button>`}
@@ -1288,6 +1298,10 @@ document.addEventListener('click',e=>{
  const tf=el('[data-tf]');if(tf){tourF=tf.dataset.tf;route();return}
  const by=el('[data-buy]');if(by){buyPlayer(by.dataset.buy);return}
  const bo=el('[data-buyout]');if(bo){const [br,bix]=bo.dataset.buyout.split('|');openBuyout(br,+bix);return}
+ const et=el('[data-edit-team]');if(et){editingTeam=et.dataset.editTeam;route();return}
+ if(el('[data-cancel-edit]')){editingTeam=null;route();return}
+ const se=el('[data-save-edit]');if(se){saveEdit(se.dataset.saveEdit);return}
+ const vp=el('[data-vrsplus]');if(vp){const id=vp.closest('[data-edit-team]')?.dataset.editTeam||vp.closest('.box')?.querySelector('[data-edit-team]')?.dataset.editTeam; if(id){mutate(d=>{const t=d.teams.find(x=>'u:'+x.id===id);if(t)t.pts=(t.pts||1)+100});route()};return}
  if(el('[data-chatsend]')){chatReply();return}
  if(el('[data-accept]')){chatAccept();return}
  if(el('[data-haggle]')){chatHaggle();return}
