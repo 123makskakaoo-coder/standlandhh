@@ -392,14 +392,7 @@ nav a:hover{background:rgba(255,255,255,.045);color:var(--ink)}
 .conf{position:absolute;top:-24px;width:8px;height:14px;border-radius:2px;animation-name:confFall;animation-timing-function:linear;animation-fill-mode:both;z-index:1}
 @keyframes confFall{to{transform:translateY(112vh) rotate(760deg)}}
 
-/* ===== читеры / профиль / VS ===== */
-.cheat-tag{background:linear-gradient(90deg,#ff2d55,#ff9a3a)!important;color:#fff!important;border-color:transparent!important;animation:cheatPulse 1.6s infinite}
-@keyframes cheatPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,45,85,.55)}50%{box-shadow:0 0 14px 3px rgba(255,45,85,.5)}}
-.pl.cheater{border-color:rgba(255,45,85,.5);background:linear-gradient(90deg,rgba(255,45,85,.13),transparent 70%)}
-.pl.cheater>div:first-child>b{text-shadow:1px 0 rgba(255,45,85,.7),-1px 0 rgba(0,229,255,.5);animation:glitch 2.4s infinite}
-@keyframes glitch{0%,92%,100%{transform:none}94%{transform:translateX(1.5px)}96%{transform:translateX(-1.5px)}98%{transform:translateX(1px)}}
 .pacts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.chb{display:inline-block;margin-left:5px;padding:0 5px;border-radius:8px;font:700 10px "IBM Plex Mono";background:rgba(255,45,85,.18);color:#ff8fa5;border:1px solid rgba(255,45,85,.45)}
 .prof{display:grid;grid-template-columns:minmax(220px,260px) 1fr;gap:18px;align-items:center}
 .radarsvg{width:100%;height:auto;display:block}
 .radar{max-width:280px;width:100%}
@@ -409,7 +402,6 @@ nav a:hover{background:rgba(255,255,255,.045);color:var(--ink)}
 .meter{height:7px;border-radius:5px;background:rgba(140,155,200,.18);overflow:hidden}
 .meter i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#ffc44d,var(--acc))}
 .meter.s i{background:linear-gradient(90deg,#6d8dff,#2fd6a8)}
-.pbar.cheatm.ok .meter i{background:#2fd6a8}.pbar.cheatm.warn .meter i{background:#ffc44d}.pbar.cheatm.bad .meter i{background:linear-gradient(90deg,var(--acc),#ff2d55)}
 .vshead{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;align-items:center;text-align:center;margin-bottom:6px}
 .vshead>div{display:flex;flex-direction:column;align-items:center;gap:4px}
 .vswin span{font:400 22px "Bebas Neue";letter-spacing:.8px}
@@ -477,10 +469,87 @@ nav a:hover{background:rgba(255,255,255,.045);color:var(--ink)}
 .themebtn{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.04)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important}
 .themebtn i{width:34px;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
 .themebtn.on{border-color:var(--c1)!important;box-shadow:0 0 0 1px var(--c1) inset!important}
+.tier-x{background:linear-gradient(90deg,#ffc44d,#ff7be9,#6affd2);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+
+/* ===== 5 новых вкладок ===== */
+.morem{position:fixed;z-index:120;width:300px;background:linear-gradient(180deg,#171e33,#10162a);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.65);padding:6px;animation:pop .12s ease}
+.morem a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none}
+.morem a:hover{background:rgba(255,255,255,.07)}
+.morem .mi{font-size:24px;width:30px;text-align:center}
+.morem b{display:block;font:700 12px "IBM Plex Mono";letter-spacing:.5px;text-transform:uppercase}
+.morem small{color:var(--mut);font-size:11.5px}
+#nav a[data-more]{color:var(--gold)}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:14px}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;justify-items:center}
+.rarbars{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.rarbar{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font:600 11px "IBM Plex Mono"}
+.rarbar b{text-align:right;color:var(--mut)}
+.pcard{position:relative;width:140px;height:200px;border-radius:14px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;color:#fff;
+ background:linear-gradient(160deg,color-mix(in srgb,var(--rc) 30%,#10162a),#0b0f1c 70%);border:2px solid var(--rc);box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 18px color-mix(in srgb,var(--rc) 35%,transparent)}
+.pcard .pc-top{display:flex;justify-content:space-between;width:100%;align-items:flex-start}
+.pc-ovr{font:400 30px/1 "Bebas Neue";color:var(--rc)}
+.pc-role{font:700 9px "IBM Plex Mono";color:var(--mut);letter-spacing:1px;margin-top:4px}
+.pc-av{margin:2px 0 6px}
+.pc-nick{font:700 14px "IBM Plex Mono";max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-team{font-size:10.5px;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-foot{margin-top:auto;display:flex;justify-content:space-between;width:100%;font:600 9.5px "IBM Plex Mono";color:var(--rc)}
+.pc-cnt{position:absolute;right:8px;bottom:26px;font:700 11px "IBM Plex Mono";background:rgba(0,0,0,.55);padding:1px 6px;border-radius:8px}
+.pc-new{position:absolute;left:-26px;top:10px;transform:rotate(-40deg);background:var(--acc);color:#141223;font:800 9px "IBM Plex Mono";padding:2px 28px}
+.pcard.c4:after,.pcard.c5:after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);animation:holo 3.2s linear infinite;pointer-events:none}
+@keyframes holo{from{transform:translateX(-60%)}to{transform:translateX(60%)}}
+.packrow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.flip{width:140px;height:200px;perspective:800px}
+.fl-in{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.flip.open .fl-in{transform:rotateY(180deg)}
+.fl-b,.fl-f{position:absolute;inset:0;backface-visibility:hidden}
+.fl-b{display:flex;align-items:center;justify-content:center;font:400 64px "Bebas Neue";color:var(--mut);border-radius:14px;border:2px dashed var(--line);background:#0e1324}
+.fl-f{transform:rotateY(180deg)}
+.mcscore{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.mct{display:flex;align-items:center;gap:10px;font-size:15px}.mct.r{justify-content:flex-end;flex-direction:row-reverse}
+.mcmid{text-align:center}.mcmaps{font:400 44px/1 "Bebas Neue";color:var(--gold)}.mcmaps i{font-style:normal;color:var(--mut);margin:0 6px}
+.mcround{font:700 20px "IBM Plex Mono"}.mcmid small{color:var(--mut)}
+.mcdots{display:flex;gap:3px;flex-wrap:wrap;margin:12px 0;min-height:10px}
+.mcdots i{width:10px;height:10px;border-radius:3px;background:#2fd6a8}.mcdots i.b{background:#ff5c6a}
+.mccols{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+@media(max-width:760px){.mccols{grid-template-columns:1fr}}
+.mcfeed,.mclog{background:rgba(0,0,0,.25);border-radius:12px;padding:10px;min-height:150px}
+.kf{font:600 12px "IBM Plex Mono";padding:3px 0;animation:pop .2s ease}.kf span{color:var(--mut);margin:0 8px}.kf.a b{color:#2fd6a8}.kf.b b{color:#ff8fa5}
+.mcl{display:block;font-size:12px;padding:3px 0;color:var(--mut)}.mcl.map{color:var(--gold)}.mcl b{color:var(--ink)}
+.mcend{margin-top:14px;padding:14px;border-radius:12px;background:rgba(255,196,77,.08);border:1px solid rgba(255,196,77,.35);text-align:center}
+.mcwin{font:400 30px "Bebas Neue";color:var(--gold);margin-bottom:6px}
+.mctab{width:100%;margin-top:12px;font:600 12px "IBM Plex Mono";border-collapse:collapse}
+.mctab th{color:var(--mut);text-align:left;padding:4px 8px}.mctab td{padding:4px 8px;border-top:1px solid var(--line);text-align:left}
+.mctab tr.a td:first-child{color:#2fd6a8}.mctab tr.b td:first-child{color:#ff8fa5}
+.pdgrid{margin-top:14px;overflow-x:auto}
+.pdhead,.pdrow{display:grid;grid-template-columns:1.3fr 1.3fr 1fr 1fr .8fr .7fr;gap:5px;min-width:560px}
+.pdhead div{font:700 9.5px "IBM Plex Mono";letter-spacing:.8px;text-transform:uppercase;color:var(--mut);padding:0 4px 6px}
+.pdrow{margin-bottom:5px}
+.pdc{display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 6px;border-radius:9px;font:700 12px "IBM Plex Mono";text-align:center;background:rgba(255,255,255,.05);animation:pop .25s ease}
+.pdc.nick{justify-content:flex-start}.pdc em{font-style:normal;font-size:16px}
+.pdc.ok{background:rgba(47,214,168,.35)}.pdc.near{background:rgba(255,196,77,.32)}.pdc.no{background:rgba(255,92,106,.28)}
+.qzhead{display:flex;justify-content:space-between;margin-bottom:8px}
+.qzbar{height:7px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}
+.qzbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--teal),var(--gold),var(--acc))}
+.qzq{font:400 26px/1.25 "Bebas Neue";letter-spacing:.4px;margin:18px 0}
+.qzopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:620px){.qzopts{grid-template-columns:1fr}}
+.qzo{text-align:left;padding:14px 16px!important;background:rgba(255,255,255,.05)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important;border-radius:12px!important;text-transform:none!important;font:600 13px "IBM Plex Mono"!important}
+.qzo:hover:not(:disabled){border-color:var(--gold)!important}
+.qzo.good{background:rgba(47,214,168,.3)!important;border-color:#2fd6a8!important}.qzo.bad{background:rgba(255,92,106,.3)!important;border-color:#ff5c6a!important}
+.maprow{display:grid;grid-template-columns:130px 1fr 48px 90px 52px;gap:10px;align-items:center;padding:6px 0;font:600 12px "IBM Plex Mono"}
+@media(max-width:620px){.maprow{grid-template-columns:96px 1fr 44px 0 46px}.maprow .pts{display:none}}
+.mapgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mapcard{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 10px!important;text-align:center;background:rgba(255,255,255,.04)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:14px!important;box-shadow:none!important;text-transform:none!important}
+.mapcard:hover{border-color:var(--gold)!important;transform:translateY(-2px)}
+.mapcard.res{cursor:default}.mapcard.res:hover{transform:none;border-color:var(--line)!important}
+.mapcard .me{font-size:34px}.mapcard b{font:700 13px "IBM Plex Mono"}.mapcard small{color:var(--mut);font-size:10.5px;line-height:1.4}
+.vlog{display:flex;gap:6px;flex-wrap:wrap}
+.vchip{padding:4px 10px;border-radius:999px;font:600 10.5px "IBM Plex Mono";background:rgba(255,255,255,.06)}
+.vchip.ban{text-decoration:line-through;opacity:.75}.vchip.pick{background:rgba(47,214,168,.2)}
 </style></head><body>
 <header><div class="hw">
 <a class="logo" href="#/"><span class="lb">SL</span>STAND<b>LAND</b> <span class="tag adm" id="adm" style="display:none">ADMIN</span></a>
-<nav id="nav"><a href="#/" data-p="">Главная</a><a href="#/rank" data-p="rank">Рейтинг</a><a href="#/tours" data-p="tours">Турниры</a><a href="#/bets" data-p="bets">Ставки</a><a href="#/shop" data-p="shop">Магазин</a><a href="#/hub" data-p="hub">Бонусы</a><a href="#/players" data-p="players">Игроки</a><a href="#/news" data-p="news">Новости</a><a href="#/stats" data-p="stats">Статистика</a><a href="#/msgs" data-p="msgs">Сообщения</a><a href="#/create" data-p="create">Создать</a><a href="#/admin" data-p="admin">Админ</a><a href="#" data-search title="Быстрый поиск (Ctrl+K)">🔍</a></nav>
+<nav id="nav"><a href="#/" data-p="">Главная</a><a href="#/rank" data-p="rank">Рейтинг</a><a href="#/tours" data-p="tours">Турниры</a><a href="#/bets" data-p="bets">Ставки</a><a href="#/shop" data-p="shop">Магазин</a><a href="#/hub" data-p="hub">Бонусы</a><a href="#/players" data-p="players">Игроки</a><a href="#/news" data-p="news">Новости</a><a href="#/stats" data-p="stats">Статистика</a><a href="#/msgs" data-p="msgs">Сообщения</a><a href="#/create" data-p="create">Создать</a><a href="#/admin" data-p="admin">Админ</a><a href="#" data-more>Ещё ▾</a><a href="#" data-search title="Быстрый поиск (Ctrl+K)">🔍</a></nav>
 <div class="wallet"><span id="wal">0 G</span></div><span class="sync" id="sync"></span>
 </div></header>
 <main id="app"><div class="box muted">Загрузка…</div></main>
@@ -689,7 +758,8 @@ const TOURS=[
  {id:20,name:'Skyesports Standland Masters',tl:'T4',band:[381,600],prize:15000,date:'16 дек 2026'},
  {id:21,name:'United Masters League',tl:'T4',band:[381,600],prize:14000,date:'8 янв 2027'},
  {id:22,name:'Gamers Club Liga',tl:'T5',band:[601,764],prize:10000,date:'25 дек 2026'},
- {id:23,name:'FastCup Open Series',tl:'T5',band:[601,764],prize:9000,date:'11 янв 2027'}];
+ {id:23,name:'FastCup Open Series',tl:'T5',band:[601,764],prize:9000,date:'11 янв 2027'},
+ {id:24,name:'LikeDebris Major 2026',tl:'MAJOR',band:[1,40],prize:200000,date:'5–13 дек 2026',closed:true,major:true}];
 const bandTxt=t=>`#${fm(t.band[0])}–#${fm(t.band[1])}`;
 function seedRefs(t){const bw=t.band?t.band[1]-t.band[0]+1:BASE.length,drift=SD?Math.min(SD.teams.length,Math.max(0,Math.floor((bw-16)/2))):0,lo=Math.max(0,(t.band?t.band[0]:1)-1),hi=Math.min(BASE.length-1,(t.band?t.band[1]:BASE.length)-1-drift);if(hi<lo)return[];
  const r=rng(7300+t.id*97),span=hi-lo+1,seen=new Set(),out=[];let g=0;while(out.length<15&&g++<9000){const i=lo+Math.floor(r()*span);if(seen.has(i))continue;seen.add(i);out.push('b:'+i)}return out}
@@ -702,12 +772,12 @@ function phaseTag(ph){return ph==='done'?'<span class="tag done">Завершё�
 const tourPhaseTag=(t,Td)=>(t.closed&&(!Td||!Td.phase||Td.phase==='reg'))?'<span class="tag">Приглашения</span>':phaseTag(Td?Td.phase:'reg');
 const rlabel=a=>{const mj=/^m(\d)r(\d+)$/.exec(a);if(mj)return 'Stage '+mj[1]+' · Swiss · раунд '+(+mj[2]+1);return a==='qf'?'1/4 финала':a==='sf'?'1/2 финала':a==='f'?'Финал':a==='tp'?'Матч за 3-е место':a.startsWith('sr')?'Swiss · раунд '+(+a.slice(2)+1):a};
 function tourMatches(tid){const Td=SD&&SD.tours[tid];if(!Td)return[];const out=[];
- if(tid===MG&&Td.mg){for(const s in Td.mg.rounds)(Td.mg.rounds[s]||[]).forEach((rd,ri)=>(rd||[]).forEach((m,i)=>out.push({m,key:tid+'|m'+s+'r'+ri+'|'+i,tid,arr:'m'+s+'r'+ri,idx:i})))}
+ if(isMj(tid)&&Td.mg){for(const s in Td.mg.rounds)(Td.mg.rounds[s]||[]).forEach((rd,ri)=>(rd||[]).forEach((m,i)=>out.push({m,key:tid+'|m'+s+'r'+ri+'|'+i,tid,arr:'m'+s+'r'+ri,idx:i})))}
  else (Td.sr||[]).forEach((rd,ri)=>(rd||[]).forEach((m,i)=>out.push({m,key:tid+'|sr'+ri+'|'+i,tid,arr:'sr'+ri,idx:i})));
  ['qf','sf','f','tp'].forEach(a=>((Td.po&&Td.po[a])||[]).forEach((m,i)=>out.push({m,key:tid+'|'+a+'|'+i,tid,arr:a,idx:i})));
  return out}
 const matchByKey=k=>{for(const t of TOURS){for(const x of tourMatches(t.id))if(x.key===k)return x}return null};
-function mInfo(m){const A=refTeam(m.a),B=refTeam(m.b);const pA=1/(1+Math.pow(10,((B?B.pts+cheatPwr(m.b):1)-(A?A.pts+cheatPwr(m.a):1))/400));
+function mInfo(m){const A=refTeam(m.a),B=refTeam(m.b);const pA=1/(1+Math.pow(10,((B?B.pts:1)-(A?A.pts:1))/400));
  return {pA,pB:1-pA,oA:Math.max(1.03,Math.min(25,(1/Math.max(pA,.04))*.94)),oB:Math.max(1.03,Math.min(25,(1/Math.max(1-pA,.04))*.94))}}
 function standings(tid){const map=new Map();for(const r of regsOf(tid)){const t=refTeam(r);map.set(r,{ref:r,pts:t?t.pts:1,wins:0,losses:0,bd:0})}
  for(const x of tourMatches(tid)){if(x.arr.startsWith('sr')&&x.m.w){const w=x.m.w==='A'?x.m.a:x.m.b,l=x.m.w==='A'?x.m.b:x.m.a;if(map.has(w))map.get(w).wins++;if(l&&map.has(l)){map.get(l).losses++;map.get(l).bd--}}}
@@ -744,7 +814,7 @@ function startPlayoffs(tid){const Td=SD.tours[tid],st=standings(tid);
  else if(size===4){Td.po.sf=mk([[0,3],[1,2]]);Td.phase='sf'}
  else {Td.po.f=mk([[0,1]]);Td.phase='fin'}}
 // ---------- Major: Stage 1 → Stage 2 → Stage 3 (Swiss 16) → плей-офф ----------
-const MG=8;
+const MG=8,MG2=24,isMj=t=>t==MG||t==MG2;
 const mgStageOver=(fld,R)=>fld.every(r=>{const c=swRec(R,r);return c.w>=3||c.l>=3});
 const mgAdv=(fld,R)=>fld.filter(r=>swRec(R,r).w>=3).sort((a,b)=>{const x=swRec(R,a),y=swRec(R,b);return x.l-y.l||((refTeam(b)||{}).pts||1)-((refTeam(a)||{}).pts||1)});
 function majorSets(){
@@ -793,7 +863,7 @@ async function simStage(tid){if(!ADM||busy)return;if(!SD||!SD.tours[tid]||!SD.to
   route()}finally{busy=false}}
 const loser=m=>m.w==='A'?m.b:m.a;
 function curArr(tid){const Td=SD.tours[tid];if(!Td)return null;const ph=Td.phase;
- if(tid===MG&&Td.mg&&ph==='swiss'){const R=Td.mg.rounds[Td.mg.stage]||[];return {list:R[Td.swR-1]||R[R.length-1]||[]}}
+ if(isMj(tid)&&Td.mg&&ph==='swiss'){const R=Td.mg.rounds[Td.mg.stage]||[];return {list:R[Td.swR-1]||R[R.length-1]||[]}}
  if(ph==='swiss')return {list:(Td.sr||[])[Td.swR-1]||[]};
  if(ph==='qf')return {list:(Td.po&&Td.po.qf)||[]};
  if(ph==='sf')return {list:(Td.po&&Td.po.sf)||[]};
@@ -801,8 +871,8 @@ function curArr(tid){const Td=SD.tours[tid];if(!Td)return null;const ph=Td.phase
  return null}
 function roundDone(tid){const c=curArr(tid);return !!c&&c.list.length>0&&c.list.every(m=>m.w)}
 function nextLabel(tid){const Td=SD.tours[tid];if(!Td)return'';const ph=Td.phase;
- if(tid===MG&&Td.mg&&ph==='swiss'){const n=Td.mg.stage,R=Td.mg.rounds[n]||[];if(!mgStageOver(Td.mg.field[n],R))return 'Следующий Swiss-раунд';return n<3?'Перейти в Stage '+(n+1):'Начать плей-офф'}
- if(tid===MG&&Td.mg&&ph==='sf')return 'Финал';
+ if(isMj(tid)&&Td.mg&&ph==='swiss'){const n=Td.mg.stage,R=Td.mg.rounds[n]||[];if(!mgStageOver(Td.mg.field[n],R))return 'Следующий Swiss-раунд';return n<3?'Перейти в Stage '+(n+1):'Начать плей-офф'}
+ if(isMj(tid)&&Td.mg&&ph==='sf')return 'Финал';
  if(ph==='swiss')return swissActive(tid).length>1?'Следующий Swiss-раунд':'Начать плей-офф';
  if(ph==='qf')return 'Создать полуфиналы';if(ph==='sf')return 'Финал и матч за 3-е';if(ph==='fin')return 'Завершить и начислить очки';return ''}
 function award(d,tid){const t=TOURS.find(x=>x.id==tid),Td=d.tours[tid];if(!t||!Td||Td.awarded||!Td.po)return 0;Td.awarded=true;
@@ -822,7 +892,7 @@ function promote(d,tid){const t=TOURS.find(x=>x.id===tid);if(!t||!t.feed)return;
 async function advance(tid){if(!ADM||busy)return;if(!roundDone(tid)){toast('Сначала отметьте победителей во всех матчах раунда','err');return}busy=true;
  try{let gain=0;
   await mutate(d=>{const Td=d.tours[tid];if(!Td)return;const ph=Td.phase;
-   if(tid===MG&&Td.mg){gain+=mgAdvance(d,tid,Td);return}
+   if(isMj(tid)&&Td.mg){gain+=mgAdvance(d,tid,Td);return}
    if(ph==='swiss'){const act=swissActive(tid);if(act.length>1&&(Td.sr||[]).length<6){Td.sr.push(mkSwissRound(tid,act));Td.swR=((Td.swR||1)+1)}else startPlayoffs(tid)}
    else if(ph==='qf'){const w=Td.po.qf.map(m=>m.w==='A'?m.a:m.b);Td.po.sf=[{a:w[0],b:w[1],w:null},{a:w[2],b:w[3],w:null}];Td.phase='sf'}
    else if(ph==='sf'){const w=Td.po.sf.map(m=>m.w==='A'?m.a:m.b);Td.po.f=[{a:w[0],b:w[1],w:null}];Td.po.tp=[{a:loser(Td.po.sf[0]),b:loser(Td.po.sf[1]),w:null}];Td.phase='fin'}
@@ -869,7 +939,7 @@ function closeModal(){const m=$('#modal');m.classList.remove('show');m.innerHTML
 // ---------- отрисовка ----------
 const thead='<tr><th>#</th><th>Команда</th><th>VRS</th><th class="hide">Состав</th></tr>';
 let page=0,q='',sel=0,roles=[],custom=null;
-function ringRow(ref,i){const t=refTeam(ref);return `<tr><td class="num n${i<3?i+1:0}">#${i+1}</td><td>${teamLink(ref)} ${cheatBadge(ref)}</td><td class="pts">${fm(t.pts)} очк.</td><td class="hide pts">${(t.pl||[]).map(p=>esc(p.n)).join(', ')}</td></tr>`}
+function ringRow(ref,i){const t=refTeam(ref);return `<tr><td class="num n${i<3?i+1:0}">#${i+1}</td><td>${teamLink(ref)}</td><td class="pts">${fm(t.pts)} очк.</td><td class="hide pts">${(t.pl||[]).map(p=>esc(p.n)).join(', ')}</td></tr>`}
 const RUMORS=[
  'Магазин снял лимиты: каждый подписанный игрок даёт +10 VRS. Теперь всё упирается только в голду.',
  'Astralis из юзерского рейтинга поднялись на #30. В комментариях уже шутят про «покупку места в топе».',
@@ -915,25 +985,19 @@ function baseTier(ref,idx,rkx){const rk=rkx||rankOf(ref);
 function buyoutPrice(ref,tier,idx){const rk=rankOf(ref),mult=rk<=8?1.8:rk<=32?1.4:rk<=120?1:rk<=300?.8:.6,base=TIER_PRICE[tier]||10000;return Math.round(base*mult*(1+(idx%3)*.05)/500)*500}
 // ================= ЧИТЕРЫ, ПРОФИЛЬ, VS =================
 const TIER_LIST=['Лёгкий','Средний','Сложный','Эксперт','Читер'];
-const CHEAT_PWR=45;
 function hh(str){let h=2166136261;str=String(str);for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
-function cheatSlot(ref){const q=String(ref).split(':');if(q[0]!=='b')return -1;const i=+q[1];
+const tierLabel=t=>t==='Читер'?'<span class="tier-x">Читер</span>':t;
+function topSlot(ref){const q=String(ref).split(':');if(q[0]!=='b')return -1;const i=+q[1];
  const chance=i<8?.45:i<32?.28:i<120?.14:.05,h=hh('chit'+i);
  return (h%1000)/1000<chance?(h>>>10)%5:-1}
-function isCheaterRaw(ref,idx){const t=refTeam(ref),p=t&&t.pl&&t.pl[idx];if(!p)return false;
- if(p.t&&TIER_LIST.includes(p.t))return p.t==='Читер';return cheatSlot(ref)===idx}
-const isCheater=(ref,idx)=>isCheaterRaw(ref,idx);
-function cheatCount(ref){let n=0;for(let i=0;i<5;i++)if(isCheater(ref,i))n++;return n}
-const cheatPwr=ref=>ref?CHEAT_PWR*cheatCount(ref):0;
 function playerTier(ref,idx,rkx){const t=refTeam(ref),p=t&&t.pl&&t.pl[idx];
  if(p&&p.t&&TIER_LIST.includes(p.t))return p.t;
- if(cheatSlot(ref)===idx)return 'Читер';
+ if(topSlot(ref)===idx)return 'Читер';
  return baseTier(ref,idx,rkx)}
-function cheatBadge(ref){const n=cheatCount(ref);return n?`<span class="chb" title="Читеров в составе: ${n} · +${n*CHEAT_PWR} к силе">🕵${n>1?n:''}</span>`:''}
-function aiFlavor(tier){return {'Лёгкий':'Парень старательный, но ещё сыроват.','Средний':'Стабильный игрок, без сюрпризов.','Сложный':'Тир-1 навык — такие на дороге не валяются.','Эксперт':'Мировой уровень. Торг уместен, но аккуратно.','Читер':'Мышка у него… особенная. Мы ничего не знаем. И вы тоже.'}[tier]||''}
+function aiFlavor(tier){return {'Лёгкий':'Парень старательный, но ещё сыроват.','Средний':'Стабильный игрок, без сюрпризов.','Сложный':'Тир-1 навык — такие на дороге не валяются.','Эксперт':'Мировой уровень. Торг уместен, но аккуратно.','Читер':'Особая сложность — элита элит. Цена соответствующая.'}[tier]||''}
 const AX=['Аим','Клатч','Лидерство','Утилити','Стабильность'];
 function teamSkills(ref){const t=refTeam(ref),pl=(t&&t.pl)||[];
- const val=i=>{const p=pl[i];if(!p)return 2;if(isCheater(ref,i))return 5.5;return TIER_STARS[playerTier(ref,i)]||3};
+ const val=i=>{const p=pl[i];if(!p)return 2;return TIER_STARS[playerTier(ref,i)]||3};
  const all=pl.map((_,i)=>i),by=rs=>{const ix=all.filter(i=>rs.includes(pl[i].r));return ix.length?ix:all};
  const avg=ix=>ix.length?ix.reduce((a,i)=>a+val(i),0)/ix.length:2;
  const j=a=>((hh(ref+a)%100)/100-.5)*.6,cl=v=>Math.max(1,Math.min(5.5,v));
@@ -946,22 +1010,19 @@ function radarSvg(series){const S=250,c=S/2,R=86,n=5,max=5.5;
  const lab=AX.map((a,i)=>{const q=pt(i,max*1.2);return `<text x="${q[0].toFixed(1)}" y="${(q[1]+3).toFixed(1)}" text-anchor="middle" font-size="9.5" font-family="IBM Plex Mono" fill="#9aa6c8">${a}</text>`}).join('');
  const polys=series.map(z=>`<polygon points="${z.v.map((v,i)=>pt(i,v).map(x=>x.toFixed(1)).join(',')).join(' ')}" fill="${z.c}" fill-opacity=".22" stroke="${z.c}" stroke-width="2" stroke-linejoin="round"/>`).join('');
  return `<svg viewBox="0 0 ${S} ${S}" class="radarsvg" role="img" aria-label="Профиль навыков">${[.25,.5,.75,1].map(k=>`<polygon points="${ring(k)}" fill="none" stroke="rgba(140,155,200,.22)"/>`).join('')}${spokes}${polys}${lab}</svg>`}
-function profileBlock(ref){const sk=teamSkills(ref),n=cheatCount(ref),avg=sk.reduce((a,b)=>a+b,0)/5,t=refTeam(ref);
- const lvl=n===0?['чистая команда','ok']:n===1?['подозрительный аим','warn']:['команда читеров','bad'];
+function profileBlock(ref){const sk=teamSkills(ref),avg=sk.reduce((a,b)=>a+b,0)/5,t=refTeam(ref);
  return `<h2 style="margin-top:18px">Профиль команды</h2><div class="prof"><div class="radar">${radarSvg([{v:sk,c:'#ffc44d'}])}</div>
  <div class="profinfo"><div class="pbar"><span>Навыки</span><div class="meter"><i style="width:${Math.round(avg/5.5*100)}%"></i></div><b>${avg.toFixed(1)}</b></div>
  ${sk.map((v,i)=>`<div class="pbar"><span>${AX[i]}</span><div class="meter s"><i style="width:${Math.round(v/5.5*100)}%"></i></div><b>${v.toFixed(1)}</b></div>`).join('')}
- <div class="pbar cheatm ${lvl[1]}"><span>Читер-индекс</span><div class="meter"><i style="width:${n*20}%"></i></div><b>${n}/5</b></div>
- <p class="pts" style="margin:6px 0 0">${lvl[0]} · сила в матчах <b class="gold">${fm((t?t.pts:0)+n*CHEAT_PWR)}</b>${n?` (VRS ${fm(t.pts)} + ${n*CHEAT_PWR} за читеров)`:''}</p></div></div>`}
-function rosterHtml(ref,t,mine){return (t.pl||[]).map((p,i)=>{const tier=playerTier(ref,i),ch=tier==='Читер',st=TIER_STARS[tier]||3,pr=buyoutPrice(ref,tier,i);
- const tag=ch?'<span class="tag cheat-tag">🕵 ЧИТЕР</span>':'';
+ <p class="pts" style="margin:6px 0 0">VRS <b class="gold">${fm(t?t.pts:0)}</b></p></div></div>`}
+function rosterHtml(ref,t,mine){return (t.pl||[]).map((p,i)=>{const tier=playerTier(ref,i),st=TIER_STARS[tier]||3,pr=buyoutPrice(ref,tier,i);
  let act='';
  if(!mine&&p.n)act=`<button class="buybtn" type="button" data-buyout="${ref}|${i}">Выкупить</button>`;
- return `<div class="pl ${ch?'cheater':''}"><div><b>${esc(p.n)}</b> <span class="tag">${esc(p.r)}</span> ${tag}<div class="tierline"><span class="tierstar">${'★'.repeat(st)}${'☆'.repeat(5-st)}</span><span class="pts">${tier} · выкуп ~${fm(pr)} G</span></div></div><div class="pacts">${act}</div></div>`}).join('')||'<p class="muted">Состав скрыт</p>'}
+ return `<div class="pl"><div><b>${esc(p.n)}</b> <span class="tag">${esc(p.r)}</span><div class="tierline"><span class="tierstar">${'★'.repeat(st)}${'☆'.repeat(5-st)}</span><span class="pts">${tierLabel(tier)} · выкуп ~${fm(pr)} G</span></div></div><div class="pacts">${act}</div></div>`}).join('')||'<p class="muted">Состав скрыт</p>'}
 // ---------- VS: сравнение команд ----------
 function openVs(ref){vsRef=ref;const mine=myTeamRefs();renderVs(ref,mine.find(r=>r!==ref)||allRefs().find(r=>r!==ref))}
 function renderVs(a,b){const A=refTeam(a),B=refTeam(b);if(!A||!B)return;
- const mi=mInfo({a,b}),skA=teamSkills(a),skB=teamSkills(b),cA=cheatCount(a),cB=cheatCount(b);
+ const mi=mInfo({a,b}),skA=teamSkills(a),skB=teamSkills(b);
  const opts=[...new Set([...myTeamRefs(),...allRefs().slice(0,80),b])].filter(r=>r!==a);
  const row=(lab,x,y,f)=>{const tot=(+x)+(+y)||1;return `<div class="vsrow"><b class="${x>y?'lead':''}">${f(x)}</b><div class="vsbar"><i style="width:${Math.round(x/tot*100)}%"></i></div><span class="vslab">${lab}</span><div class="vsbar r"><i style="width:${Math.round(y/tot*100)}%"></i></div><b class="${y>x?'lead':''}">${f(y)}</b></div>`};
  const m=$('#modal');
@@ -969,7 +1030,7 @@ function renderVs(a,b){const A=refTeam(a),B=refTeam(b);if(!A||!B)return;
  <div class="crow2" style="margin-bottom:10px"><select id="vssel" style="flex:1">${opts.map(r=>{const t=refTeam(r);return `<option value="${r}" ${r===b?'selected':''}>#${rankOf(r)} ${esc(t.name)}</option>`}).join('')}</select></div>
  <div class="vshead"><div>${av(A.av,54)}<b>${esc(A.name)}</b><span class="pts">#${rankOf(a)}</span></div><div class="vswin"><div class="vsbar big"><i style="width:${Math.round(mi.pA*100)}%"></i></div><span>${pctTxt(mi.pA)} · ${pctTxt(mi.pB)}</span><span class="pts">шанс на победу в матче</span></div><div>${av(B.av,54)}<b>${esc(B.name)}</b><span class="pts">#${rankOf(b)}</span></div></div>
  <div class="radar" style="margin:0 auto">${radarSvg([{v:skA,c:'#ffc44d'},{v:skB,c:'#6d8dff'}])}</div>
- ${row('VRS',A.pts,B.pts,fm)}${row('Сила в матче',A.pts+cA*CHEAT_PWR,B.pts+cB*CHEAT_PWR,fm)}${row('Читеры',cA,cB,x=>x)}${AX.map((n,i)=>row(n,skA[i],skB[i],x=>x.toFixed(1))).join('')}
+ ${row('VRS',A.pts,B.pts,fm)}${AX.map((n,i)=>row(n,skA[i],skB[i],x=>x.toFixed(1))).join('')}
  <div class="vsodds"><span>Кеф ${esc(A.name)} <b class="gold">${mi.oA.toFixed(2)}</b></span><span>Кеф ${esc(B.name)} <b class="gold">${mi.oB.toFixed(2)}</b></span></div>
  <button class="linkbtn" type="button" data-close>Закрыть</button></div>`;
  m.classList.add('show')}
@@ -986,12 +1047,11 @@ function teamPage(ref){const t=refTeam(ref);if(!t)return '<div class="box">Ко�
 let CHAT=null;
 let editingTeam=null;
 let vsRef=null;
-function editTeamForm(t,ref){const pl=t.pl||[];return `<p class="muted" style="font-size:12px;margin:0 0 10px">Ник, роль и сложность каждого игрока. <b class="gold">Читер</b> даёт +${CHEAT_PWR} к силе в матчах, Не больше 2 читеров в команде.</p><div style="display:flex;flex-direction:column;gap:12px">${pl.map((p,i)=>`<div class="pl" style="gap:8px;flex-wrap:wrap"><input value="${esc(p.n)}" data-en="${i}" maxlength="16" placeholder="Ник" style="flex:1;min-width:110px;max-width:180px"><select data-er="${i}">${ROLES.map((r,k)=>`<option ${k===ROLES.indexOf(p.r)?'selected':''} value="${k}">${r}</option>`).join('')}</select><select data-et="${i}">${TIER_LIST.map(x=>`<option ${x===playerTier(ref,i)?'selected':''}>${x}</option>`).join('')}</select></div>`).join('')}</div>
+function editTeamForm(t,ref){const pl=t.pl||[];return `<p class="muted" style="font-size:12px;margin:0 0 10px">Ник, роль и сложность каждого игрока.</p><div style="display:flex;flex-direction:column;gap:12px">${pl.map((p,i)=>`<div class="pl" style="gap:8px;flex-wrap:wrap"><input value="${esc(p.n)}" data-en="${i}" maxlength="16" placeholder="Ник" style="flex:1;min-width:110px;max-width:180px"><select data-er="${i}">${ROLES.map((r,k)=>`<option ${k===ROLES.indexOf(p.r)?'selected':''} value="${k}">${r}</option>`).join('')}</select><select data-et="${i}">${TIER_LIST.map(x=>`<option ${x===playerTier(ref,i)?'selected':''}>${x}</option>`).join('')}</select></div>`).join('')}</div>
  <div class="phasebar" style="margin-top:8px"><button type="button" class="btn" data-save-edit="${ref}">Сохранить состав</button> <button class="btn2" type="button" data-cancel-edit>Отмена</button></div>`}
 function saveEdit(ref){const id=String(ref).split(':')[1];if(!id)return;
  const nicks=$$('[data-en]').map(i=>i.value.trim()),roles=$$('[data-er]').map(x=>ROLES[+x.value]),tiers=$$('[data-et]').map(x=>x.value);
  if(nicks.some(n=>!n)){toast('Ник не может быть пустым','err');return}
- if(tiers.filter(x=>x==='Читер').length>2){toast('Не больше 2 читеров в команде','err');return}
  editingTeam=null;
  mutate(d=>{const t=d.teams.find(x=>x.id===id);if(!t)return;t.pl=(t.pl||[]).map((p,i)=>({...p,n:nicks[i]!==undefined?nicks[i]:p.n,r:roles[i]||p.r,t:tiers[i]||p.t}));});
  toast('Состав сохранён');route()}
@@ -1047,14 +1107,14 @@ function tours(){const list=TOURS.filter(t=>tourF==='ALL'||(tourF==='MAJOR'?t.tl
  <div class="filterchips">${['ALL','T1','T2','T3','T4','T5','MAJOR','КВАЛ'].map(k=>`<button type="button" class="${tourF===k?'on':''}" data-tf="${k}">${k==='ALL'?'Все':k}</button>`).join('')}</div>
  ${list.map(t=>{const Td=T(t.id),cnt=regsOf(t.id).length;
  return `<div class="tcard tl-${(t.tl||'').toLowerCase()}"><div class="tour"><div><span class="tag">${esc(t.tl)}</span> <span class="gold">${fm(t.prize)} голды</span> ${tourPhaseTag(t,Td)} ${t.feed?'<span class="tag live">путёвка дальше</span>':''}
- <h3>${esc(t.name)}</h3><span class="pts">${t.date} · ${t.id===MG?'32 команды · 3 стадии Swiss + плей-офф':`участников: ${cnt} · ${t.closed?'закрытый · только приглашённые':bandTxt(t)}`}</span></div>
+ <h3>${esc(t.name)}</h3><span class="pts">${t.date} · ${isMj(t.id)?'32 команды · 3 стадии Swiss + плей-офф':`участников: ${cnt} · ${t.closed?'закрытый · только приглашённые':bandTxt(t)}`}</span></div>
  <div class="center"><a class="btn" href="#/tour/${t.id}">Открыть сетку</a></div></div></div>`}).join('')}
  <h2>Тиры и допуск</h2><table><tr><th>Тир</th><th>Кто допущен</th><th>Призовой</th></tr>${TOURS.map(t=>`<tr><td><span class="tag">${esc(t.tl)}</span></td><td class="pts">${t.closed?'закрытый · приглашения и квалификации':bandTxt(t)}</td><td class="gold">${fm(t.prize)} G</td></tr>`).join('')}</table>
  <p class="muted" style="font-size:11.5px;margin:10px 0 0">Магазин: каждая покупка даёт +10 VRS, лимитов и потолка нет — единственное ограничение это голда.</p></div>`}
 function mcard(tid,arr,idx,m){const A=refTeam(m.a),B=refTeam(m.b),open=m.w==null&&B,key=tid+'|'+arr+'|'+idx;const inf=open?mInfo(m):null;
  const pick=side=>ADM&&open?`<button class="pick" type="button" data-win="${key}" data-side="${side}" title="Отметить победителя">✓</button>`:'';
  const row=(t,side)=>{if(!t)return `<div class="mrow"><span class="mt-name bye">— bye —</span></div>`;
-  return `<div class="mrow ${m.w===side?'win':''} ${m.w&&m.w!==side?'lose':''}"><span class="mt-name">${av(t.av,20)}<b>${esc(t.name)}</b>${cheatBadge(side==='A'?m.a:m.b)}${open?`<span class="pct">${pctTxt(side==='A'?inf.pA:inf.pB)}</span>`:''}</span>${open?`<button class="o-btn" type="button" data-bet="${key}" data-side="${side}">${(side==='A'?inf.oA:inf.oB).toFixed(2)}</button>`:(m.w===side?'<span class="mc-win">✓</span>':'')}${pick(side)}</div>`};
+  return `<div class="mrow ${m.w===side?'win':''} ${m.w&&m.w!==side?'lose':''}"><span class="mt-name">${av(t.av,20)}<b>${esc(t.name)}</b>${open?`<span class="pct">${pctTxt(side==='A'?inf.pA:inf.pB)}</span>`:''}</span>${open?`<button class="o-btn" type="button" data-bet="${key}" data-side="${side}">${(side==='A'?inf.oA:inf.oB).toFixed(2)}</button>`:(m.w===side?'<span class="mc-win">✓</span>':'')}${pick(side)}</div>`};
  return `<div class="mcard"><div class="mtop"><span>Матч ${idx+1}</span>${open?'<span class="live">ставки открыты</span>':m.w?'<span>итог</span>':'<span>ожидание</span>'}</div>${row(A,'A')}${row(B,'B')}</div>`}
 // ---------- турнирная сетка ----------
 let compactB=true;
@@ -1148,7 +1208,7 @@ function drawPBLines(){const bk=$('#pbk');if(!bk)return;const old=bk.querySelect
  bk.insertAdjacentHTML('afterbegin',`<svg class="pblines" width="${bk.scrollWidth}" height="${bk.scrollHeight}" style="position:absolute;left:0;top:0;pointer-events:none">${paths}</svg>`)}
 function thirdPlace(tid){const Td=SD.tours[tid],tp=(Td&&Td.po&&Td.po.tp&&Td.po.tp[0])||null;
  return `<h4 class="pbk-sub">Матч за 3-е место, решающий исход</h4><div class="pbkwrap ${compactB?'cmpt':''}"><div class="pbk"><div class="pbkcol"><h4>Дополнительный раунд</h4>${tp?bMatch(tid,'tp',0,tp,false):tbdCard()}</div></div></div>`}
-function mgStageTable(n){const Td=SD.tours[MG],mg=Td.mg,R=mg.rounds[n]||[],fld=mg.field[n]||[];
+function mgStageTable(n,tid){const Td=SD.tours[tid],mg=Td.mg,R=mg.rounds[n]||[],fld=mg.field[n]||[];
  if(!R.length||!fld.length)return'';
  const g={};fld.forEach(r=>{const c=swRec(R,r),k=Math.min(c.w,3)+':'+Math.min(c.l,3);(g[k]=g[k]||[]).push(r)});
  const order=['3:0','3:1','3:2','2:3','1:3','0:3'];
@@ -1221,7 +1281,7 @@ function majorView(tid){const Td=SD.tours[tid],mg=Td&&Td.mg;let html='';
   const status=over?'завершён':cur?'идёт · раунд '+(Td.swR||R.length):'ждёт';
   const cls=over?'fq':cur?'':'';
   const note=!started&&n>1?`<p class="muted" style="font-size:11.5px;margin:0 0 8px">${n===2?'8 претендентов #9–16 уже приглашены':'8 легенд #1–8 уже приглашены'}: ${(n===2?sets.c2:sets.l3).map(nm).join(', ')}. Ещё 8 мест займут команды, прошедшие Stage ${n-1}.</p>`:'';
-  html+=`<h2 style="font-size:16px;margin:${n===1?6:22}px 0 8px">Stage ${n} · Swiss до 3 побед <span class="tag" style="vertical-align:middle;margin-left:6px">${status}</span></h2>${note}`+stageGrid(tid,n)+(over?mgStageTable(n):'')}
+  html+=`<h2 style="font-size:16px;margin:${n===1?6:22}px 0 8px">Stage ${n} · Swiss до 3 побед <span class="tag" style="vertical-align:middle;margin-left:6px">${status}</span></h2>${note}`+stageGrid(tid,n)+(over?mgStageTable(n,tid):'')}
  const po=['qf','sf','fin','done'].includes(Td&&Td.phase);
  html+=`<h2 style="font-size:16px;margin:22px 0 10px">Плей-офф · топ-8 Stage 3</h2>`+(po?playoffBracket(tid):'<div class="pbkwrap '+(compactB?'cmpt':'')+'"><div class="pbk" id="pbk"><div class="pbkcol"><h4>Четвертьфиналы</h4>'+tbdCard().repeat(4)+'</div><div class="pbkcol"><h4>Полуфиналы</h4>'+tbdCard().repeat(2)+'</div><div class="pbkcol"><h4>Гранд-финал</h4>'+tbdCard()+'</div></div></div>');
  return html}
@@ -1237,7 +1297,7 @@ function playCine(c){const old=$('#cine');if(old)old.remove();const d=document.c
  if(champ){for(let i=0;i<80;i++){const s=document.createElement('span');s.className='conf';s.style.left=(Math.random()*100)+'%';s.style.background=['#ffc44d','#ff5c3a','#2fd6a8','#6d8dff','#ffffff'][i%5];s.style.animationDuration=(1.6+Math.random()*2.4)+'s';s.style.animationDelay=(Math.random()*1.4)+'s';d.appendChild(s)}}
  setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),500)},champ?5600:4400);
  d.onclick=()=>{d.remove()}}
-function maybeCine(){if(!SD)return;const Td=SD.tours[MG],mg=Td&&Td.mg;if(!mg||!mg.cine)return;
+function maybeCine(){if(!SD)return;const hm=location.hash.match(/#\/tour\/(\d+)/),Td=SD.tours[hm&&isMj(+hm[1])?+hm[1]:MG],mg=Td&&Td.mg;if(!mg||!mg.cine)return;
  const seen=ld('sl_cine_seen',[]);if(seen.includes(mg.cine.k))return;
  seen.push(mg.cine.k);sv('sl_cine_seen',seen.slice(-8));
  setTimeout(()=>playCine(mg.cine),350)}
@@ -1246,7 +1306,7 @@ function majorParticipants(Td){const s=(Td&&Td.mg&&Td.mg.sets)||majorSets();
  const grp=(title,arr)=>`<h3 style="font:400 17px 'Bebas Neue';margin:14px 0 8px">${title} <span class="pts" style="font-size:10.5px">${arr.length}</span></h3><div class="reglist">${arr.map(row).join('')}</div>`;
  return grp('Легенды · старт в Stage 3 · #1–8 рейтинга',s.l3)+grp('Претенденты · старт в Stage 2 · #9–16',s.c2)+grp('Stage 1 · 16 команд · #17–32',s.s1)}
 function bracket(tid){const Td=T(tid);
- if(tid===MG)return `<p class="muted" style="font-size:11.5px;margin:0 0 12px">32 команды: #17–32 стартуют в Stage 1, #9–16 — в Stage 2, #1–8 — в Stage 3. В каждой стадии 16 команд и одна Swiss-сетка до 3 побед: 3:0, 3:1 и 3:2 идут дальше, 0:3, 1:3 и 2:3 выбывают. Топ-8 Stage 3 играют плей-офф Bo3.</p>${majorView(tid)}`;
+ if(isMj(tid))return `<p class="muted" style="font-size:11.5px;margin:0 0 12px">32 команды: #17–32 стартуют в Stage 1, #9–16 — в Stage 2, #1–8 — в Stage 3. В каждой стадии 16 команд и одна Swiss-сетка до 3 побед: 3:0, 3:1 и 3:2 идут дальше, 0:3, 1:3 и 2:3 выбывают. Топ-8 Stage 3 играют плей-офф Bo3.</p>${majorView(tid)}`;
  return `<p class="muted" style="font-size:11.5px;margin:0 0 12px">Swiss до 3 побед: 3:0, 3:1 и 3:2 выходят в плей-офф, 0:3, 1:3 и 2:3 выбывают. Зелёные стрелки — победитель идёт вверх по счёту, красные — проигравший падает вниз.</p>
  ${(Td.sr&&Td.sr.length)?`<h2 style="font-size:16px;margin-bottom:10px">Swiss</h2>${swissBracket(tid)}`:''}
  <h2 style="font-size:16px;margin:18px 0 10px">Плей-офф</h2>${playoffBracket(tid)}${thirdPlace(tid)}`}
@@ -1261,7 +1321,7 @@ function stagesBlock(tid){tid=+tid;if(![7,8,12,14].includes(tid))return '';
  ${card(4,'PGL Syndicated Major 2027','3 стадии Swiss · топ-8 → плей-офф',mj,tid===8)}
  </div><p class="muted" style="font-size:11.5px;margin:6px 0 0">Победитель и финалист каждой открытой квалификации автоматически попадают в закрытые квалы, лучшие из закрытых — на Major. Все стадии играются по той же Swiss-сетке до 3 побед.</p>`}
 function majorsAll(){const s=majorSets();return s.l3.concat(s.c2,s.s1)}
-function winChances(tid){const refs=tid===MG?majorsAll():regsOf(tid);
+function winChances(tid){const refs=isMj(tid)?majorsAll():regsOf(tid);
  const list=refs.map(r=>{const t=refTeam(r);return {ref:r,pts:t?t.pts:1}}).filter(x=>x.ref);
  if(list.length<2)return '';
  const mx=Math.max(...list.map(x=>x.pts));
@@ -1271,7 +1331,7 @@ function winChances(tid){const refs=tid===MG?majorsAll():regsOf(tid);
  return `<h2 style="font-size:16px;margin:16px 0 2px">Шансы на победу</h2><p class="muted" style="font-size:11.5px;margin:0 0 6px">Модель по рейтингу VRS: чем выше команда в мировом рейтинге, тем больше шанс забрать титул.</p>
  <div class="odds">${top.map((x,i)=>{const t=refTeam(x.ref);return `<div class="oddrow"><span class="num">${i+1}</span><span class="odalign">${av(t.av,20)}<span>${esc(t.name)}</span></span><span class="obar"><i style="width:${Math.max(4,Math.round(x.p/maxP*100))}%"></i></span><span class="opct">${pctTxt(x.p)}</span></div>`}).join('')}</div>`}
 function tourPage(tid){const t=TOURS.find(x=>x.id==tid);if(!t||!SD)return '<div class="box">Турнир не найден</div>';
- const Td=SD.tours[tid],regs=regsOf(tid),ph=Td?Td.phase:'reg',isMg=tid===MG;
+ const Td=SD.tours[tid],regs=regsOf(tid),ph=Td?Td.phase:'reg',isMg=isMj(tid);
  const mine=myTeamRefs().filter(r=>!regs.includes(r));
  const canReg=ph==='reg'&&mine.length>0&&!t.closed,canDraw=ph==='reg'&&regs.length>=4;
  const st=ph!=='reg'&&!isMg?standings(tid):null;
@@ -1411,16 +1471,16 @@ function adminMatch(tid,arr,i,m){const A=refTeam(m.a),B=refTeam(m.b),key=tid+'|'
   return `<div class="amrow ${w?'win':''}">${av(t.av,22)}<b>${esc(t.name)}</b>${m.b?`<button class="pick" type="button" data-win="${key}" data-side="${side}" data-force="1">${w?'✓ победил':'победа'}</button>`:(w?'<span class="tag live">проходит</span>':'')}</div>`};
  return `<div class="mcard"><div class="mtop"><span>${lbl}</span><span>${m.w?'можно исправить':'ждёт решения'}</span></div>${row(A,'A')}${row(B,'B')}</div>`}
 function adminTour(t){const Td=SD.tours[t.id],ph=Td?Td.phase:'reg',regs=regsOf(t.id);
- const head=`<div class="tour"><div><span class="tag">${esc(t.tl)}</span> <span class="gold">${fm(t.prize)} G</span> ${phaseTag(ph)}<h3 style="margin:8px 0 2px;font:400 21px 'Bebas Neue'">${esc(t.name)}</h3><span class="pts">${t.date} · ${t.id===MG?'32 команды · 3 стадии':`участников: ${regs.length}`}</span></div><div class="center"><a class="btn btn2" href="#/tour/${t.id}">Открыть сетку</a>${ph!=='reg'?` <button class="linkbtn" type="button" data-reset="${t.id}">сбросить турнир</button>`:''}</div></div>`;
+ const head=`<div class="tour"><div><span class="tag">${esc(t.tl)}</span> <span class="gold">${fm(t.prize)} G</span> ${phaseTag(ph)}<h3 style="margin:8px 0 2px;font:400 21px 'Bebas Neue'">${esc(t.name)}</h3><span class="pts">${t.date} · ${isMj(t.id)?'32 команды · 3 стадии':`участников: ${regs.length}`}</span></div><div class="center"><a class="btn btn2" href="#/tour/${t.id}">Открыть сетку</a>${ph!=='reg'?` <button class="linkbtn" type="button" data-reset="${t.id}">сбросить турнир</button>`:''}</div></div>`;
  let body='';
- if(ph==='reg'){body=t.id===MG?`<div class="phasebar" style="margin-top:12px"><span class="pts">Stage 1: #17–32 · Stage 2: #9–16 · Stage 3: #1–8. 32 команды, по 16 в каждой стадии.</span><button type="button" data-mstart="${t.id}">Начать Major</button></div>`:`<div class="phasebar" style="margin-top:12px"><span class="pts">Жеребьёвка доступна от 4 участников (сейчас ${regs.length}).</span><button type="button" ${regs.length>=4?'':'disabled'} data-draw="${t.id}">Жеребьёвка и старт</button></div>`}
+ if(ph==='reg'){body=isMj(t.id)?`<div class="phasebar" style="margin-top:12px"><span class="pts">Stage 1: #17–32 · Stage 2: #9–16 · Stage 3: #1–8. 32 команды, по 16 в каждой стадии.</span><button type="button" data-mstart="${t.id}">Начать Major</button></div>`:`<div class="phasebar" style="margin-top:12px"><span class="pts">Жеребьёвка доступна от 4 участников (сейчас ${regs.length}).</span><button type="button" ${regs.length>=4?'':'disabled'} data-draw="${t.id}">Жеребьёвка и старт</button></div>`}
  else if(ph==='done'){const c=Td.champ?refTeam(Td.champ):null;body=`<div class="champ" style="margin-top:12px">🏆 <div><b>Победитель: ${esc(c?c.name:'—')}</b><br><span class="pts">Турнир завершён · очки VRS начислены</span></div></div>`}
  else{let ms=[];
-  if(ph==='swiss')ms=t.id===MG&&Td.mg?(Td.mg.rounds[Td.mg.stage]?.[Td.mg.rounds[Td.mg.stage].length-1]||[]).map((m,i)=>({m,arr:'m'+Td.mg.stage+'r'+(Td.mg.rounds[Td.mg.stage].length-1),i})):(Td.sr[Td.swR-1]||[]).map((m,i)=>({m,arr:'sr'+(Td.swR-1),i}));
+  if(ph==='swiss')ms=isMj(t.id)&&Td.mg?(Td.mg.rounds[Td.mg.stage]?.[Td.mg.rounds[Td.mg.stage].length-1]||[]).map((m,i)=>({m,arr:'m'+Td.mg.stage+'r'+(Td.mg.rounds[Td.mg.stage].length-1),i})):(Td.sr[Td.swR-1]||[]).map((m,i)=>({m,arr:'sr'+(Td.swR-1),i}));
   else if(ph==='qf'||ph==='sf')ms=((Td.po&&Td.po[ph])||[]).map((m,i)=>({m,arr:ph,i}));
   else if(ph==='fin')ms=[...((Td.po&&Td.po.f)||[]).map((m,i)=>({m,arr:'f',i})),...((Td.po&&Td.po.tp)||[]).map((m,i)=>({m,arr:'tp',i}))];
   const done=ms.filter(x=>x.m.w).length,total=ms.length;
-  body=`<div class="phasebar" style="margin-top:12px"><div><b>${esc(phaseLabel(Td))}</b> <span class="pts">· отмечено ${done} из ${total}</span></div><div><button type="button" ${done===total&&total>0?'':'disabled'} data-adv="${t.id}">${nextLabel(t.id)}</button>${t.id===MG?` <button type="button" class="btn2" data-sim="${t.id}">симулировать</button>`:''} <button class="linkbtn" type="button" data-rround="${t.id}">сбросить отметки</button></div></div>
+  body=`<div class="phasebar" style="margin-top:12px"><div><b>${esc(phaseLabel(Td))}</b> <span class="pts">· отмечено ${done} из ${total}</span></div><div><button type="button" ${done===total&&total>0?'':'disabled'} data-adv="${t.id}">${nextLabel(t.id)}</button>${isMj(t.id)?` <button type="button" class="btn2" data-sim="${t.id}">симулировать</button>`:''} <button class="linkbtn" type="button" data-rround="${t.id}">сбросить отметки</button></div></div>
   ${ms.map(x=>adminMatch(t.id,x.arr,x.i,x.m)).join('')||'<p class="muted">Матчи ещё не созданы.</p>'}`}
  return `<div class="box">${head}${body}</div>`}
 function adminPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';
@@ -1437,7 +1497,8 @@ function newsPage(){if(!SD)return '<div class="box muted">Загрузка…</d
   else if(Td8.phase==='swiss'){const adv=Object.values(mg.adv||{}).reduce((a,x)=>a+(x?x.length:0),0);items.push({k:'MAJOR',t:'Major: идёт Stage '+mg.stage,d:'Уже разыграно '+adv+' из 24 путёвок между стадиями. Сетки всех стадий — на странице турнира.'})}
   else if(['qf','sf','fin'].includes(Td8.phase)){items.push({k:'MAJOR',t:'Major: плей-офф',d:'Топ-8 Stage 3 рубятся Bo3 на вылет. Финал — 29 января 2027.'})}
   else items.push({k:'MAJOR',t:'Major собран: 32 команды',d:'#1–8 стартуют в Stage 3, #9–16 — в Stage 2, #17–32 — в Stage 1. Стадии открывает администратор.'})}
- TOURS.forEach(t=>{if(t.id===MG)return;const Td=SD.tours[t.id];if(Td&&Td.phase==='done'&&Td.champ){const c=refTeam(Td.champ);if(c)items.push({k:t.tl,t:'🏆 '+c.name+' выигрывает '+t.name,d:'Призовой фонд '+fm(t.prize)+' G · +150 VRS за первое место.'})}});
+ {const T2=SD.tours[MG2];if(T2&&T2.mg){const c=T2.phase==='done'?refTeam(T2.champ):null;items.push({k:'MAJOR',t:T2.phase==='done'?'LikeDebris Major: кубок у '+(c?c.name:'—'):'LikeDebris Major 2026: идёт Stage '+T2.mg.stage,d:T2.phase==='done'?'Победитель забирает 200 000 G призовых.':'Новый Major лиги — сетки всех стадий на странице турнира.'})}else items.push({k:'MAJOR',t:'Анонс: LikeDebris Major 2026',d:'200 000 G призовых, 32 команды, 3 стадии Swiss и плей-офф. Старт 5 декабря.'})}
+ TOURS.forEach(t=>{if(isMj(t.id))return;const Td=SD.tours[t.id];if(Td&&Td.phase==='done'&&Td.champ){const c=refTeam(Td.champ);if(c)items.push({k:t.tl,t:'🏆 '+c.name+' выигрывает '+t.name,d:'Призовой фонд '+fm(t.prize)+' G · +150 VRS за первое место.'})}});
  const top=refTeam(allRefs()[0]);if(top)items.push({k:'VRS',t:top.name+' удерживает #1',d:'Мировой рейтинг: '+fm(top.pts)+' очков VRS. Преследователи уже дышат в спину.'});
  const mine=myTeamRefs().map(r=>({r,rk:rankOf(r)})).sort((a,b)=>a.rk-b.rk)[0];
  if(mine){const t=refTeam(mine.r);if(t)items.push({k:'МОЯ КОМАНДА',t:t.name+' — #'+mine.rk,d:'Победы в турнирах дают VRS, магазин и выкупы добавляют ещё. Поднимайтесь выше.'})}
@@ -1503,7 +1564,6 @@ const ACH=[
  {id:'odds',i:'🔥',t:'Против течения',d:'Выиграй ставку с кефом от 3.00',g:3000,c:()=>BETS.some(b=>b.res==='win'&&b.odds>=3)},
  {id:'buy1',i:'🛒',t:'Трансферист',d:'Купи или выкупи игрока',g:1000,c:()=>myBuys()>=1},
  {id:'buy5',i:'🧳',t:'Скупщик',d:'Купи или выкупи 5 игроков',g:5000,c:()=>myBuys()>=5},
- {id:'chit',i:'🕵',t:'Тёмная сторона',d:'Заведи читера в своей команде',g:1500,c:()=>myTeamRefs().some(r=>cheatCount(r)>0)},
  {id:'rich',i:'💰',t:'Богач',d:'Накопи 100 000 G',g:5000,c:()=>W>=100000},
  {id:'fav5',i:'⭐',t:'Фанат',d:'5 команд в избранном',g:1500,c:()=>FAV().length>=5},
  {id:'view20',i:'🔎',t:'Любопытный',d:'Загляни на страницы 20 команд',g:1500,c:()=>ld('sl_viewall',[]).length>=20},
@@ -1558,7 +1618,7 @@ function hubMain(){if(!SD)return '<div class="box muted">Загрузка…</di
   return `<div class="qrow"><div style="flex:1;min-width:0"><b>${q.t}</b><div class="meter s" style="margin-top:6px"><i style="width:${Math.round(pr/q.n*100)}%"></i></div></div><span class="pts">${pr}/${q.n}</span><button type="button" class="btn2" data-claimq="${q.id}" ${ok&&!cl?'':'disabled'}>${cl?'Получено':'+'+fm(q.g)+' G'}</button></div>`}).join('')}
  <p class="muted" style="font-size:12px;margin:10px 0 0">Задания обновляются каждый день.</p></div>
  <div class="box"><h2>Достижения <span class="pts">${done}/${ACH.length}</span></h2><div class="achgrid">${ACH.map(x=>`<div class="ach ${got[x.id]?'':'lock'}"><span class="ai">${x.i}</span><div><b>${x.t}</b><div class="pts" style="font-size:11px">${x.d}</div><div class="gold" style="font-size:11px">+${fm(x.g)} G</div></div></div>`).join('')}</div></div>
- <div class="box"><h2>Избранные команды</h2>${favs.length?`<table>${favs.map(r=>{const t=refTeam(r);return `<tr><td class="num">#${rankOf(r)}</td><td>${teamLink(r,22)} ${cheatBadge(r)}</td><td class="pts">${fm(t.pts)} очк.</td><td><button type="button" class="btn2" data-fav="${r}" style="padding:5px 9px;font-size:10px">Убрать</button></td></tr>`}).join('')}</table>`:'<p class="muted">Пока пусто. Открой любую команду и нажми «☆ В избранное».</p>'}</div>`}
+ <div class="box"><h2>Избранные команды</h2>${favs.length?`<table>${favs.map(r=>{const t=refTeam(r);return `<tr><td class="num">#${rankOf(r)}</td><td>${teamLink(r,22)}</td><td class="pts">${fm(t.pts)} очк.</td><td><button type="button" class="btn2" data-fav="${r}" style="padding:5px 9px;font-size:10px">Убрать</button></td></tr>`}).join('')}</table>`:'<p class="muted">Пока пусто. Открой любую команду и нажми «☆ В избранное».</p>'}</div>`}
 // --- статистика ставок ---
 function betsStats(){if(!BETS.length)return '';
  const S=BETS.filter(b=>b.res),open=BETS.length-S.length,Wn=S.filter(b=>b.res==='win'),stk=S.reduce((a,b)=>a+b.stake,0),ret=Wn.reduce((a,b)=>a+b.stake*b.odds,0),pr=ret-stk;
@@ -1584,7 +1644,7 @@ function players(){if(!SD)return '<div class="box muted">Загрузка…</di
  return `<div class="box"><span class="kicker">БАЗА</span><h2 style="margin:10px 0 4px">Игроки лиги</h2><span class="pts">Всего игроков: ${fm(total)} · найдено: ${fm(L.length)}</span>
  <div class="plfilters"><input id="plq" placeholder="Ник или команда" value="${esc(plQ)}" style="flex:1;min-width:160px">${sel('plrole',plRole,[['','Все роли'],...ROLES.map(r=>[r,r])])}${sel('pltier',plTier,[['','Любая сложность'],...TIER_LIST.map(r=>[r,r])])}${sel('plsort',plSort,[['rank','По рангу команды'],['tier','По сложности'],['price','Дороже всего'],['nick','По нику']])}</div>
  ${L.slice(plPage*per,plPage*per+per).map(x=>{const ch=x.tier==='Читер',st=TIER_STARS[x.tier]||3;
-  return `<div class="pl ${ch?'cheater':''}"><div><b>${esc(x.p.n)}</b> <span class="tag">${esc(x.p.r)}</span> ${ch?'<span class="tag cheat-tag">🕵 ЧИТЕР</span>':''}<div class="tierline"><span class="tierstar">${'★'.repeat(st)}${'☆'.repeat(5-st)}</span><span class="pts">${x.tier} · ~${fm(buyoutPrice(x.r,x.tier,x.i))} G</span></div></div><div class="pacts"><span class="pts">#${x.rank} ${teamLink(x.r,18)}</span>${x.mine?'':`<button class="buybtn" type="button" data-buyout="${x.r}|${x.i}">Выкупить</button>`}</div></div>`}).join('')||'<p class="muted">Никого не нашли.</p>'}
+  return `<div class="pl"><div><b>${esc(x.p.n)}</b> <span class="tag">${esc(x.p.r)}</span><div class="tierline"><span class="tierstar">${'★'.repeat(st)}${'☆'.repeat(5-st)}</span><span class="pts">${tierLabel(x.tier)} · ~${fm(buyoutPrice(x.r,x.tier,x.i))} G</span></div></div><div class="pacts"><span class="pts">#${x.rank} ${teamLink(x.r,18)}</span>${x.mine?'':`<button class="buybtn" type="button" data-buyout="${x.r}|${x.i}">Выкупить</button>`}</div></div>`}).join('')||'<p class="muted">Никого не нашли.</p>'}
  <div class="pg" style="margin-top:12px">${pg}</div></div>`}
 // --- быстрый поиск ---
 function openSearch(){const m=$('#modal');
@@ -1730,7 +1790,7 @@ function importSave(txt){let o;try{o=JSON.parse(txt)}catch(e){toast('Не пол
  let n=0;Object.keys(o).forEach(k=>{if(k.startsWith('sl_')&&k!=='sl_doc'&&k!=='sl_admin'&&typeof o[k]==='string'){try{localStorage.setItem(k,o[k]);n++}catch(e){}}});
  toast('Загружено ключей: '+n+'. Перезагрузка…');setTimeout(()=>location.reload(),900)}
 function clubTab(){const refs=myTeamRefs(),ref=refs[0],th=ld('sl_theme','fire'),o=sponsGet(),cds=ld('sl_camp',{});
- const head=ref?(()=>{const t=refTeam(ref);return `<div class="box"><div class="tour"><div style="display:flex;gap:14px;align-items:center">${av(t.av,54)}<div><span class="kicker">МОЯ КОМАНДА</span><h2 style="margin:6px 0 2px">${esc(t.name)}</h2><span class="pts">место <b class="gold">#${rankOf(ref)}</b> · VRS ${fm(t.pts)} · читеров: ${cheatCount(ref)}</span></div></div><a class="btn2" href="#/team/${ref}">Открыть страницу</a></div></div>`})()
+ const head=ref?(()=>{const t=refTeam(ref);return `<div class="box"><div class="tour"><div style="display:flex;gap:14px;align-items:center">${av(t.av,54)}<div><span class="kicker">МОЯ КОМАНДА</span><h2 style="margin:6px 0 2px">${esc(t.name)}</h2><span class="pts">место <b class="gold">#${rankOf(ref)}</b> · VRS ${fm(t.pts)}</span></div></div><a class="btn2" href="#/team/${ref}">Открыть страницу</a></div></div>`})()
   :'<div class="box"><span class="kicker">КЛУБ</span><h2 style="margin:10px 0 4px">Сначала создай команду</h2><p class="muted">Спонсоры и сборы доступны владельцам команд. <a href="#/create">Создать команду →</a></p></div>';
  const sponsors=ref?`<div class="box"><h2>Спонсоры</h2><p class="muted" style="font-size:12px;margin:0 0 10px">Подпиши до 3 контрактов. Раз в день можно забрать выплату, пока команда держится не ниже нужного места.</p><div class="sponsgrid">${SPONS.map(sp=>{
    const act=o.active.includes(sp.id),okr=rankOf(ref)<=sp.rk,can=act&&o.claimed[sp.id]!==todayS()&&okr;
@@ -1762,14 +1822,240 @@ document.addEventListener('click',e=>{const t=e.target,el=q=>t.closest(q);
  const th=el('[data-theme]');if(th){sv('sl_theme',th.dataset.theme);applyTheme(th.dataset.theme);softRoute();return}
  if(el('[data-expcopy]')){const v=exportSave();try{navigator.clipboard.writeText(v).then(()=>toast('Код скопирован'),()=>{const x=$('#expcode');if(x){x.select()}toast('Выдели и скопируй код вручную')})}catch(err){const x=$('#expcode');if(x)x.select();toast('Выдели и скопируй код вручную')}return}
  if(el('[data-impload]')){const x=$('#impcode');if(x&&x.value.trim())importSave(x.value.trim());else toast('Вставь код сохранения','err');return}});
+// ================= 5 НОВЫХ ВКЛАДОК: КАРТОЧКИ · МАТЧ-ЦЕНТР · PLAYERDLE · ВИКТОРИНА · КАРТЫ =================
+const MORE=[{p:'cards',i:'🃏',n:'Карточки',d:'Паки, коллекция, сеты'},{p:'mc',i:'📺',n:'Матч-центр',d:'Live-симуляция Bo1 / Bo3'},
+ {p:'playerdle',i:'🧩',n:'Playerdle',d:'Угадай игрока дня'},{p:'quiz',i:'🧠',n:'Викторина',d:'10 вопросов про CS'},{p:'maps',i:'🗺',n:'Карты',d:'Мап-пул и вето'}];
+function closeMore(){const m=$('#morem');if(m)m.remove()}
+function toggleMore(a){if($('#morem')){closeMore();return}
+ const m=document.createElement('div');m.id='morem';m.className='morem';
+ m.innerHTML=MORE.map(x=>`<a href="#/${x.p}"><span class="mi">${x.i}</span><span><b>${x.n}</b><small>${x.d}</small></span></a>`).join('');
+ const r=a.getBoundingClientRect();m.style.top=(r.bottom+4)+'px';m.style.left=Math.max(8,Math.min(r.left-150,innerWidth-308))+'px';
+ document.body.appendChild(m)}
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const pickR=a=>a[Math.floor(Math.random()*a.length)];
+const MAPS=[{id:'Mirage',e:'🏜'},{id:'Inferno',e:'🔥'},{id:'Nuke',e:'☢️'},{id:'Ancient',e:'🏛'},{id:'Anubis',e:'🐍'},{id:'Dust2',e:'🌵'},{id:'Overpass',e:'🌉'}];
+const mapE=id=>(MAPS.find(m=>m.id===id)||{e:'🗺'}).e;
+const mapWr=(ref,m)=>{const base=50+((hh(ref+'|'+m)%41)-20),adj=Math.max(-4,Math.min(8,(300-rankOf(ref))/50));return Math.max(28,Math.min(82,Math.round(base+adj)))};
+const mapN=(ref,m)=>8+hh(ref+m+'n')%53;
+function teamOpts(sel){const set=[...new Set([...myTeamRefs(),...FAV().filter(r=>refTeam(r)),...allRefs().slice(0,150)])];
+ return set.map(r=>`<option value="${r}" ${r===sel?'selected':''}>#${rankOf(r)} ${esc(refTeam(r).name)}</option>`).join('')}
+// ---------------------------------------------------------------- КАРТОЧКИ
+const RARITY=[{t:'Лёгкий',k:'c1',n:'Обычная',c:'#9aa6c8',v:150},{t:'Средний',k:'c2',n:'Необычная',c:'#4fd6a0',v:400},{t:'Сложный',k:'c3',n:'Редкая',c:'#4da3ff',v:1200},{t:'Эксперт',k:'c4',n:'Эпическая',c:'#b46bff',v:4000},{t:'Читер',k:'c5',n:'Легендарная',c:'#ffc44d',v:15000}];
+const PACKS=[{id:'basic',n:'Базовый пак',p:1500,i:'📦',w:[55,28,13,3.5,.5],min:0},{id:'pro',n:'Про-пак',p:6000,i:'🎁',w:[20,35,30,13,2],min:2},{id:'elite',n:'Элитный пак',p:20000,i:'💎',w:[0,15,45,33,7],min:3}];
+const SET_BONUS=5000;
+let CPOOL=null,cdQ='',cdRar='',packBusy=false;
+function cardPools(){if(CPOOL)return CPOOL;const pools=[[],[],[],[],[]];
+ plAll().forEach(x=>{if(String(x.r).startsWith('b:')){const ti=TIER_LIST.indexOf(x.tier);if(ti>=0)pools[ti].push({r:x.r,i:x.i})}});return CPOOL=pools}
+const cardsGet=()=>ld('sl_cards',{});
+const ovrOf=(r,i,ti)=>[60,70,78,87,95][ti]+hh(r+'|'+i+'o')%[10,8,9,8,5][ti];
+function cardHtml(key,opt){opt=opt||{};const q=key.split('|'),r=q[0],i=+q[1],t=refTeam(r);if(!t||!t.pl||!t.pl[i])return '';
+ const p=t.pl[i],ti=Math.max(0,TIER_LIST.indexOf(playerTier(r,i))),R=RARITY[ti];
+ return `<div class="pcard ${R.k}" style="--rc:${R.c}"><div class="pc-top"><b class="pc-ovr">${ovrOf(r,i,ti)}</b><span class="pc-role">${esc(p.r.slice(0,3).toUpperCase())}</span></div><div class="pc-av">${av(t.av,54)}</div><div class="pc-nick">${esc(p.n)}</div><div class="pc-team">${esc(t.name)}</div><div class="pc-foot"><span class="tierstar">${'★'.repeat(ti+1)}</span><span>${R.n}</span></div>${opt.n>1?`<span class="pc-cnt">×${opt.n}</span>`:''}${opt.isNew?'<span class="pc-new">NEW</span>':''}</div>`}
+function openPack(id,free){if(packBusy)return;const pk=PACKS.find(x=>x.id===id);if(!pk)return;
+ if(free){if(ld('sl_cardfree','')===todayS())return;sv('sl_cardfree',todayS())}
+ else{if(W<pk.p){toast('Не хватает голды: нужно '+fm(pk.p)+' G','err');return}W-=pk.p;sv('sl_wallet',W)}
+ const pools=cardPools(),tiers=[];
+ for(let k=0;k<5;k++){const tot=pk.w.reduce((a,b)=>a+b,0);let r=Math.random()*tot,ti=0;for(;ti<4;ti++){r-=pk.w[ti];if(r<0)break}tiers.push(ti)}
+ if(Math.max(...tiers)<pk.min)tiers[4]=pk.min;tiers.sort((a,b)=>a-b);
+ const cd=cardsGet(),got=[];
+ tiers.forEach(ti=>{let pool=pools[ti];while(!pool.length&&ti>0){ti--;pool=pools[ti]}const c=pickR(pool),key=c.r+'|'+c.i;got.push({key,isNew:!cd[key]});cd[key]=(cd[key]||0)+1});
+ sv('sl_cards',cd);sv('sl_packcnt',ld('sl_packcnt',0)+1);packBusy=true;paintHeader();
+ const m=$('#modal');m.innerHTML=`<div class="ovl" data-close></div><div class="msheet" style="max-width:820px"><h3>${pk.i} ${pk.n}</h3><div class="packrow">${got.map((g,k)=>`<div class="flip" id="fl${k}"><div class="fl-in"><div class="fl-b">?</div><div class="fl-f">${cardHtml(g.key,{isNew:g.isNew})}</div></div></div>`).join('')}</div><button class="linkbtn" type="button" data-close>Закрыть</button></div>`;
+ m.classList.add('show');
+ got.forEach((g,k)=>setTimeout(()=>{const f=$('#fl'+k);if(f)f.classList.add('open')},450+k*600));
+ setTimeout(()=>{packBusy=false;checkAch();softRoute()},450+5*600)}
+function sellDupes(){const cd=cardsGet();let g=0;
+ Object.keys(cd).forEach(k=>{if(cd[k]>1){const ti=Math.max(0,TIER_LIST.indexOf(playerTier(k.split('|')[0],+k.split('|')[1])));g+=(cd[k]-1)*RARITY[ti].v;cd[k]=1}});
+ if(!g){toast('Дубликатов нет','err');return}sv('sl_cards',cd);W+=g;sv('sl_wallet',W);paintHeader();toast('💰 Дубликаты проданы: +'+fm(g)+' G');softRoute()}
+function doneSets(){const cd=cardsGet(),by={};Object.keys(cd).forEach(k=>{const q=k.split('|');(by[q[0]]=by[q[0]]||new Set()).add(q[1])});return Object.keys(by).filter(r=>by[r].size>=5)}
+function claimSet(r){const cl=ld('sl_sets',{});if(cl[r]||!doneSets().includes(r))return;cl[r]=1;sv('sl_sets',cl);W+=SET_BONUS;sv('sl_wallet',W);paintHeader();toast('🏆 Сет «'+refTeam(r).name+'» собран: +'+fm(SET_BONUS)+' G');softRoute()}
+function cardsPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';
+ const cd=cardsGet(),keys=Object.keys(cd),pools=cardPools(),total=pools.reduce((a,b)=>a+b.length,0),free=ld('sl_cardfree','')!==todayS(),cl=ld('sl_sets',{});
+ const byR=RARITY.map((R,ti)=>({R,own:keys.filter(k=>Math.max(0,TIER_LIST.indexOf(playerTier(k.split('|')[0],+k.split('|')[1])))===ti).length,all:pools[ti].length}));
+ let list=keys.map(k=>{const q=k.split('|'),t=refTeam(q[0]);if(!t||!t.pl[+q[1]])return null;const ti=Math.max(0,TIER_LIST.indexOf(playerTier(q[0],+q[1])));return {k,n:cd[k],ti,ov:ovrOf(q[0],+q[1],ti),nick:t.pl[+q[1]].n,team:t.name}}).filter(Boolean);
+ const qq=cdQ.trim().toLowerCase();if(qq)list=list.filter(x=>x.nick.toLowerCase().includes(qq)||x.team.toLowerCase().includes(qq));
+ if(cdRar!=='')list=list.filter(x=>x.ti===+cdRar);list.sort((a,b)=>b.ti-a.ti||b.ov-a.ov);
+ const dupV=keys.reduce((a,k)=>{if(cd[k]>1){const ti=Math.max(0,TIER_LIST.indexOf(playerTier(k.split('|')[0],+k.split('|')[1])));a+=(cd[k]-1)*RARITY[ti].v}return a},0);
+ const sets=doneSets();
+ return `<div class="box"><div class="tour"><div><span class="kicker">КОЛЛЕКЦИЯ</span><h2 style="margin:10px 0 4px">Карточки игроков</h2><span class="pts">Открывай паки, собирай настоящих игроков лиги. Собери всех 5 игроков одной команды — получишь ${fm(SET_BONUS)} G.</span></div><div class="item" style="text-align:right"><div class="gold" style="font:400 28px 'Bebas Neue'">${keys.length}/${total}</div><div class="pts">собрано уникальных</div></div></div>
+ <div class="packs">${PACKS.map(pk=>`<div class="casecard"><div class="ci">${pk.i}</div><b>${pk.n}</b><div class="pts">5 карточек${pk.min?' · от «'+RARITY[pk.min].n+'»':''}</div><div class="gold" style="margin:4px 0 8px">${fm(pk.p)} G</div><button class="btn2" type="button" data-pack="${pk.id}" ${W>=pk.p?'':'disabled'}>Открыть</button></div>`).join('')}
+  <div class="casecard ${free?'on':''}"><div class="ci">🎟</div><b>Ежедневный пак</b><div class="pts">Бесплатно раз в день</div><div class="gold" style="margin:4px 0 8px">0 G</div><button class="btn2" type="button" data-packfree ${free?'':'disabled'}>${free?'Забрать':'Завтра'}</button></div></div></div>
+ <div class="box"><h2>Прогресс по редкости</h2><div class="rarbars">${byR.map(x=>`<div class="rarbar"><span style="color:${x.R.c}">${x.R.n}</span><div class="meter"><i style="width:${x.all?Math.round(x.own/x.all*100):0}%;background:${x.R.c}"></i></div><b>${x.own}/${x.all}</b></div>`).join('')}</div>
+ ${sets.length?`<h3 style="font:400 18px 'Bebas Neue';margin:14px 0 8px">Собранные сеты</h3><div class="plfilters">${sets.map(r=>`<span class="tag">${esc(refTeam(r).name)}</span>${cl[r]?'<span class="pts">✓</span>':`<button class="btn2" type="button" data-claimset="${r}" style="padding:5px 10px;font-size:10px">+${fm(SET_BONUS)} G</button>`}`).join(' ')}</div>`:''}</div>
+ <div class="box"><div class="tour"><h2>Альбом <span class="pts">${list.length}</span></h2><button class="btn2" type="button" data-selldup ${dupV?'':'disabled'}>Продать дубликаты ${dupV?'+'+fm(dupV)+' G':''}</button></div>
+ <div class="plfilters"><input id="cdq" placeholder="Ник или команда" value="${esc(cdQ)}" style="flex:1;min-width:150px"><select id="cdr"><option value="">Все редкости</option>${RARITY.map((R,i)=>`<option value="${i}" ${String(i)===cdRar?'selected':''}>${R.n}</option>`).join('')}</select></div>
+ ${list.length?`<div class="cardgrid">${list.slice(0,120).map(x=>cardHtml(x.k,{n:x.n})).join('')}</div>${list.length>120?'<p class="muted" style="font-size:12px">Показаны первые 120 — уточни поиск.</p>':''}`:'<p class="muted">Пока пусто. Забери ежедневный пак — он бесплатный!</p>'}</div>`}
+ACH.push({id:'cards25',i:'🃏',t:'Коллекционер карточек',d:'Собери 25 разных карточек',g:3000,c:()=>Object.keys(cardsGet()).length>=25});
+// ---------------------------------------------------------------- МАТЧ-ЦЕНТР
+const WEAP=['AK-47','M4A1-S','AWP','Deagle','USP-S','Glock-18','Galil AR','FAMAS','SSG 08','MP9'];
+let mcA=null,mcB=null,mcFmt='bo3',mcPred='',MC=null;
+function mcSim(a,b,fmt){const A=refTeam(a),B=refTeam(b),pm=mInfo({a,b}).pA,need=fmt==='bo3'?2:1;
+ const mk=(ref,t)=>({ref,t,pl:t.pl.map((p,i)=>({n:p.n,w:1+(TIER_STARS[playerTier(ref,i)]||3)*.5,k:0,d:0}))});
+ const side={A:mk(a,A),B:mk(b,B)},maps=shuf(MAPS.map(m=>m.id)),ev=[];let wa=0,wb=0,mi=0;
+ const pk=s=>{const tot=s.pl.reduce((q,x)=>q+x.w,0);let r=Math.random()*tot;for(const x of s.pl){r-=x.w;if(r<0)return x}return s.pl[0]};
+ const smp=(arr,n)=>shuf(arr).slice(0,n);
+ while(wa<need&&wb<need){const map=maps[mi%7];mi++;const pr=Math.min(.92,Math.max(.08,pm+(mapWr(a,map)-mapWr(b,map))/200)),rp=.5+(pr-.5)*.55;
+  ev.push({t:'map',map,n:mi,wa,wb});let sa=0,sb=0,r=0;
+  for(;;){r++;const w=Math.random()<rp?'A':'B';if(w==='A')sa++;else sb++;
+   const Wn=side[w],Ls=side[w==='A'?'B':'A'],lk=Math.floor(Math.random()*5),kills=[];
+   smp(Ls.pl,5).forEach(v=>{const k=pk(Wn);k.k++;v.d++;kills.push({k:k.n,kt:w,v:v.n,w:pickR(WEAP),hs:Math.random()<.45})});
+   smp(Wn.pl,lk).forEach(v=>{const k=pk(Ls);k.k++;v.d++;kills.push({k:k.n,kt:w==='A'?'B':'A',v:v.n,w:pickR(WEAP),hs:Math.random()<.45})});
+   ev.push({t:'r',n:r,w,sa,sb,map,kills:shuf(kills),alive:5-lk});
+   const mx=Math.max(sa,sb),mn=Math.min(sa,sb);if((mx>=13&&mn<=11)||(mn>=12&&mx>=14&&mx-mn>=2))break}
+  const wm=sa>sb?'A':'B';if(wm==='A')wa++;else wb++;ev.push({t:'mapend',map,sa,sb,w:wm,wa,wb})}
+ ev.push({t:'end',w:wa>wb?'A':'B',wa,wb});return {ev,side,A,B}}
+function mcView(sim,idx){let wa=0,wb=0,map='',mn=0,sa=0,sb=0,dots=[],feed=[],log=[],end=null;const A=sim.A,B=sim.B;
+ for(let i=0;i<=idx&&i<sim.ev.length;i++){const e=sim.ev[i];
+  if(e.t==='map'){map=e.map;mn=e.n;sa=0;sb=0;dots=[];log.unshift(`<span class="mcl map">${mapE(map)} Карта ${mn}: <b>${map}</b></span>`)}
+  else if(e.t==='r'){sa=e.sa;sb=e.sb;dots.push(e.w);feed=e.kills.slice(-4).map(k=>`<div class="kf ${k.kt==='A'?'a':'b'}"><b>${esc(k.k)}</b><span>🔫 ${k.w}${k.hs?' 🎯':''}</span>${esc(k.v)}</div>`).reverse().concat(feed).slice(0,9);
+   const wn=e.w==='A'?A.name:B.name;log.unshift(`<span class="mcl">Раунд ${e.n}: <b>${esc(wn)}</b> ${e.alive===1?'вытаскивают клатч!':e.alive===5?'выигрывают всухую':'берут раунд'} · ${e.sa}:${e.sb}</span>`)}
+  else if(e.t==='mapend'){wa=e.wa;wb=e.wb;log.unshift(`<span class="mcl map">🏁 ${e.map}: ${e.sa}:${e.sb} — ${esc(e.w==='A'?A.name:B.name)}</span>`)}
+  else if(e.t==='end')end=e}
+ let html=`<div class="mcscore"><div class="mct">${av(A.av,46)}<b>${esc(A.name)}</b></div><div class="mcmid"><div class="mcmaps">${wa}<i>:</i>${wb}</div><div class="mcround">${sa} : ${sb}</div><small>${map?mapE(map)+' '+map:'—'}</small></div><div class="mct r">${av(B.av,46)}<b>${esc(B.name)}</b></div></div>
+ <div class="mcdots">${dots.map(d=>`<i class="${d==='A'?'a':'b'}"></i>`).join('')}</div>
+ <div class="mccols"><div class="mcfeed">${feed.join('')||'<p class="pts">Ожидание старта…</p>'}</div><div class="mclog">${log.slice(0,8).join('')}</div></div>`;
+ if(end){const all=[...sim.side.A.pl.map(x=>({...x,tm:'A'})),...sim.side.B.pl.map(x=>({...x,tm:'B'}))].sort((p,q)=>q.k-p.k),mvp=all[0],wn=end.w==='A'?A.name:B.name;
+  html+=`<div class="mcend"><div class="mcwin">🏆 ${esc(wn)} · ${end.wa}:${end.wb}</div><div class="pts">MVP матча: <b class="gold">${esc(mvp.n)}</b> — ${mvp.k} убийств</div>
+  <table class="mctab"><tr><th>Игрок</th><th>K</th><th>D</th><th>K/D</th></tr>${all.map(x=>`<tr class="${x.tm==='A'?'a':'b'}"><td>${esc(x.n)}</td><td>${x.k}</td><td>${x.d}</td><td>${x.d?(x.k/x.d).toFixed(2):x.k}</td></tr>`).join('')}</table></div>`}
+ return html}
+function mcStart(){if(!mcA||!mcB||mcA===mcB){toast('Выбери две разные команды','err');return}
+ if(MC&&MC.timer)clearInterval(MC.timer);MC={sim:mcSim(mcA,mcB,mcFmt),idx:0,sp:1,paid:false,pred:mcPred};
+ const st=$('#mcstage');if(!st)return;st.innerHTML=mcView(MC.sim,0);
+ const ctl=$('#mcctl');if(ctl)ctl.style.display='flex';
+ MC.timer=setInterval(mcStep,60);MC.last=performance.now()}
+function mcStep(){if(!MC)return;const st=$('#mcstage');if(!st){clearInterval(MC.timer);return}
+ const e=MC.sim.ev[MC.idx],base=e&&e.t==='r'?650:1000;
+ if(performance.now()-MC.last<base/MC.sp)return;MC.last=performance.now();
+ if(MC.idx>=MC.sim.ev.length-1){mcFinish();return}
+ MC.idx++;st.innerHTML=mcView(MC.sim,MC.idx);if(MC.sim.ev[MC.idx].t==='end')mcFinish()}
+function mcFinish(){if(!MC)return;clearInterval(MC.timer);MC.idx=MC.sim.ev.length-1;const st=$('#mcstage');if(st)st.innerHTML=mcView(MC.sim,MC.idx);
+ if(!MC.paid){MC.paid=true;sv('sl_mcwatched',ld('sl_mcwatched',0)+1);const end=MC.sim.ev[MC.sim.ev.length-1];
+  if(MC.pred){if(MC.pred===end.w){W+=500;sv('sl_wallet',W);paintHeader();toast('🔮 Прогноз угадан: +500 G')}else toast('🔮 Прогноз не сбылся','err')}}}
+function mcPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';
+ const refs=allRefs();if(!mcA||!refTeam(mcA))mcA=myTeamRefs()[0]||refs[0];if(!mcB||!refTeam(mcB)||mcB===mcA)mcB=refs.find(r=>r!==mcA);
+ return `<div class="box"><span class="kicker">LIVE</span><h2 style="margin:10px 0 4px">Матч-центр</h2><span class="pts">Выбери две команды — смотри матч раунд за раундом. Исход зависит от рейтинга и силы на картах. Угадаешь победителя — +500 G.</span>
+ <div class="plfilters" style="margin-top:14px"><select id="mca">${teamOpts(mcA)}</select><span class="pts" style="align-self:center">vs</span><select id="mcb">${teamOpts(mcB)}</select><select id="mcf"><option value="bo1" ${mcFmt==='bo1'?'selected':''}>Bo1</option><option value="bo3" ${mcFmt==='bo3'?'selected':''}>Bo3</option></select></div>
+ <div class="plfilters"><span class="pts" style="align-self:center">Прогноз:</span><select id="mcp"><option value="">без прогноза</option><option value="A" ${mcPred==='A'?'selected':''}>победит левая</option><option value="B" ${mcPred==='B'?'selected':''}>победит правая</option></select><button class="btn" type="button" data-mcgo>▶ Смотреть матч</button><button class="btn2" type="button" data-mcrnd>🎲 Случайная пара</button></div>
+ <div id="mcctl" class="plfilters" style="display:none"><span class="pts" style="align-self:center">Скорость:</span><button class="btn2" type="button" data-mcsp="1">×1</button><button class="btn2" type="button" data-mcsp="2">×2</button><button class="btn2" type="button" data-mcsp="4">×4</button><button class="btn2" type="button" data-mcskip>⏭ Пропустить</button></div></div>
+ <div class="box" id="mcstage"><p class="muted">Нажми «Смотреть матч».</p></div>`}
+// ---------------------------------------------------------------- PLAYERDLE
+function pdPool(){return plAll().filter(x=>String(x.r).startsWith('b:')&&x.rank<=300)}
+function pdState(){const d=todayS();let st=ld('sl_pd',null);if(!st||st.d!==d){st={d,g:[],done:0,win:0};sv('sl_pd',st)}return st}
+function pdCmp(g,t){const gt=TIER_LIST.indexOf(g.tier),tt=TIER_LIST.indexOf(t.tier),ln=(a,b)=>a===b?['ok','']:[Math.abs(a-b)<=1?'near':'no',b>a?'↑':'↓'];
+ const tr=ln(gt,tt),rk=g.rank===t.rank?['ok','']:[Math.abs(g.rank-t.rank)<=15?'near':'no',t.rank<g.rank?'↑':'↓'],nl=ln(g.p.n.length,t.p.n.length);
+ return [{v:g.team,c:g.r===t.r?'ok':'no',a:''},{v:g.p.r,c:g.p.r===t.p.r?'ok':'no',a:''},{v:g.tier,c:tr[0],a:tr[1]},{v:'#'+g.rank,c:rk[0],a:rk[1]},{v:g.p.n.length,c:nl[0],a:nl[1]}]}
+function pdPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';
+ const pool=pdPool(),tg=pool[hh(todayS()+'pdle')%pool.length],st=pdState(),by=new Map(pool.map(x=>[x.r+'|'+x.i,x])),n=st.g.length,streak=ld('sl_pdstreak',{count:0}).count||0;
+ const rows=st.g.map(k=>{const g=by.get(k);if(!g)return '';return `<div class="pdrow"><div class="pdc nick"><b>${esc(g.p.n)}</b></div>${pdCmp(g,tg).map(c=>`<div class="pdc ${c.c}"><span>${esc(String(c.v))}</span>${c.a?`<em>${c.a}</em>`:''}</div>`).join('')}</div>`}).join('');
+ const emoji=st.g.map(k=>{const g=by.get(k);return pdCmp(g,tg).map(c=>c.c==='ok'?'🟩':c.c==='near'?'🟨':'🟥').join('')}).join('\n');
+ return `<div class="box"><span class="kicker">ЕЖЕДНЕВНО</span><h2 style="margin:10px 0 4px">Playerdle</h2><span class="pts">Угадай игрока дня (команды из топ-300) за 8 попыток. 🟩 — совпало, 🟨 — близко, 🟥 — мимо, стрелка показывает, где искомое значение. Серия дней: <b class="gold">${streak}</b>.</span>
+ <div class="pdgrid"><div class="pdhead"><div>Игрок</div><div>Команда</div><div>Роль</div><div>Сложность</div><div>Место</div><div>Букв</div></div>${rows||'<p class="muted" style="padding:10px 0">Введи ник — и вперёд.</p>'}</div>
+ ${st.done?`<div class="mcend"><div class="mcwin">${st.win?'🎉 Угадал за '+n+'!':'😔 Не угадал'}</div><div class="pts">Игрок дня: <b class="gold">${esc(tg.p.n)}</b> · ${esc(tg.team)} · ${esc(tg.p.r)} · ${tg.tier}</div>${st.win?`<div class="pts">Награда: +${fm(Math.max(500,3000-(n-1)*300))} G</div>`:''}<div class="phasebar" style="margin-top:10px"><button class="btn2" type="button" data-pdshare>📋 Скопировать результат</button></div><textarea id="pdemoji" style="display:none">Playerdle ${todayS()} ${st.win?n:'X'}/8\n${emoji}</textarea></div>`
+ :`<div class="plfilters" style="margin-top:14px"><input id="pdin" list="pdl" placeholder="Ник игрока… (${n}/8)" autocomplete="off" style="flex:1;min-width:180px"><datalist id="pdl">${pool.map(x=>`<option value="${esc(x.p.n)}">`).join('')}</datalist><button class="btn" type="button" data-pdguess>Угадать</button></div>${n>=5?`<p class="pts">💡 Подсказка: ник начинается на «${esc(tg.p.n[0].toUpperCase())}».</p>`:''}`}</div>`}
+function pdGuess(){const st=pdState();if(st.done)return;const inp=$('#pdin');if(!inp)return;const v=inp.value.trim().toLowerCase();if(!v)return;
+ const pool=pdPool(),g=pool.find(x=>x.p.n.toLowerCase()===v);if(!g){toast('Такого игрока нет в топ-300','err');return}
+ const key=g.r+'|'+g.i;if(st.g.includes(key)){toast('Уже пробовал','err');return}
+ st.g.push(key);const tg=pool[hh(todayS()+'pdle')%pool.length];
+ if(key===tg.r+'|'+tg.i){st.done=1;st.win=1;const rw=Math.max(500,3000-(st.g.length-1)*300);W+=rw;sv('sl_wallet',W);
+  const ps=ld('sl_pdstreak',{last:'',count:0}),y=new Date(Date.now()-864e5).toDateString();ps.count=ps.last===y?ps.count+1:1;ps.last=todayS();sv('sl_pdstreak',ps);
+  sv('sl_pdwins',ld('sl_pdwins',0)+1);paintHeader();toast('🧩 Угадал! +'+fm(rw)+' G')}
+ else if(st.g.length>=8){st.done=1;toast('Игрок дня: '+tg.p.n,'err')}
+ sv('sl_pd',st);checkAch();softRoute();const i2=$('#pdin');if(i2)i2.focus()}
+ACH.push({id:'pdle',i:'🧩',t:'Знаток',d:'Угадай игрока дня в Playerdle',g:2000,c:()=>ld('sl_pdwins',0)>=1});
+// ---------------------------------------------------------------- ВИКТОРИНА
+let QZ=null;const QZT=15000;
+function qzBuild(){const refs=allRefs().filter(r=>String(r).startsWith('b:')).slice(0,150),T=()=>pickR(refs),qs=[];
+ const G=[
+  ()=>{const t=refTeam(T()),p=pickR(t.pl),o=new Set([t.name]);while(o.size<4)o.add(refTeam(T()).name);return {q:'В какой команде играет '+p.n+'?',o:shuf([...o]),a:t.name}},
+  ()=>{const t=refTeam(T()),p=pickR(t.pl),names=new Set(t.pl.map(x=>x.n)),o=new Set([p.n]);let g=0;while(o.size<4&&g++<60){const x=pickR(refTeam(T()).pl).n;if(!names.has(x))o.add(x)}return {q:'Кто из этих игроков играет за '+t.name+'?',o:shuf([...o]),a:p.n}},
+  ()=>{const a=T();let b=T(),g=0;while((b===a||Math.abs(rankOf(a)-rankOf(b))<6)&&g++<40)b=T();const A=refTeam(a),B=refTeam(b);return {q:'Какая команда выше в рейтинге?',o:shuf([A.name,B.name]),a:rankOf(a)<rankOf(b)?A.name:B.name}},
+  ()=>{const t=refTeam(T()),p=pickR(t.pl),o=shuf(t.pl.map(x=>x.n).filter(n=>n!==p.n)).slice(0,3).concat(p.n);return {q:'Кто играет на роли «'+p.r+'» в '+t.name+'?',o:shuf(o),a:p.n}},
+  ()=>{const r=T(),t=refTeam(r),rk=rankOf(r),o=new Set(['#'+rk]);while(o.size<4){const d=1+Math.floor(Math.random()*18),v=Math.max(1,rk+(Math.random()<.5?-d:d));o.add('#'+v)}return {q:'Какое место занимает '+t.name+' в рейтинге?',o:shuf([...o]),a:'#'+rk}}];
+ for(let i=0;i<10;i++){const q=G[i%5]();q.ai=q.o.indexOf(q.a);qs.push(q)}return shuf(qs)}
+function quizPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';const a=actGet(),left=Math.max(0,3-(a.quiz||0));
+ return `<div class="box"><span class="kicker">ВИКТОРИНА</span><h2 style="margin:10px 0 4px">Викторина по CS</h2><span class="pts">10 вопросов про команды, игроков и места в рейтинге. 15 секунд на ответ. За первые 3 забега в день: 150 G за правильный ответ и +1 500 G за идеальные 10/10. Осталось платных забегов: <b class="gold">${left}</b>. Рекорд: ${ld('sl_qzbest',0)}.</span>
+ <div id="qzarea" style="margin-top:14px"><div class="center"><button class="btn" type="button" data-qzstart>Начать</button></div></div></div>`}
+function qzStart(){if(QZ&&QZ.on)return;const a=actGet();const paid=(a.quiz||0)<3;a.quiz=(a.quiz||0)+1;actSave(a);gameStart();
+ QZ={on:true,qs:qzBuild(),i:0,score:0,ok:0,streak:0,best:0,paid,id:Date.now()};qzShow()}
+function qzShow(){const ar=$('#qzarea');if(!ar){QZ.on=false;return}const q=QZ.qs[QZ.i];QZ.t0=performance.now();QZ.locked=false;
+ ar.innerHTML=`<div class="qzhead"><b>Вопрос ${QZ.i+1}/10</b><span class="pts">очки: ${QZ.score} · серия: ${QZ.streak}</span></div><div class="qzbar"><i id="qzbari"></i></div><div class="qzq">${esc(q.q)}</div><div class="qzopts">${q.o.map((o,k)=>`<button type="button" class="qzo" data-qza="${k}">${esc(o)}</button>`).join('')}</div>`;
+ const id=QZ.id,qi=QZ.i;clearInterval(QZ.timer);
+ QZ.timer=setInterval(()=>{const bar=$('#qzbari');if(!bar||!QZ||QZ.id!==id||QZ.i!==qi){clearInterval(QZ&&QZ.timer);return}
+  const f=1-(performance.now()-QZ.t0)/QZT;bar.style.width=Math.max(0,f*100)+'%';if(f<=0)qzAnswer(-1)},100)}
+function qzAnswer(k){if(!QZ||!QZ.on||QZ.locked)return;QZ.locked=true;clearInterval(QZ.timer);const q=QZ.qs[QZ.i],left=Math.max(0,QZT-(performance.now()-QZ.t0));
+ const good=k===q.ai;if(good){QZ.ok++;QZ.streak++;QZ.best=Math.max(QZ.best,QZ.streak);QZ.score+=100+Math.round(left/1000*6)+QZ.streak*10}else QZ.streak=0;
+ $$('.qzo').forEach((b,i)=>{b.disabled=true;if(i===q.ai)b.classList.add('good');else if(i===k)b.classList.add('bad')});
+ const id=QZ.id;setTimeout(()=>{if(!QZ||QZ.id!==id)return;QZ.i++;if(QZ.i>=10)qzEnd();else qzShow()},900)}
+function qzEnd(){QZ.on=false;let rw=0;if(QZ.paid){rw=QZ.ok*150+(QZ.ok===10?1500:0);if(rw){W+=rw;sv('sl_wallet',W)}}
+ if(QZ.score>ld('sl_qzbest',0))sv('sl_qzbest',QZ.score);if(QZ.ok===10)sv('sl_qzperfect',1);
+ const ar=$('#qzarea');if(ar)ar.innerHTML=`<div class="mcend"><div class="mcwin">${QZ.ok}/10 правильных</div><div class="pts">Очки: <b class="gold">${QZ.score}</b> · лучшая серия: ${QZ.best}</div><div class="pts">${QZ.paid?(rw?'Награда: +'+fm(rw)+' G':'Награды нет — ответь хотя бы на один вопрос'):'Платные забеги на сегодня закончились — это тренировка'}</div><div class="phasebar" style="margin-top:10px"><button class="btn" type="button" data-qzstart>Ещё раз</button></div></div>`;
+ paintHeader();if(rw)toast('🧠 Викторина: +'+fm(rw)+' G');checkAch()}
+ACH.push({id:'qz10',i:'🧠',t:'Эрудит',d:'Ответь правильно на все 10 вопросов викторины',g:3000,c:()=>ld('sl_qzperfect',0)>=1});
+// ---------------------------------------------------------------- КАРТЫ
+let mpT=null,vA=null,vB=null,vFmt='bo3',VETO=null;
+const vSteps=f=>f==='bo3'?['A:ban','B:ban','A:pick','B:pick','A:ban','B:ban']:['A:ban','B:ban','A:ban','B:ban','A:ban','B:ban'];
+const probMap=(a,b,m)=>Math.min(.92,Math.max(.08,mInfo({a,b}).pA+(mapWr(a,m)-mapWr(b,m))/200));
+function vetoStart(){if(!vA||!vB||vA===vB){toast('Выбери две разные команды','err');return}
+ VETO={a:vA,b:vB,f:vFmt,steps:vSteps(vFmt),i:0,avail:MAPS.map(m=>m.id),picks:[],log:[]};vetoAuto()}
+function vetoAuto(){const V=VETO;if(!V)return;
+ while(V.i<V.steps.length&&V.steps[V.i][0]==='B'){const act=V.steps[V.i].slice(2);let best=null,bs=-1e9;
+  V.avail.forEach(m=>{const d=mapWr(V.b,m)-mapWr(V.a,m),sc=act==='ban'?-d:d;if(sc>bs){bs=sc;best=m}});vetoApply(best)}
+ refreshVeto()}
+function vetoApply(m){const V=VETO,st=V.steps[V.i];V.avail=V.avail.filter(x=>x!==m);V.log.push({s:st[0],act:st.slice(2),m});if(st.slice(2)==='pick')V.picks.push({m,by:st[0]});V.i++}
+function vetoClick(m){const V=VETO;if(!V||V.i>=V.steps.length||V.steps[V.i][0]!=='A'||!V.avail.includes(m))return;vetoApply(m);vetoAuto()}
+function refreshVeto(){const el=$('#vetoarea');if(el)el.innerHTML=vetoHtml()}
+function vetoHtml(){const V=VETO;if(!V)return '<p class="muted">Выбери команды и нажми «Начать вето». Ты управляешь левой командой.</p>';
+ const A=refTeam(V.a),B=refTeam(V.b),done=V.i>=V.steps.length,step=V.steps[V.i];
+ const chips=`<div class="vlog">${V.log.map(l=>`<span class="vchip ${l.s==='A'?'a':'b'} ${l.act}">${l.s==='A'?esc(A.name):esc(B.name)}: ${l.act==='ban'?'бан':'пик'} ${mapE(l.m)} ${l.m}</span>`).join('')}</div>`;
+ if(!done)return chips+`<p class="pts" style="margin:10px 0">${step[0]==='A'?'<b class="gold">Твой ход:</b> '+(step[2]==='b'?'забань':'выбери')+' карту':'Ходит соперник…'}</p><div class="mapgrid">${V.avail.map(m=>`<button type="button" class="mapcard" data-vmap="${m}"><span class="me">${mapE(m)}</span><b>${m}</b><small>${esc(A.name)} ${mapWr(V.a,m)}% · ${mapWr(V.b,m)}% ${esc(B.name)}</small></button>`).join('')}</div>`;
+ const played=V.f==='bo3'?[{m:V.picks[0].m,by:'A'},{m:V.picks[1].m,by:'B'},{m:V.avail[0],by:'—'}]:[{m:V.avail[0],by:'—'}];
+ const ps=played.map(x=>probMap(V.a,V.b,x.m));let P=V.f==='bo3'?ps[0]*ps[1]+ps[0]*(1-ps[1])*ps[2]+(1-ps[0])*ps[1]*ps[2]:ps[0];
+ return chips+`<h3 style="font:400 20px 'Bebas Neue';margin:14px 0 8px">Итоговые карты</h3><div class="mapgrid">${played.map((x,i)=>`<div class="mapcard res"><span class="me">${mapE(x.m)}</span><b>${x.m}</b><small>${x.by==='A'?'пик '+esc(A.name):x.by==='B'?'пик '+esc(B.name):'десайдер'}</small><div class="meter" style="margin-top:8px"><i style="width:${Math.round(ps[i]*100)}%"></i></div><small>${esc(A.name)} победит: ${Math.round(ps[i]*100)}%</small></div>`).join('')}</div>
+ <p class="pts" style="margin-top:12px">Шанс ${esc(A.name)} выиграть серию: <b class="gold">${Math.round(P*100)}%</b></p><div class="phasebar"><button class="btn" type="button" data-vgo>📺 Смотреть в Матч-центре</button> <button class="btn2" type="button" data-vreset>Заново</button></div>`}
+function mapsPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';const refs=allRefs();
+ if(!mpT||!refTeam(mpT))mpT=myTeamRefs()[0]||refs[0];if(!vA||!refTeam(vA))vA=myTeamRefs()[0]||refs[0];if(!vB||!refTeam(vB)||vB===vA)vB=refs.find(r=>r!==vA);
+ const rows=MAPS.map(m=>({m:m.id,e:m.e,wr:mapWr(mpT,m.id),n:mapN(mpT,m.id)})),sorted=rows.slice().sort((a,b)=>b.wr-a.wr),best=new Set(sorted.slice(0,2).map(x=>x.m)),worst=new Set(sorted.slice(-2).map(x=>x.m));
+ return `<div class="box"><span class="kicker">МАП-ПУЛ</span><h2 style="margin:10px 0 4px">Карты команды</h2><span class="pts">Процент побед на каждой карте. Лучшие карты — кандидаты на пик, худшие — на бан.</span>
+ <div class="plfilters" style="margin-top:12px"><select id="mpt">${teamOpts(mpT)}</select></div>
+ ${rows.map(x=>`<div class="maprow"><span class="mapn">${x.e} ${x.m}</span><div class="meter ${x.wr>=55?'':'s'}"><i style="width:${x.wr}%;${x.wr<45?'background:linear-gradient(90deg,#ff5c6a,#ff9a6a)':''}"></i></div><b>${x.wr}%</b><span class="pts">${x.n} матчей</span>${best.has(x.m)?'<span class="tag" style="background:rgba(47,214,168,.18)">ПИК</span>':worst.has(x.m)?'<span class="tag" style="background:rgba(255,92,106,.18)">БАН</span>':''}</div>`).join('')}</div>
+ <div class="box"><span class="kicker">ВЕТО</span><h2 style="margin:10px 0 4px">Симулятор вето</h2><span class="pts">Банишь и пикаешь карты по очереди с ИИ-соперником. Он банит твои сильные карты и пикает свои.</span>
+ <div class="plfilters" style="margin-top:12px"><select id="vsa">${teamOpts(vA)}</select><span class="pts" style="align-self:center">vs</span><select id="vsb">${teamOpts(vB)}</select><select id="vfmt"><option value="bo3" ${vFmt==='bo3'?'selected':''}>Bo3</option><option value="bo1" ${vFmt==='bo1'?'selected':''}>Bo1</option></select><button class="btn" type="button" data-vstart>Начать вето</button></div>
+ <div id="vetoarea">${vetoHtml()}</div></div>`}
+// ---------------------------------------------------------------- обработчики
+document.addEventListener('click',e=>{const t=e.target,el=q=>t.closest(q);
+ const mo=el('[data-more]');if(mo){e.preventDefault();toggleMore(mo);return}
+ if(!el('#morem'))closeMore();
+ const pk=el('[data-pack]');if(pk){openPack(pk.dataset.pack,false);return}
+ if(el('[data-packfree]')){openPack('basic',true);return}
+ if(el('[data-selldup]')){sellDupes();return}
+ const cs=el('[data-claimset]');if(cs){claimSet(cs.dataset.claimset);return}
+ if(el('[data-mcgo]')){mcPred=($('#mcp')||{}).value||'';mcStart();return}
+ if(el('[data-mcrnd]')){const rf=allRefs().slice(0,80),a=pickR(rf);let b=pickR(rf),g=0;while(b===a&&g++<20)b=pickR(rf);mcA=a;mcB=b;$('#app').innerHTML=mcPage();return}
+ const sp=el('[data-mcsp]');if(sp){if(MC)MC.sp=+sp.dataset.mcsp;return}
+ if(el('[data-mcskip]')){mcFinish();return}
+ if(el('[data-pdguess]')){pdGuess();return}
+ if(el('[data-pdshare]')){const x=$('#pdemoji');if(x){try{navigator.clipboard.writeText(x.value).then(()=>toast('Результат скопирован'),()=>window.prompt('Скопируй результат:',x.value))}catch(err){window.prompt('Скопируй результат:',x.value)}}return}
+ if(el('[data-qzstart]')){qzStart();return}
+ const qa=el('[data-qza]');if(qa){qzAnswer(+qa.dataset.qza);return}
+ if(el('[data-vstart]')){vetoStart();return}
+ const vm=el('[data-vmap]');if(vm){vetoClick(vm.dataset.vmap);return}
+ if(el('[data-vreset]')){VETO=null;refreshVeto();return}
+ if(el('[data-vgo]')){if(VETO){mcA=VETO.a;mcB=VETO.b;mcFmt=VETO.f;location.hash='#/mc'}return}});
+document.addEventListener('change',e=>{const id=e.target.id,v=e.target.value;
+ if(id==='mca'){mcA=v;return}if(id==='mcb'){mcB=v;return}if(id==='mcf'){mcFmt=v;return}if(id==='mcp'){mcPred=v;return}
+ if(id==='mpt'){mpT=v;$('#app').innerHTML=mapsPage();return}
+ if(id==='vsa'){vA=v;VETO=null;return}if(id==='vsb'){vB=v;VETO=null;return}if(id==='vfmt'){vFmt=v;VETO=null;return}
+ if(id==='cdr'){cdRar=v;$('#app').innerHTML=cardsPage()}});
+document.addEventListener('input',e=>{if(e.target.id==='cdq'){cdQ=e.target.value;const pos=e.target.selectionStart;$('#app').innerHTML=cardsPage();const i=$('#cdq');if(i){i.focus();i.setSelectionRange(pos,pos)}}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pdin'){e.preventDefault();pdGuess()}if(e.key==='Escape')closeMore()});
 // ---------- роутер ----------
 function route(){const h=location.hash.replace(/^#\/?/,'').split('/'),p=h[0]||'home';const a=$('#app');if(!a)return;
  $$('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.p===(p==='home'?'':p==='team'?'rank':p==='tour'?'tours':p)));
- const map={home,rank,tours,bets,shop,msgs,create,admin:adminPage,news:newsPage,stats:statsPage,hub,players};
+ const map={home,rank,tours,bets,shop,msgs,create,admin:adminPage,news:newsPage,stats:statsPage,hub,players,cards:cardsPage,mc:mcPage,playerdle:pdPage,quiz:quizPage,maps:mapsPage};
  if(p==='team')a.innerHTML=teamPage(h[1]);
  else if(p==='tour')a.innerHTML=tourPage(+h[1]);
  else a.innerHTML=(map[p]||home)();
- try{streakTick();if(p==='team'&&h[1])trackView(decodeURIComponent(h[1]));checkAch()}catch(e){}
+ try{closeMore();const mm=$('#nav [data-more]');if(mm)mm.classList.toggle('on',MORE.some(x=>x.p===p));streakTick();if(p==='team'&&h[1])trackView(decodeURIComponent(h[1]));checkAch()}catch(e){}
  paintHeader();if(p==='tour')drawPBLines();maybeCine();window.scrollTo(0,0)}
 document.addEventListener('click',e=>{
  const t=e.target,el=s=>t.closest(s);
