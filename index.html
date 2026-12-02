@@ -245,22 +245,22 @@ footer{text-align:center;color:var(--mut);font-size:11px;font-family:"IBM Plex M
 @media(max-width:760px){.fab{display:block}}
 @media(max-width:560px){nav a{padding:9px 7px 7px;font-size:9.5px}.logo{font-size:20px}.hero-stats{width:100%}.stat{flex:1;min-width:0}.wallet{font-size:11px;padding:5px 7px}.hw{gap:8px}main{padding:0 12px}}
 /* ===== НОВЫЙ ДИЗАЙН · SL 26/27 ===== */
-:root{--paper:#0b0e18;--card:#141a2b;--ink:#eef1f8;--mut:#8d96ad;--line:#2a3350;--red:#ff5c3a;--teal:#2fd6a8;--gold:#ffc44d;--goldbg:#3a2d12}
+:root{--acc:#ff5c3a;--acc2:#ff8a5c;--paper:#0b0e18;--card:#141a2b;--ink:#eef1f8;--mut:#8d96ad;--line:#2a3350;--red:var(--acc);--teal:#2fd6a8;--gold:#ffc44d;--goldbg:#3a2d12}
 html{color-scheme:dark}
 body{background:#0b0e18;background-image:radial-gradient(900px 420px at 88% -90px,rgba(255,92,58,.16),transparent 62%),radial-gradient(760px 520px at -8% 8%,rgba(47,214,168,.10),transparent 60%),radial-gradient(1100px 640px at 50% 115%,rgba(109,141,255,.13),transparent 60%);background-attachment:fixed}
 header{background:rgba(10,12,22,.82);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
-.logo .lb{background:linear-gradient(145deg,#ff8a5c,#ff5c3a);color:#141223;box-shadow:0 0 22px rgba(255,92,58,.4)}
+.logo .lb{background:linear-gradient(145deg,var(--acc2),var(--acc));color:#141223;box-shadow:0 0 22px rgba(255,92,58,.4)}
 nav a.on{color:var(--ink);border-bottom-color:var(--red);text-shadow:0 0 18px rgba(255,92,58,.55)}
 .wallet{background:linear-gradient(150deg,rgba(255,196,77,.22),rgba(255,92,58,.16));border:1px solid rgba(255,196,77,.45);box-shadow:0 4px 16px rgba(0,0,0,.35);border-radius:999px;color:var(--gold)}
 a{color:var(--ink)}a:hover{color:var(--red)}
 .box,.tcard,.step,.stat,.scard,.msg,.hero,.pmatch,.smatch,.mcard,.msheet{background:linear-gradient(180deg,#161d31,#121728);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.38)}
 .box{border-radius:16px;padding:22px}
 .hero{border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
-.hero:before{width:6px;background:linear-gradient(180deg,#ff8a5c,#ff5c3a 55%,#6d8dff);border-radius:6px}
+.hero:before{width:6px;background:linear-gradient(180deg,var(--acc2),var(--acc) 55%,#6d8dff);border-radius:6px}
 .hero:after{color:var(--mut);border-color:var(--line);background:rgba(255,255,255,.04);border-radius:999px}
-.kicker{border-radius:999px;background:linear-gradient(120deg,#ff8a5c,#ff5c3a);color:#141223;box-shadow:0 4px 16px rgba(255,92,58,.35)}
+.kicker{border-radius:999px;background:linear-gradient(120deg,var(--acc2),var(--acc));color:#141223;box-shadow:0 4px 16px rgba(255,92,58,.35)}
 .hero h1{letter-spacing:.4px}
-.hero h1 span{background:linear-gradient(120deg,#ffc44d,#ff5c3a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 span{background:linear-gradient(120deg,#ffc44d,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat{border-radius:14px;min-width:112px}
 .stat b{font-size:20px}
 h2{font-size:23px}
@@ -269,7 +269,7 @@ table td{border-bottom:1px dashed rgba(42,51,80,.7)}
 tr:hover td{background:rgba(255,255,255,.03)}
 input,select,textarea{background:#0e1322;border:1px solid var(--line);border-radius:10px;color:var(--ink)}
 input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,92,58,.18)}
-button,.btn{background:linear-gradient(150deg,#ff8a5c,#ff5c3a);border:0;color:#141223;border-radius:10px;box-shadow:0 8px 22px rgba(255,92,58,.28)}
+button,.btn{background:linear-gradient(150deg,var(--acc2),var(--acc));border:0;color:#141223;border-radius:10px;box-shadow:0 8px 22px rgba(255,92,58,.28)}
 button:hover,.btn:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(255,92,58,.4);color:#141223}
 button:disabled{opacity:.35}
 .btn2{background:#1b2340;color:var(--ink);border:1px solid var(--line);box-shadow:none}
@@ -282,11 +282,11 @@ button:disabled{opacity:.35}
 .tag.done{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--mut)}
 .tag.me{background:rgba(255,92,58,.13);border-color:rgba(255,92,58,.5);color:var(--red)}
 .tag.gold{background:rgba(255,196,77,.14);border-color:rgba(255,196,77,.45);color:var(--gold)}
-.tag.adm{background:linear-gradient(120deg,#ff8a5c,#ff5c3a);color:#141223;border:0}
+.tag.adm{background:linear-gradient(120deg,var(--acc2),var(--acc));color:#141223;border:0}
 .tcard{border-radius:14px;padding:18px}
 .tcard:hover{transform:translateY(-2px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .step{border-radius:14px}
-.step .n{border-radius:9px;box-shadow:0 0 18px rgba(255,92,58,.5);background:linear-gradient(145deg,#ff8a5c,#ff5c3a);color:#141223}
+.step .n{border-radius:9px;box-shadow:0 0 18px rgba(255,92,58,.5);background:linear-gradient(145deg,var(--acc2),var(--acc));color:#141223}
 .pbkcol h4{color:var(--mut)}
 .bkcol h4{background:#1b2340;color:var(--ink);border-radius:8px}
 .mrow.win,.prow.win,.shalf.win,.pmatch.qual,.steam.qual,.amrow.win{background:rgba(47,214,168,.12)}
@@ -310,7 +310,7 @@ button:disabled{opacity:.35}
 .sidebtns button.sel{background:rgba(255,196,77,.12);border-color:rgba(255,196,77,.5)}
 .chips button{background:#0f1425;border:1px solid var(--line);border-radius:999px}
 .pg button{background:#0f1425;border:1px solid var(--line);border-radius:9px;color:var(--mut);box-shadow:none}
-.pg .on{background:linear-gradient(150deg,#ff8a5c,#ff5c3a);color:#141223;border:0}
+.pg .on{background:linear-gradient(150deg,var(--acc2),var(--acc));color:#141223;border:0}
 .toast{background:#1b2340;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
 footer{border-top:1px solid var(--line)}
 .fab{background:#1b2340;border:1px solid var(--line);border-radius:12px;color:var(--ink);box-shadow:0 14px 34px rgba(0,0,0,.5)}
@@ -337,18 +337,18 @@ nav a{border-radius:9px 9px 0 0}
 nav a:hover{background:rgba(255,255,255,.045);color:var(--ink)}
 .tcard{position:relative;overflow:hidden}
 .tcard:after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line)}
-.tcard.tl-t1:after{background:linear-gradient(180deg,#ffc44d,#ff8a5c)}
+.tcard.tl-t1:after{background:linear-gradient(180deg,#ffc44d,var(--acc2))}
 .tcard.tl-t2:after{background:linear-gradient(180deg,#6d8dff,#3c5cff)}
 .tcard.tl-t3:after{background:linear-gradient(180deg,#2fd6a8,#0e8a6a)}
 .tcard.tl-t4:after{background:linear-gradient(180deg,#b06dff,#6d3cd6)}
 .tcard.tl-t5:after{background:linear-gradient(180deg,#8d96ad,#4a5570)}
-.tcard.tl-major:after{background:linear-gradient(180deg,#ffc44d,#ff5c3a,#6d8dff);width:5px}
-.tcard.tl-qual:after{background:linear-gradient(180deg,#ff5c3a,#8a2c1a)}
+.tcard.tl-major:after{background:linear-gradient(180deg,#ffc44d,var(--acc),#6d8dff);width:5px}
+.tcard.tl-qual:after{background:linear-gradient(180deg,var(--acc),#8a2c1a)}
 .odds{display:grid;gap:8px;margin:10px 0 2px}
 .oddrow{display:grid;grid-template-columns:24px minmax(120px,230px) 1fr 56px;align-items:center;gap:10px}
 .odalign{display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .obar{height:8px;border-radius:999px;background:#0f1425;overflow:hidden;border:1px solid var(--line)}
-.obar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a5c,#ffc44d);border-radius:999px;transition:width .6s ease}
+.obar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),#ffc44d);border-radius:999px;transition:width .6s ease}
 .opct{font:700 12px "IBM Plex Mono";color:var(--gold);text-align:right}
 .chatbox{max-height:290px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:6px 2px;margin:8px 0}
 .cmsg{max-width:88%;padding:8px 11px;border-radius:12px;background:#0f1425;border:1px solid var(--line);font-size:13px;align-self:flex-start;animation:pop .18s ease}
@@ -372,14 +372,14 @@ nav a:hover{background:rgba(255,255,255,.045);color:var(--ink)}
 .filterchips{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 16px}
 .filterchips button{padding:6px 12px;font-size:10px;border-radius:999px;background:#0f1425;color:var(--mut);border:1px solid var(--line);box-shadow:none}
 .filterchips button:hover{color:var(--ink);transform:none;box-shadow:none}
-.filterchips button.on{background:linear-gradient(150deg,#ff8a5c,#ff5c3a);color:#141223;border:0}
+.filterchips button.on{background:linear-gradient(150deg,var(--acc2),var(--acc));color:#141223;border:0}
 /* ===== Major cinematic ===== */
 #cine{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,rgba(35,46,80,.97),rgba(5,7,14,.985));animation:cineIn .35s ease;cursor:pointer;overflow:hidden;padding:20px}
 #cine.out{opacity:0;transition:opacity .45s}
 #cine:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.018) 3px 4px);pointer-events:none}
 .cwrap{text-align:center;position:relative;z-index:2;max-width:760px}
 .ck{font:700 10px "IBM Plex Mono";letter-spacing:4px;color:var(--gold);text-transform:uppercase;animation:cineUp .7s ease both}
-.ct{font:400 clamp(52px,11vw,116px)/.94 "Bebas Neue";letter-spacing:2px;margin:12px 0 8px;background:linear-gradient(120deg,#fff,#ffc44d 52%,#ff5c3a);-webkit-background-clip:text;background-clip:text;color:transparent;animation:cineUp .9s .12s ease both;text-shadow:0 0 60px rgba(255,196,77,.22)}
+.ct{font:400 clamp(52px,11vw,116px)/.94 "Bebas Neue";letter-spacing:2px;margin:12px 0 8px;background:linear-gradient(120deg,#fff,#ffc44d 52%,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent;animation:cineUp .9s .12s ease both;text-shadow:0 0 60px rgba(255,196,77,.22)}
 .cs{color:var(--mut);font-size:14px;animation:cineUp .9s .26s ease both}
 .cav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;max-width:680px;margin:26px auto 0}
 .cav>span{display:flex;flex-direction:column;align-items:center;gap:5px;animation:cinePop .55s ease both}
@@ -407,9 +407,9 @@ nav a:hover{background:rgba(255,255,255,.045);color:var(--ink)}
 .pbar{display:grid;grid-template-columns:104px 1fr 34px;align-items:center;gap:10px;margin:6px 0;font:600 11px "IBM Plex Mono";color:var(--mut)}
 .pbar b{color:var(--ink,#e8ecf8);text-align:right}
 .meter{height:7px;border-radius:5px;background:rgba(140,155,200,.18);overflow:hidden}
-.meter i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#ffc44d,#ff5c3a)}
+.meter i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#ffc44d,var(--acc))}
 .meter.s i{background:linear-gradient(90deg,#6d8dff,#2fd6a8)}
-.pbar.cheatm.ok .meter i{background:#2fd6a8}.pbar.cheatm.warn .meter i{background:#ffc44d}.pbar.cheatm.bad .meter i{background:linear-gradient(90deg,#ff5c3a,#ff2d55)}
+.pbar.cheatm.ok .meter i{background:#2fd6a8}.pbar.cheatm.warn .meter i{background:#ffc44d}.pbar.cheatm.bad .meter i{background:linear-gradient(90deg,var(--acc),#ff2d55)}
 .vshead{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;align-items:center;text-align:center;margin-bottom:6px}
 .vshead>div{display:flex;flex-direction:column;align-items:center;gap:4px}
 .vswin span{font:400 22px "Bebas Neue";letter-spacing:.8px}
@@ -422,10 +422,65 @@ nav a:hover{background:rgba(255,255,255,.045);color:var(--ink)}
 .vslab{text-align:center;color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:.6px}
 .vsodds{display:flex;justify-content:space-between;gap:10px;margin:12px 0;font:600 11.5px "IBM Plex Mono";color:var(--mut)}
 @media(max-width:640px){.prof{grid-template-columns:1fr}.vsrow{grid-template-columns:44px 1fr 70px 1fr 44px;gap:5px}}
+
+/* ===== бонусы / игроки / поиск ===== */
+.wheelwrap{position:relative;width:260px;height:260px;margin:22px auto 14px}
+.wheel{position:relative;width:260px;height:260px;border-radius:50%;border:4px solid #ffc44d;box-shadow:0 0 0 4px rgba(255,196,77,.18),0 12px 40px rgba(0,0,0,.5)}
+.wptr{position:absolute;top:-20px;left:50%;transform:translateX(-50%);z-index:3;color:#ffc44d;font-size:26px;line-height:1;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.wlab{position:absolute;left:50%;top:50%;width:64px;margin:-9px 0 0 -32px;text-align:center;font:700 12px "IBM Plex Mono";color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.whub{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#0f1424;border:3px solid #ffc44d;display:flex;align-items:center;justify-content:center;font-size:24px}
+.casegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.casecard{border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;background:linear-gradient(180deg,#161d31,#111623)}
+.casecard .ci{font-size:42px;line-height:1.1}
+.caseanim{font-size:76px;line-height:1.2;animation:caseShake .45s infinite}
+.caseanim.done{animation:none;transform:scale(1.15)}
+@keyframes caseShake{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.qrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.achgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.ach{display:flex;gap:10px;align-items:center;border:1px solid rgba(255,196,77,.4);border-radius:12px;padding:10px 12px;background:rgba(255,196,77,.07)}
+.ach .ai{font-size:28px}
+.ach.lock{opacity:.45;filter:grayscale(1);border-color:var(--line);background:transparent}
+.plfilters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.plfilters select{max-width:100%}
+.gsrow{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;color:inherit;text-decoration:none}
+.gsrow:hover{background:rgba(255,255,255,.06)}
+.gssec{font:700 9.5px "IBM Plex Mono";letter-spacing:1px;color:var(--mut);margin:12px 0 4px}
+#nav a[data-search]{padding:10px 8px 8px;font-size:13px}
+@media(max-width:1500px){nav a{padding:10px 6px 8px;letter-spacing:.2px;font-size:9.8px}}
+
+/* ===== игры / клуб / темы ===== */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.subtabs a{padding:9px 16px;border-radius:999px;border:1px solid var(--line);font:700 11px "IBM Plex Mono";letter-spacing:.6px;text-transform:uppercase;color:var(--mut);text-decoration:none;background:rgba(255,255,255,.03)}
+.subtabs a.on{background:linear-gradient(150deg,var(--acc2),var(--acc));color:#141223;border-color:transparent}
+.grid2e{display:grid;grid-template-columns:1fr 1.4fr;gap:22px;align-items:start}
+@media(max-width:860px){.grid2e{grid-template-columns:1fr}}
+.crashbox{text-align:center;padding:22px 0 12px}
+.crashnum{font:400 76px/1 "Bebas Neue";letter-spacing:1px;color:var(--ink);transition:color .2s}
+.crashnum.hot{color:var(--gold);text-shadow:0 0 28px rgba(255,196,77,.5)}
+.crashnum.won{color:var(--teal);text-shadow:0 0 28px rgba(47,214,168,.5)}
+.crashnum.lost{color:#ff4d6a;text-shadow:0 0 28px rgba(255,77,106,.5)}
+.crhist{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.crhist span{padding:3px 8px;border-radius:8px;font:700 11px "IBM Plex Mono";background:rgba(255,255,255,.05)}
+.crhist .hi{color:var(--teal)}.crhist .lo{color:#ff7d92}
+.coinwrap{perspective:700px;display:flex;justify-content:center;margin:18px 0 12px}
+.coin{position:relative;width:92px;height:92px;transform-style:preserve-3d}
+.coin .cf,.coin .cb{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:44px;backface-visibility:hidden;background:radial-gradient(circle at 30% 28%,#fff0b0,#e0a92b 62%,#a8741a);border:3px solid #fff3b0;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.coin .cb{transform:rotateY(180deg)}
+.aimarena{position:relative;height:300px;margin:12px 0;border-radius:14px;border:1px solid var(--line);overflow:hidden;cursor:crosshair;touch-action:manipulation;user-select:none;background:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/32px 32px,#0c1020}
+.aimmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;color:var(--mut);font:600 13px/1.6 "IBM Plex Mono";pointer-events:none}
+.aimmsg b{color:var(--gold);font-size:20px}
+.aimt{position:absolute;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,#fff 0 14%,#ff3d57 15% 38%,#fff 39% 56%,#ff3d57 57% 100%);box-shadow:0 0 16px rgba(255,61,87,.7);animation:aimPop .12s ease-out}
+@keyframes aimPop{from{transform:scale(.3);opacity:.2}to{transform:none;opacity:1}}
+.sponsgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.casecard.on{border-color:rgba(47,214,168,.55);box-shadow:0 0 0 1px rgba(47,214,168,.25) inset}
+.themes{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.themebtn{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.04)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+.themebtn i{width:34px;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.themebtn.on{border-color:var(--c1)!important;box-shadow:0 0 0 1px var(--c1) inset!important}
 </style></head><body>
 <header><div class="hw">
 <a class="logo" href="#/"><span class="lb">SL</span>STAND<b>LAND</b> <span class="tag adm" id="adm" style="display:none">ADMIN</span></a>
-<nav id="nav"><a href="#/" data-p="">Главная</a><a href="#/rank" data-p="rank">Рейтинг</a><a href="#/tours" data-p="tours">Турниры</a><a href="#/bets" data-p="bets">Ставки</a><a href="#/shop" data-p="shop">Магазин</a><a href="#/news" data-p="news">Новости</a><a href="#/stats" data-p="stats">Статистика</a><a href="#/msgs" data-p="msgs">Сообщения</a><a href="#/create" data-p="create">Создать</a><a href="#/admin" data-p="admin">Админ</a></nav>
+<nav id="nav"><a href="#/" data-p="">Главная</a><a href="#/rank" data-p="rank">Рейтинг</a><a href="#/tours" data-p="tours">Турниры</a><a href="#/bets" data-p="bets">Ставки</a><a href="#/shop" data-p="shop">Магазин</a><a href="#/hub" data-p="hub">Бонусы</a><a href="#/players" data-p="players">Игроки</a><a href="#/news" data-p="news">Новости</a><a href="#/stats" data-p="stats">Статистика</a><a href="#/msgs" data-p="msgs">Сообщения</a><a href="#/create" data-p="create">Создать</a><a href="#/admin" data-p="admin">Админ</a><a href="#" data-search title="Быстрый поиск (Ctrl+K)">🔍</a></nav>
 <div class="wallet"><span id="wal">0 G</span></div><span class="sync" id="sync"></span>
 </div></header>
 <main id="app"><div class="box muted">Загрузка…</div></main>
@@ -480,13 +535,14 @@ const REAL=[
  {name:'AMKAL',av:{lg:'AMK',c1:'#ff4d94',c2:'#2a0614',fg:'#fff'},pl:[{n:'Forester',r:'Снайпер'},{n:'Krad',r:'Опенфрагер'},{n:'NickelBack',r:'Люркер'},{n:'TRAVIS',r:'Саппорт'},{n:'iDISBALANCE',r:'Капитан'}]},
  {name:'PARIVISION',av:{lg:'PV',c1:'#ffd400',c2:'#4a3d00',fg:'#15130f'},pl:[{n:'nota',r:'Снайпер'},{n:'xiELO',r:'Опенфрагер'},{n:'zweih',r:'Люркер'},{n:'BELCHONOKK',r:'Саппорт'},{n:'Jerry',r:'Капитан'}]},
  {name:'B8',av:{lg:'B8',c1:'#64ffda',c2:'#00312a',fg:'#06231f'},pl:[{n:'esenthial',r:'Снайпер'},{n:'alex666',r:'Опенфрагер'},{n:'npl',r:'Люркер'},{n:'kensizor',r:'Саппорт'},{n:'cptkurtka023',r:'Капитан'}]}];
+const REAL2=[["BETBOOM","BETB","#70be2d","#223d0b",["Boombl4","d1Ledez","Magnojez","S1ren","zorte"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Falcons","FALC","#4f2dbe","#160b3d",["karrigan","kyousuke","m0NESY","NiKo","TeSeS"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["FUT","FUT","#a32dbe","#340b3d",["cmtry","dem0n","dziugss","Krabeni","xfl0ud"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Legacy","LEGA","#2dbe8b","#0b3d2b",["arT","dumau","latto","n1ssim","try"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["Nemiga","NEMI","#42be2d","#123d0b",["KaiR0N-","khaN","robo","syph0","Xant3r"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["1win","1WIN","#812dbe","#280b3d",["ArtFr0st","Ax1Le","BELCHONOKK","fame","nafany"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Natus Vincere","NV","#be562d","#3d190b",["Aleksib","b1t","iM","makazze","w0nderful"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["100 Thieves","1T","#2d9fbe","#0b323d",["device","Gizmy","poiii","rain","sirah"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["9z","9Z","#be342d","#3d0d0b",["dgt","HUASOPEEK","luchov","max","meyern"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["M80","M80","#be2d51","#3d0b17",["JBa","Lake","s1n","slaxz-","Swisher"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["HOTU","HOTU","#8e2dbe","#2c0b3d",["dwushka","frontales","kade0","mizu","n0rb3r7"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["DENDELE","DEND","#2d81be","#0b283d",["doc","gafolo","koala","maxxkor","rdnzao"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Inner Circle","IC","#be2d58","#3d0b1a",["cptkurtka023","Dawy","headtr1ck","onic","zeRRoFIX"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["SINNERS","SINN","#be2da1","#3d0b33",["beastik","kisserek","MoDo","SHOCK","stressarN"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["K27","K27","#89be2d","#2a3d0b",["clax","kashl1d","qw1nk1","X5G7V","xeedo"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["JiJieHao","JIJI","#8bbe2d","#2b3d0b",["0SAMAS","Bibu","CacaNito","m1N1","sinnopsyy"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["Wildcard","WILD","#36be2d","#0e3d0b",["Cxzi","fr3nd","HexT","nEMANHA","reck"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Nemesis","NEME","#2d70be","#0b223d",["mag1k3Y","r3salt","Sdaim","SELLTER","tex1y"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["Luminosity","LUMI","#862dbe","#2a0b3d",["afro","AZUWU","lux","Rainwaker","yxngstxr"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["magic","MAGI","#2dbe39","#0b3d0f",["AW","lattykk","MaSvAl","sFade8","tenzy"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["BBL","BBL","#2dbeb4","#0b3d39",["IceBerg","leakz","MistR","NickyB","salazar"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Envy","ENVY","#be2d97","#3d0b2f",["Graviti","Kursy","Lucky","Maka","misutaaa"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Sangal","SANG","#be2d7a","#3d0b25",["adamS","bnox","Joey","puuha","R4DYX"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["BC.Game","BG","#be8b2d","#3d2b0b",["asap","Magisk","mzinho","s1mple","Senzu"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["PRIVATE","PRIV","#be2d34","#3d0b0d",["1eeR","H4SAN4TOR","sh1nejezzz","sowalio","z1k4"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["NRG","NRG","#2dbe95","#0b3d2f",["Grim","hallzerk","Jeorge","nitr0","Sonic"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["FlyQuest","FLYQ","#5bbe2d","#1b3d0b",["aliStair","INS","jks","nettik","Vexite"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["BESTIA","BEST","#2da6be","#0b343d",["buda","cass1n","drop","kauez","timo"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Betclic","BETC","#be972d","#3d2f0b",["Demho","ex1st","Prism","Qlocuu","ultimate"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["FOKUS","FOKU","#be2d8e","#3d0b2c",["Banjo","jocab","Matheos","podi","ztr"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["Alliance","ALLI","#bea32d","#3d340b",["avid","bobeksde","eraa","twist","upE"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Iberian Soul","IS","#be342d","#3d0d0b",["Ag1l","alex","dav1g","mopoz","sausol"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Chinggis Warriors","CW","#2d73be","#0b233d",["cool4st","fury5k","ROUX","sk0R","tikuak"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Lynn Vision","LV","#782dbe","#250b3d",["C4LLM3SU3","EmiliaQAQ","Starry","Westmelon","z4KR"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Metizport","METI","#be9c2d","#3d310b",["F1KU","forsyy","MaiL09","Plopski","stanislaw"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Nuclear TigeRES","NT","#6e2dbe","#210b3d",["ayuki","Djon8","flouzer","senka","tronic"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["TYLOO","TYLO","#2d81be","#0b283d",["JamYoung","Mercury","Moseyuh","Zero","zhokiNg"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["Fluxo","FLUX","#2dbe84","#0b3d29",["dav1deuS","exit","kye","Ltz","zevy"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["Phantom","PHAN","#2d39be","#0b0f3d",["KEi","Kunai","Kylar","nicoodoz","TMB"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["EYEBALLERS","EYEB","#2d6cbe","#0b203d",["dex","JW","KRIMZ","maxster","Ro1f"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["UNiTY","UNIT","#2dbe47","#0b3d14",["2high","Dytor","KWERTZZ","M1key","Sn0w"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Nexus","NEXU","#2dbe56","#0b3d19",["fNk","HOLY","Nexius","s0und","shield"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["PURE","PURE","#be672d","#3d1f0b",["aNdu","keen","Polbandana","POLO","tein"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["BRUTE","BRUT","#67be2d","#1f3d0b",["aidKiT","nbqq","oontoma","tAk","ZEDKO"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["5star","5STA","#be2f2d","#3d0c0b",["ariucle","clouden","hoolig4n","NEUZ","rate"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["SportsBetExpert","SPOR","#582dbe","#1a0b3d",["consti","Infinite","motm","Peeping","shane"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["WBT","WBT","#be692d","#3d200b",["DemQQ","Psycho","s4ltovsk1yy","Smash","tyr1k"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["NEXVOID","NEXV","#2d7dbe","#0b263d",["AccuracyTG","erkaSt","MiQ","xerolte","Zesta"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["INFINITE","INFI","#bea62d","#3d340b",["Blytz","kyuubii","ScrunK","sl3nd","volt"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Acend","ACEN","#be2d86","#3d0b2a",["AwaykeN","REDSTAR","SHiPZ","Skrimo","SPELLAN"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["QUAZAR","QUAZ","#84be2d","#293d0b",["gehji","kaiori","Ne1XXX","newt","Porya"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["BARCA","BARC","#be2d90","#3d0b2d",["Alisson","divine","happ","pancc","zmb"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Color","COLO","#51be2d","#173d0b",["cronuss","lattykk","oz1k","Patsi","reyoz"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["ex-Zero Tenacity","EZT","#2dbe3e","#0b3d11",["brutmonster","Cjoffo","Dragon","Kind0","VLDN"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["Black Phoenix","BP","#2dbe36","#0b3d0e",["4X1s","karnez","MRcreed","Salazar","topo"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Voca","VOCA","#be3e2d","#3d110b",["dare","junior","MarKE","nosraC","snav"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["NAVI Junior","NJ","#be2d7d","#3d0b26",["FAZERY","kodak","MahaR","skizzyee","yoki"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["BASEMENT BOYS","BB","#be2d7a","#3d0b25",["kAlash","kr1vda","maggent","OWNER","Tr0ublE"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["Lazer Cats","LC","#be2d8b","#3d0b2b",["Kiy0o","Magic","n0rths","nikitea","tripex17"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["ShindeN","SHIN","#64be2d","#1e3d0b",["abizz","guty","naz","reNTU","tom1jed"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["UPGRADE","UPGR","#2d84be","#0b293d",["DAN9ARMATURA","pleynnn","SquEzxc","synyx","tw1sterzaza"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["FORZE Reload","FR","#472dbe","#140b3d",["HeCkBNk","KusMe","Lack1","relaxxie","YumsaN"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["RBLS","RBLS","#64be2d","#1e3d0b",["aragornN","arrozdoce","Icarus","Shr","stadodo"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["Galorys","GALO","#be8b2d","#3d2b0b",["destiny","detr0ittJ","gbb","PKL","tomate"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["aimclub","AIMC","#2dbe34","#0b3d0d",["mhN1","ragga","waZz","XELLOW","zewts"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["NT","NT","#2dbe84","#0b3d29",["fakerealityy","m4d4ra","Ryuzak1","ta9z","Woro2k"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["ex-INOX","EI","#2dbe2d","#0b3d0b",["El1an","finW","gooddeph","k1slll","m1QUSE"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Without a Roof","WAR","#be2d42","#3d0b12",["autimatic","Brehze","CeRq","FaNg","Stewie2K"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Alter Ego","AE","#4cbe2d","#163d0b",["adeX","Bloody","laxiee","PokemoN","shadiy"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Omega","OMEG","#3ebe2d","#113d0b",["adai","Aldikon","Botpa1","dan4o","def1zer"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["Bounty Hunters","BH","#2d45be","#0b133d",["KAISER","pepe","ponter","urban0","zock"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["BAKS","BAKS","#be2d4c","#3d0b16",["danistzz","glowiing","Norwi","turbo","whisper"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Spirit Academy","SA","#adbe2d","#373d0b",["k0gaSs","Kiryasoo","Netrix","s1nside","VILBy"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["BET-M","BM","#472dbe","#140b3d",["bluewh1te","executor","Raijin","z1Nny","FreeAgent1"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["ASTRAL","ASTR","#2d90be","#0b2d3d",["gxx-","meowpop","Neqy","RaY5ive","swiz"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["9INE","9INE","#2dbe95","#0b3d2f",["b1elany","flayy","kraghen","raalz","rigoN"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["LAG","LAG","#53be2d","#183d0b",["Bwills","Cryptic","djay","Sandman","SLIGHT"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["GenOne","GENO","#2dbe4a","#0b3d15",["bL4SEZ","Brooxsy","Djoko","Keoz","SIXER"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["WBT Academy","WA","#2d5fbe","#0b1c3d",["fl1peR","kL1o","marat2k","NxStep","tired73"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["The Huns","TH","#2d5bbe","#0b1b3d",["Bart4k","bexyz","controlez","Cozen","DarkMeister"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["Sashi","SASH","#b9be2d","#3b3d0b",["acoR","Anlelele","Hatz","TjP","Zyphon"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["ex-RUSTEC","ER","#2dbea6","#0b3d34",["bl1x1","Brilliance","jakekeS","yiksrezo","youka"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["ENCE","ENCE","#2dbe47","#0b3d14",["HENU","joeski","millert","Schwarz","teme"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["WW","WW","#be2d67","#3d0b1f",["kelieN","m3wsu","Ryujin","StRoGo","tried"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Just Players","JP","#be2d6c","#3d0b20",["h1te","sm3t","sstiNiX","Temny Prince","wh1teout"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["Inner Circle Academy","ICA","#be2db4","#3d0b39",["3ippoch","Flierax","L1seYoung","NaYz","Tamefear"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["Rune Eaters","RE","#2d6cbe","#0b203d",["demente","dukefissura","forkyz","her1tage","noni"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Turma do Pagode","TDP","#84be2d","#293d0b",["matios","naitte","pesadelo","Tuurtle","WOOD7"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["Butterfly","BUTT","#be732d","#3d230b",["ayano","Forester","k1ssly","Kurama","nitzie"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["The Last Resort","TLR","#be752d","#3d240b",["arTisT","bevve","Extinct","Girafffe","Vacancy"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["Johnny Speeds","JS","#beb42d","#3d390b",["bsover","draken","hampus","Rack","Svedjehed"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["SPARTA","SPAR","#be642d","#3d1e0b",["El1an","glowiing","interz","NickelBack","TRAVIS"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["HAVU","HAVU","#be532d","#3d180b",["8Juho8","Alxc","ottob","p3kko","uli"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["STATE","STAT","#56be2d","#193d0b",["Altekz","kwezz","Queenix","sL1m3","Zanto"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["DEPO","DEPO","#be532d","#3d180b",["buster","Krad","sh1seido","shoxs","wetfy"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Illyrians","ILLY","#2dbe6e","#0b3d21",["ammar","BledarD","cerber","Lewis","rosoneriii"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["PCIFIC","PCIF","#be5d2d","#3d1b0b",["jresy","lugseN","oyesil","scolleN","FreeAgent1"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Rare Atom","RA","#8b2dbe","#2b0b3d",["3gl","ChildKing","kaze","L1haNg","Summer"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["EAC","EAC","#2d8bbe","#0b2b3d",["anber","bekker","Fessor","n1Xen","sSen"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Leo","LEO","#4abe2d","#153d0b",["aimy","drac","leen","next1me","Tarkky"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Marsborne","MARS","#2dbe78","#0b3d25",["freshie","Grizz","nicx","ogwizard","WUMBO"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Abyssal","ABYS","#2dadbe","#0b373d",["blood","dangeR","Forleks","vinhy","zune"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Lavked","LAVK","#be2d78","#3d0b25",["azukay","FREXEMP","k4nfuz","takanashi","xm1nd"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Off Chops","OC","#be2db4","#3d0b39",["damyo","dexter","Gratisfaction","Liazz","viridian"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["G2 Ares","GA","#be972d","#3d2f0b",["hitori","Junyme","SHiNE","TMKj","yksjupe"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["ex-6666","E6","#2dbe84","#0b3d29",["amster","kL1o","rendysky","skcH","stefienson"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Fire Flux","FF","#be2d34","#3d0b0d",["Cizzx","Quality","xEternaLxx","zemix","zer0UKY"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["OG","OG","#2d53be","#0b183d",["adamb","bodyy","cadiaN","pr1metapz","spooke"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["Bushido Wildcats","BW","#3ebe2d","#113d0b",["cacan","cadnyx","Darendeli","Muk0s","Vej"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["ex-CYBERSHOKE","EC","#732dbe","#230b3d",["Alkaren","alpha","Mokuj1n","nota","yiksrezo"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["mellren","MELL","#2d64be","#0b1e3d",["lollipop21k","Maksilvl","mdl","menddel","shootic"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["HYPERSPIRIT","HYPE","#862dbe","#2a0b3d",["Ciocardau","d1maje","Q-Q","Scr0b","starplajerz"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["Saint Sinners","SS","#2d2fbe","#0b0c3d",["Caleyy","deb0","halfjix","iRV1NG","pavlysha666"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Ground Zero","GZ","#562dbe","#190b3d",["apocdud","hazr","Omichella","sliimey","vision"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["6yuBoJlbl","6YUB","#be2d51","#3d0b17",["ICY","neaLaN","Pump","stratefly","tasman"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Procyon","PROC","#4f2dbe","#160b3d",["laser","lenci","MaxOff","next","pavv"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Nordic Partners","NP","#be4a2d","#3d150b",["k1to","Marix","Maze","Muciek","myltsi"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Tropa do KinGui","TDK","#3b2dbe","#100b3d",["ALLE","ckzao","drg","lash","xureba"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Low Cortisol BR","LCB","#3ebe2d","#113d0b",["fokiu","levi","stormzyn","t9rnay","zede"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Falcons Force","FF","#2d56be","#0b193d",["clockzi","grecu","NucleonZ","Tapewaare","VENO"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["MOUZ NXT","MN","#902dbe","#2d0b3d",["ay0k","deeN","eSx","mixer","Nikodeon"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["Misa","MISA","#8ebe2d","#2c3d0b",["cyber","EMSTAR","h0kz","souv","Zuedsta"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["INOX Division","ID","#be2d6e","#3d0b21",["FenomeN","finW","k0s","k1slll","notineki"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["SAW Youngsters","SY","#be532d","#3d180b",["Jayy2s","jERK0z","M1KA","snowiee","tuxa"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["NAOCOPULAS","NAOC","#be5f2d","#3d1c0b",["Ceruttera","diozera","fks","nardes","NEKIZ"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Rooster","ROOS","#2d53be","#0b183d",["chelleos","cookie","foggers","rekonz","SkulL"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["LFO 10","L1","#be622d","#3d1d0b",["dan1","dottie","flaw","L00m1","Sapec"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["Overtake Sector","OS","#2dbe3e","#0b3d11",["corim","intra","jason","LEARSI","Umar"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Yawara","YAWA","#2dbe78","#0b3d25",["brn$","deemO","j0w","tele","FreeAgent1"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["PAQT","PAQT","#84be2d","#293d0b",["raiNyyy","stratefly","TIKI1769","wEAVER","FreeAgent1"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Phantom Academy","PA","#902dbe","#2d0b3d",["Ayteel","Brain47","Dr3nquu","kalyambys","La1roN"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["Vexar","VEXA","#2d97be","#0b2f3d",["ADntZ","Bottega666","datet","KEEMBO","obsward"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["LPH","LPH","#7abe2d","#253d0b",["d0mZ1k","Fajr","KAD1M","lojzo","N1KOLAJ"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Kaleido","KALE","#9a2dbe","#300b3d",["chuzhongT","expSasiKi","rage","SPine","suki"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Young TigeRES","YT","#2d78be","#0b253d",["Gashhhi4","motya","tronic","z3ndy","FreeAgent1"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Isurus","ISUR","#56be2d","#193d0b",["atarax1a","deco","dott1","Hezz","rzk"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Quintessence","QUIN","#782dbe","#250b3d",["dehier","Electro","fade","kemi","L4F"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["megoshort","MEGO","#be582d","#3d1a0b",["jayzaR","robiin","Siz","Twinkey","zen"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["THUNDER dOWNUNDER","TD","#2d7abe","#0b253d",["aliStair","asap","dexter","Liazz","TjP"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["ex-RUBY","ER","#2d70be","#0b223d",["H4SAN4TOR","relaxxie","robo","sh1nejezzz","YumsaN"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["Enjoy","ENJO","#2d34be","#0b0d3d",["flawix","kurosa","nbl","reyoz","sh1geo"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Just Swing","JS","#2dbe9c","#0b3d31",["Daniel","gas","Purely","sATOR1","skrr"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["regain","REGA","#53be2d","#183d0b",["fuzenko","grape","sasha","z0mb1e","Zucar"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Prestige","PRES","#2db2be","#0b393d",["fejtZ","Jelo","N4XX1S","oopee","qx"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["Desi Boyz","DB","#bc2dbe","#3c0b3d",["mason","Momo","Pluto","Shooter","Taqi"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["BORRACHEIROS","BORR","#732dbe","#230b3d",["fl4sh","k9izer","Lacerda","trindade","zock9"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["DONSTU","DONS","#bead2d","#3d370b",["Due1yant","gleb86rus","NeoLife","phorate","takanashi"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Noir Verse","NV","#2dbeb7","#0b3d3a",["kirxttu","Naginat","Santuriano","wh1temink","xeNji"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["PsychoFace","PSYC","#2dbe2f","#0b3d0c",["abiraju","eightz999","facecrack","lov1kus","PsychoDoctor"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["INFURITY","INFU","#4f2dbe","#160b3d",["AwaykeN","CHANKY","oontoma","shyyne","sirius"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["Ryvex","RYVE","#be2d8e","#3d0b2c",["jeyN","N0R1","oskvr","swaggy","wfn"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["benched gods","BG","#4a2dbe","#150b3d",["facer","K014NZ","norescue","Wign","yoyoS2"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["KOLESIE","KOLE","#2db4be","#0b393d",["b1elany","ex1st","fr3nd","innocent","Qlocuu"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["Banda Chuya","BC","#4fbe2d","#163d0b",["AdrieN","maaryy","Showk","tomiko","FreeAgent1"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["Vitalem Aerem","VA","#2dbe3b","#0b3d10",["B1NGO","lan","ProKiller","rain","Roninbaby"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["MAYBE","MAYB","#2dbe67","#0b3d1f",["Awi4","edixenn","m4d4ra","shallthing","thirtythird"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Chicken Coop","CC","#2dbe75","#0b3d24",["Crisp","Drop","jared","REKMEISTER","FreeAgent1"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Walczaki","WALC","#be622d","#3d1d0b",["bajmi","olimp","reiko","SaMey","sNx"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["Iowa Stormboar","IS","#2d8bbe","#0b2b3d",["aelor","H0NeST","Scorchyy","TyRa","Valter0k"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["DETONATE","DETO","#2dbe62","#0b3d1d",["carN","chante","CrePoW","ReFuZR","tatm"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["KZG","KZG","#312dbe","#0c0b3d",["Estate","Hassie","Kras","Mingovi","Samuukxs"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Drama","DRAM","#2db2be","#0b393d",["andr1x","Chill","choiv7","DEPRESHN","Goody"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["TitanFlow","TITA","#2da6be","#0b343d",["Henma","keeisen","Saiman Strit","ves111","ZzZoOm"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["Azuolas","AZUO","#2dbe34","#0b3d0d",["maty","Sh1karee","StreakN","yakuza","FreeAgent1"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Gothic","GOTH","#be2db4","#3d0b39",["Get_Jeka","m2","Ryujin","shg","tokyoshi"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["KUUSAMO","KUUS","#2f2dbe","#0c0b3d",["epik","Keksimage","Matz","osku","rbm"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["DNK","DNK","#be9a2d","#3d300b",["CoolezW","dethera","jtski557","syr1n","FreeAgent1"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["Mira","MIRA","#42be2d","#123d0b",["bacc","felps","fokiu","pesadelo","reNTU"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["ALKA","ALKA","#64be2d","#1e3d0b",["bnc","cerolzin","proSHOW","puni","vinaabEAST"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Optibet","OPTI","#be2d51","#3d0b17",["cgk","ChipaaN","dod02k","OXFROG","whiplash1"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["Lilmix","LILM","#be2d9f","#3d0b32",["chucker","macke","p1ke","Tqezo","Wonder"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["SINQU","SINQ","#40be2d","#113d0b",["doivo","Eem3l1","Heke","imbaemba","MikOne"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["MASONIC","MASO","#be9c2d","#3d310b",["b0RUP","Botman","Bukhavez","kralle","Slexa"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["RED Canids Academy","RCA","#952dbe","#2f0b3d",["FasteR","gtw","n1cks","rafa","sanc"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Mindfreak","MIND","#78be2d","#253d0b",["74LOR","Bay","kairo","lawlkay","phoebe"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Atreides","ATRE","#be2d8b","#3d0b2b",["Chill","DEPRESHN","Goody","Nivera","Python"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Four Magic","FM","#86be2d","#2a3d0b",["GeGo","REL","sensey","statikS","XADE"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["AM","AM","#53be2d","#183d0b",["Altekz","k1to","L00m1","Marix","myltsi"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Morningstar","MORN","#a12dbe","#330b3d",["Apraki","fineshine52","Freeman","Terryyy","FreeAgent1"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["KAMUI","KAMU","#2d90be","#0b2d3d",["262","9amaterasu9","Alpina","Kaname","Scr4pi"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Spirit Academy Green","SAG","#2db9be","#0b3b3d",["d3nks","flytex","hyp3else","maun","sae"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["ARCRED","ARCR","#2d5fbe","#0b1c3d",["DSSj","Get_Jeka","Raijin","Ryujin","synyx"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Drip Too Hard","DTH","#2d92be","#0b2e3d",["aNdu","mASKED","rud","Sapec","tein"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Honvéd","HD","#2d7fbe","#0b273d",["esor","excien","marTineZ","noleN","zs0lt1"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["EMPIRE","EMPI","#a62dbe","#340b3d",["ayaneuu","BAGEL","C0C0","Walco","FreeAgent1"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["Toobisie","TOOB","#702dbe","#220b3d",["byali","dycha","hades","mASKED","Sobol"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["The Golden Horde","TGH","#2d8ebe","#0b2c3d",["aRTYSAN","dijarom","forzaN","lyoli","regoshka"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["NEXORA","NEXO","#2d3ebe","#0b113d",["matusik","Pryan3ch","VRONSKY","FreeAgent1","FreeAgent2"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["MIBR fe","MF","#3ebe2d","#113d0b",["Dani","GaBi","Olga","poppins","yungher"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Younglings","YOUN","#2dbe42","#0b3d12",["arun","cheerful","eLa1z","MoNaTy","Shed0Z"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["Washed","WASH","#2dbe36","#0b3d0e",["ANSG1","kiR","kroK","Lucky","suma"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["BERG","BERG","#2dbe67","#0b3d1f",["Askan","CrePoW","KiMaRR","Rezst","Tree60"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["MEIA NOITE","MN","#2d3ebe","#0b113d",["abr","bsd","fREQ","Jerr1","JOTA"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["Bebop","BEBO","#be2d7f","#3d0b27",["faydett","iDISBALANCE","KENSI","Pipw","redzed"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Dark Moon","DM","#2d2fbe","#0b0c3d",["d3j4vy","keiyon","Maison","modeSavage","ri0dayungog"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["DragonClaw","DRAG","#2d4fbe","#0b163d",["Brylu","fanatyk","PeTeRoOo","przemeklovel","suonko"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["UNO MILLE","UM","#2d5fbe","#0b1c3d",["ALLE","cLd","drg","pancc","remix"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["Glitch","GLIT","#51be2d","#173d0b",["Brillo","rud","shaiK","smekk","szejn"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Grêmio","GM","#be2d58","#3d0b1a",["balencyy","MITHPUTTINI","s1lent","souz4h","yeda"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["Strael Bora","SB","#be2d78","#3d0b25",["5 Star","AdaMmMm","maddeN","newhope","Wumbo"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Zomblers","ZOMB","#582dbe","#1a0b3d",["CAJUN","CoolComs","Pose1doNN","sml","twigs"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["brazylijski luz","BL","#2d39be","#0b0f3d",["aimy","chudy","elem","Nami","next1me"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["THE UNIT","TU","#be6e2d","#3d210b",["ad0rfin","kyrosawa","nesh","Northwest","scarface"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Privateer","PRIV","#2dbea1","#0b3d33",["Amqn","Frazehh","M1n1maL","moz","Prime"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["roamsfiest","ROAM","#5bbe2d","#1b3d0b",["Realyummy","Sn0w","TiiREX","FreeAgent1","FreeAgent2"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["Nas","NAS","#2dbe9c","#0b3d31",["Biuckmt","Corazz","Mirorr","Mort1s","p5p"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["QUINTESSÊNCIA","QN","#be422d","#3d120b",["cz1k4","edv","lipshawty","n0page","prozinszsz"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Villainous","VILL","#2dbe62","#0b3d1d",["bright","Burglar","DYLAN","Jolts","Sunk"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["ABT","ABT","#be2d4c","#3d0b16",["BeiranZz","blaze","hK","Ruy2k","ThozoR"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["FarmVille","FARM","#be2d7a","#3d0b25",["BeaKie","calamity","Signal","FreeAgent1","FreeAgent2"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Revenge","REVE","#2d62be","#0b1d3d",["aRon","imyGDx","Northwest","nursSSS","FreeAgent1"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["5dads","5DAD","#42be2d","#123d0b",["nope","Oath","SWANKY","tajne","FreeAgent1"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["Famalicão","FO","#422dbe","#120b3d",["P3R3IIRA","pr","rafaxF","seabraez","snapy"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["ex-Sashi Academy","ESA","#2dbea6","#0b3d34",["Lethj","Mizi","Mol011","noike","Thom"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["NuTorious","NUTO","#3bbe2d","#103d0b",["bones","cmrn","Fruitcupx","Kermi","neight"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Keyd Stars","KS","#2d92be","#0b2e3d",["CutzMeretz","lash","matios","xureba","zede"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["EHISTO BASE","EB","#2dbe3e","#0b3d11",["history","mlhzin","nicks","Noktse","t9rnay"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["MIBR Academy","MA","#be2d31","#3d0b0c",["brn$","fl4sh","Jerr1","lkz","stormzyn"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["Fake do Biru","FDB","#97be2d","#2f3d0b",["b4rtiN","detr0ittJ","hardzao","pesadelo","PKL"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["Endless Journey","EJ","#2dbe70","#0b3d22",["Aliot","deb0","pavlysha666","swetsi","Temny Prince"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["Fortress","FORT","#53be2d","#183d0b",["As K","BqreBedre","Brand","GrEnNiE","K1ngShield"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Entropy","ENTR","#39be2d","#0f3d0b",["dottie","flaw","GeGo","rafftu","tevsii"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["overTIME","OVER","#2dbe64","#0b3d1e",["Arielek","Kizzzi","m4tthi","patrikinho","FreeAgent1"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["MARKandLARRY","MARK","#be2d62","#3d0b1d",["BRACE","micalis","Roflko","sav","yourwombat"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["FaZe Up Next","FUN","#702dbe","#220b3d",["Cher1on","k0rdy","klyrO","rec1se","yoom"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["ALTAY","ALTA","#2dadbe","#0b373d",["ARSPOWER","Blackout","kiytsu","Plain7","FreeAgent1"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["BESTIA Academy","BA","#be2d8e","#3d0b2c",["agt","F4QQ","Jotag3","Lekzi","lezy"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["Dripmen","DRIP","#be2d39","#3d0b0f",["Ariant0","dobbo","Frazehh","Prime","robiin"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Club 333","C3","#be5b2d","#3d1b0b",["b1","kobruh","Marro","SecretAgent","FreeAgent1"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["ALGO","ALGO","#b7be2d","#3a3d0b",["adeX","aNdu","Bambosh","nukkye","szejn"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["your end","YE","#be7a2d","#3d250b",["Cr1a","ghosT1","Lcs","Lukita","rx"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["NEW VISION","NV","#be2d84","#3d0b29",["fen2k","hahanz0","w0l33n","wonimo","x1nk1n"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["antidaun","ANTI","#582dbe","#1a0b3d",["AdaMmMm","levantino","newhope","Pedrinho2011","svn"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Legion","LEGI","#672dbe","#1f0b3d",["Bloody","BulleT","hf","HZI","SOULM8"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Raccoons","RACC","#be672d","#3d1f0b",["CYPHER","Ex3rcice","hades","nexa","yxngstxr"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["XDM","XDM","#be2d47","#3d0b14",["darkk","Kungao","r1verLaKe","rubeN","Shad0w"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["OLDBOYS PL","OP","#4abe2d","#153d0b",["Goofy","MICHU","rallen","ToM223","tudsoN"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["The KnockoutX","TK","#be862d","#3d2a0b",["hoshino","KLRoxy","reason","Yuxz","z1ayr"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["LFO 8","L8","#8bbe2d","#2b3d0b",["c4put","junn","Mingovi","Supers","Zoot"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["B8 Academy","BA","#a62dbe","#340b3d",["k1n","r0se","segukawa","sherman","FreeAgent1"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Wanted Goons","WG","#beb22d","#3d390b",["febreeze","hibui","Johan","killerPandas","FreeAgent1"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["XI","XI","#be2d9a","#3d0b30",["Bakorino","Egelund","emili0","ETYYY","Jiace"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["Xcity","XCIT","#51be2d","#173d0b",["ATLAS","gag","mda","qu1ck","tuzon"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Banger Gang","BG","#bea12d","#3d330b",["duggy","hatex","licaNy","Rip","Viresse"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["los kogutos","LK","#be2d9c","#3d0b31",["maaryy","Showk","yvro","FreeAgent1","FreeAgent2"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["train launcher","TL","#a1be2d","#333d0b",["bsover","Leon1das","Majkn","Siz","timothybtw"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["LFO 7","L7","#afbe2d","#383d0b",["neiter","s1an","SUNsET","w1deboy","wast3d"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["ex-Arcade","EA","#2d40be","#0b113d",["74LOR","Kras","Mechanical","N1ghtraid","FreeAgent1"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Haunted House","HH","#2dadbe","#0b373d",["fr0k","icyvl0ne","malinov","SasukeQO","Schwarzkopf"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["JOGA DE TERNO","JDT","#be2d92","#3d0b2e",["ALENNNCAR","khowy","ntx","Tineu","vzn"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["eSuba","ESUB","#6cbe2d","#203d0b",["Crazyy","Frigo","Rentlax","Shark","v4NO"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Invicta","INVI","#2dbe70","#0b3d22",["artie","Griller","SinK","FreeAgent1","FreeAgent2"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["eternal premium","EP","#84be2d","#293d0b",["dazzy","Innerpeace","P1kan0","saizius","skept1K"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["SHISHKA","SHIS","#adbe2d","#373d0b",["danistzz","Krad","Norwi","shalfey","yiksrezo"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["Next Up","NU","#2d89be","#0b2a3d",["DaciaBlue3","kickdown","Levi 3R","Lumanare","Zaha"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Festina Lente","FL","#53be2d","#183d0b",["FRIZZY","Fruitcupx","gamble","Maxuel","FreeAgent1"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["BIG Academy","BA","#be2db4","#3d0b39",["aZe","doni","Hrdina","prosus","w1dow"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Revise","REVI","#b9be2d","#3b3d0b",["kanode","nikson","s1ssi","SuNFiX","WaSdyy"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["paiN Academy","PA","#702dbe","#220b3d",["Misfit","Rkzinho","shazn","Tatu","tsug"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["Olympus","OLYM","#be4c2d","#3d160b",["awayy","Bizarre666","k6rdon","relan","Sanzh1k33"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["Y27","Y27","#beab2d","#3d360b",["Aliot","desway","larlo","mero","seberya"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["KODEX","KODE","#be4c2d","#3d160b",["celery","dopplahs","JSP","kenny","FreeAgent1"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]],["LOS NINOS","LN","#472dbe","#140b3d",["aNgelo","PremiuM","protado","Reix","space"],["Опенфрагер","Саппорт","Капитан","Снайпер","Люркер"]],["LFO 9","L9","#672dbe","#1f0b3d",["AumMaloDy2K","h4sman","Kntz","MAIROLLS","Niffy"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["MTX","MTX","#862dbe","#2a0b3d",["EgorMercedes","frakenzor","md262","sen1ar","yab0ku"],["Люркер","Опенфрагер","Саппорт","Капитан","Снайпер"]],["TrafficPills","TRAF","#56be2d","#193d0b",["F1n3tw","GREATEST","KENHY","Minor","MoWeL"],["Капитан","Снайпер","Люркер","Опенфрагер","Саппорт"]],["FAFO","FAFO","#2dbe97","#0b3d2f",["nibito","whitezins","ynrii","FreeAgent1","FreeAgent2"],["Снайпер","Люркер","Опенфрагер","Саппорт","Капитан"]],["BGNS Orange","BO","#3b2dbe","#100b3d",["ElephanT","Muzoona","Prodigy","FreeAgent1","FreeAgent2"],["Саппорт","Капитан","Снайпер","Люркер","Опенфрагер"]]];
 const BASE=(()=>{const r=rng(2026),P=['Red','Black','Iron','Wild','Dark','Storm','Cyber','Alpha','Neo','Toxic','Ghost','Royal','Frost','Nova','Rage','Steel','Hyper','Lucky','Silent','Mad','Gold','Night','Fury','Void','Rapid','Hard','Blaze','Lunar','Solar','Zero'];
 const S=['Wolves','Hawks','Squad','Esports','Gaming','Kings','Legion','Titans','Dragons','Snipers','Rush','Crew','Army','Pack','Order','Gang','Club','Team','Raiders','Vipers','Bulls','Foxes','Riders','Born','Unit'];
 const N=['s1mple','kira','nex','zorg','vlad','tr1ck','ghost','dron','mask','faze','kolt','ryzen','bolt','lynx','shadow','zeno','pulse','crow','fenix','sharp','dusk','mirage','flick','smoke','nuke','inferno','oreo','pasha','denis','arlen','tiger','wasp','jinx','karma','echo','blitz','hunt','venom','rook','vega','cobra','flash','ninja','dima','max','lord','storm','tomb','axe','ice'];
 const used=new Set(),gen=[];for(let i=0;i<764;i++){let n,k=0;do{n=P[Math.floor(r()*P.length)]+' '+S[Math.floor(r()*S.length)];if(++k>20)n+=' '+(i+1)}while(used.has(n));used.add(n);
 const pts=Math.round(2000*Math.pow(1-i/764,2))+5,ro=[...ROLES].sort(()=>r()-.5),nk=new Set();while(nk.size<5)nk.add(N[Math.floor(r()*N.length)]+(r()<.4?Math.floor(r()*99):''));
 gen.push({name:n,av:Math.floor(r()*12),pts,pl:[...nk].map((x,j)=>({n:x,r:ro[j]}))})}
-return REAL.map((t,i)=>({name:t.name,av:t.av,pts:Math.round(2000*Math.pow(1-i/764,2))+5,pl:t.pl})).concat(gen.slice(32))})();
+return REAL.map((t,i)=>({name:t.name,av:t.av,pts:Math.round(2000*Math.pow(1-i/764,2))+5,pl:t.pl})).concat(gen.slice(32).map((g,k)=>{const x=REAL2[k];if(!x)return g;return {name:x[0],av:{lg:x[1],c1:x[2],c2:x[3],fg:'#fff'},pts:g.pts,pl:x[4].map((n,j)=>({n,r:x[5][j]}))}}))})();
 
 // ---------- общее состояние (MQTT retained) ----------
 const TOPIC='standland/state/sl26_7f3a9c2e';
@@ -837,7 +893,7 @@ function home(){const n=allCount();return `
 <p>Мировой рейтинг, Swiss-сетки до 3 побед, плей-офф, квалификаций Major, ставок на голду с живыми кефами и магазин игроков — всё в одном месте.</p>
  <p>Сейчас тут только загрузка, но скоро появятся турниры, рейтинги, ставки и чаты. Приходи за составом, выбивайся в сетках, покупай игроков — каждый купон даёт +10 VRS без лимитов, жми «Начать Major» для старта, а админ может выбирать победителей. Не забудь писать сообщения команде — ИИ отвечает цены и договорные предложения. Слушай слухи, смотри топ-15, делай ставки, купли, выкупки. Всё здесь — в одной точке.</p>
  <p>Погнали! Жми «Создать команду», вводи название, аватарки или готовые, состав из ников, роли, сложности. Результаты сразу видны всем, отмечение победителей — админ. Удачи в лиге!</p>
-<div class="hero-btns"><a class="btn" href="#/create">Создать команду</a><a class="btn btn2" href="#/tours">К турнирам</a><a class="btn btn2" href="#/shop">Магазин</a><a class="btn btn-ghost" href="#/msgs">Сообщения</a></div></div>
+<div class="hero-btns"><a class="btn" href="#/create">Создать команду</a><a class="btn btn2" href="#/tours">К турнирам</a><a class="btn btn2" href="#/shop">Магазин</a><a class="btn btn2" href="#/hub">Бонусы</a><a class="btn btn-ghost" href="#/msgs">Сообщения</a></div></div>
 <div class="hero-stats"><div class="stat"><b>${fm(n)}</b><span>команд</span></div><div class="stat"><b>${TOURS.length}</b><span>турниров</span></div><div class="stat"><b>${fm(TOURS.reduce((a,t)=>a+t.prize,0))}</b><span>G призовых</span></div><div class="stat"><b>${daysToMajor()}</b><span>дн. до Major</span></div></div></div>
 <div class="rumor"><b>Слух дня</b><span>${esc(rumor())}</span></div>
 <div class="grid2"><div class="box"><h2>Топ-15 рейтинга</h2><table>${thead}${allRefs().slice(0,15).map((r,i)=>ringRow(r,i)).join('')}</table><p><a href="#/rank" class="btn btn2">Весь рейтинг (${fm(n)})</a></p></div>
@@ -853,7 +909,7 @@ function rank(){if(!SD)return '<div class="box muted">Загрузка…</div>'
  <div class="pg">${Array.from({length:pages},(_,k)=>`<button class="${k==page?'on':''}" data-pg="${k}">${k+1}</button>`).join('')}</div></div>`}
 const TIER_PRICE={'Лёгкий':5000,'Средний':15000,'Сложный':45000,'Эксперт':120000,'Читер':100000};
 const TIER_STARS={'Лёгкий':2,'Средний':3,'Сложный':4,'Эксперт':5,'Читер':5};
-function baseTier(ref,idx){const rk=rankOf(ref);
+function baseTier(ref,idx,rkx){const rk=rkx||rankOf(ref);
  const A=rk<=8?['Эксперт','Эксперт','Сложный','Эксперт','Сложный']:rk<=32?['Сложный','Эксперт','Сложный','Средний','Сложный']:rk<=120?['Средний','Сложный','Средний','Средний','Лёгкий']:rk<=300?['Средний','Лёгкий','Средний','Лёгкий','Лёгкий']:['Лёгкий','Лёгкий','Средний','Лёгкий','Лёгкий'];
  return A[idx%A.length]}
 function buyoutPrice(ref,tier,idx){const rk=rankOf(ref),mult=rk<=8?1.8:rk<=32?1.4:rk<=120?1:rk<=300?.8:.6,base=TIER_PRICE[tier]||10000;return Math.round(base*mult*(1+(idx%3)*.05)/500)*500}
@@ -869,10 +925,10 @@ function isCheaterRaw(ref,idx){const t=refTeam(ref),p=t&&t.pl&&t.pl[idx];if(!p)r
 const isCheater=(ref,idx)=>isCheaterRaw(ref,idx);
 function cheatCount(ref){let n=0;for(let i=0;i<5;i++)if(isCheater(ref,i))n++;return n}
 const cheatPwr=ref=>ref?CHEAT_PWR*cheatCount(ref):0;
-function playerTier(ref,idx){const t=refTeam(ref),p=t&&t.pl&&t.pl[idx];
+function playerTier(ref,idx,rkx){const t=refTeam(ref),p=t&&t.pl&&t.pl[idx];
  if(p&&p.t&&TIER_LIST.includes(p.t))return p.t;
  if(cheatSlot(ref)===idx)return 'Читер';
- return baseTier(ref,idx)}
+ return baseTier(ref,idx,rkx)}
 function cheatBadge(ref){const n=cheatCount(ref);return n?`<span class="chb" title="Читеров в составе: ${n} · +${n*CHEAT_PWR} к силе">🕵${n>1?n:''}</span>`:''}
 function aiFlavor(tier){return {'Лёгкий':'Парень старательный, но ещё сыроват.','Средний':'Стабильный игрок, без сюрпризов.','Сложный':'Тир-1 навык — такие на дороге не валяются.','Эксперт':'Мировой уровень. Торг уместен, но аккуратно.','Читер':'Мышка у него… особенная. Мы ничего не знаем. И вы тоже.'}[tier]||''}
 const AX=['Аим','Клатч','Лидерство','Утилити','Стабильность'];
@@ -926,7 +982,7 @@ function teamPage(ref){const t=refTeam(ref);if(!t)return '<div class="box">Ко�
  <h2>Состав</h2>${isEditing?editTeamForm(t,ref):rosterHtml(ref,t,mine)}
  ${isEditing?'':profileBlock(ref)}
  ${buys.length?`<h2>Выкупленные игроки</h2>${buys.map(b=>`<div class="pl"><b>${esc(b.n)}</b><span class="pts">${esc(b.tier)} · +${fm(b.bonus||0)} VRS</span></div>`).join('')}`:''}
- <p><a class="btn btn2" href="#/rank">Назад к рейтингу</a> <a class="btn btn2" href="#/shop">Магазин игроков</a> <button type="button" class="btn" data-vs="${ref}" style="margin-left:8px">⚔ VS</button></p></div>`}
+ <p><a class="btn btn2" href="#/rank">Назад к рейтингу</a> <a class="btn btn2" href="#/shop">Магазин игроков</a> <button type="button" class="btn" data-vs="${ref}" style="margin-left:8px">⚔ VS</button> <button type="button" class="btn2" data-fav="${ref}">${FAV().includes(ref)?'★ В избранном':'☆ В избранное'}</button> <button type="button" class="btn2" data-share>🔗 Ссылка</button></p></div>`}
 let CHAT=null;
 let editingTeam=null;
 let vsRef=null;
@@ -1247,7 +1303,8 @@ function tourPage(tid){const t=TOURS.find(x=>x.id==tid);if(!t||!SD)return '<div 
  ${isMg?`<h2 style="margin-top:18px">Участники</h2>${majorParticipants(Td)}`:`<h2 style="margin-top:18px">Участники (${regs.length})</h2>
  <div class="reglist">${regs.map((r,i)=>{const x=refTeam(r);return `<div class="regitem">${av(x.av,22)}<span>${esc(x.name)}</span><span class="seed">#${i+1}</span></div>`}).join('')}</div>`}
  ${ph==='reg'&&ADM&&!isMg?`<p style="margin-top:12px"><button class="linkbtn" type="button" data-reset="${tid}">Сбросить турнир</button></p>`:''}</div>`}
-function bets(){if(!SD)return '<div class="box muted">Загрузка…</div>';
+function bets(){return betsStats()+betsBase()}
+function betsBase(){if(!SD)return '<div class="box muted">Загрузка…</div>';
  const opens=[];for(const t of TOURS)for(const x of tourMatches(t.id))if(x.m.w==null&&x.m.b)opens.push(x);
  const openBets=BETS.filter(b=>!b.res).length;
  return `<div class="box"><div class="tour"><div><h2 style="margin:0">Кошелёк</h2><span class="pts">Голда для ставок и магазина (на этом устройстве)</span></div>
@@ -1400,13 +1457,319 @@ function statsPage(){if(!SD)return '<div class="box muted">Загрузка…</
  <div class="box"><h2>Топ-10 по VRS</h2><table><tr><th>#</th><th>Команда</th><th>VRS</th></tr>${top.map((r,i)=>{const t=refTeam(r);return `<tr><td class="num n${i<3?i+1:0}">#${i+1}</td><td>${teamLink(r,22)}</td><td class="gold">${fm(t.pts)}</td></tr>`}).join('')}</table></div>
  <div class="grid2"><div class="box"><h2>Больше всех титулов</h2>${wtop.length?wtop.map(([r,n])=>{const t=refTeam(r);return t?`<div class="pl"><span>${av(t.av,22)} <b>${esc(t.name)}</b></span><span class="gold">${n} 🏆</span></div>`:''}).join(''):'<p class="muted">Титулов пока нет — турниры ещё не завершены.</p>'}</div>
  <div class="box"><h2>Зал славы</h2>${champs.length?champs.map(x=>`<div class="pl"><span><b>${esc(x.c.name)}</b><br><span class="pts">${esc(x.t.name)}</span></span><span class="gold">${fm(x.t.prize)} G</span></div>`).join(''):'<p class="muted">Первые чемпионы появятся после завершения турниров.</p>'}</div></div>`}
+// ================= БОНУСЫ · ЗАДАНИЯ · ДОСТИЖЕНИЯ · ИГРОКИ · ПОИСК =================
+const todayS=()=>new Date().toDateString();
+const FAV=()=>ld('sl_fav',[]);
+function softRoute(){const y=window.scrollY;route();window.scrollTo(0,y)}
+function actGet(){const d=todayS();let a=ld('sl_act',null);if(!a||a.d!==d){a={d,spin:0,cases:0,fav:0,viewed:[],claimed:[]};sv('sl_act',a)}return a}
+const actSave=a=>sv('sl_act',a);
+function trackView(ref){const a=actGet();if(!a.viewed.includes(ref)){a.viewed.push(ref);actSave(a)}
+ const all=ld('sl_viewall',[]);if(!all.includes(ref)){all.push(ref);sv('sl_viewall',all.slice(-300))}}
+function toggleFav(ref){const f=FAV(),i=f.indexOf(ref);
+ if(i>=0){f.splice(i,1);toast('Убрано из избранного')}else{f.push(ref);const a=actGet();a.fav++;actSave(a);toast('★ Добавлено в избранное')}
+ sv('sl_fav',f);softRoute()}
+function shareLink(){const u=location.href;
+ const ok=()=>toast('🔗 Ссылка скопирована');
+ try{navigator.clipboard.writeText(u).then(ok,()=>window.prompt('Скопируйте ссылку:',u))}catch(e){window.prompt('Скопируйте ссылку:',u)}}
+// --- серия дней ---
+function streakTick(){const t=todayS();let s=ld('sl_streak',null);if(!s)s={last:'',count:0,claimed:''};
+ if(s.last!==t){const y=new Date(Date.now()-864e5).toDateString();s.count=s.last===y?s.count+1:1;s.last=t;sv('sl_streak',s)}return s}
+function claimDay(){const s=streakTick();if(s.claimed===todayS())return;const r=500*Math.min(s.count,7);
+ s.claimed=todayS();sv('sl_streak',s);W+=r;sv('sl_wallet',W);paintHeader();toast('📅 Награда за вход: +'+fm(r)+' G');softRoute()}
+// --- задания дня ---
+const betsToday=()=>BETS.filter(b=>new Date(b.ts).toDateString()===todayS());
+function buysToday(){if(!SD)return 0;let n=0;SD.teams.filter(t=>myIds.includes(t.id)).forEach(t=>(t.buys||[]).forEach(b=>{if(new Date(b.ts).toDateString()===todayS())n++}));return n}
+const QPOOL=[
+ {id:'bet1',t:'Сделай 1 ставку',n:1,g:1000,p:()=>betsToday().length},
+ {id:'bet3',t:'Сделай 3 ставки',n:3,g:2500,p:()=>betsToday().length},
+ {id:'win',t:'Выиграй ставку',n:1,g:2000,p:()=>betsToday().filter(b=>b.res==='win').length},
+ {id:'spin',t:'Покрути колесо удачи',n:1,g:500,p:()=>actGet().spin},
+ {id:'case',t:'Открой кейс',n:1,g:800,p:()=>actGet().cases},
+ {id:'view',t:'Изучи 3 команды',n:3,g:700,p:()=>actGet().viewed.length},
+ {id:'fav',t:'Добавь команду в избранное',n:1,g:600,p:()=>actGet().fav},
+ {id:'buy',t:'Купи или выкупи игрока',n:1,g:1500,p:buysToday}];
+const todayQuests=()=>{const d=todayS();return QPOOL.slice().sort((a,b)=>hh(d+a.id)-hh(d+b.id)).slice(0,4)};
+function claimQuest(id){const q=QPOOL.find(x=>x.id===id),a=actGet();if(!q||a.claimed.includes(id)||q.p()<q.n)return;
+ a.claimed.push(id);actSave(a);W+=q.g;sv('sl_wallet',W);paintHeader();toast('✅ Задание выполнено: +'+fm(q.g)+' G');softRoute()}
+// --- достижения ---
+const myBuys=()=>SD?SD.teams.filter(t=>myIds.includes(t.id)).reduce((a,t)=>a+(t.buys||[]).length,0):0;
+const ACH=[
+ {id:'team',i:'🏁',t:'Основатель',d:'Создай свою команду',g:1000,c:()=>myIds.length>0},
+ {id:'bet1',i:'🎲',t:'Первая ставка',d:'Сделай ставку',g:500,c:()=>BETS.length>=1},
+ {id:'bet10',i:'🃏',t:'Азартный',d:'Сделай 10 ставок',g:2000,c:()=>BETS.length>=10},
+ {id:'win1',i:'🍀',t:'Счастливчик',d:'Выиграй ставку',g:1000,c:()=>BETS.some(b=>b.res==='win')},
+ {id:'win5',i:'🎯',t:'Снайпер ставок',d:'Выиграй 5 ставок',g:4000,c:()=>BETS.filter(b=>b.res==='win').length>=5},
+ {id:'high',i:'💎',t:'Хайроллер',d:'Поставь 5 000 G и больше за раз',g:2500,c:()=>BETS.some(b=>b.stake>=5000)},
+ {id:'odds',i:'🔥',t:'Против течения',d:'Выиграй ставку с кефом от 3.00',g:3000,c:()=>BETS.some(b=>b.res==='win'&&b.odds>=3)},
+ {id:'buy1',i:'🛒',t:'Трансферист',d:'Купи или выкупи игрока',g:1000,c:()=>myBuys()>=1},
+ {id:'buy5',i:'🧳',t:'Скупщик',d:'Купи или выкупи 5 игроков',g:5000,c:()=>myBuys()>=5},
+ {id:'chit',i:'🕵',t:'Тёмная сторона',d:'Заведи читера в своей команде',g:1500,c:()=>myTeamRefs().some(r=>cheatCount(r)>0)},
+ {id:'rich',i:'💰',t:'Богач',d:'Накопи 100 000 G',g:5000,c:()=>W>=100000},
+ {id:'fav5',i:'⭐',t:'Фанат',d:'5 команд в избранном',g:1500,c:()=>FAV().length>=5},
+ {id:'view20',i:'🔎',t:'Любопытный',d:'Загляни на страницы 20 команд',g:1500,c:()=>ld('sl_viewall',[]).length>=20},
+ {id:'case3',i:'📦',t:'Везунчик',d:'Открой 3 кейса',g:2000,c:()=>ld('sl_casecnt',0)>=3},
+ {id:'spin3',i:'🎡',t:'Колесо фортуны',d:'Покрути колесо 3 раза',g:2000,c:()=>ld('sl_spincnt',0)>=3},
+ {id:'streak3',i:'📅',t:'Постоянство',d:'Заходи 3 дня подряд',g:2000,c:()=>(ld('sl_streak',{}).count||0)>=3}];
+function checkAch(){if(!SD)return;const got=ld('sl_ach',{});let ch=false;
+ ACH.forEach(a=>{if(!got[a.id]&&a.c()){got[a.id]=Date.now();ch=true;W+=a.g;toast(a.i+' Достижение: '+a.t+' · +'+fm(a.g)+' G')}});
+ if(ch){sv('sl_ach',got);sv('sl_wallet',W)}}
+// --- колесо удачи ---
+const WHEEL=[{l:'500',v:500,w:28},{l:'1 000',v:1000,w:24},{l:'1 500',v:1500,w:16},{l:'2 500',v:2500,w:12},{l:'0',v:0,w:10},{l:'5 000',v:5000,w:6},{l:'10 000',v:10000,w:3},{l:'25 000',v:25000,w:1}];
+const WCOL=['#2a3558','#4a2a58','#2a4a58','#58302a','#2a5841','#58502a','#3a5a2a','#2a2e66'];
+let spinning=false,casing=false;
+function wheelBlock(){const a=actGet(),can=!a.spin,n=WHEEL.length,deg=360/n;
+ const grad='conic-gradient('+WHEEL.map((_,i)=>WCOL[i]+' '+(i*deg)+'deg '+((i+1)*deg)+'deg').join(',')+')';
+ return `<div class="box"><span class="kicker">КОЛЕСО</span><h2 style="margin:10px 0 4px">Колесо удачи</h2><span class="pts">Один бесплатный спин в день: от 0 до 25 000 G.</span>
+ <div class="wheelwrap"><div class="wptr">▼</div><div class="wheel" id="wheel" style="background:${grad}">${WHEEL.map((x,i)=>`<span class="wlab" style="transform:rotate(${i*deg+deg/2}deg) translateY(-94px)">${x.l}</span>`).join('')}<div class="whub">🎡</div></div></div>
+ <div class="center"><button type="button" class="btn" data-spin ${can&&!spinning?'':'disabled'}>${can?'Крутить':'Приходи завтра'}</button></div></div>`}
+function spinWheel(){if(spinning)return;const a=actGet();if(a.spin)return;
+ const tot=WHEEL.reduce((q,x)=>q+x.w,0);let r=Math.random()*tot,idx=0;for(;idx<WHEEL.length-1;idx++){r-=WHEEL[idx].w;if(r<0)break}
+ const sg=WHEEL[idx],deg=360/WHEEL.length;
+ a.spin=1;actSave(a);sv('sl_spincnt',ld('sl_spincnt',0)+1);if(sg.v){W+=sg.v;sv('sl_wallet',W)}
+ spinning=true;const el=$('#wheel');
+ if(el){el.style.transition='transform 4s cubic-bezier(.12,.7,.1,1)';el.style.transform='rotate('+(360*6+(360-(idx*deg+deg/2)))+'deg)'}
+ const b=$('[data-spin]');if(b)b.disabled=true;
+ setTimeout(()=>{spinning=false;paintHeader();toast(sg.v?'🎡 Выпало '+fm(sg.v)+' G!':'🎡 Пусто… завтра повезёт');checkAch();softRoute()},4300)}
+// --- кейсы ---
+const CASES=[{k:'bronze',t:'Бронзовый',i:'📦',p:2000},{k:'silver',t:'Серебряный',i:'🎁',p:10000},{k:'gold',t:'Золотой',i:'👑',p:50000}];
+const CASE_TBL=[[.25,42],[.5,30],[1,16],[2,8],[5,3],[20,.8],[50,.2]];
+function openCase(k){const c=CASES.find(x=>x.k===k);if(!c||casing)return;
+ if(W<c.p){toast('Не хватает голды: нужно '+fm(c.p)+' G','err');return}
+ const tot=CASE_TBL.reduce((q,x)=>q+x[1],0);let r=Math.random()*tot,mult=CASE_TBL[0][0];for(const x of CASE_TBL){r-=x[1];if(r<0){mult=x[0];break}}
+ const prize=Math.round(c.p*mult);casing=true;W+=prize-c.p;sv('sl_wallet',W);
+ const a=actGet();a.cases++;actSave(a);sv('sl_casecnt',ld('sl_casecnt',0)+1);
+ let tn='';if(myIds.length&&Math.random()<.1){const id=myIds[0];mutate(d=>{const t=d.teams.find(x=>x.id===id);if(t){t.pts=(t.pts||1)+10;tn=t.name}})}
+ const m=$('#modal');m.innerHTML=`<div class="ovl" data-close></div><div class="msheet" style="max-width:380px;text-align:center"><div class="caseanim" id="caseanim">${c.i}</div><h3 id="casetxt">Открываем…</h3><p class="sub" id="casesub"></p><button class="linkbtn" type="button" data-close>Закрыть</button></div>`;
+ m.classList.add('show');paintHeader();
+ setTimeout(()=>{casing=false;const t=$('#casetxt');if(t){$('#caseanim').classList.add('done');const win=prize>c.p;
+   t.innerHTML=`<span class="${win?'res-win':prize===c.p?'':'res-lose'}">×${mult} · ${fm(prize)} G</span>`;
+   $('#casesub').textContent=(win?'В плюсе на '+fm(prize-c.p)+' G':prize===c.p?'Ровно в ноль':'Минус '+fm(c.p-prize)+' G')+(tn?' · +10 VRS команде '+tn:'')}
+  paintHeader();checkAch();softRoute()},1300)}
+// --- страница «Бонусы» ---
+function hubMain(){if(!SD)return '<div class="box muted">Загрузка…</div>';
+ const s=streakTick(),canC=s.claimed!==todayS(),rew=500*Math.min(s.count,7),a=actGet(),got=ld('sl_ach',{}),qs=todayQuests(),favs=FAV().filter(r=>refTeam(r));
+ const done=ACH.filter(x=>got[x.id]).length;
+ return `<div class="box"><div class="tour"><div><span class="kicker">БОНУСЫ</span><h2 style="margin:10px 0 4px">Бонусы и задания</h2><span class="pts">Серия входов: <b class="gold">${s.count} дн.</b> · награда растёт до 7 дней подряд (до 3 500 G).</span></div>
+ <div class="item"><button type="button" ${canC?'':'disabled'} data-claimday>${canC?'Забрать +'+fm(rew)+' G':'Награда получена'}</button><div class="pts" style="margin-top:6px;text-align:right">баланс ${fm(W)} G</div></div></div></div>
+ <div class="grid2">${wheelBlock()}
+ <div class="box"><span class="kicker">КЕЙСЫ</span><h2 style="margin:10px 0 4px">Кейсы</h2><span class="pts">Внутри множитель от ×0.25 до ×50. Иногда в подарок +10 VRS твоей команде.</span>
+ <div class="casegrid">${CASES.map(c=>`<div class="casecard"><div class="ci">${c.i}</div><b>${c.t}</b><div class="gold" style="margin:4px 0 10px">${fm(c.p)} G</div><button type="button" class="btn2" data-case="${c.k}" ${W>=c.p?'':'disabled'}>Открыть</button></div>`).join('')}</div></div></div>
+ <div class="box"><h2>Задания дня</h2>${qs.map(q=>{const pr=Math.min(q.n,q.p()),ok=pr>=q.n,cl=a.claimed.includes(q.id);
+  return `<div class="qrow"><div style="flex:1;min-width:0"><b>${q.t}</b><div class="meter s" style="margin-top:6px"><i style="width:${Math.round(pr/q.n*100)}%"></i></div></div><span class="pts">${pr}/${q.n}</span><button type="button" class="btn2" data-claimq="${q.id}" ${ok&&!cl?'':'disabled'}>${cl?'Получено':'+'+fm(q.g)+' G'}</button></div>`}).join('')}
+ <p class="muted" style="font-size:12px;margin:10px 0 0">Задания обновляются каждый день.</p></div>
+ <div class="box"><h2>Достижения <span class="pts">${done}/${ACH.length}</span></h2><div class="achgrid">${ACH.map(x=>`<div class="ach ${got[x.id]?'':'lock'}"><span class="ai">${x.i}</span><div><b>${x.t}</b><div class="pts" style="font-size:11px">${x.d}</div><div class="gold" style="font-size:11px">+${fm(x.g)} G</div></div></div>`).join('')}</div></div>
+ <div class="box"><h2>Избранные команды</h2>${favs.length?`<table>${favs.map(r=>{const t=refTeam(r);return `<tr><td class="num">#${rankOf(r)}</td><td>${teamLink(r,22)} ${cheatBadge(r)}</td><td class="pts">${fm(t.pts)} очк.</td><td><button type="button" class="btn2" data-fav="${r}" style="padding:5px 9px;font-size:10px">Убрать</button></td></tr>`}).join('')}</table>`:'<p class="muted">Пока пусто. Открой любую команду и нажми «☆ В избранное».</p>'}</div>`}
+// --- статистика ставок ---
+function betsStats(){if(!BETS.length)return '';
+ const S=BETS.filter(b=>b.res),open=BETS.length-S.length,Wn=S.filter(b=>b.res==='win'),stk=S.reduce((a,b)=>a+b.stake,0),ret=Wn.reduce((a,b)=>a+b.stake*b.odds,0),pr=ret-stk;
+ let st=0,ty='';for(let i=S.length-1;i>=0;i--){const r=S[i].res;if(!ty)ty=r;if(r===ty)st++;else break}
+ const best=Wn.reduce((m,b)=>Math.max(m,Math.round(b.stake*b.odds-b.stake)),0),cell=(v,l)=>`<div class="bigstat"><b>${v}</b><span>${l}</span></div>`;
+ return `<div class="box"><span class="kicker">МОЯ СТАТИСТИКА</span><h2 style="margin:10px 0 8px">Статистика ставок</h2><div class="statgrid">${cell(S.length?Math.round(Wn.length/S.length*100)+'%':'—','винрейт')}${cell((pr>=0?'+':'')+fm(pr)+' G','прибыль')}${cell(stk?Math.round(pr/stk*100)+'%':'—','ROI')}${cell(best?'+'+fm(best)+' G':'—','лучший выигрыш')}${cell(st?st+(ty==='win'?' 🔥':' ❄'):'—','серия')}${cell(open,'в игре')}</div></div>`}
+// --- база игроков ---
+let plQ='',plRole='',plTier='',plSort='rank',plPage=0;
+function plAll(){const refs=allRefs(),rk=new Map(refs.map((r,i)=>[r,i+1])),out=[];
+ refs.forEach(r=>{const t=refTeam(r);if(!t)return;const mine=String(r).startsWith('u:')&&myIds.includes(r.slice(2));
+  (t.pl||[]).forEach((p,i)=>{if(!p||!p.n)return;out.push({r,i,p,tier:playerTier(r,i,rk.get(r)),rank:rk.get(r),team:t.name,mine})})});return out}
+function players(){if(!SD)return '<div class="box muted">Загрузка…</div>';
+ let L=plAll();const total=L.length,q=plQ.trim().toLowerCase();
+ if(q)L=L.filter(x=>x.p.n.toLowerCase().includes(q)||x.team.toLowerCase().includes(q));
+ if(plRole)L=L.filter(x=>x.p.r===plRole);if(plTier)L=L.filter(x=>x.tier===plTier);
+ if(plSort==='tier')L.sort((a,b)=>TIER_LIST.indexOf(b.tier)-TIER_LIST.indexOf(a.tier)||a.rank-b.rank);
+ else if(plSort==='nick')L.sort((a,b)=>a.p.n.localeCompare(b.p.n));
+ else if(plSort==='price'){L.forEach(x=>{x.pr=buyoutPrice(x.r,x.tier,x.i)});L.sort((a,b)=>b.pr-a.pr||a.rank-b.rank)}
+ const per=40,pages=Math.max(1,Math.ceil(L.length/per));if(plPage>=pages)plPage=0;
+ const nums=[];for(let k=0;k<pages;k++)if(k===0||k===pages-1||Math.abs(k-plPage)<=2)nums.push(k);
+ const pg=nums.map((k,j)=>(j&&k-nums[j-1]>1?'<span class="pts">…</span>':'')+`<button class="${k==plPage?'on':''}" data-plpg="${k}">${k+1}</button>`).join('');
+ const sel=(id,val,opts)=>`<select id="${id}">${opts.map(o=>`<option value="${o[0]}" ${o[0]===val?'selected':''}>${o[1]}</option>`).join('')}</select>`;
+ return `<div class="box"><span class="kicker">БАЗА</span><h2 style="margin:10px 0 4px">Игроки лиги</h2><span class="pts">Всего игроков: ${fm(total)} · найдено: ${fm(L.length)}</span>
+ <div class="plfilters"><input id="plq" placeholder="Ник или команда" value="${esc(plQ)}" style="flex:1;min-width:160px">${sel('plrole',plRole,[['','Все роли'],...ROLES.map(r=>[r,r])])}${sel('pltier',plTier,[['','Любая сложность'],...TIER_LIST.map(r=>[r,r])])}${sel('plsort',plSort,[['rank','По рангу команды'],['tier','По сложности'],['price','Дороже всего'],['nick','По нику']])}</div>
+ ${L.slice(plPage*per,plPage*per+per).map(x=>{const ch=x.tier==='Читер',st=TIER_STARS[x.tier]||3;
+  return `<div class="pl ${ch?'cheater':''}"><div><b>${esc(x.p.n)}</b> <span class="tag">${esc(x.p.r)}</span> ${ch?'<span class="tag cheat-tag">🕵 ЧИТЕР</span>':''}<div class="tierline"><span class="tierstar">${'★'.repeat(st)}${'☆'.repeat(5-st)}</span><span class="pts">${x.tier} · ~${fm(buyoutPrice(x.r,x.tier,x.i))} G</span></div></div><div class="pacts"><span class="pts">#${x.rank} ${teamLink(x.r,18)}</span>${x.mine?'':`<button class="buybtn" type="button" data-buyout="${x.r}|${x.i}">Выкупить</button>`}</div></div>`}).join('')||'<p class="muted">Никого не нашли.</p>'}
+ <div class="pg" style="margin-top:12px">${pg}</div></div>`}
+// --- быстрый поиск ---
+function openSearch(){const m=$('#modal');
+ m.innerHTML=`<div class="ovl" data-close></div><div class="msheet" style="max-width:520px"><h3>🔍 Быстрый поиск</h3><input id="gsq" placeholder="Команда или ник игрока…" autocomplete="off"><div class="gsres" id="gsres"><p class="pts">Начните вводить. Горячая клавиша: Ctrl+K</p></div><button class="linkbtn" type="button" data-close>Закрыть</button></div>`;
+ m.classList.add('show');setTimeout(()=>{const i=$('#gsq');if(i)i.focus()},30)}
+function gsRender(v){const box=$('#gsres');if(!box)return;const q=v.trim().toLowerCase();
+ if(!q){box.innerHTML='<p class="pts">Начните вводить. Горячая клавиша: Ctrl+K</p>';return}
+ const refs=allRefs(),T=[],P=[];
+ for(let i=0;i<refs.length&&(T.length<6||P.length<8);i++){const r=refs[i],t=refTeam(r);if(!t)continue;
+  if(T.length<6&&t.name.toLowerCase().includes(q))T.push({r,t,i});
+  if(P.length<8)(t.pl||[]).forEach(p=>{if(P.length<8&&p&&p.n&&p.n.toLowerCase().includes(q))P.push({r,t,i,p})})}
+ const rowT=x=>`<a class="gsrow" href="#/team/${x.r}">${av(x.t.av,22)}<span><b>${esc(x.t.name)}</b> <span class="pts">#${x.i+1} · ${fm(x.t.pts)} очк.</span></span></a>`;
+ const rowP=x=>`<a class="gsrow" href="#/team/${x.r}">${av(x.t.av,22)}<span><b>${esc(x.p.n)}</b> <span class="tag">${esc(x.p.r)}</span> <span class="pts">${esc(x.t.name)} · #${x.i+1}</span></span></a>`;
+ box.innerHTML=(T.length?'<div class="gssec">КОМАНДЫ</div>'+T.map(rowT).join(''):'')+(P.length?'<div class="gssec">ИГРОКИ</div>'+P.map(rowP).join(''):'')||'<p class="muted">Ничего не найдено.</p>'}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==='k'){e.preventDefault();openSearch()}});
+document.addEventListener('input',e=>{const id=e.target.id;
+ if(id==='gsq'){gsRender(e.target.value);return}
+ if(id==='plq'){plQ=e.target.value;plPage=0;const pos=e.target.selectionStart;$('#app').innerHTML=players();const i=$('#plq');if(i){i.focus();i.setSelectionRange(pos,pos)}}});
+document.addEventListener('change',e=>{const id=e.target.id;
+ if(id==='plrole'||id==='pltier'||id==='plsort'){if(id==='plrole')plRole=e.target.value;if(id==='pltier')plTier=e.target.value;if(id==='plsort')plSort=e.target.value;plPage=0;$('#app').innerHTML=players()}});
+document.addEventListener('click',e=>{const t=e.target,el=q=>t.closest(q);
+ if(el('[data-search]')){e.preventDefault();openSearch();return}
+ if(el('.gsrow')){closeModal();return}
+ if(el('[data-spin]')){spinWheel();return}
+ const cs=el('[data-case]');if(cs){openCase(cs.dataset.case);return}
+ const cq=el('[data-claimq]');if(cq){claimQuest(cq.dataset.claimq);return}
+ if(el('[data-claimday]')){claimDay();return}
+ const fv=el('[data-fav]');if(fv){toggleFav(fv.dataset.fav);return}
+ if(el('[data-share]')){shareLink();return}
+ const pp=el('[data-plpg]');if(pp){plPage=+pp.dataset.plpg;$('#app').innerHTML=players();window.scrollTo(0,0);return}});
+// ================= ИГРЫ · КЛУБ · ТЕМЫ · СОХРАНЕНИЕ =================
+const fmtLeft=ms=>{const m=Math.ceil(ms/6e4),h=Math.floor(m/60);return h?h+' ч '+(m%60)+' мин':m+' мин'};
+const THEMES=[{id:'fire',n:'Огонь',acc:'#ff5c3a',acc2:'#ff8a5c',teal:'#2fd6a8',gold:'#ffc44d'},
+ {id:'neon',n:'Неон',acc:'#ff2fd8',acc2:'#ff7be9',teal:'#2bf0ff',gold:'#c6ff3d'},
+ {id:'ice',n:'Лёд',acc:'#3d8bff',acc2:'#7bb5ff',teal:'#6affd2',gold:'#ffe27a'},
+ {id:'toxic',n:'Токсик',acc:'#7ed321',acc2:'#b4f05a',teal:'#3affb8',gold:'#ffd23a'},
+ {id:'royal',n:'Роял',acc:'#8f5bff',acc2:'#b99aff',teal:'#ff6bd0',gold:'#ffcf6b'}];
+function applyTheme(id){const t=THEMES.find(x=>x.id===id)||THEMES[0],r=document.documentElement.style;
+ r.setProperty('--acc',t.acc);r.setProperty('--acc2',t.acc2);r.setProperty('--red',t.acc);r.setProperty('--teal',t.teal);r.setProperty('--gold',t.gold)}
+applyTheme(ld('sl_theme','fire'));
+const gameStart=()=>{const a=actGet();a.games=(a.games||0)+1;actSave(a)};
+QPOOL.push({id:'game',t:'Сыграй в мини-игру',n:1,g:700,p:()=>actGet().games||0});
+ACH.push(
+ {id:'crash5',i:'🚀',t:'Ракета',d:'Забери ×5 и больше в Краше',g:3000,c:()=>ld('sl_gbest',0)>=5},
+ {id:'coin3',i:'🪙',t:'Фартовая рука',d:'3 победы подряд в Монетке',g:2500,c:()=>ld('sl_cbest',0)>=3},
+ {id:'aim20',i:'🎯',t:'Рука-лазер',d:'20 попаданий за раунд в Аим-тренере',g:3000,c:()=>ld('sl_aimbest',0)>=20},
+ {id:'camp',i:'🏋',t:'Тренерский штаб',d:'Проведи сбор для команды',g:1500,c:()=>ld('sl_campcnt',0)>=1},
+ {id:'spons',i:'🤝',t:'Первый спонсор',d:'Подпиши контракт со спонсором',g:2000,c:()=>ld('sl_sponsever',0)>=1});
+// --- КРАШ ---
+let CR={on:false};
+const crM=s=>Math.exp(.12*s);
+function crashBlock(){const hist=ld('sl_crashh',[]);
+ return `<div class="box"><span class="kicker">КРАШ</span><h2 style="margin:10px 0 4px">Краш</h2><span class="pts">Множитель растёт — успей забрать до краха. Можно выставить авто-вывод. Возврат ≈97%.</span>
+ <div class="crashbox"><div class="crashnum" id="crashnum">×1.00</div><div class="pts" id="crashmsg">Сделай ставку и жми «Старт»</div></div>
+ <div class="plfilters" style="justify-content:center"><input id="crstake" type="number" min="10" step="10" value="${ld('sl_crstake',100)}" style="width:130px" title="Ставка, G"><input id="crauto" type="number" min="1.1" step="0.1" placeholder="Авто ×" style="width:100px" title="Авто-вывод на множителе"><button class="btn" type="button" data-crstart ${CR.on?'disabled':''}>Старт</button><button class="btn2" type="button" data-crcash ${CR.on?'':'disabled'}>Забрать</button></div>
+ <div class="crhist">${hist.map(x=>`<span class="${x>=2?'hi':'lo'}">×${x.toFixed(2)}</span>`).join('')}</div></div>`}
+function crashStart(){if(CR.on)return;const st=Math.round(+$('#crstake').value||0);
+ if(st<10){toast('Минимальная ставка 10 G','err');return}if(st>W){toast('Недостаточно голды','err');return}
+ const au=parseFloat($('#crauto').value)||0;sv('sl_crstake',st);W-=st;sv('sl_wallet',W);paintHeader();gameStart();
+ const cp=Math.min(1000,Math.max(1,Math.floor(97/(1-Math.random()))/100));
+ CR={on:true,stake:st,cp,auto:au>=1.1?au:0,t0:performance.now()};
+ $('[data-crstart]').disabled=true;$('[data-crcash]').disabled=false;$('#crashmsg').textContent='Растёт… забирай вовремя!';
+ CR.timer=setInterval(crashTick,50)}
+function crashTick(){if(!CR.on)return;const n=$('#crashnum');if(!n){crashCash();return}
+ const m=crM((performance.now()-CR.t0)/1000);if(m>=CR.cp){crashEnd(false,CR.cp);return}
+ n.textContent='×'+m.toFixed(2);n.className='crashnum'+(m>=2?' hot':'');if(CR.auto&&m>=CR.auto)crashCash()}
+function crashCash(){if(!CR.on)return;let m=crM((performance.now()-CR.t0)/1000);
+ if(CR.auto&&m>=CR.auto)m=CR.auto;if(m>=CR.cp){crashEnd(false,CR.cp);return}crashEnd(true,m)}
+function crashEnd(win,m){clearInterval(CR.timer);const st=CR.stake,cp=CR.cp;CR.on=false;
+ const h=ld('sl_crashh',[]);h.unshift(cp);sv('sl_crashh',h.slice(0,12));
+ if(win){const pay=Math.floor(st*m);W+=pay;sv('sl_wallet',W);if(m>ld('sl_gbest',0))sv('sl_gbest',m);toast('🚀 Забрал ×'+m.toFixed(2)+': +'+fm(pay-st)+' G')}
+ else toast('💥 Краш на ×'+cp.toFixed(2)+' — ставка '+fm(st)+' G сгорела','err');
+ paintHeader();checkAch();
+ const n=$('#crashnum');if(n){n.textContent='×'+(win?m:cp).toFixed(2);n.className='crashnum '+(win?'won':'lost');
+  const g=$('#crashmsg');if(g)g.textContent=win?'Забрано! Краш был бы на ×'+cp.toFixed(2):'Краш на ×'+cp.toFixed(2);
+  const a=$('[data-crstart]'),b=$('[data-crcash]');if(a)a.disabled=false;if(b)b.disabled=true;
+  const hh=$('.crhist');if(hh)hh.innerHTML=ld('sl_crashh',[]).map(x=>`<span class="${x>=2?'hi':'lo'}">×${x.toFixed(2)}</span>`).join('')}}
+// --- МОНЕТКА ---
+let coinBusy=false,coinRot=0;
+function coinBlock(){return `<div class="box"><span class="kicker">МОНЕТКА</span><h2 style="margin:10px 0 4px">Орёл или решка</h2><span class="pts">Угадал — выплата ×1.95.</span>
+ <div class="coinwrap"><div class="coin" id="coin"><span class="cf">🦅</span><span class="cb">🪙</span></div></div>
+ <div class="plfilters" style="justify-content:center"><input id="cnstake" type="number" min="10" step="10" value="${ld('sl_cnstake',100)}" style="width:120px" title="Ставка, G"><button class="btn2" type="button" data-coin="h">🦅 Орёл</button><button class="btn2" type="button" data-coin="t">🪙 Решка</button></div>
+ <p class="pts" id="coinmsg" style="text-align:center;margin:4px 0 0">Серия побед: ${ld('sl_cstreak',0)}</p></div>`}
+function coinPlay(side){if(coinBusy)return;const st=Math.round(+$('#cnstake').value||0);
+ if(st<10){toast('Минимальная ставка 10 G','err');return}if(st>W){toast('Недостаточно голды','err');return}
+ sv('sl_cnstake',st);const win=Math.random()<.5,face=win?side:(side==='h'?'t':'h');coinBusy=true;gameStart();
+ W-=st;if(win)W+=Math.round(st*1.95);sv('sl_wallet',W);
+ let cs=ld('sl_cstreak',0);cs=win?cs+1:0;sv('sl_cstreak',cs);if(cs>ld('sl_cbest',0))sv('sl_cbest',cs);
+ const el=$('#coin'),target=face==='h'?0:180;
+ if(el){coinRot+=1800+((target-coinRot%360)+360)%360;el.style.transition='transform 1.3s cubic-bezier(.2,.7,.2,1)';el.style.transform='rotateY('+coinRot+'deg)'}
+ setTimeout(()=>{coinBusy=false;paintHeader();const m=$('#coinmsg');
+  if(m)m.textContent=(win?'Победа! +'+fm(Math.round(st*.95))+' G':'Не повезло: −'+fm(st)+' G')+' · серия: '+cs;
+  toast(win?'🪙 Угадал! +'+fm(Math.round(st*.95))+' G':'🪙 Мимо: −'+fm(st)+' G',win?'':'err');checkAch()},1400)}
+// --- АИМ-ТРЕНЕР ---
+let AIM=null;const AIMT=20000;
+function aimBlock(){const a=actGet(),left=Math.max(0,3-(a.aim||0));
+ return `<div class="box"><span class="kicker">АИМ</span><h2 style="margin:10px 0 4px">Аим-тренер</h2><span class="pts">20 секунд — жми по мишеням. Награда 40 G за попадание (до 1 500 G), три раза в день. Осталось платных попыток: <b class="gold">${left}</b>. Лучший результат: ${ld('sl_aimbest',0)}.</span>
+ <div class="aimarena" id="aimarena"><div class="aimmsg" id="aimmsg">Нажми «Старт»</div></div>
+ <div class="plfilters"><button class="btn" type="button" data-aimstart>Старт</button><span class="pts" id="aimstat"></span></div></div>`}
+function aimSpawn(){if(!AIM||!AIM.on)return;const ar=$('#aimarena');if(!ar)return;
+ const old=ar.querySelector('.aimt');if(old)old.remove();const sz=46,w=ar.clientWidth-sz,h=ar.clientHeight-sz;
+ const t=document.createElement('div');t.className='aimt';t.style.left=Math.round(Math.random()*Math.max(1,w))+'px';t.style.top=Math.round(Math.random()*Math.max(1,h))+'px';
+ ar.appendChild(t);AIM.cur=t;setTimeout(()=>{if(t.parentNode&&AIM&&AIM.cur===t){t.remove();aimSpawn()}},950)}
+function aimStart(){if(AIM&&AIM.on)return;const ar=$('#aimarena');if(!ar)return;gameStart();
+ ar.innerHTML='';AIM={on:true,hits:0,miss:0,t0:performance.now()};aimSpawn();
+ AIM.timer=setInterval(()=>{const ar2=$('#aimarena');if(!ar2){clearInterval(AIM.timer);AIM.on=false;return}
+  const left=AIMT-(performance.now()-AIM.t0),st=$('#aimstat');if(st)st.textContent='⏱ '+Math.max(0,left/1000).toFixed(1)+' с · попаданий: '+AIM.hits;
+  if(left<=0)aimEnd()},100)}
+function aimEnd(){clearInterval(AIM.timer);AIM.on=false;const ar=$('#aimarena');
+ const tot=AIM.hits+AIM.miss,acc=tot?Math.round(AIM.hits/tot*100):0,a=actGet();let rew=0;
+ if((a.aim||0)<3){rew=Math.min(1500,AIM.hits*40);a.aim=(a.aim||0)+1;actSave(a);if(rew){W+=rew;sv('sl_wallet',W)}}
+ if(AIM.hits>ld('sl_aimbest',0))sv('sl_aimbest',AIM.hits);
+ if(ar)ar.innerHTML=`<div class="aimmsg"><b>Попаданий: ${AIM.hits}</b><br>Точность ${acc}% · промахов ${AIM.miss}<br>${rew?'Награда +'+fm(rew)+' G':'Платные попытки на сегодня закончились'}</div>`;
+ paintHeader();if(rew)toast('🎯 Аим-тренер: +'+fm(rew)+' G');checkAch()}
+document.addEventListener('pointerdown',e=>{if(!AIM||!AIM.on)return;const ar=e.target.closest&&e.target.closest('#aimarena');if(!ar)return;
+ const tg=e.target.closest('.aimt');if(tg){AIM.hits++;tg.remove();AIM.cur=null;aimSpawn()}else AIM.miss++});
+function gamesTab(){return crashBlock()+`<div class="grid2e">${coinBlock()}${aimBlock()}</div>`}
+// --- КЛУБ: спонсоры, сборы, темы, сохранение ---
+const SPONS=[{id:'bronze',n:'PixelPay',t:'Бронза',rk:700,g:400,i:'💳'},{id:'silver',n:'NeonBull Energy',t:'Серебро',rk:300,g:1500,i:'⚡'},
+ {id:'gold',n:'ByteForge Hardware',t:'Золото',rk:100,g:4000,i:'🖥'},{id:'plat',n:'Titan Chairs',t:'Платина',rk:32,g:10000,i:'🪑'},{id:'ultra',n:'SkinVault',t:'Легенда',rk:8,g:25000,i:'💎'}];
+const CAMPS=[{id:'c1',t:'Тренировочный сбор',pts:3,p:5000,cd:6,i:'🏋'},{id:'c2',t:'Интенсив',pts:10,p:18000,cd:24,i:'🔥'},{id:'c3',t:'Зарубежный буткемп',pts:30,p:50000,cd:72,i:'✈'}];
+const sponsGet=()=>{const o=ld('sl_spons',null);return o&&Array.isArray(o.active)?o:{active:[],claimed:{}}};
+function sponsSign(id){const ref=myTeamRefs()[0],sp=SPONS.find(x=>x.id===id),o=sponsGet();
+ if(!ref||!sp||o.active.includes(id))return;if(o.active.length>=3){toast('Не больше 3 спонсоров одновременно','err');return}
+ if(rankOf(ref)>sp.rk){toast('Нужно место не ниже #'+sp.rk,'err');return}
+ o.active.push(id);sv('sl_spons',o);sv('sl_sponsever',1);toast('🤝 Контракт с '+sp.n+' подписан');checkAch();softRoute()}
+function sponsDrop(id){const o=sponsGet();o.active=o.active.filter(x=>x!==id);sv('sl_spons',o);toast('Контракт расторгнут');softRoute()}
+function sponsClaim(id){const ref=myTeamRefs()[0],sp=SPONS.find(x=>x.id===id),o=sponsGet();
+ if(!ref||!sp||!o.active.includes(id)||o.claimed[id]===todayS())return;
+ if(rankOf(ref)>sp.rk){toast('Команда вылетела из рамок контракта','err');return}
+ o.claimed[id]=todayS();sv('sl_spons',o);W+=sp.g;sv('sl_wallet',W);paintHeader();toast('💰 '+sp.n+': +'+fm(sp.g)+' G');softRoute()}
+function doCamp(id){const c=CAMPS.find(x=>x.id===id),ref=myTeamRefs()[0];
+ if(!c||!ref){toast('Сначала создай команду','err');return}
+ const cds=ld('sl_camp',{}),left=(cds[id]||0)+c.cd*36e5-Date.now();
+ if(left>0){toast('Кулдаун: ещё '+fmtLeft(left),'err');return}
+ if(W<c.p){toast('Не хватает голды: нужно '+fm(c.p)+' G','err');return}
+ W-=c.p;sv('sl_wallet',W);cds[id]=Date.now();sv('sl_camp',cds);sv('sl_campcnt',ld('sl_campcnt',0)+1);
+ const tid=ref.slice(2);mutate(d=>{const t=d.teams.find(x=>x.id===tid);if(t)t.pts=(t.pts||1)+c.pts});
+ paintHeader();toast(c.i+' '+c.t+': +'+c.pts+' VRS команде');checkAch();softRoute()}
+function exportSave(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('sl_')&&k!=='sl_doc'&&k!=='sl_admin')o[k]=localStorage.getItem(k)}return JSON.stringify(o)}
+function importSave(txt){let o;try{o=JSON.parse(txt)}catch(e){toast('Не получилось прочитать код сохранения','err');return}
+ if(!o||typeof o!=='object'){toast('Неверный код сохранения','err');return}
+ let n=0;Object.keys(o).forEach(k=>{if(k.startsWith('sl_')&&k!=='sl_doc'&&k!=='sl_admin'&&typeof o[k]==='string'){try{localStorage.setItem(k,o[k]);n++}catch(e){}}});
+ toast('Загружено ключей: '+n+'. Перезагрузка…');setTimeout(()=>location.reload(),900)}
+function clubTab(){const refs=myTeamRefs(),ref=refs[0],th=ld('sl_theme','fire'),o=sponsGet(),cds=ld('sl_camp',{});
+ const head=ref?(()=>{const t=refTeam(ref);return `<div class="box"><div class="tour"><div style="display:flex;gap:14px;align-items:center">${av(t.av,54)}<div><span class="kicker">МОЯ КОМАНДА</span><h2 style="margin:6px 0 2px">${esc(t.name)}</h2><span class="pts">место <b class="gold">#${rankOf(ref)}</b> · VRS ${fm(t.pts)} · читеров: ${cheatCount(ref)}</span></div></div><a class="btn2" href="#/team/${ref}">Открыть страницу</a></div></div>`})()
+  :'<div class="box"><span class="kicker">КЛУБ</span><h2 style="margin:10px 0 4px">Сначала создай команду</h2><p class="muted">Спонсоры и сборы доступны владельцам команд. <a href="#/create">Создать команду →</a></p></div>';
+ const sponsors=ref?`<div class="box"><h2>Спонсоры</h2><p class="muted" style="font-size:12px;margin:0 0 10px">Подпиши до 3 контрактов. Раз в день можно забрать выплату, пока команда держится не ниже нужного места.</p><div class="sponsgrid">${SPONS.map(sp=>{
+   const act=o.active.includes(sp.id),okr=rankOf(ref)<=sp.rk,can=act&&o.claimed[sp.id]!==todayS()&&okr;
+   return `<div class="casecard ${act?'on':''}"><div class="ci">${sp.i}</div><b>${sp.n}</b><div class="pts">${sp.t} · место до #${sp.rk}</div><div class="gold" style="margin:4px 0 8px">${fm(sp.g)} G / день</div>`+
+    (act?`<button class="btn2" type="button" data-spclaim="${sp.id}" ${can?'':'disabled'}>${o.claimed[sp.id]===todayS()?'Получено':okr?'Забрать':'Вне рамок'}</button> <button class="linkbtn" type="button" data-spdrop="${sp.id}">Расторгнуть</button>`
+     :`<button class="btn2" type="button" data-spsign="${sp.id}" ${okr&&o.active.length<3?'':'disabled'}>${okr?'Подписать':'Нужно #'+sp.rk}</button>`)+`</div>`}).join('')}</div></div>
+  <div class="box"><h2>Сборы и тренировки</h2><p class="muted" style="font-size:12px;margin:0 0 10px">Платные сборы поднимают VRS твоей команды, а значит и место в рейтинге, и шансы в матчах.</p><div class="sponsgrid">${CAMPS.map(c=>{
+   const left=(cds[c.id]||0)+c.cd*36e5-Date.now(),cool=left>0;
+   return `<div class="casecard"><div class="ci">${c.i}</div><b>${c.t}</b><div class="pts">+${c.pts} VRS · кулдаун ${c.cd} ч</div><div class="gold" style="margin:4px 0 8px">${fm(c.p)} G</div><button class="btn2" type="button" data-camp="${c.id}" ${cool||W<c.p?'disabled':''}>${cool?'Через '+fmtLeft(left):'Провести'}</button></div>`}).join('')}</div></div>`:'';
+ const themes=`<div class="box"><h2>Тема оформления</h2><div class="themes">${THEMES.map(t=>`<button type="button" class="themebtn ${t.id===th?'on':''}" data-theme="${t.id}" style="--c1:${t.acc};--c2:${t.teal};--c3:${t.gold}"><i></i><span>${t.n}</span></button>`).join('')}</div></div>`;
+ const backup=`<div class="box"><h2>Сохранение</h2><p class="muted" style="font-size:12px;margin:0 0 10px">Голда, ставки, достижения и настройки хранятся в этом браузере. Скопируй код, чтобы перенести их на другое устройство.</p>
+  <textarea id="expcode" readonly rows="3" style="width:100%;font:11px 'IBM Plex Mono'">${esc(exportSave())}</textarea>
+  <div class="phasebar" style="margin:8px 0 14px"><button class="btn2" type="button" data-expcopy>Скопировать код</button></div>
+  <textarea id="impcode" rows="3" placeholder="Вставь сюда код сохранения" style="width:100%;font:11px 'IBM Plex Mono'"></textarea>
+  <div class="phasebar" style="margin-top:8px"><button class="btn2" type="button" data-impload>Загрузить сохранение</button></div></div>`;
+ return head+sponsors+themes+backup}
+function hub(){if(!SD)return '<div class="box muted">Загрузка…</div>';
+ const sub=location.hash.replace(/^#\/?/,'').split('/')[1]||'',tabs=[['','🎁 Бонусы'],['games','🎮 Игры'],['club','🏆 Клуб']];
+ return `<div class="subtabs">${tabs.map(x=>`<a href="#/hub${x[0]?'/'+x[0]:''}" class="${sub===x[0]?'on':''}">${x[1]}</a>`).join('')}</div>`+(sub==='games'?gamesTab():sub==='club'?clubTab():hubMain())}
+document.addEventListener('click',e=>{const t=e.target,el=q=>t.closest(q);
+ if(el('[data-crstart]')){crashStart();return}
+ if(el('[data-crcash]')){crashCash();return}
+ const cn=el('[data-coin]');if(cn){coinPlay(cn.dataset.coin);return}
+ if(el('[data-aimstart]')){aimStart();return}
+ const sg=el('[data-spsign]');if(sg){sponsSign(sg.dataset.spsign);return}
+ const sd=el('[data-spdrop]');if(sd){sponsDrop(sd.dataset.spdrop);return}
+ const sc=el('[data-spclaim]');if(sc){sponsClaim(sc.dataset.spclaim);return}
+ const cp=el('[data-camp]');if(cp){doCamp(cp.dataset.camp);return}
+ const th=el('[data-theme]');if(th){sv('sl_theme',th.dataset.theme);applyTheme(th.dataset.theme);softRoute();return}
+ if(el('[data-expcopy]')){const v=exportSave();try{navigator.clipboard.writeText(v).then(()=>toast('Код скопирован'),()=>{const x=$('#expcode');if(x){x.select()}toast('Выдели и скопируй код вручную')})}catch(err){const x=$('#expcode');if(x)x.select();toast('Выдели и скопируй код вручную')}return}
+ if(el('[data-impload]')){const x=$('#impcode');if(x&&x.value.trim())importSave(x.value.trim());else toast('Вставь код сохранения','err');return}});
 // ---------- роутер ----------
 function route(){const h=location.hash.replace(/^#\/?/,'').split('/'),p=h[0]||'home';const a=$('#app');if(!a)return;
  $$('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.p===(p==='home'?'':p==='team'?'rank':p==='tour'?'tours':p)));
- const map={home,rank,tours,bets,shop,msgs,create,admin:adminPage,news:newsPage,stats:statsPage};
+ const map={home,rank,tours,bets,shop,msgs,create,admin:adminPage,news:newsPage,stats:statsPage,hub,players};
  if(p==='team')a.innerHTML=teamPage(h[1]);
  else if(p==='tour')a.innerHTML=tourPage(+h[1]);
  else a.innerHTML=(map[p]||home)();
+ try{streakTick();if(p==='team'&&h[1])trackView(decodeURIComponent(h[1]));checkAch()}catch(e){}
  paintHeader();if(p==='tour')drawPBLines();maybeCine();window.scrollTo(0,0)}
 document.addEventListener('click',e=>{
  const t=e.target,el=s=>t.closest(s);
