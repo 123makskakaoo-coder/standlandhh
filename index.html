@@ -582,6 +582,7 @@ nav a:hover{background:rgba(255,255,255,.045);color:var(--ink)}
 
 .xfrow{display:grid;grid-template-columns:70px 1.4fr 2fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13px}.xft{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 @media(max-width:700px){.xfrow{grid-template-columns:1fr auto}.xfrow .cald{grid-column:1/3}.xft{grid-column:1/3}}
+.av.lg{position:relative;overflow:hidden;border-radius:22%}.av.lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:12%;box-sizing:border-box}
 </style></head><body>
 <header><div class="hw">
 <a class="logo" href="#/"><span class="lb">SL</span>STAND<b>LAND</b> <span class="tag adm" id="adm" style="display:none">ADMIN</span></a>
@@ -604,7 +605,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 // ---------- база команд ----------
 const AV=[['🐺','#3b4a6b'],['🦅','#6b3b3b'],['🔥','#a8431a'],['⚡','#8a7a12'],['💀','#444'],['🐉','#2f6b45'],['🦁','#9a6a1a'],['🛡️','#2c5a8a'],['🚀','#5a3b8a'],['👑','#8a6a12'],['🎯','#8a2c3b'],['🧊','#2c7a8a']];
 const ROLES=['Капитан','Снайпер','Люркер','Опенфрагер','Саппорт'];
-const av=(a,s=28)=>{if(a&&typeof a==='object'&&a.lg){const fs=Math.max(6,Math.round(s*(a.lg.length<=2?.52:a.lg.length===3?.42:a.lg.length===4?.36:.3)));return `<span class="av lg" style="width:${s}px;height:${s}px;background:linear-gradient(145deg,${a.c1},${a.c2});color:${a.fg||'#fff'};font-size:${fs}px">${esc(a.lg)}</span>`}
+const av=(a,s=28)=>{if(a&&typeof a==='object'&&a.lg){const fs=Math.max(6,Math.round(s*(a.lg.length<=2?.52:a.lg.length===3?.42:a.lg.length===4?.36:.3)));return `<span class="av lg" style="width:${s}px;height:${s}px;background:linear-gradient(145deg,${a.c1},${a.c2});color:${a.fg||'#fff'};font-size:${fs}px"${a.nm?` data-ln="${esc(a.nm)}"`:''}>${esc(a.lg)}${(()=>{if(a.d)return LOGO_IMG(FAV_URL(a.d),FAV2(a.d));const u=(a.nm&&LOGOC[a.nm]&&LOGOC[a.nm].u)||'';return u?LOGO_IMG(u):''})()}</span>`}
  if(typeof a==='string')return `<img class="av" src="${a}" style="width:${s}px;height:${s}px;object-fit:cover">`;const x=AV[(+a||0)%AV.length];return `<span class="av" style="width:${s}px;height:${s}px;background:${x[1]};font-size:${Math.round(s*.55)}px">${x[0]}</span>`};
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const REAL=[
@@ -759,6 +760,28 @@ async function pushShared(){dirty=true;sv('sl_doc',SD);
 async function mutate(fn){fn(SD);await pushShared()}
 
 // ---------- команды ----------
+const LOGO_DOM={"Astralis":"astralis.gg","NAVI":"navi.gg","Natus Vincere":"navi.gg","FaZe":"faze.gg","G2":"g2esports.com","Vitality":"vitality.gg","Spirit":"teamspirit.gg","MOUZ":"mouz.gg","Virtus.pro":"virtus.pro","Liquid":"teamliquid.com","Heroic":"heroicgg.com","FURIA":"furia.gg","Eternal Fire":"eternalfire.gg","Complexity":"complexity.gg","Cloud9":"cloud9.gg","BIG":"big.gg","fnatic":"fnatic.com","Ninjas in Pyjamas":"ninjasinpyjamas.com","GamerLegion":"gamerlegion.gg","paiN":"paingaming.com","MIBR":"mibr.gg","CYBERSHOKE":"cybershoke.net","Falcons":"teamfalcons.com","FUT":"futesports.com","100 Thieves":"100thieves.com","M80":"m80.gg","NRG":"nrg.gg","FlyQuest":"flyquest.com","Wildcard":"wildcard.gg","Luminosity":"luminosity.gg","Envy":"envy.gg","BC.Game":"bc.game","ENCE":"ence.gg","OG":"og.gg","Acend":"acend.gg","Keyd Stars":"keydstars.com","Imperial":"imperial.gg","Fluxo":"fluxo.gg"};
+const FAV_URL=d=>'https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&url=https://'+d+'&size=128';
+const FAV2=d=>'https://icons.duckduckgo.com/ip3/'+d+'.ico';
+const LOGO_IMG=(u,b)=>`<img src="${String(u).replace(/"/g,'')}" data-b="${b?String(b).replace(/"/g,''):''}" loading="lazy" referrerpolicy="no-referrer" alt="" onload="if(this.naturalWidth<=16){var b=this.dataset.b;if(b){this.dataset.b='';this.src=b}else this.remove()}" onerror="var b=this.dataset.b;if(b){this.dataset.b='';this.src=b}else this.remove()">`;
+const LOGOC=(()=>{try{return JSON.parse(localStorage.getItem('sl_logos')||'{}')||{}}catch(e){return {}}})();
+BASE.forEach((t,i)=>{if(i>=300||!t.av||typeof t.av!=='object')return;const d=LOGO_DOM[t.name];t.av=Object.assign({},t.av,d?{d,nm:t.name}:{nm:t.name})});
+const lgNorm=x=>String(x).toLowerCase().replace(/[^a-z0-9]/g,'');
+async function logoResolve(name){try{
+ const j=await (await fetch('https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&origin=*&language=en&limit=8&search='+encodeURIComponent(name))).json();
+ const ids=(j.search||[]).filter(x=>/esport|e-sport|counter-strike|gaming|organi[sz]ation|clan|team/i.test(x.description||'')&&(lgNorm(x.label)===lgNorm(name)||(x.match&&lgNorm(x.match.text)===lgNorm(name)))).map(x=>x.id);
+ if(!ids.length)return 0;
+ const e=await (await fetch('https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&origin=*&props=claims&ids='+ids.join('|'))).json();
+ for(const id of ids){const c=((e.entities||{})[id]||{}).claims||{},l=c.P154&&c.P154[0]&&c.P154[0].mainsnak&&c.P154[0].mainsnak.datavalue;
+  if(l)return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(l.value)+'?width=128';
+  const w=c.P856&&c.P856[0]&&c.P856[0].mainsnak&&c.P856[0].mainsnak.datavalue;if(w){try{return FAV_URL(new URL(w.value).hostname)}catch(x){}}}
+ return 0}catch(e){return null}}
+async function logoRun(){const names=BASE.slice(0,300).filter(t=>t.av&&t.av.nm&&!t.av.d&&LOGOC[t.name]===undefined&&!/^ex-|Academy|Junior|Youngsters|^LFO |Up Next|FreeAgent/i.test(t.name)).map(t=>t.name);
+ let fails=0,i=0;const save=()=>{try{localStorage.setItem('sl_logos',JSON.stringify(LOGOC))}catch(e){}};
+ const worker=async()=>{while(i<names.length&&fails<6){const n=names[i++],r=await logoResolve(n);if(r===null){fails++;continue}fails=0;LOGOC[n]=r?{u:r}:0;
+  if(r)document.querySelectorAll('.av.lg[data-ln]').forEach(el=>{if(el.dataset.ln===n&&!el.querySelector('img'))el.insertAdjacentHTML('beforeend',LOGO_IMG(r))});if(i%10===0)save()}};
+ await Promise.all([worker(),worker(),worker(),worker()]);save()}
+setTimeout(()=>{try{logoRun()}catch(e){}},2500);
 const refTeam=r=>{if(!r)return null;const p=String(r).split(':'),adj=(SD&&SD.adj&&SD.adj[r])||0;
  if(p[0]==='b'){const t=BASE[+p[1]];return t?{ref:r,name:t.name,av:t.av,pts:t.pts+adj,pl:(SD&&SD.roster&&SD.roster[r])||t.pl}:null}
  if(p[0]==='u'&&SD){const t=SD.teams.find(x=>x.id===p[1]);if(t)return {ref:r,name:t.name,av:t.av,pts:(t.pts||1)+adj,pl:t.pl||[],buys:t.buys||[]}}return null};
