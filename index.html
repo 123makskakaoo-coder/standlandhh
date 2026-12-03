@@ -579,6 +579,9 @@ nav a:hover{background:rgba(255,255,255,.045);color:var(--ink)}
 @media(max-width:700px){.calrow{grid-template-columns:1fr auto}.cald{grid-column:1/3}}
 .lotg{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:14px 0;max-width:520px;margin-left:auto;margin-right:auto}.lotn{aspect-ratio:1;padding:0!important;border-radius:50%!important;background:rgba(255,255,255,.06)!important;border:1px solid var(--line)!important;color:var(--ink)!important;box-shadow:none!important;font:700 13px "IBM Plex Mono"!important}.lotn.on{background:var(--acc)!important;color:#141223!important}.lotn.hit{outline:2px solid var(--gold)}
 .topl .item{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line)}
+
+.xfrow{display:grid;grid-template-columns:70px 1.4fr 2fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13px}.xft{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:700px){.xfrow{grid-template-columns:1fr auto}.xfrow .cald{grid-column:1/3}.xft{grid-column:1/3}}
 </style></head><body>
 <header><div class="hw">
 <a class="logo" href="#/"><span class="lb">SL</span>STAND<b>LAND</b> <span class="tag adm" id="adm" style="display:none">ADMIN</span></a>
@@ -716,7 +719,7 @@ function migrateV11(d){if(d.v>=11)return;const teams=d.teams||[];
  d.v=11}
 function migrateV12(d){if(d.v>=12)return;if(d.tours&&d.tours[8])delete d.tours[8];d.v=12}
 function normDoc(d){d=d&&typeof d==='object'?d:{};
- const doc={v:+(d.v||0),teams:Array.isArray(d.teams)?d.teams:[],regs:d.regs&&typeof d.regs==='object'?d.regs:{},tours:d.tours&&typeof d.tours==='object'?d.tours:{},msgs:Array.isArray(d.msgs)?d.msgs:[],adj:d.adj&&typeof d.adj==='object'?d.adj:{}};
+ const doc={v:+(d.v||0),teams:Array.isArray(d.teams)?d.teams:[],regs:d.regs&&typeof d.regs==='object'?d.regs:{},tours:d.tours&&typeof d.tours==='object'?d.tours:{},msgs:Array.isArray(d.msgs)?d.msgs:[],adj:d.adj&&typeof d.adj==='object'?d.adj:{},roster:d.roster&&typeof d.roster==='object'?d.roster:{},xf:Array.isArray(d.xf)?d.xf:[],xfS:typeof d.xfS==='number'?d.xfS:null};
  const seed=seedMsgs();
  if(!doc.msgs.length)doc.msgs=seed;
  else if(doc.v<4){const have=new Set(doc.msgs.map(m=>m.id));seed.forEach(s=>{if(!have.has(s.id))doc.msgs.push(s)})}
@@ -757,7 +760,7 @@ async function mutate(fn){fn(SD);await pushShared()}
 
 // ---------- команды ----------
 const refTeam=r=>{if(!r)return null;const p=String(r).split(':'),adj=(SD&&SD.adj&&SD.adj[r])||0;
- if(p[0]==='b'){const t=BASE[+p[1]];return t?{ref:r,name:t.name,av:t.av,pts:t.pts+adj,pl:t.pl}:null}
+ if(p[0]==='b'){const t=BASE[+p[1]];return t?{ref:r,name:t.name,av:t.av,pts:t.pts+adj,pl:(SD&&SD.roster&&SD.roster[r])||t.pl}:null}
  if(p[0]==='u'&&SD){const t=SD.teams.find(x=>x.id===p[1]);if(t)return {ref:r,name:t.name,av:t.av,pts:(t.pts||1)+adj,pl:t.pl||[],buys:t.buys||[]}}return null};
 const myTeamRefs=()=>(SD?SD.teams:[]).filter(t=>myIds.includes(t.id)).map(t=>'u:'+t.id);
 const allCount=()=>BASE.length+(SD?SD.teams.length:0);
@@ -934,6 +937,7 @@ function playerPage(key){if(!SD)return '<div class="box muted">Загрузка�
  <div class="povr"><b style="color:${R.c}">${ov}</b><small>OVR</small></div></div>
  <div class="pstats"><div><b>${rating}</b><small>Рейтинг</small></div><div><b>${kd}</b><small>K/D</small></div><div><b>${hs}%</b><small>Headshot</small></div><div><b>${ti1}</b><small>Титулов</small></div><div><b>${maj}</b><small>Мажоров</small></div><div><b>${mvps}</b><small>MVP</small></div><div><b>${fin}</b><small>Финалов</small></div></div></div>
  <div class="box"><h2>Навыки</h2>${sk.map(x=>`<div class="rarbar" style="grid-template-columns:120px 1fr 40px"><span>${x[0]}</span><div class="meter"><i style="width:${x[1]}%"></i></div><b>${x[1]}</b></div>`).join('')}</div>
+ ${xfCareer(p.n)}
  <div class="box"><h2>Зал трофеев <span class="pts">${tr.length}</span></h2>${shelf}</div>`}
 function hofPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';
  const done=TOURS.filter(t=>{const Td=SD.tours[t.id];return Td&&Td.phase==='done'&&Td.champ}).sort((a,b)=>(b.major?1:0)-(a.major?1:0)||b.prize-a.prize);
@@ -1108,7 +1112,7 @@ function renderVs(a,b){const A=refTeam(a),B=refTeam(b);if(!A||!B)return;
  <div class="vsodds"><span>Кеф ${esc(A.name)} <b class="gold">${mi.oA.toFixed(2)}</b></span><span>Кеф ${esc(B.name)} <b class="gold">${mi.oB.toFixed(2)}</b></span></div>
  <button class="linkbtn" type="button" data-close>Закрыть</button></div>`;
  m.classList.add('show')}
-function teamPage(ref){const t=refTeam(ref);if(!t)return '<div class="box">Команда не найдена</div>';
+function teamPage0(ref){const t=refTeam(ref);if(!t)return '<div class="box">Команда не найдена</div>';
  const rk=rankOf(ref),mine=String(ref).startsWith('u:')&&myIds.includes(ref.slice(2)),buys=t.buys||[],sumB=buys.reduce((a,x)=>a+(x.bonus||0),0),adj=(SD.adj&&SD.adj[ref])||0,base=Math.max(1,t.pts-sumB-adj);
  const isEditing=editingTeam===ref;
  return `<div class="box"><div class="t" style="font-size:22px">${av(t.av,64)}<span>${esc(t.name)}</span> ${mine?'<span class="tag me">моя команда</span>':''}</div>
@@ -1573,6 +1577,7 @@ function newsPage(){if(!SD)return '<div class="box muted">Загрузка…</d
   else if(['qf','sf','fin'].includes(Td8.phase)){items.push({k:'MAJOR',t:'Major: плей-офф',d:'Топ-8 Stage 3 рубятся Bo3 на вылет. Финал — 29 января 2027.'})}
   else items.push({k:'MAJOR',t:'Major собран: 32 команды',d:'#1–8 стартуют в Stage 3, #9–16 — в Stage 2, #17–32 — в Stage 1. Стадии открывает администратор.'})}
  {const T2=SD.tours[MG2];if(T2&&T2.mg){const c=T2.phase==='done'?refTeam(T2.champ):null;items.push({k:'MAJOR',t:T2.phase==='done'?'LikeDebris Major: кубок у '+(c?c.name:'—'):'LikeDebris Major 2026: идёт Stage '+T2.mg.stage,d:T2.phase==='done'?'Победитель забирает 200 000 G призовых.':'Новый Major лиги — сетки всех стадий на странице турнира.'})}else items.push({k:'MAJOR',t:'Анонс: LikeDebris Major 2026',d:'200 000 G призовых, 32 команды, 3 стадии Swiss и плей-офф. Старт 5 декабря.'})}
+ SD.xf.filter(x=>x.id.slice(-1)!=='b').slice(-4).reverse().forEach(x=>{const A=refTeam(x.from),B=refTeam(x.to);if(A&&B)items.push({k:'ТРАНСФЕР',t:x.n+' переходит из '+A.name+' в '+B.name,d:'Сумма сделки '+fm(x.fee)+' G. Состав обеих команд обновлён.'})});
  TOURS.forEach(t=>{if(isMj(t.id))return;const Td=SD.tours[t.id];if(Td&&Td.phase==='done'&&Td.champ){const c=refTeam(Td.champ);if(c)items.push({k:t.tl,t:'🏆 '+c.name+' выигрывает '+t.name,d:'Призовой фонд '+fm(t.prize)+' G · +150 VRS за первое место.'})}});
  const top=refTeam(allRefs()[0]);if(top)items.push({k:'VRS',t:top.name+' удерживает #1',d:'Мировой рейтинг: '+fm(top.pts)+' очков VRS. Преследователи уже дышат в спину.'});
  const mine=myTeamRefs().map(r=>({r,rk:rankOf(r)})).sort((a,b)=>a.rk-b.rk)[0];
@@ -2123,6 +2128,40 @@ document.addEventListener('change',e=>{const id=e.target.id,v=e.target.value;
  if(id==='cdr'){cdRar=v;$('#app').innerHTML=cardsPage()}});
 document.addEventListener('input',e=>{if(e.target.id==='cdq'){cdQ=e.target.value;const pos=e.target.selectionStart;$('#app').innerHTML=cardsPage();const i=$('#cdq');if(i){i.focus();i.setSelectionRange(pos,pos)}}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pdin'){e.preventDefault();pdGuess()}if(e.key==='Escape')closeMore()});
+// ================= РЕАЛЬНЫЕ ТРАНСФЕРЫ =================
+const tIdx=t=>Math.max(0,TIER_LIST.indexOf(t)),XF_PER_DAY=25,xfTs=seq=>{const day=Math.floor(seq/XF_PER_DAY),k=seq%XF_PER_DAY;return day*864e5+Math.floor(k*864e5/XF_PER_DAY)};
+const xfNow=()=>{let q=Math.floor(Date.now()/864e5)*XF_PER_DAY;while(xfTs(q+1)<=Date.now())q++;return q};
+function xfRun(d,key,ts){const R=rng(hh('xf'+key)),pick=()=>'b:'+Math.floor(R()*300);let a=pick(),b=pick(),g=0;while(b===a&&g++<30)b=pick();
+ const A=refTeam(a),B=refTeam(b);if(!A||!B||!A.pl.length||!B.pl.length)return;
+ const ia=Math.floor(R()*A.pl.length),pa=A.pl[ia];let ib=B.pl.findIndex(x=>x.r===pa.r);if(ib<0)ib=Math.floor(R()*B.pl.length);const pb=B.pl[ib];
+ const ta=playerTier(a,ia),tb=playerTier(b,ib),ra=A.pl.slice(),rb=B.pl.slice();ra[ia]=Object.assign({},pb,{t:tb});rb[ib]=Object.assign({},pa,{t:ta});
+ d.roster[a]=ra;d.roster[b]=rb;d.adj[a]=(d.adj[a]||0)+(tIdx(tb)-tIdx(ta))*2;d.adj[b]=(d.adj[b]||0)+(tIdx(ta)-tIdx(tb))*2;
+ const fee=Math.round((TIER_PRICE[ta]||10000)*(.6+R()*.8)/500)*500;
+ d.xf.push({id:'x'+key,ts,n:pa.n,r:pa.r,from:a,to:b,fee,t:ta},{id:'x'+key+'b',ts,n:pb.n,r:pb.r,from:b,to:a,fee:Math.round(fee*.8/500)*500,t:tb});
+ if(d.xf.length>400)d.xf=d.xf.slice(-400)}
+let xfBusy=false;
+async function xfTick(){if(!SD||xfBusy||!gotState||syncState!=='on')return;const now=xfNow();let seq=SD.xfS;
+ if(seq==null)seq=now-XF_PER_DAY;if(seq>=now)return;xfBusy=true;
+ try{await mutate(d=>{let q=d.xfS==null?now-XF_PER_DAY:d.xfS,n=0;while(q<now&&n++<60){q++;xfRun(d,String(q),xfTs(q))}d.xfS=q});}finally{xfBusy=false}
+ xfNotify();softRoute()}
+async function xfManual(){if(!ADM||busy)return;busy=true;try{await mutate(d=>{xfRun(d,'m'+Date.now(),Date.now())});toast('🔁 Трансфер проведён');xfNotify()}finally{busy=false}route()}
+function xfNotify(){if(!SD||!SD.xf.length)return;const seen=ld('sl_xfseen',null),last=SD.xf[SD.xf.length-1].id;
+ if(seen===null){sv('sl_xfseen',last);return}if(seen===last)return;
+ const i=SD.xf.findIndex(x=>x.id===seen),fresh=(i<0?SD.xf.slice(-6):SD.xf.slice(i+1)).filter((x,k)=>x.id.slice(-1)!=='b').slice(-3);
+ sv('sl_xfseen',last);fresh.forEach((x,k)=>setTimeout(()=>{const A=refTeam(x.from),B=refTeam(x.to);if(A&&B)toast('🔁 Трансфер: '+x.n+' · '+A.name+' → '+B.name)},k*900))}
+function xfRows(list){return list.map(x=>{const A=refTeam(x.from),B=refTeam(x.to);if(!A||!B)return '';const ti=x.t;
+ return `<div class="xfrow"><span class="cald">${new Date(x.ts).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}</span><span><b>${esc(x.n)}</b> <span class="tag">${esc(x.r)}</span> <span class="pts">${tierLabel(ti)}</span></span><span class="xft">${teamLink(x.from,20)} <b class="gold">→</b> ${teamLink(x.to,20)}</span><span class="gold">${fm(x.fee)} G</span></div>`}).join('')}
+function xfPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';const L=SD.xf.slice().reverse(),next=xfTs(xfNow()+1);
+ const hot=Object.entries(SD.xf.reduce((o,x)=>(o[x.to]=(o[x.to]||0)+1,o),{})).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ return `<div class="box"><span class="kicker">РЫНОК</span><h2 style="margin:10px 0 4px">Трансферы</h2><span class="pts">Игроки реально меняют команды: состав на странице команды обновляется, а сила команды и её место в рейтинге меняются вместе с ним. Каждые сутки проходит 25 обменов — это 50 переходов игроков. Следующий: <b class="gold">${new Date(next).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</b></span>
+ ${ADM?'<div class="center" style="margin-top:12px"><button class="btn" type="button" data-xfnow>🔁 Провести трансфер сейчас</button></div>':''}</div>
+ ${hot.length?`<div class="box"><h2>Самые активные покупатели</h2>${hot.map(h=>`<div class="item" style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)"><span>${teamLink(h[0],20)}</span><b class="gold">${h[1]} игрок(а)</b></div>`).join('')}</div>`:''}
+ <div class="box"><h2>Все трансферы <span class="pts">${L.length}</span></h2>${L.length?xfRows(L.slice(0,120)):'<p class="muted">Первые трансферы появятся в ближайшее окно.</p>'}</div>`}
+const xfBlock=ref=>{if(!SD||!SD.xf.length)return '';const L=SD.xf.filter(x=>x.from===ref||x.to===ref).reverse().slice(0,8);if(!L.length)return '';
+ return `<div class="box"><h2>Трансферы команды</h2>${L.map(x=>`<div class="xfrow"><span class="cald">${new Date(x.ts).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}</span><span>${x.to===ref?'<b style="color:#2fd6a8">＋ пришёл</b>':'<b style="color:#ff8fa5">− ушёл</b>'} <b>${esc(x.n)}</b> <span class="tag">${esc(x.r)}</span></span><span class="xft">${x.to===ref?'из '+teamLink(x.from,20):'в '+teamLink(x.to,20)}</span><span class="gold">${fm(x.fee)} G</span></div>`).join('')}</div>`};
+function teamPage(ref){return teamPage0(ref)+xfBlock(ref)}
+const xfCareer=name=>{if(!SD)return '';const L=SD.xf.filter(x=>x.n===name);if(!L.length)return '';return `<div class="box"><h2>Карьера: трансферы</h2>${xfRows(L.slice().reverse())}</div>`};
+MORE.push({p:'transfers',i:'🔁',n:'Трансферы',d:'Игроки меняют команды'});
 // ================= ПАТЧ 8: СЛУХИ, АРКАДА, ПРОГНОЗЫ, ДУЭЛИ, КАЛЕНДАРЬ, БАНК, ТОПЫ, БОЛЕЛЬЩИК =================
 MORE.push({p:'rumors',i:'🗞',n:'Слухи дня',d:'10 слухов · правда или фейк'},{p:'arcade',i:'🕹',n:'Аркада',d:'Кликер, мемори, реакция и др.'},{p:'predict',i:'🔮',n:'Прогнозы',d:'Блиц-прогноз и фэнтези'},{p:'duel',i:'⚔️',n:'Дуэли',d:'Игрок vs игрок, команда мечты'},{p:'cal',i:'📅',n:'Календарь',d:'Турниры и ежедневный адвент'},{p:'bank',i:'🏦',n:'Банк',d:'Вклады и лотерея'},{p:'tops',i:'📊',n:'Топы',d:'Лучшие игроки, цены, карты'},{p:'fan',i:'🎖',n:'Болельщик',d:'Уровень, титулы, награды'});
 const earn=(n,msg)=>{W+=n;sv('sl_wallet',W);paintHeader();if(msg)toast(msg)};
@@ -2143,12 +2182,12 @@ const topPool=n=>plAll().filter(x=>String(x.r).startsWith('b:')&&x.rank<=n);
 function rumGet(){const d=todayS();let r=ld('sl_rum',null);if(!r||r.d!==d){r={d,v:{},bonus:0};sv('sl_rum',r)}return r}
 function rumorsPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';
  const L=rumList(),st=rumGet(),n=Object.keys(st.v).length,ok=L.filter(x=>st.v[x.i]&&(st.v[x.i]==='t')===x.truth).length,R2=dayR('tr'),pool=topPool(150),refs=allRefs().slice(0,120);
- const tr=[0,1,2,3,4,5].map(()=>{const x=pool[Math.floor(R2()*pool.length)];let t2=refTeam(refs[Math.floor(R2()*refs.length)]),g=0;while(t2.name===x.team&&g++<9)t2=refTeam(refs[Math.floor(R2()*refs.length)]);return `<div class="tick">🔁 ${pLink(x)} <span class="pts">${esc(x.team)} → ${esc(t2.name)} · ${fm(2000+Math.floor(R2()*18)*500)} G</span></div>`}).join('');
+ const tr=SD.xf.length?SD.xf.filter(x=>x.id.slice(-1)!=='b').slice(-6).reverse().map(x=>{const A=refTeam(x.from),B=refTeam(x.to);return A&&B?`<div class="tick">🔁 <b>${esc(x.n)}</b> <span class="pts">${esc(A.name)} → ${esc(B.name)} · ${fm(x.fee)} G</span></div>`:''}).join(''):[0,1,2,3,4,5].map(()=>{const x=pool[Math.floor(R2()*pool.length)];let t2=refTeam(refs[Math.floor(R2()*refs.length)]),g=0;while(t2.name===x.team&&g++<9)t2=refTeam(refs[Math.floor(R2()*refs.length)]);return `<div class="tick">🔁 ${pLink(x)} <span class="pts">${esc(x.team)} → ${esc(t2.name)} · ${fm(2000+Math.floor(R2()*18)*500)} G</span></div>`}).join('');
  return `<div class="box"><span class="kicker">ИНСАЙД</span><h2 style="margin:10px 0 4px">Слухи дня</h2><span class="pts">10 свежих слухов. Правда или фейк? Угадал — +150 G, угадал 8 и больше — бонус +1 000 G. Новые слухи каждый день. Сегодня угадано: <b class="gold">${ok}/${n}</b> · всего верных: ${ld('sl_rumok',0)}</span></div>
  <div class="box">${L.map(x=>{const v=st.v[x.i];const res=v?`<div class="rumres ${(v==='t')===x.truth?'good':'bad'}">${x.truth?'✅ Подтвердилось':'❌ Фейк'} — ${x.truth?RTRUE[Math.floor(x.why*4)]:RFAKE[Math.floor(x.why*4)]} ${(v==='t')===x.truth?'<b>+150 G</b>':''}</div>`:`<div class="phasebar"><button class="btn" type="button" data-rum="${x.i}|t">✅ Правда</button><button class="btn2" type="button" data-rum="${x.i}|f">❌ Фейк</button></div>`;
   return `<div class="rum"><div class="rumh"><span class="tag">#${x.i+1}</span><span class="pts">${x.src} · достоверность ${x.conf}%</span></div><div class="rumt">${esc(x.tx)}</div>${res}</div>`}).join('')}
  ${n>=10?`<div class="mcend"><div class="mcwin">${ok}/10 верно</div><div class="pts">${ok>=8?(st.bonus?'Бонус +1 000 G получен':''):'Нужно 8+ для бонуса. Новые слухи завтра!'}</div></div>`:''}</div>
- <div class="box"><h2>Лента трансферов</h2><span class="pts">Свежие сделки рынка за сегодня (развлекательная лента).</span>${tr}</div>`}
+ <div class="box"><h2>Лента трансферов</h2><span class="pts">Свежие сделки рынка. Подробности — во вкладке «Трансферы».</span>${tr}</div>`}
 function rumVote(i,v){const st=rumGet();if(st.v[i])return;const x=rumList()[i];st.v[i]=v;const good=(v==='t')===x.truth;
  if(good){earn(150);sv('sl_rumok',ld('sl_rumok',0)+1)}
  const ok=rumList().filter(y=>st.v[y.i]&&(st.v[y.i]==='t')===y.truth).length;
@@ -2287,6 +2326,7 @@ document.addEventListener('click',e=>{const t=e.target,el=q=>t.closest(q);
  if(el('[data-duel]')){DU.a=($('#du1')||{}).value||'';DU.b=($('#du2')||{}).value||'';if(!findPl(DU.a)||!findPl(DU.b))toast('Не нашёл одного из игроков','err');$('#app').innerHTML=duelPage();return}
  if(el('[data-dream]')){dreamRoll();const tot=DR.reduce((q,x)=>q+ovP(x),0);if(tot>ld('sl_dream',0))sv('sl_dream',tot);$('#app').innerHTML=duelPage();return}
  if(el('[data-adv]')){advClaim();return}
+ if(el('[data-xfnow]')){xfManual();return}
  if(el('[data-bdep]')){const v=Math.floor(+($('#bankin')||{}).value||0),b=bankGet();if(v<100){toast('Минимум 100 G','err');return}if(b.amt+v>200000){toast('Лимит вклада — 200 000 G','err');return}if(!spend(v))return;const cur=bankVal(b);sv('sl_bank',{amt:cur+v,t0:Date.now()});softRoute();return}
  if(el('[data-bwd]')){const b=bankGet(),v=bankVal(b);if(!b.amt)return;sv('sl_bank',{amt:0,t0:Date.now()});earn(v,'🏦 Снято: +'+fm(v)+' G');softRoute();return}
  const lo=el('[data-lot]');if(lo){const n=+lo.dataset.lot,i=LOT.indexOf(n);if(i>=0)LOT.splice(i,1);else if(LOT.length<3)LOT.push(n);LOTR=null;$('#app').innerHTML=bankPage();return}
@@ -2297,12 +2337,12 @@ document.addEventListener('click',e=>{const t=e.target,el=q=>t.closest(q);
 // ---------- роутер ----------
 function route(){const h=location.hash.replace(/^#\/?/,'').split('/'),p=h[0]||'home';const a=$('#app');if(!a)return;
  $$('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.p===(p==='home'?'':p==='team'?'rank':p==='tour'?'tours':p)));
- const map={home,rank,tours,bets,shop,msgs,create,admin:adminPage,news:newsPage,stats:statsPage,hub,players,cards:cardsPage,mc:mcPage,hof:hofPage,rumors:rumorsPage,arcade:arcadePage,predict:predictPage,duel:duelPage,cal:calPage,bank:bankPage,tops:topsPage,fan:fanPage,playerdle:pdPage,quiz:quizPage,maps:mapsPage};
+ const map={home,rank,tours,bets,shop,msgs,create,admin:adminPage,news:newsPage,stats:statsPage,hub,players,cards:cardsPage,mc:mcPage,hof:hofPage,rumors:rumorsPage,transfers:xfPage,arcade:arcadePage,predict:predictPage,duel:duelPage,cal:calPage,bank:bankPage,tops:topsPage,fan:fanPage,playerdle:pdPage,quiz:quizPage,maps:mapsPage};
  if(p==='team')a.innerHTML=teamPage(h[1]);
  else if(p==='tour')a.innerHTML=tourPage(+h[1]);
  else if(p==='player')a.innerHTML=playerPage(h[1]);
  else a.innerHTML=(map[p]||home)();
- try{closeMore();arcStop(p);if(p==='arcade'&&arcT==='clk')clkAuto();const mm=$('#nav [data-more]');if(mm)mm.classList.toggle('on',MORE.some(x=>x.p===p));streakTick();if(p==='team'&&h[1])trackView(decodeURIComponent(h[1]));checkAch()}catch(e){}
+ try{closeMore();arcStop(p);xfTick();xfNotify();if(p==='arcade'&&arcT==='clk')clkAuto();const mm=$('#nav [data-more]');if(mm)mm.classList.toggle('on',MORE.some(x=>x.p===p));streakTick();if(p==='team'&&h[1])trackView(decodeURIComponent(h[1]));checkAch()}catch(e){}
  paintHeader();if(p==='tour')drawPBLines();maybeCine();window.scrollTo(0,0)}
 document.addEventListener('click',e=>{
  const t=e.target,el=s=>t.closest(s);
