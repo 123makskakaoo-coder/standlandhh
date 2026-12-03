@@ -645,10 +645,10 @@ const REAL2=[["BETBOOM","BETB","#70be2d","#223d0b",["Boombl4","d1Ledez","Magnoje
 const BASE=(()=>{const r=rng(2026),P=['Red','Black','Iron','Wild','Dark','Storm','Cyber','Alpha','Neo','Toxic','Ghost','Royal','Frost','Nova','Rage','Steel','Hyper','Lucky','Silent','Mad','Gold','Night','Fury','Void','Rapid','Hard','Blaze','Lunar','Solar','Zero'];
 const S=['Wolves','Hawks','Squad','Esports','Gaming','Kings','Legion','Titans','Dragons','Snipers','Rush','Crew','Army','Pack','Order','Gang','Club','Team','Raiders','Vipers','Bulls','Foxes','Riders','Born','Unit'];
 const N=['s1mple','kira','nex','zorg','vlad','tr1ck','ghost','dron','mask','faze','kolt','ryzen','bolt','lynx','shadow','zeno','pulse','crow','fenix','sharp','dusk','mirage','flick','smoke','nuke','inferno','oreo','pasha','denis','arlen','tiger','wasp','jinx','karma','echo','blitz','hunt','venom','rook','vega','cobra','flash','ninja','dima','max','lord','storm','tomb','axe','ice'];
-const used=new Set(),gen=[];for(let i=0;i<800;i++){let n,k=0;do{n=P[Math.floor(r()*P.length)]+' '+S[Math.floor(r()*S.length)];if(++k>20)n+=' '+(i+1)}while(used.has(n));used.add(n);
-const pts=Math.round(2000*Math.pow(1-i/800,2))+5,ro=[...ROLES].sort(()=>r()-.5),nk=new Set();while(nk.size<5)nk.add(N[Math.floor(r()*N.length)]+(r()<.4?Math.floor(r()*99):''));
+const used=new Set(),gen=[];for(let i=0;i<1000;i++){let n,k=0;do{n=P[Math.floor(r()*P.length)]+' '+S[Math.floor(r()*S.length)];if(++k>20)n+=' '+(i+1)}while(used.has(n));used.add(n);
+const pts=Math.round(2000*Math.pow(1-i/1000,2))+5,ro=[...ROLES].sort(()=>r()-.5),nk=new Set();while(nk.size<5)nk.add(N[Math.floor(r()*N.length)]+(r()<.4?Math.floor(r()*99):''));
 gen.push({name:n,av:Math.floor(r()*12),pts,pl:[...nk].map((x,j)=>({n:x,r:ro[j]}))})}
-return REAL.map((t,i)=>({name:t.name,av:t.av,pts:Math.round(2000*Math.pow(1-i/800,2))+5,pl:t.pl})).concat(gen.slice(32).map((g,k)=>{const x=REAL2[k];if(!x)return g;return {name:x[0],av:{lg:x[1],c1:x[2],c2:x[3],fg:'#fff'},pts:g.pts,pl:x[4].map((n,j)=>({n,r:x[5][j]}))}}))})();
+return REAL.map((t,i)=>({name:t.name,av:t.av,pts:Math.round(2000*Math.pow(1-i/1000,2))+5,pl:t.pl})).concat(gen.slice(32).map((g,k)=>{const x=REAL2[k];if(!x)return g;return {name:x[0],av:{lg:x[1],c1:x[2],c2:x[3],fg:'#fff'},pts:g.pts,pl:x[4].map((n,j)=>({n,r:x[5][j]}))}}))})();
 
 // ---------- общее состояние (MQTT retained) ----------
 const TOPIC='standland/state/sl26_7f3a9c2e';
@@ -798,17 +798,17 @@ const TOURS=[
  {id:1,name:'Standland Open Cup',tl:'T3',band:[201,380],prize:25000,date:'10 дек 2026'},
  {id:2,name:'Winter Gold Rush',tl:'T2',band:[41,200],prize:40000,date:'14 дек 2026'},
  {id:3,name:'Dust Dawn Cup',tl:'T4',band:[381,600],prize:12000,date:'18 дек 2026'},
- {id:4,name:'Mirage Masters Lite',tl:'T5',band:[601,800],prize:8000,date:'22 дек 2026'},
+ {id:4,name:'Mirage Masters Lite',tl:'T5',band:[601,1000],prize:8000,date:'22 дек 2026'},
  {id:5,name:'Golden Inferno Cup',tl:'T3',band:[201,380],prize:25000,date:'27 дек 2026'},
  {id:6,name:'Standland Tier 1 Invitational',tl:'T1',band:[1,40],prize:80000,date:'3 янв 2027'},
- {id:7,name:'Открытая квалификация #1 · Major 2027',tl:'КВАЛ',band:[401,800],prize:5000,date:'6 янв 2027',feed:12},
+ {id:7,name:'Открытая квалификация #1 · Major 2027',tl:'КВАЛ',band:[401,1000],prize:5000,date:'6 янв 2027',feed:12},
  {id:8,name:'PGL Syndicated Major 2027',tl:'MAJOR',band:[1,40],prize:150000,date:'15–29 янв 2027',closed:true,major:true},
  {id:9,name:'Neon Divide Cup',tl:'T3',band:[201,380],prize:30000,date:'12 дек 2026'},
  {id:10,name:'Chrome Circuit',tl:'T2',band:[41,200],prize:45000,date:'17 дек 2026'},
  {id:11,name:'Aurora Masters',tl:'T1',band:[1,40],prize:90000,date:'9 янв 2027'},
  {id:12,name:'Закрытые квалификации · Major 2027',tl:'КВАЛ',band:[1,40],prize:6000,date:'10 янв 2027',closed:true,feed:8},
- {id:13,name:'Rust & Rage Open',tl:'T5',band:[601,800],prize:9000,date:'20 дек 2026'},
- {id:14,name:'Открытая квалификация #2 · Major 2027',tl:'КВАЛ',band:[401,800],prize:5000,date:'8 янв 2027',feed:12},
+ {id:13,name:'Rust & Rage Open',tl:'T5',band:[601,1000],prize:9000,date:'20 дек 2026'},
+ {id:14,name:'Открытая квалификация #2 · Major 2027',tl:'КВАЛ',band:[401,1000],prize:5000,date:'8 янв 2027',feed:12},
  {id:15,name:'BLAST Rivals: Standland',tl:'T1',band:[1,40],prize:100000,date:'12 янв 2027'},
  {id:16,name:'IEM Standland Katowice',tl:'T1',band:[1,40],prize:110000,date:'20 янв 2027'},
  {id:17,name:'ESL Pro League · Standland Edition',tl:'T2',band:[41,200],prize:55000,date:'19 дек 2026'},
@@ -816,8 +816,8 @@ const TOURS=[
  {id:19,name:'CCT Standland Series',tl:'T3',band:[201,380],prize:30000,date:'29 дек 2026'},
  {id:20,name:'Skyesports Standland Masters',tl:'T4',band:[381,600],prize:15000,date:'16 дек 2026'},
  {id:21,name:'United Masters League',tl:'T4',band:[381,600],prize:14000,date:'8 янв 2027'},
- {id:22,name:'Gamers Club Liga',tl:'T5',band:[601,800],prize:10000,date:'25 дек 2026'},
- {id:23,name:'FastCup Open Series',tl:'T5',band:[601,800],prize:9000,date:'11 янв 2027'},
+ {id:22,name:'Gamers Club Liga',tl:'T5',band:[601,1000],prize:10000,date:'25 дек 2026'},
+ {id:23,name:'FastCup Open Series',tl:'T5',band:[601,1000],prize:9000,date:'11 янв 2027'},
  {id:24,name:'LikeDebris Major 2026',tl:'MAJOR',band:[1,40],prize:200000,date:'5–13 дек 2026',closed:true,major:true}];
 const bandTxt=t=>`#${fm(t.band[0])}–#${fm(t.band[1])}`;
 function seedRefs(t){const bw=t.band?t.band[1]-t.band[0]+1:BASE.length,drift=SD?Math.min(SD.teams.length,Math.max(0,Math.floor((bw-16)/2))):0,lo=Math.max(0,(t.band?t.band[0]:1)-1),hi=Math.min(BASE.length-1,(t.band?t.band[1]:BASE.length)-1-drift);if(hi<lo)return[];
@@ -1416,8 +1416,8 @@ function stagesBlock(tid){tid=+tid;if(![7,8,12,14].includes(tid))return '';
  const card=(n,title,desc,Td,active)=>{const c=ch(Td);return `<div class="stage${active?' on':''}${n<4?' arr':''}"><span class="st">Этап ${n}</span><h5>${title}</h5><span class="pts" style="font-size:11px">${desc}</span>${c?`<span class="win">🏆 ${esc(c.name)}</span>`:''}</div>`};
  return `<h2 style="font-size:16px;margin:18px 0 4px">Путь на Major 2027</h2>
  <div class="stagepath">
- ${card(1,'Открытая квалификация #1','КВАЛ · только #401–#800',q1,tid===7)}
- ${card(2,'Открытая квалификация #2','КВАЛ · только #401–#800',q2,tid===14)}
+ ${card(1,'Открытая квалификация #1','КВАЛ · только #401–#1000',q1,tid===7)}
+ ${card(2,'Открытая квалификация #2','КВАЛ · только #401–#1000',q2,tid===14)}
  ${card(3,'Закрытые квалы','приглашения топ-40 + финалисты открытых',cl,tid===12)}
  ${card(4,'PGL Syndicated Major 2027','3 стадии Swiss · топ-8 → плей-офф',mj,tid===8)}
  </div><p class="muted" style="font-size:11.5px;margin:6px 0 0">Победитель и финалист каждой открытой квалификации автоматически попадают в закрытые квалы, лучшие из закрытых — на Major. Все стадии играются по той же Swiss-сетке до 3 побед.</p>`}
