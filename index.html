@@ -583,6 +583,26 @@ nav a:hover{background:rgba(255,255,255,.045);color:var(--ink)}
 .xfrow{display:grid;grid-template-columns:70px 1.4fr 2fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13px}.xft{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 @media(max-width:700px){.xfrow{grid-template-columns:1fr auto}.xfrow .cald{grid-column:1/3}.xft{grid-column:1/3}}
 .av.lg{position:relative;overflow:hidden;border-radius:22%}.av.lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:12%;box-sizing:border-box}
+
+/* ===== патч 16 ===== */
+.hw{max-width:1400px}
+.navw{position:relative;flex:1;min-width:0;display:flex}.navw nav{flex:1;min-width:0}
+.navarr{position:absolute;top:0;bottom:0;width:34px;display:none;align-items:center;justify-content:center;z-index:3;border:0;cursor:pointer;color:var(--gold);font:700 22px "IBM Plex Mono";padding:0;box-shadow:none}
+.navarr.l{left:0;background:linear-gradient(90deg,#0b0f1c 55%,transparent)}.navarr.r{right:0;background:linear-gradient(270deg,#0b0f1c 55%,transparent)}.navarr:hover{color:#fff}
+.morem{width:min(600px,94vw);display:grid;grid-template-columns:1fr 1fr}
+.wbtn{position:absolute;top:-9px;right:-7px;width:22px;height:22px;border-radius:50%;padding:0!important;font-size:10px!important;line-height:1;background:var(--acc)!important;color:#141223!important;border:2px solid #0b0f1c!important;box-shadow:none!important;cursor:pointer;z-index:4;display:flex;align-items:center;justify-content:center}.wbtn:hover{transform:scale(1.15)}
+.lcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:10px}.lcc{padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}.lcrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0;font-size:13px}
+.wmban{text-align:center;font:400 34px "Bebas Neue";color:var(--gold);padding:6px;animation:pulse2 .6s}
+.wmcomm{margin:10px 0;padding:8px 12px;border-radius:10px;background:rgba(255,196,77,.08);font-size:13px}
+.wmx{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:10px}@media(max-width:700px){.wmx{grid-template-columns:1fr}}
+.wmchat,.wmboard{background:rgba(0,0,0,.25);border-radius:12px;padding:10px;font-size:12px;min-height:120px}.wmchat h4,.wmboard h4{margin:0 0 6px;font:700 11px "IBM Plex Mono";color:var(--mut)}.wmchat div{padding:2px 0}
+.wbr{display:flex;justify-content:space-between;padding:2px 0;font:600 12px "IBM Plex Mono"}.wbr.a span{color:#2fd6a8}.wbr.b span{color:#ff8fa5}
+.pegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}.pegrid label{display:flex;flex-direction:column;gap:4px;font:600 11px "IBM Plex Mono";color:var(--mut)}
+.hlrow{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.hlrow>div{flex:1}.hli{font-size:26px}
+.envg{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}.env{width:120px;height:100px;font-size:40px!important;border-radius:16px!important;background:rgba(255,196,77,.1)!important;border:1px solid rgba(255,196,77,.5)!important;box-shadow:none!important;color:var(--ink)!important}.env.on{background:rgba(47,214,168,.25)!important}.env b{font:400 24px "Bebas Neue"}
+.ecolog{margin-top:12px;font-size:12px;color:var(--mut)}.ecolog div{padding:2px 0}
+.clarena{position:relative;height:260px;margin:12px 0;border-radius:16px;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.06),rgba(0,0,0,.4));border:1px solid var(--line);overflow:hidden}
+.clt{position:absolute;width:58px;height:58px;border-radius:50%!important;font-size:28px!important;padding:0!important;background:rgba(255,92,106,.25)!important;border:2px solid #ff5c6a!important;box-shadow:0 0 18px #ff5c6a!important;animation:pulse2 .5s infinite}
 </style></head><body>
 <header><div class="hw">
 <a class="logo" href="#/"><span class="lb">SL</span>STAND<b>LAND</b> <span class="tag adm" id="adm" style="display:none">ADMIN</span></a>
@@ -818,7 +838,8 @@ const TOURS=[
  {id:21,name:'United Masters League',tl:'T4',band:[381,600],prize:14000,date:'8 янв 2027'},
  {id:22,name:'Gamers Club Liga',tl:'T5',band:[601,1000],prize:10000,date:'25 дек 2026'},
  {id:23,name:'FastCup Open Series',tl:'T5',band:[601,1000],prize:9000,date:'11 янв 2027'},
- {id:24,name:'LikeDebris Major 2026',tl:'MAJOR',band:[1,40],prize:200000,date:'5–13 дек 2026',closed:true,major:true}];
+ {id:24,name:'LikeDebris Major 2026',tl:'MAJOR',band:[1,40],prize:200000,date:'5–13 дек 2026',closed:true,major:true},
+ {id:25,name:'Fireoke Major Winline #3 2026',tl:'MAJOR',band:[1,40],prize:20000000,date:'14–22 дек 2026',closed:true,major:true}];
 const bandTxt=t=>`#${fm(t.band[0])}–#${fm(t.band[1])}`;
 function seedRefs(t){const bw=t.band?t.band[1]-t.band[0]+1:BASE.length,drift=SD?Math.min(SD.teams.length,Math.max(0,Math.floor((bw-16)/2))):0,lo=Math.max(0,(t.band?t.band[0]:1)-1),hi=Math.min(BASE.length-1,(t.band?t.band[1]:BASE.length)-1-drift);if(hi<lo)return[];
  const r=rng(7300+t.id*97),span=hi-lo+1,seen=new Set(),out=[];let g=0;while(out.length<15&&g++<9000){const i=lo+Math.floor(r()*span);if(seen.has(i))continue;seen.add(i);out.push('b:'+i)}return out}
@@ -873,7 +894,7 @@ function startPlayoffs(tid){const Td=SD.tours[tid],st=standings(tid);
  else if(size===4){Td.po.sf=mk([[0,3],[1,2]]);Td.phase='sf'}
  else {Td.po.f=mk([[0,1]]);Td.phase='fin'}}
 // ---------- Major: Stage 1 → Stage 2 → Stage 3 (Swiss 16) → плей-офф ----------
-const MG=8,MG2=24,isMj=t=>t==MG||t==MG2;
+const MG=8,MG2=24,MG3=25,isMj=t=>t==MG||t==MG2||t==MG3;
 const mgStageOver=(fld,R)=>fld.every(r=>{const c=swRec(R,r);return c.w>=3||c.l>=3});
 const mgAdv=(fld,R)=>fld.filter(r=>swRec(R,r).w>=3).sort((a,b)=>{const x=swRec(R,a),y=swRec(R,b);return x.l-y.l||((refTeam(b)||{}).pts||1)-((refTeam(a)||{}).pts||1)});
 function majorSets(){
@@ -1216,7 +1237,7 @@ function mcard(tid,arr,idx,m){const A=refTeam(m.a),B=refTeam(m.b),open=m.w==null
  const pick=side=>ADM&&open?`<button class="pick" type="button" data-win="${key}" data-side="${side}" title="Отметить победителя">✓</button>`:'';
  const row=(t,side)=>{if(!t)return `<div class="mrow"><span class="mt-name bye">— bye —</span></div>`;
   return `<div class="mrow ${m.w===side?'win':''} ${m.w&&m.w!==side?'lose':''}"><span class="mt-name">${av(t.av,20)}<b>${esc(t.name)}</b>${open?`<span class="pct">${pctTxt(side==='A'?inf.pA:inf.pB)}</span>`:''}</span>${open?`<button class="o-btn" type="button" data-bet="${key}" data-side="${side}">${(side==='A'?inf.oA:inf.oB).toFixed(2)}</button>`:(m.w===side?'<span class="mc-win">✓</span>':'')}${pick(side)}</div>`};
- return `<div class="mcard"><div class="mtop"><span>Матч ${idx+1}</span>${open?'<span class="live">ставки открыты</span>':m.w?'<span>итог</span>':'<span>ожидание</span>'}</div>${row(A,'A')}${row(B,'B')}</div>`}
+ return `<div class="mcard" style="position:relative">${B?`<button class="wbtn" type="button" data-watch="${key}" title="Смотреть матч">▶</button>`:''}<div class="mtop"><span>Матч ${idx+1}</span>${open?'<span class="live">ставки открыты</span>':m.w?'<span>итог</span>':'<span>ожидание</span>'}</div>${row(A,'A')}${row(B,'B')}</div>`}
 // ---------- турнирная сетка ----------
 let compactB=true;
 function recBefore(tid,ref,r){const Td=SD.tours[tid];let w=0,l=0;
@@ -1235,7 +1256,7 @@ function teamRow(tid,arr,idx,m,side,arrows){const ref=side==='A'?m.a:m.b,t=refTe
  const arrow=arrows&&m.w?`<span class="parrow ${w?'up':'down'}">${w?'▲':'▼'}</span>`:'';
  return `<div class="prow ${cls}">${av(t.av,20)}<b>${esc(t.name)}</b>${right}${arrow}</div>`}
 function bMatch(tid,arr,idx,m,arrows){const hasB=!!refTeam(m.b);
- return `<div class="pmatch">${teamRow(tid,arr,idx,m,'A',arrows)}${hasB?teamRow(tid,arr,idx,m,'B',arrows):'<div class="prow tbd"><span class="av" style="width:20px;height:20px;font-size:11px">?</span><b>bye</b></div>'}</div>`}
+ return `<div class="pmatch">${teamRow(tid,arr,idx,m,'A',arrows)}${hasB?teamRow(tid,arr,idx,m,'B',arrows):'<div class="prow tbd"><span class="av" style="width:20px;height:20px;font-size:11px">?</span><b>bye</b></div>'}${hasB?`<button class="wbtn" type="button" data-watch="${tid}|${arr}|${idx}" title="Смотреть матч">▶</button>`:''}</div>`}
 function tbdCard(){return '<div class="pmatch"><div class="prow tbd"><span class="av" style="width:20px;height:20px;font-size:11px">?</span><b>TBD</b></div><div class="prow tbd"><span class="av" style="width:20px;height:20px;font-size:11px">?</span><b>TBD</b></div></div>'}
 const swArrows='<svg class="sarr up" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 L11 3 M5 3 h6 v6"/></svg><svg class="sarr down" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3 L11 11 M5 11 h6 v-6"/></svg>';
 function swHalf(tid,arr,idx,m,side){const key=tid+'|'+arr+'|'+idx,ref=side==='A'?m.a:m.b,t=refTeam(ref);
@@ -1249,7 +1270,7 @@ function swHalf(tid,arr,idx,m,side){const key=tid+'|'+arr+'|'+idx,ref=side==='A'
  return `<div class="shalf ${w?'win':(m.w?'lose':'')}" title="${esc(title)}">${av(t.av,24)}<b>${esc(t.name)}</b>${under}</div>`}
 function swMatch(tid,arr,idx,m){const B=refTeam(m.b);
  const second=B?swHalf(tid,arr,idx,m,'B'):'<div class="shalf tbd"><span class="av" style="width:24px;height:24px;font-size:11px">—</span><b>bye</b></div>';
- return `<div class="smatch">${swHalf(tid,arr,idx,m,'A')}<span class="svs">vs</span>${second}${swArrows}</div>`}
+ return `<div class="smatch">${swHalf(tid,arr,idx,m,'A')}<span class="svs">vs</span>${second}${swArrows}${B?`<button class="wbtn" type="button" data-watch="${tid}|${arr}|${idx}" title="Смотреть матч">▶</button>`:''}</div>`}
 function swTbd(){return `<div class="smatch"><div class="shalf tbd"><span class="av" style="width:24px;height:24px;font-size:12px">?</span><b>TBD</b></div><span class="svs">vs</span><div class="shalf tbd"><span class="av" style="width:24px;height:24px;font-size:12px">?</span><b>TBD</b></div>${swArrows}</div>`}
 function swTeam(t,ok,rec){if(!t)return '';return `<div class="steam ${ok?'qual':'elim'}">${av(t.av,24)}<b>${esc(t.name)}</b><span class="srec">${rec}</span></div>`}
 function swTbdTeam(rec,ok){return `<div class="steam ${ok?'qual':'elim'}"><span class="av" style="width:24px;height:24px;font-size:11px">?</span><b>TBD</b><span class="srec">${rec}</span></div>`}
@@ -1599,6 +1620,7 @@ function newsPage(){if(!SD)return '<div class="box muted">Загрузка…</d
   else if(Td8.phase==='swiss'){const adv=Object.values(mg.adv||{}).reduce((a,x)=>a+(x?x.length:0),0);items.push({k:'MAJOR',t:'Major: идёт Stage '+mg.stage,d:'Уже разыграно '+adv+' из 24 путёвок между стадиями. Сетки всех стадий — на странице турнира.'})}
   else if(['qf','sf','fin'].includes(Td8.phase)){items.push({k:'MAJOR',t:'Major: плей-офф',d:'Топ-8 Stage 3 рубятся Bo3 на вылет. Финал — 29 января 2027.'})}
   else items.push({k:'MAJOR',t:'Major собран: 32 команды',d:'#1–8 стартуют в Stage 3, #9–16 — в Stage 2, #17–32 — в Stage 1. Стадии открывает администратор.'})}
+ {const T3=SD.tours[MG3];if(T3&&T3.mg){const c=T3.phase==='done'?refTeam(T3.champ):null;items.push({k:'MAJOR',t:T3.phase==='done'?'Fireoke Major Winline #3: кубок у '+(c?c.name:'—'):'Fireoke Major Winline #3: идёт Stage '+T3.mg.stage,d:'Главный турнир сезона, призовой фонд 20 000 000 G.'})}else items.push({k:'MAJOR',t:'Анонс: Fireoke Major Winline #3 2026',d:'20 000 000 G призовых, 32 команды, 3 стадии Swiss и плей-офф. Старт 14 декабря.'})}
  {const T2=SD.tours[MG2];if(T2&&T2.mg){const c=T2.phase==='done'?refTeam(T2.champ):null;items.push({k:'MAJOR',t:T2.phase==='done'?'LikeDebris Major: кубок у '+(c?c.name:'—'):'LikeDebris Major 2026: идёт Stage '+T2.mg.stage,d:T2.phase==='done'?'Победитель забирает 200 000 G призовых.':'Новый Major лиги — сетки всех стадий на странице турнира.'})}else items.push({k:'MAJOR',t:'Анонс: LikeDebris Major 2026',d:'200 000 G призовых, 32 команды, 3 стадии Swiss и плей-офф. Старт 5 декабря.'})}
  SD.xf.filter(x=>x.id.slice(-1)!=='b').slice(-4).reverse().forEach(x=>{const A=refTeam(x.from),B=refTeam(x.to);if(A&&B)items.push({k:'ТРАНСФЕР',t:x.n+' переходит из '+A.name+' в '+B.name,d:'Сумма сделки '+fm(x.fee)+' G. Состав обеих команд обновлён.'})});
  TOURS.forEach(t=>{if(isMj(t.id))return;const Td=SD.tours[t.id];if(Td&&Td.phase==='done'&&Td.champ){const c=refTeam(Td.champ);if(c)items.push({k:t.tl,t:'🏆 '+c.name+' выигрывает '+t.name,d:'Призовой фонд '+fm(t.prize)+' G · +150 VRS за первое место.'})}});
@@ -1932,7 +1954,7 @@ function closeMore(){const m=$('#morem');if(m)m.remove()}
 function toggleMore(a){if($('#morem')){closeMore();return}
  const m=document.createElement('div');m.id='morem';m.className='morem';
  m.innerHTML=MORE.map(x=>`<a href="#/${x.p}"><span class="mi">${x.i}</span><span><b>${x.n}</b><small>${x.d}</small></span></a>`).join('');
- const r=a.getBoundingClientRect();m.style.top=(r.bottom+4)+'px';m.style.left=Math.max(8,Math.min(r.left-150,innerWidth-308))+'px';
+ const r=a.getBoundingClientRect();m.style.top=(r.bottom+4)+'px';m.style.left=Math.max(8,Math.min(r.left-150,innerWidth-600))+'px';
  document.body.appendChild(m)}
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 const pickR=a=>a[Math.floor(Math.random()*a.length)];
@@ -2184,6 +2206,7 @@ const xfBlock=ref=>{if(!SD||!SD.xf.length)return '';const L=SD.xf.filter(x=>x.fr
  return `<div class="box"><h2>Трансферы команды</h2>${L.map(x=>`<div class="xfrow"><span class="cald">${new Date(x.ts).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}</span><span>${x.to===ref?'<b style="color:#2fd6a8">＋ пришёл</b>':'<b style="color:#ff8fa5">− ушёл</b>'} <b>${esc(x.n)}</b> <span class="tag">${esc(x.r)}</span></span><span class="xft">${x.to===ref?'из '+teamLink(x.from,20):'в '+teamLink(x.to,20)}</span><span class="gold">${fm(x.fee)} G</span></div>`).join('')}</div>`};
 function teamPage(ref){return teamPage0(ref)+xfBlock(ref)}
 const xfCareer=name=>{if(!SD)return '';const L=SD.xf.filter(x=>x.n===name);if(!L.length)return '';return `<div class="box"><h2>Карьера: трансферы</h2>${xfRows(L.slice().reverse())}</div>`};
+MORE.push({p:'live',i:'📺',n:'Лайв-центр',d:'Все матчи — смотри и ставь'},{p:'pickem',i:'🏆',n:'Pick\'Em',d:'Прогноз на Major'},{p:'biz',i:'💼',n:'Тренеры и мерч',d:'Пассивный доход'},{p:'scout',i:'🔎',n:'Скаут-отчёт',d:'Разбор любой команды'},{p:'hl',i:'🎞',n:'Хайлайты',d:'ACE и клатчи из матчей'},{p:'records',i:'📈',n:'Рекорды',d:'Лидеры по просмотренным'},{p:'oracle',i:'🔮',n:'Оракул',d:'Конверт дня'});
 MORE.push({p:'transfers',i:'🔁',n:'Трансферы',d:'Игроки меняют команды'});
 // ================= ПАТЧ 8: СЛУХИ, АРКАДА, ПРОГНОЗЫ, ДУЭЛИ, КАЛЕНДАРЬ, БАНК, ТОПЫ, БОЛЕЛЬЩИК =================
 MORE.push({p:'rumors',i:'🗞',n:'Слухи дня',d:'10 слухов · правда или фейк'},{p:'arcade',i:'🕹',n:'Аркада',d:'Кликер, мемори, реакция и др.'},{p:'predict',i:'🔮',n:'Прогнозы',d:'Блиц-прогноз и фэнтези'},{p:'duel',i:'⚔️',n:'Дуэли',d:'Игрок vs игрок, команда мечты'},{p:'cal',i:'📅',n:'Календарь',d:'Турниры и ежедневный адвент'},{p:'bank',i:'🏦',n:'Банк',d:'Вклады и лотерея'},{p:'tops',i:'📊',n:'Топы',d:'Лучшие игроки, цены, карты'},{p:'fan',i:'🎖',n:'Болельщик',d:'Уровень, титулы, награды'});
@@ -2357,10 +2380,153 @@ document.addEventListener('click',e=>{const t=e.target,el=q=>t.closest(q);
  const tp=el('[data-top]');if(tp){topT=tp.dataset.top;$('#app').innerHTML=topsPage();return}
  if(el('[data-lvl]')){const L=fanLvl(fanXp()),d=ld('sl_lvlclaim',1);let rw=0;for(let l=d+1;l<=L;l++)rw+=l*300;if(rw){sv('sl_lvlclaim',L);earn(rw,'🎖 Награда за уровни: +'+fm(rw)+' G');softRoute()}return}
  const ti=el('[data-title]');if(ti&&!ti.disabled){sv('sl_title',ti.dataset.title);softRoute();return}});
+// ================= ПАТЧ 16: ПРОСМОТР МАТЧЕЙ + НОВЫЕ ВКЛАДКИ =================
+(function(){const nav=$('#nav');if(!nav||nav.parentNode.classList.contains('navw'))return;const w=document.createElement('div');w.className='navw';nav.parentNode.insertBefore(w,nav);w.appendChild(nav);
+ const mk=(c,t,d)=>{const b=document.createElement('button');b.type='button';b.className='navarr '+c;b.textContent=t;b.setAttribute('aria-label',d<0?'Влево':'Вправо');b.onclick=()=>nav.scrollBy({left:d*280,behavior:'smooth'});w.appendChild(b);return b};
+ const L=mk('l','‹',-1),R=mk('r','›',1),upd=()=>{L.style.display=nav.scrollLeft>4?'flex':'none';R.style.display=nav.scrollLeft+nav.clientWidth<nav.scrollWidth-4?'flex':'none'};
+ nav.addEventListener('scroll',upd);addEventListener('resize',upd);nav.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){nav.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});setTimeout(upd,300);setInterval(upd,1500)})();
+const CHATN=['xX_awp_Xx','cs_dad','вася228','HeadshotKing','noobmaster','петя','tilt_guy','Ivan_CS','flashbang','dust2_lover','Bananchik','stream_sniper','Саня','mrBomb'];
+const CHATP=['GG','ЛЕГЕНДА','ЭТО КАК??','KEKW','ставка сгорела','😮😮😮','ТОП клатч','Pog','где смок?','хахаха','РЕКОРД!','жёстко','возьмите тайм-аут','+1 к ставке','ну всё, ушёл на кухню','красиво играют'];
+const COMM=[(n,t)=>`${n} раскатывает ${t} по полной`,(n,t)=>`${n} с невероятным контролем карты`,(n,t)=>`Зрители в восторге от игры ${n}`,(n,t)=>`${n} снова в деле — такое не повторить!`,(n,t)=>`Команда ${t} держит темп благодаря ${n}`];
+let WM=null;
+function wmOpen(key){const x=matchByKey(key);if(!x)return;const m=x.m,A=refTeam(m.a),B=refTeam(m.b);if(!A||!B){toast('Соперник ещё не определён','err');return}
+ const fmt=/^(m\dr|sr)/.test(x.arr)?'bo1':'bo3';let sim,g=0;do{sim=mcSim(m.a,m.b,fmt);g++}while(m.w&&g<400&&sim.ev[sim.ev.length-1].w!==m.w);
+ WM={key,sim,idx:0,sp:1,last:0,decided:m.w,pred:'',chat:[],hls:[],comm:'',ban:'',done:false,tid:x.tid,arr:x.arr};
+ const t=TOURS.find(z=>z.id===x.tid),inf=m.w?null:mInfo(m),md=$('#modal');
+ md.innerHTML=`<div class="ovl" data-close></div><div class="msheet" style="max-width:940px"><h3>📺 ${esc(t?t.name:'')} · ${esc(rlabel(x.arr))}</h3>
+ <div id="wmpre"><div class="mcscore"><div class="mct">${av(A.av,46)}<b>${esc(A.name)}</b></div><div class="mcmid"><div class="hlvs">VS</div><small>${fmt==='bo3'?'Bo3':'Bo1'}</small></div><div class="mct r">${av(B.av,46)}<b>${esc(B.name)}</b></div></div>
+ ${m.w?`<p class="pts" style="text-align:center">Матч уже сыгран: победила ${esc((m.w==='A'?A:B).name)}. Это повтор.</p>`:`<p class="pts" style="text-align:center">Сделай прогноз: верный даст +300 G. Коэф.: ${(+inf.oA).toFixed(2)} / ${(+inf.oB).toFixed(2)}</p><div class="plfilters" style="justify-content:center"><button class="btn2" type="button" data-wmp="A">${esc(A.name)}</button><button class="btn2" type="button" data-wmp="B">${esc(B.name)}</button></div>`}
+ <div class="center"><button class="btn" type="button" data-wmgo>▶ Начать трансляцию</button></div></div>
+ <div id="wmstage" style="display:none"></div><div id="wmctl" class="plfilters" style="display:none"></div><button class="linkbtn" type="button" data-close>Закрыть</button></div>`;md.classList.add('show')}
+function wmStart(){if(!WM)return;$('#wmpre').style.display='none';$('#wmstage').style.display='block';const c=$('#wmctl');c.style.display='flex';
+ c.innerHTML='<span class="pts" style="align-self:center">Скорость:</span><button class="btn2" type="button" data-wmsp="1">×1</button><button class="btn2" type="button" data-wmsp="2">×2</button><button class="btn2" type="button" data-wmsp="4">×4</button><button class="btn2" type="button" data-wmskip>⏭ Пропустить</button>';
+ WM.last=performance.now();wmPaint();WM.timer=setInterval(wmStep,60)}
+function wmBoard(sim,idx){const k={};for(let i=0;i<=idx&&i<sim.ev.length;i++){const e=sim.ev[i];if(e.t==='r')e.kills.forEach(q=>{(k[q.k]=k[q.k]||{n:q.k,t:q.kt,k:0,d:0}).k++;(k[q.v]=k[q.v]||{n:q.v,t:q.kt==='A'?'B':'A',k:0,d:0}).d++})}return Object.values(k).sort((a,b)=>b.k-a.k).slice(0,10)}
+function wmPaint(){const w=WM,st=$('#wmstage');if(!w||!st)return;const bd=wmBoard(w.sim,w.idx);
+ st.innerHTML=(w.ban?`<div class="wmban">${w.ban}</div>`:'')+mcView(w.sim,w.idx)+(w.comm?`<div class="wmcomm">🎙 ${esc(w.comm)}</div>`:'')+
+ `<div class="wmx"><div class="wmchat"><h4>💬 Чат трансляции</h4>${w.chat.slice(-9).map(c=>`<div><b style="color:${c.c}">${esc(c.n)}</b> ${esc(c.t)}</div>`).join('')||'<span class="pts">Чат оживает…</span>'}</div><div class="wmboard"><h4>📊 Игроки</h4>${bd.map(x=>`<div class="wbr ${x.t==='A'?'a':'b'}"><span>${esc(x.n)}</span><b>${x.k}/${x.d}</b></div>`).join('')||'<span class="pts">Нет данных</span>'}</div></div>`;w.ban=''}
+function wmChat(t){const cs=['#2fd6a8','#ffc44d','#ff8fa5','#8fb4ff','#c9a0ff'];WM.chat.push({n:pickR(CHATN),t,c:pickR(cs)});if(WM.chat.length>40)WM.chat.shift()}
+function wmEvent(e){const w=WM,A=w.sim.A,B=w.sim.B;
+ if(e.t==='r'){const cnt={};e.kills.forEach(q=>{cnt[q.k]=(cnt[q.k]||0)+1});let top=null,tk=0;for(const n in cnt)if(cnt[n]>tk){tk=cnt[n];top=n}
+  const tn=e.w==='A'?A.name:B.name;w.comm=pickR(COMM)(top||tn,tn);
+  if(tk>=5){w.ban='🔥 ACE! '+esc(top);w.hls.push({kind:'ACE',text:top+' — ACE на '+e.map,map:e.map});wmChat('ACEEEEE '+top.toUpperCase());wmChat(pickR(CHATP))}
+  else if(tk===4){w.ban='💥 4K · '+esc(top);w.hls.push({kind:'4K',text:top+' — 4 убийства за раунд ('+e.map+')',map:e.map});wmChat(pickR(CHATP))}
+  else if(e.alive===1){w.ban='🎯 КЛАТЧ · '+esc(tn);w.hls.push({kind:'CLUTCH',text:tn+' вытаскивают клатч 1vX на '+e.map,map:e.map});wmChat('КЛАТЧ!!! '+pickR(CHATP))}
+  else if(Math.random()<.35)wmChat(pickR(CHATP))}
+ else if(e.t==='mapend'){wmChat('GG на '+e.map);w.comm='Карта '+e.map+' закончена: '+e.sa+':'+e.sb}
+ else if(e.t==='map'){wmChat('Начинается '+e.map+'!')}}
+function wmStep(){const w=WM;if(!w)return;const st=$('#wmstage');if(!st||!$('#modal.show')){clearInterval(w.timer);WM=null;return}
+ const e=w.sim.ev[w.idx],base=e&&e.t==='r'?700:1100;if(performance.now()-w.last<base/w.sp)return;w.last=performance.now();
+ if(w.idx>=w.sim.ev.length-1){wmFinish();return}w.idx++;wmEvent(w.sim.ev[w.idx]);wmPaint();if(w.sim.ev[w.idx].t==='end')wmFinish()}
+function wmFinish(){const w=WM;if(!w)return;clearInterval(w.timer);if(w.idx<w.sim.ev.length-1){for(let i=w.idx+1;i<w.sim.ev.length;i++)wmEvent(w.sim.ev[i]);w.idx=w.sim.ev.length-1}wmPaint();if(w.done)return;w.done=true;
+ const end=w.sim.ev[w.sim.ev.length-1],wk=ld('sl_wkd',{});wmBoard(w.sim,w.idx).forEach(x=>{const o=wk[x.n]=wk[x.n]||{k:0,d:0,m:0};o.k+=x.k;o.d+=x.d;o.m++});sv('sl_wkd',wk);
+ const best=wmBoard(w.sim,w.idx)[0],rc=ld('sl_wrec',{r:0,m:0,mk:0,mn:''});rc.m++;rc.r+=w.sim.ev.filter(e=>e.t==='r').length;if(best&&best.k>rc.mk){rc.mk=best.k;rc.mn=best.n}sv('sl_wrec',rc);
+ const hl=ld('sl_hl',[]);w.hls.slice(0,6).forEach(h=>hl.unshift(Object.assign({ts:Date.now(),match:w.sim.A.name+' vs '+w.sim.B.name},h)));sv('sl_hl',hl.slice(0,60));
+ sv('sl_mcwatched',ld('sl_mcwatched',0)+1);const a=actGet();let msg='';
+ if(w.pred){if(w.pred===end.w){earn(300);msg='🔮 Прогноз верен: +300 G'}else msg='🔮 Прогноз не сбылся'}
+ if((a.wm||0)<20){a.wm=(a.wm||0)+1;actSave(a);earn(40);msg+=(msg?' · ':'')+'За просмотр +40 G'}
+ const c=$('#wmctl');if(c)c.innerHTML=(msg?`<span class="pts">${msg}</span>`:'')+(ADM&&!w.decided?`<button class="btn" type="button" data-wmrec="${end.w}">✓ Записать результат: ${esc((end.w==='A'?w.sim.A:w.sim.B).name)}</button>`:(!w.decided?'<span class="pts">Официальный результат внесёт администратор — просмотр показан как демонстрация.</span>':''));checkAch()}
+// ---------------------------------------------------------------- ЛАЙВ-ЦЕНТР
+function liveCenter(){if(!SD)return '<div class="box muted">Загрузка…</div>';const open=[],done=[];
+ TOURS.forEach(t=>{const Td=SD.tours[t.id];if(!Td||Td.phase==='reg')return;tourMatches(t.id).forEach(x=>{if(!refTeam(x.m.a)||!refTeam(x.m.b))return;(x.m.w==null?open:done).push(Object.assign({t},x))})});
+ const card=(x,o)=>{const A=refTeam(x.m.a),B=refTeam(x.m.b),inf=o?mInfo(x.m):null;return `<div class="lcc"><div class="pts">${esc(x.t.name)} · ${esc(rlabel(x.arr))}</div><div class="lcrow"><span>${av(A.av,34)} <b>${esc(A.name)}</b></span><span class="hlvs">${x.m.w?(x.m.w==='A'?'1:0':'0:1'):'VS'}</span><span><b>${esc(B.name)}</b> ${av(B.av,34)}</span></div>
+ <div class="phasebar"><button class="btn" type="button" data-watch="${x.key}">${o?'📺 Смотреть':'↺ Повтор'}</button>${o?`<button class="o-btn" type="button" data-bet="${x.key}" data-side="A">${(+inf.oA).toFixed(2)}</button><button class="o-btn" type="button" data-bet="${x.key}" data-side="B">${(+inf.oB).toFixed(2)}</button>`:`<span class="pts">победитель: ${esc((x.m.w==='A'?A:B).name)}</span>`}</div></div>`};
+ return `<div class="box"><span class="kicker">LIVE</span><h2 style="margin:10px 0 4px">Лайв-центр</h2><span class="pts">Все матчи турниров в одном месте. Любой матч можно посмотреть раунд за раундом, сделать прогноз и поставить голду. Сыгранные матчи доступны в повторе.</span>
+ <div class="center" style="margin-top:12px"><a class="btn2" href="#/mc">🎲 Свободный матч</a></div></div>
+ <div class="box"><h2>Ожидают результата <span class="pts">${open.length}</span></h2>${open.length?`<div class="lcg">${open.slice(0,30).map(x=>card(x,true)).join('')}</div>`:'<p class="muted">Сейчас нет открытых матчей. Они появятся, когда админ запустит стадию или раунд турнира. А пока можно посмотреть свободный матч.</p>'}</div>
+ <div class="box"><h2>Последние результаты <span class="pts">${done.length}</span></h2>${done.length?`<div class="lcg">${done.slice(-12).reverse().map(x=>card(x,false)).join('')}</div>`:'<p class="muted">Результатов пока нет.</p>'}</div>`}
+// ---------------------------------------------------------------- PICK'EM
+const peU=t=>Math.max(200,Math.round(t.prize/1000));
+function pickemPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';const pe=ld('sl_pickem',{}),refs=majorsAll(),opt=(v)=>'<option value="">— выбрать —</option>'+refs.map(r=>`<option value="${r}" ${r===v?'selected':''}>#${rankOf(r)} ${esc(refTeam(r).name)}</option>`).join('');
+ const majors=TOURS.filter(t=>t.major);
+ return `<div class="box"><span class="kicker">PICK'EM</span><h2 style="margin:10px 0 4px">Pick'Em на Major</h2><span class="pts">Выбери чемпиона, ещё трёх полуфиналистов и одну тёмную лошадку (команда не из топ-16, которая дойдёт до топ-8). Награда зависит от призового фонда турнира.</span></div>
+ ${majors.map(t=>{const Td=SD.tours[t.id]||{},p=pe[t.id]||{c:'',s:['','',''],d:''},u=peU(t),done=Td.phase==='done'&&Td.places,locked=Td.phase&&Td.phase!=='reg'&&!done;
+  let res='';if(done){const pl=Td.places;let g=0;const l=[];if(p.c){if(pl[p.c]===1){g+=5*u;l.push('Чемпион ✓ +'+fm(5*u))}else l.push('Чемпион ✗')}p.s.filter(Boolean).forEach(r=>{if(pl[r]&&pl[r]<=4){g+=u;l.push(esc(refTeam(r).name)+' в топ-4 ✓ +'+fm(u))}});if(p.d&&pl[p.d]&&pl[p.d]<=8&&rankOf(p.d)>16){g+=2*u;l.push('Тёмная лошадка ✓ +'+fm(2*u))}
+   res=`<div class="mcend"><div class="pts">${l.join(' · ')||'Угаданных нет'}</div>${p.cl?'<div class="pts">Награда получена</div>':(g?`<div class="phasebar"><button class="btn" type="button" data-pecl="${t.id}">Забрать +${fm(g)} G</button></div>`:'')}</div>`}
+  const dis=(done||locked)?'disabled':'';
+  return `<div class="box"><h2>${esc(t.name)} <span class="pts">${fm(t.prize)} G</span> ${tourPhaseTag(t,Td)}</h2>${locked?'<p class="pts">Прогнозы закрыты — турнир идёт.</p>':''}
+  <div class="pegrid"><label>🏆 Чемпион<select ${dis} data-pe="${t.id}|c">${opt(p.c)}</select></label>${[0,1,2].map(i=>`<label>Полуфиналист ${i+1}<select ${dis} data-pe="${t.id}|s${i}">${opt(p.s[i])}</select></label>`).join('')}<label>🐴 Тёмная лошадка<select ${dis} data-pe="${t.id}|d">${opt(p.d)}</select></label></div>${res}</div>`}).join('')}`}
+function peSet(v,tid,slot){const pe=ld('sl_pickem',{}),p=pe[tid]=pe[tid]||{c:'',s:['','',''],d:''};if(slot==='c')p.c=v;else if(slot==='d')p.d=v;else p.s[+slot.slice(1)]=v;sv('sl_pickem',pe)}
+function peClaim(tid){const t=TOURS.find(x=>x.id===tid),Td=SD.tours[tid],pe=ld('sl_pickem',{}),p=pe[tid];if(!t||!p||p.cl||!Td||!Td.places)return;const u=peU(t),pl=Td.places;let g=0;if(p.c&&pl[p.c]===1)g+=5*u;p.s.filter(Boolean).forEach(r=>{if(pl[r]&&pl[r]<=4)g+=u});if(p.d&&pl[p.d]&&pl[p.d]<=8&&rankOf(p.d)>16)g+=2*u;p.cl=1;sv('sl_pickem',pe);if(g)earn(g,'🏆 Pick\'Em: +'+fm(g)+' G');softRoute()}
+// ---------------------------------------------------------------- ТРЕНЕРЫ И МЕРЧ
+const BIZ_M=[{id:'tee',i:'👕',n:'Футболки',inc:20,cost:3000},{id:'mug',i:'☕',n:'Кружки',inc:45,cost:8000},{id:'post',i:'🖼',n:'Постеры',inc:90,cost:20000},{id:'hood',i:'🧥',n:'Худи',inc:200,cost:60000}];
+const BIZ_C=[{id:'ana',i:'🧠',n:'Тренер-аналитик',b:.1,cost:15000},{id:'psy',i:'🧘',n:'Психолог',b:.15,cost:40000},{id:'aim',i:'🎯',n:'Тренер по аиму',b:.2,cost:120000}];
+const bizGet=()=>ld('sl_biz',{lv:{},t:Date.now(),acc:0});
+const bizRate=b=>BIZ_M.reduce((q,x)=>q+(b.lv[x.id]||0)*x.inc,0)*(1+BIZ_C.reduce((q,x)=>q+(b.lv[x.id]||0)*x.b,0));
+function bizTick(b){const now=Date.now(),r=bizRate(b);b.acc=Math.min(r*480,(b.acc||0)+r*Math.min(480,(now-b.t)/6e4));b.t=now;return b}
+function bizPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';const b=bizTick(bizGet());sv('sl_biz',b);const r=bizRate(b),cst=(x,mx)=>Math.round(x.cost*Math.pow(1.6,b.lv[x.id]||0));
+ const card=(x,coach)=>{const lv=b.lv[x.id]||0,max=coach?5:99,c=cst(x);return `<div class="casecard"><div class="ci">${x.i}</div><b>${x.n}</b><div class="pts">ур. ${lv}${coach?'/5':''} · ${coach?'+'+Math.round(x.b*100)+'% к доходу':'+'+x.inc+' G/мин'}</div><div class="gold" style="margin:4px 0 8px">${fm(c)} G</div><button class="btn2" type="button" data-biz="${x.id}" ${lv>=max||W<c?'disabled':''}>${lv>=max?'Макс.':'Купить'}</button></div>`};
+ return `<div class="box"><span class="kicker">БИЗНЕС</span><h2 style="margin:10px 0 4px">Тренеры и мерч</h2><span class="pts">Мерч приносит голду каждую минуту, даже когда тебя нет (копится до 8 часов). Тренеры усиливают весь доход.</span>
+ <div class="clkbig"><div class="gold" style="font:400 44px 'Bebas Neue'">${fm(Math.floor(b.acc))} G</div><div class="pts">накоплено · ${r.toFixed(1)} G в минуту</div><button class="btn" type="button" data-bizcl ${b.acc>=1?'':'disabled'}>Забрать</button></div></div>
+ <div class="box"><h2>Мерч</h2><div class="packs">${BIZ_M.map(x=>card(x,false)).join('')}</div></div><div class="box"><h2>Тренеры</h2><div class="packs">${BIZ_C.map(x=>card(x,true)).join('')}</div></div>`}
+function bizBuy(id){const x=BIZ_M.concat(BIZ_C).find(z=>z.id===id);if(!x)return;let b=bizTick(bizGet());const lv=b.lv[id]||0,coach=!!x.b;if(coach&&lv>=5)return;const c=Math.round(x.cost*Math.pow(1.6,lv));if(!spend(c))return;b.lv[id]=lv+1;sv('sl_biz',b);softRoute()}
+function bizClaim(){const b=bizTick(bizGet()),g=Math.floor(b.acc);if(g<1)return;b.acc-=g;sv('sl_biz',b);earn(g,'💼 +'+fm(g)+' G');softRoute()}
+// ---------------------------------------------------------------- СКАУТ-ОТЧЁТ
+let SCT=null;
+function scoutPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';const refs=allRefs();if(!SCT||!refTeam(SCT))SCT=myTeamRefs()[0]||refs[0];const t=refTeam(SCT),rk=rankOf(SCT),pls=plAll().filter(x=>x.r===SCT).map(x=>Object.assign({o:ovP(x)},x)).sort((a,b)=>b.o-a.o);
+ const styles=['Агрессивный раш — давят с первых секунд','Контроль карты — медленно забирают зоны','Позиционная игра — любят ретейки','Эко-мастера — выигрывают пистолетные раунды','Клатч-команда — вытаскивают концовки'],sty=styles[hh(SCT+'st')%5],
+ maps=MAPS.map(m=>({m,w:mapWr(SCT,m.id)})).sort((a,b)=>b.w-a.w),sk=['Аим','Утилити','Тактика','Дисциплина','Клатчи'].map((n,k)=>[n,Math.max(30,Math.min(99,Math.round(95-rk/12+hh(SCT+'k'+k)%24-8)))]),
+ tips=['Играйте на их слабой карте — они теряют контроль.','Не отдавайте звезде первый контакт.','Давите по эко-раундам: они расходуют деньги слишком рано.','Банните их лучший пик в первую очередь.','Тайм-аут после серии проигранных раундов собьёт их темп.'];
+ return `<div class="box"><span class="kicker">СКАУТИНГ</span><h2 style="margin:10px 0 4px">Скаут-отчёт</h2><div class="plfilters" style="margin-top:12px"><select id="sct">${teamOpts(SCT)}</select></div>
+ <div class="phead" style="--rc:var(--gold)"><div class="pav">${av(t.av,70)}</div><div style="flex:1"><h2 style="margin:0;font:400 36px 'Bebas Neue'">${esc(t.name)}</h2><div class="pts">#${rk} · VRS ${fm(t.pts)}</div><div class="pts" style="margin-top:6px">Стиль: <b>${sty}</b></div></div></div>
+ <h3 class="calm">Ключевой игрок</h3>${pls[0]?`<div class="item" style="display:flex;justify-content:space-between"><span>${pLink(pls[0])} <span class="tag">${esc(pls[0].p.r)}</span> ${tierLabel(pls[0].tier)}</span><b class="gold">OVR ${pls[0].o}</b></div>`:''}
+ <h3 class="calm">Навыки</h3>${sk.map(x=>`<div class="rarbar" style="grid-template-columns:110px 1fr 40px"><span>${x[0]}</span><div class="meter"><i style="width:${x[1]}%"></i></div><b>${x[1]}</b></div>`).join('')}
+ <h3 class="calm">Карты</h3><p class="pts">Сильные: <b class="gold">${maps.slice(0,2).map(x=>x.m.e+' '+x.m.id+' '+x.w+'%').join(', ')}</b> · Слабые: <b>${maps.slice(-2).map(x=>x.m.e+' '+x.m.id+' '+x.w+'%').join(', ')}</b></p>
+ <h3 class="calm">Как играть против них</h3><p class="pts">${tips[hh(SCT+'tp')%5]} ${tips[(hh(SCT+'tq')+2)%5]}</p></div>`}
+// ---------------------------------------------------------------- ХАЙЛАЙТЫ / РЕКОРДЫ
+function hlPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';const L=ld('sl_hl',[]),ic={ACE:'🔥','4K':'💥',CLUTCH:'🎯'};
+ return `<div class="box"><span class="kicker">ХАЙЛАЙТЫ</span><h2 style="margin:10px 0 4px">Лучшие моменты</h2><span class="pts">ACE, 4K и клатчи из матчей, которые ты смотрел. Сохраняются последние 60.</span></div>
+ <div class="box">${L.length?L.map(h=>`<div class="hlrow"><span class="hli">${ic[h.kind]||'⭐'}</span><div><b>${esc(h.text)}</b><div class="pts">${esc(h.match)} · ${new Date(h.ts).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div></div><span class="tag">${h.kind}</span></div>`).join(''):'<p class="muted">Пока пусто. Посмотри пару матчей в <a href="#/live">Лайв-центре</a> — самые яркие моменты появятся здесь.</p>'}</div>`}
+function recPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';const wk=ld('sl_wkd',{}),rc=ld('sl_wrec',{r:0,m:0,mk:0,mn:''}),L=Object.keys(wk).map(n=>({n,k:wk[n].k,d:wk[n].d,m:wk[n].m})).sort((a,b)=>b.k-a.k).slice(0,15),hl=ld('sl_hl',[]);
+ return `<div class="box"><span class="kicker">РЕКОРДЫ</span><h2 style="margin:10px 0 4px">Рекорды просмотра</h2><div class="pstats">${[['Матчей',rc.m],['Раундов',rc.r],['Макс. убийств',rc.mk||0],['Хайлайтов',hl.length],['ACE',hl.filter(h=>h.kind==='ACE').length]].map(x=>`<div><b>${x[1]}</b><small>${x[0]}</small></div>`).join('')}</div>${rc.mn?`<p class="pts">Рекорд по убийствам в матче: <b class="gold">${esc(rc.mn)}</b> — ${rc.mk}</p>`:''}</div>
+ <div class="box"><h2>Лидеры по убийствам</h2>${L.length?L.map((x,i)=>`<div class="item" style="display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line)"><span>${i+1}. <b>${esc(x.n)}</b> <span class="pts">${x.m} матч.</span></span><b class="gold">${x.k}/${x.d} · K/D ${x.d?(x.k/x.d).toFixed(2):x.k}</b></div>`).join(''):'<p class="muted">Посмотри хотя бы один матч — и таблица заполнится.</p>'}</div>`}
+// ---------------------------------------------------------------- ОРАКУЛ
+function oraclePage(){if(!SD)return '<div class="box muted">Загрузка…</div>';const d=todayS();let o=ld('sl_oracle',null);if(!o||o.d!==d){o={d,pick:-1};sv('sl_oracle',o)}
+ const R=dayR('orc'),vals=[0,1,2].map(()=>[50,100,150,300,500,800,1500,3000][Math.floor(R()*8)]),pool=topPool(60),x=pool[Math.floor(R()*pool.length)],refs=allRefs().slice(0,40),r=refs[Math.floor(R()*refs.length)];
+ return `<div class="box"><span class="kicker">ОРАКУЛ</span><h2 style="margin:10px 0 4px">Предсказание дня</h2><p class="pts" style="font-size:14px">🔮 Сегодня звёзды благоволят игроку <b class="gold">${esc(x.p.n)}</b>, а команда <b class="gold">${esc(refTeam(r).name)}</b> преподнесёт сюрприз. Счастливое число дня: <b class="gold">${1+hh(d+'lk')%20}</b>.</p>
+ <h3 class="calm">Выбери конверт</h3><div class="envg">${[0,1,2].map(i=>`<button type="button" class="env ${o.pick===i?'on':''}" data-env="${i}" ${o.pick>=0?'disabled':''}>${o.pick>=0?'<b>+'+vals[i]+' G</b>':'✉️'}</button>`).join('')}</div>${o.pick>=0?`<p class="pts">Ты выбрал конверт ${o.pick+1}: +${vals[o.pick]} G. Новый конверт — завтра.</p>`:''}</div>`}
+// ---------------------------------------------------------------- ЭКО-РАУНД и КЛАТЧ-1v3 (в Аркаде)
+ARCS.push(['eco','💵 Эко-раунд'],['cl','🎯 Клатч 1v3']);
+const ECOC={eco:200,force:2500,full:4500},ECON={eco:'💸 Эко',force:'🔫 Форс',full:'🛡 Фулл-бай'},ECOP={eco:{eco:.5,force:.25,full:.12},force:{eco:.65,force:.5,full:.35},full:{eco:.85,force:.7,full:.5}};
+let ECO=null,CLG=null;
+function ecoNew(){const a=actGet();ECO={r:1,w:0,l:0,mon:800,st:0,log:[],over:false,paid:(a.eco||0)<3};if(ECO.paid){a.eco=(a.eco||0)+1;actSave(a)}}
+function ecoPlay(k){if(!ECO||ECO.over)return;if(ECO.mon<ECOC[k]){toast('Не хватает денег на закупку','err');return}const en=pickR(['eco','force','full','full','force']);ECO.mon-=ECOC[k];const win=Math.random()<ECOP[k][en];
+ if(win){ECO.w++;ECO.st=0;ECO.mon+=3250}else{ECO.l++;ECO.st++;ECO.mon+=1400+Math.min(4,ECO.st)*500}ECO.mon=Math.min(16000,ECO.mon);
+ ECO.log.unshift(`${win?'✅':'❌'} Раунд ${ECO.r}: ты — ${ECON[k]}, соперник — ${ECON[en]}`);ECO.r++;
+ if(ECO.w>=9||ECO.l>=7||ECO.r>15){ECO.over=true;if(ECO.w>=9&&ECO.paid)earn(700,'💵 Победа в эко-матче: +700 G')}arcApp()}
+function clStart(){const a=actGet();CLG={hits:0,n:0,tot:6,paid:(a.cl||0)<3,pos:null,over:false};if(CLG.paid){a.cl=(a.cl||0)+1;actSave(a)}clNext()}
+function clNext(){if(!CLG)return;clearTimeout(CLG.to);if(CLG.n>=CLG.tot){CLG.over=true;CLG.pos=null;const g=CLG.paid?CLG.hits*40+(CLG.hits===CLG.tot?300:0):0;if(g)earn(g,'🎯 Клатч: +'+fm(g)+' G');arcApp();return}
+ CLG.n++;CLG.pos={x:5+Math.random()*80,y:8+Math.random()*70};arcApp();const id=CLG.n;CLG.to=setTimeout(()=>{if(CLG&&CLG.n===id&&!CLG.over){CLG.pos=null;clNext()}},1100)}
+const _ap=arcadePage;arcadePage=function(){if(arcT!=='eco'&&arcT!=='cl')return _ap();const a=actGet(),tabs=`<div class="subtabs">${ARCS.map(x=>`<button type="button" class="${arcT===x[0]?'on':''}" data-arc="${x[0]}">${x[1]}</button>`).join('')}</div>`;let body='';
+ if(arcT==='eco'){if(!ECO)ecoNew();body=`<h2>Эко-раунд</h2><span class="pts">Управляй деньгами команды: первые до 9 побед в 15 раундах. Награда за победу: +700 G (до 3 раз в день: ${a.eco||0}/3).</span>
+  <div class="pstats" style="margin:12px 0">${[['Счёт',ECO.w+':'+ECO.l],['Раунд',Math.min(ECO.r,15)],['Деньги','$'+fm(ECO.mon)]].map(x=>`<div><b>${x[1]}</b><small>${x[0]}</small></div>`).join('')}</div>
+  ${ECO.over?`<div class="mcend"><div class="mcwin">${ECO.w>=9?'Победа!':'Поражение'} ${ECO.w}:${ECO.l}</div><button class="btn" type="button" data-econew>Новая игра</button></div>`:`<div class="plfilters" style="justify-content:center">${Object.keys(ECOC).map(k=>`<button class="btn2" type="button" data-eco="${k}" ${ECO.mon<ECOC[k]?'disabled':''}>${ECON[k]} · $${fm(ECOC[k])}</button>`).join('')}</div>`}
+  <div class="ecolog">${ECO.log.slice(0,8).map(l=>`<div>${l}</div>`).join('')}</div>`}
+ else{if(!CLG)CLG={hits:0,n:0,tot:6,over:true,pos:null,fresh:true};body=`<h2>Клатч 1 против 3</h2><span class="pts">Появляется 6 целей, у каждой по ~1 секунде. Нажми на цель, пока она не исчезла. +40 G за попадание, +300 G за идеал (до 3 раз в день: ${a.cl||0}/3).</span>
+  <div class="clarena">${CLG.pos?`<button type="button" class="clt" style="left:${CLG.pos.x}%;top:${CLG.pos.y}%" data-clt>🎯</button>`:`<div class="center" style="padding-top:90px">${CLG.fresh?'':`<b class="gold">Попаданий: ${CLG.hits}/${CLG.tot}</b><br>`}<button class="btn" type="button" data-clgo>${CLG.fresh?'Начать':'Ещё раз'}</button></div>`}</div>
+  <p class="pts" style="text-align:center">Попаданий: ${CLG.hits} · цель ${CLG.n}/${CLG.tot}</p>`}
+ return `<div class="box"><span class="kicker">ЗАЛИПАТЕЛЬНО</span><h2 style="margin:10px 0 8px">Аркада</h2>${tabs}</div><div class="box" id="arcbody">${body}</div>`};
+// ---------------------------------------------------------------- обработчики
+document.addEventListener('click',e=>{const t=e.target,el=q=>t.closest(q);
+ const wt=el('[data-watch]');if(wt){e.preventDefault();wmOpen(wt.dataset.watch);return}
+ const wp=el('[data-wmp]');if(wp&&WM){WM.pred=wp.dataset.wmp;$$('[data-wmp]').forEach(b=>b.classList.toggle('btn',b===wp));return}
+ if(el('[data-wmgo]')){wmStart();return}
+ const ws=el('[data-wmsp]');if(ws&&WM){WM.sp=+ws.dataset.wmsp;return}
+ if(el('[data-wmskip]')){wmFinish();return}
+ const wr=el('[data-wmrec]');if(wr&&WM){const k=WM.key,side=wr.dataset.wmrec;closeModal();setWinner(k,side);return}
+ const pc=el('[data-pecl]');if(pc){peClaim(+pc.dataset.pecl);return}
+ const bz=el('[data-biz]');if(bz){bizBuy(bz.dataset.biz);return}
+ if(el('[data-bizcl]')){bizClaim();return}
+ const ev=el('[data-env]');if(ev){const o=ld('sl_oracle',null);if(!o||o.pick>=0)return;const R=dayR('orc'),vals=[0,1,2].map(()=>[50,100,150,300,500,800,1500,3000][Math.floor(R()*8)]),i=+ev.dataset.env;o.pick=i;sv('sl_oracle',o);earn(vals[i],'🔮 Оракул: +'+vals[i]+' G');softRoute();return}
+ const ec=el('[data-eco]');if(ec){ecoPlay(ec.dataset.eco);return}
+ if(el('[data-econew]')){ecoNew();arcApp();return}
+ if(el('[data-clgo]')){clStart();return}
+ if(el('[data-clt]')&&CLG&&CLG.pos){CLG.hits++;clNext();return}});
+document.addEventListener('change',e=>{const pe=e.target.closest&&e.target.closest('[data-pe]');if(pe){const q=pe.dataset.pe.split('|');peSet(pe.value,+q[0],q[1]);return}if(e.target.id==='sct'){SCT=e.target.value;$('#app').innerHTML=scoutPage()}});
 // ---------- роутер ----------
 function route(){const h=location.hash.replace(/^#\/?/,'').split('/'),p=h[0]||'home';const a=$('#app');if(!a)return;
  $$('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.p===(p==='home'?'':p==='team'?'rank':p==='tour'?'tours':p)));
- const map={home,rank,tours,bets,shop,msgs,create,admin:adminPage,news:newsPage,stats:statsPage,hub,players,cards:cardsPage,mc:mcPage,hof:hofPage,rumors:rumorsPage,transfers:xfPage,arcade:arcadePage,predict:predictPage,duel:duelPage,cal:calPage,bank:bankPage,tops:topsPage,fan:fanPage,playerdle:pdPage,quiz:quizPage,maps:mapsPage};
+ const map={home,rank,tours,bets,shop,msgs,create,admin:adminPage,news:newsPage,stats:statsPage,hub,players,cards:cardsPage,mc:mcPage,hof:hofPage,rumors:rumorsPage,live:liveCenter,pickem:pickemPage,biz:bizPage,scout:scoutPage,hl:hlPage,records:recPage,oracle:oraclePage,transfers:xfPage,arcade:arcadePage,predict:predictPage,duel:duelPage,cal:calPage,bank:bankPage,tops:topsPage,fan:fanPage,playerdle:pdPage,quiz:quizPage,maps:mapsPage};
  if(p==='team')a.innerHTML=teamPage(h[1]);
  else if(p==='tour')a.innerHTML=tourPage(+h[1]);
  else if(p==='player')a.innerHTML=playerPage(h[1]);
