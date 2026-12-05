@@ -614,6 +614,11 @@ nav a:hover{background:rgba(255,255,255,.045);color:var(--ink)}
 body.compact main{padding-top:0}body.compact .box{padding:12px 14px!important;margin-bottom:10px!important}
 body.noanim *,body.noanim *:before,body.noanim *:after{animation:none!important;transition:none!important}
 .navarr{display:none!important}
+
+/* ===== патч 18 ===== */
+.flyopts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.flyopts .btn2{text-align:center;line-height:1.4;padding:8px 4px}
+.flyline{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:22px}.flytrack{flex:1;position:relative;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}.flytrack u{position:absolute;top:-13px;text-decoration:none;font-size:20px;transform:translateX(-50%)}
+@media(max-width:520px){.flyopts{grid-template-columns:1fr}}
 </style></head><body>
 <header><div class="hw">
 <a class="logo" href="#/"><span class="lb">SL</span>STAND<b>LAND</b> <span class="tag adm" id="adm" style="display:none">ADMIN</span></a>
@@ -636,7 +641,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 // ---------- база команд ----------
 const AV=[['🐺','#3b4a6b'],['🦅','#6b3b3b'],['🔥','#a8431a'],['⚡','#8a7a12'],['💀','#444'],['🐉','#2f6b45'],['🦁','#9a6a1a'],['🛡️','#2c5a8a'],['🚀','#5a3b8a'],['👑','#8a6a12'],['🎯','#8a2c3b'],['🧊','#2c7a8a']];
 const ROLES=['Капитан','Снайпер','Люркер','Опенфрагер','Саппорт'];
-const av=(a,s=28)=>{if(a&&typeof a==='object'&&a.lg){const fs=Math.max(6,Math.round(s*(a.lg.length<=2?.52:a.lg.length===3?.42:a.lg.length===4?.36:.3)));return `<span class="av lg" style="width:${s}px;height:${s}px;background:linear-gradient(145deg,${a.c1},${a.c2});color:${a.fg||'#fff'};font-size:${fs}px"${a.nm?` data-ln="${esc(a.nm)}"`:''}>${esc(a.lg)}${(()=>{if(!a.nm)return '';const w=(LOGOC[a.nm]&&LOGOC[a.nm].u)||'';return LOGO_IMG('logos/'+lgNorm(a.nm)+'.png',w)})()}</span>`}
+const av=(a,s=28)=>{if(a&&typeof a==='object'&&typeof a.img==='string'&&a.img.startsWith('data:image/'))return `<span class="av lg" style="width:${s}px;height:${s}px;overflow:hidden;background:#111"><img src="${a.img.replace(/"/g,'')}" alt="" style="width:100%;height:100%;object-fit:cover"></span>`;if(a&&typeof a==='object'&&a.lg){const fs=Math.max(6,Math.round(s*(a.lg.length<=2?.52:a.lg.length===3?.42:a.lg.length===4?.36:.3)));return `<span class="av lg" style="width:${s}px;height:${s}px;background:linear-gradient(145deg,${a.c1},${a.c2});color:${a.fg||'#fff'};font-size:${fs}px"${a.nm?` data-ln="${esc(a.nm)}"`:''}>${esc(a.lg)}${(()=>{if(!a.nm)return '';const w=(LOGOC[a.nm]&&LOGOC[a.nm].u)||'';return LOGO_IMG('logos/'+lgNorm(a.nm)+'.png',w)})()}</span>`}
  if(typeof a==='string')return `<img class="av" src="${a}" style="width:${s}px;height:${s}px;object-fit:cover">`;const x=AV[(+a||0)%AV.length];return `<span class="av" style="width:${s}px;height:${s}px;background:${x[1]};font-size:${Math.round(s*.55)}px">${x[0]}</span>`};
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const REAL=[
@@ -756,9 +761,9 @@ function normDoc(d){d=d&&typeof d==='object'?d:{};
  if(!doc.msgs.length)doc.msgs=seed;
  else if(doc.v<4){const have=new Set(doc.msgs.map(m=>m.id));seed.forEach(s=>{if(!have.has(s.id))doc.msgs.push(s)})}
  migrateV4(doc);migrateV5(doc);migrateV6(doc);migrateV7(doc);migrateV8(doc);migrateV9(doc);migrateV10(doc);migrateV11(doc);migrateV12(doc);return doc}
-let SD=normDoc(ld('sl_doc',null)),syncState='connecting',dirty=false,W=ld('sl_wallet',10000),BETS=ld('sl_bets',[]),myIds=ld('sl_myteams',[]),ADM=!!ld('sl_admin',0);
+let SD=normDoc(ld('sl_doc',null)),syncState='connecting',dirty=!!ld('sl_dirty',0),W=ld('sl_wallet',10000),BETS=ld('sl_bets',[]),myIds=ld('sl_myteams',[]),ADM=!!ld('sl_admin',0);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-let MQ=null,mqTry=0,gotState=false,waiters=[],mqConnecting=false,busy=false;
+let pushing=0,MQ=null,mqTry=0,gotState=false,waiters=[],mqConnecting=false,busy=false;
 function paintHeader(){const w=$('#wal');if(w)w.textContent=fm(W)+' G';const s=$('#sync');if(s){s.className='sync'+(syncState==='on'?'':syncState==='connecting'?' mid':' off');s.title=syncState==='on'?'Синхронизировано со всеми':syncState==='connecting'?'Подключение к общей сети…':'Нет связи — изменения временно видны только вам'}
  const a=$('#adm'),ab=$('#admbtn');if(a)a.style.display=ADM?'':'none';if(ab)ab.textContent=ADM?'админ ✓':'админ'}
 function toast(msg,type){const d=document.createElement('div');d.className='toast'+(type?' '+type:'');d.textContent=msg;$('#toasts').appendChild(d);setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),450)},3400)}
@@ -777,16 +782,16 @@ async function mqConnect(){
  const c=window.mqtt.connect(url,{clientId:'sl_'+Math.random().toString(16).slice(2)+Date.now().toString(36),connectTimeout:8000,reconnectPeriod:0,clean:true});
  MQ=c;
  c.on('connect',()=>{mqConnecting=false;syncState='on';paintHeader();c.subscribe(TOPIC,{qos:1});
-  if(dirty){c.publish(TOPIC,JSON.stringify(SD),{retain:true,qos:1},e=>{if(!e){dirty=false;syncState='on';paintHeader()}})}
+  if(dirty){c.publish(TOPIC,JSON.stringify(SD),{retain:true,qos:1},e=>{if(!e){dirty=false;sv('sl_dirty',0);syncState='on';paintHeader()}})}
   setTimeout(()=>{if(!gotState){resolveWaiters();route()}},1800)});
- c.on('message',(t,p)=>{try{const d=JSON.parse(p.toString());if(!gotState){resolveWaiters();}const before=JSON.stringify(SD);SD=normDoc(d);sv('sl_doc',SD);settleBets();paintHeader();if(JSON.stringify(SD)!==before)onRemoteChange();}catch(e){}});
+ c.on('message',(t,p)=>{try{const d=JSON.parse(p.toString());if(!gotState){resolveWaiters();}if(dirty){if(MQ&&MQ.connected&&!pushing){pushing=1;pushShared().finally(()=>{pushing=0})}return}const before=JSON.stringify(SD);SD=normDoc(d);sv('sl_doc',SD);settleBets();paintHeader();if(JSON.stringify(SD)!==before)onRemoteChange();}catch(e){}});
  c.on('close',()=>{mqConnecting=false;syncState='off';paintHeader();setTimeout(mqConnect,4000)});
  c.on('error',()=>{mqConnecting=false});
 }
 function mqPub(data){return new Promise((res,rej)=>{if(!MQ||!MQ.connected)return rej(0);MQ.publish(TOPIC,JSON.stringify(data),{retain:true,qos:1},e=>e?rej(e):res())})}
 async function loadShared(){if(dirty){await pushShared();return}if(!gotState)await Promise.race([new Promise(r=>waiters.push(r)),sleep(2500)])}
-async function pushShared(){dirty=true;sv('sl_doc',SD);
- try{await mqPub(SD);dirty=false;syncState='on'}catch(e){syncState='off'}
+async function pushShared(){dirty=true;sv('sl_dirty',1);sv('sl_doc',SD);
+ try{await mqPub(SD);dirty=false;sv('sl_dirty',0);syncState='on'}catch(e){syncState='off'}
  settleBets();paintHeader();}
 async function mutate(fn){fn(SD);await pushShared()}
 
@@ -1657,7 +1662,7 @@ function statsPage(){if(!SD)return '<div class="box muted">Загрузка…</
 // ================= БОНУСЫ · ЗАДАНИЯ · ДОСТИЖЕНИЯ · ИГРОКИ · ПОИСК =================
 const todayS=()=>new Date().toDateString();
 const FAV=()=>ld('sl_fav',[]);
-function softRoute(){const y=window.scrollY;route();window.scrollTo(0,y)}
+function softRoute(){const y=window.scrollY;route();window.scrollTo({top:y,behavior:'instant'})}
 function actGet(){const d=todayS();let a=ld('sl_act',null);if(!a||a.d!==d){a={d,spin:0,cases:0,fav:0,viewed:[],claimed:[]};sv('sl_act',a)}return a}
 const actSave=a=>sv('sl_act',a);
 function trackView(ref){const a=actGet();if(!a.viewed.includes(ref)){a.viewed.push(ref);actSave(a)}
@@ -2218,6 +2223,7 @@ const xfBlock=ref=>{if(!SD||!SD.xf.length)return '';const L=SD.xf.filter(x=>x.fr
 function teamPage(ref){return teamPage0(ref)+xfBlock(ref)}
 const xfCareer=name=>{if(!SD)return '';const L=SD.xf.filter(x=>x.n===name);if(!L.length)return '';return `<div class="box"><h2>Карьера: трансферы</h2>${xfRows(L.slice().reverse())}</div>`};
 MORE.unshift({p:'hq',i:'🏠',n:'Мой штаб',d:'Что сделать сегодня'},{p:'feed',i:'🔔',n:'Лента лиги',d:'События и сенсации'},{p:'betpro',i:'💰',n:'Ставки+',d:'Статистика и калькуляторы'},{p:'goal',i:'🎯',n:'Цель',d:'Сколько голды до места'},{p:'lineup',i:'🧩',n:'Менеджер состава',d:'Анализ и выгодные покупки'},{p:'help',i:'📚',n:'Помощь',d:'FAQ, клавиши, обновления'},{p:'settings',i:'⚙️',n:'Настройки',d:'Вид, данные, диагностика'},{p:'ctl',i:'🛠',n:'Админ-пульт',d:'Быстрые действия лиги'});
+MORE.unshift({p:'fly',i:'✈️',n:'Перелёты',d:'Долети до турнира'});
 MORE.push({p:'live',i:'📺',n:'Лайв-центр',d:'Все матчи — смотри и ставь'},{p:'pickem',i:'🏆',n:'Pick\'Em',d:'Прогноз на Major'},{p:'biz',i:'💼',n:'Тренеры и мерч',d:'Пассивный доход'},{p:'scout',i:'🔎',n:'Скаут-отчёт',d:'Разбор любой команды'},{p:'hl',i:'🎞',n:'Хайлайты',d:'ACE и клатчи из матчей'},{p:'records',i:'📈',n:'Рекорды',d:'Лидеры по просмотренным'},{p:'oracle',i:'🔮',n:'Оракул',d:'Конверт дня'});
 MORE.push({p:'transfers',i:'🔁',n:'Трансферы',d:'Игроки меняют команды'});
 // ================= ПАТЧ 8: СЛУХИ, АРКАДА, ПРОГНОЗЫ, ДУЭЛИ, КАЛЕНДАРЬ, БАНК, ТОПЫ, БОЛЕЛЬЩИК =================
@@ -2666,16 +2672,61 @@ document.addEventListener('click',e=>{const t=e.target,el=q=>t.closest(q);
  const ct=el('[data-ctl]');if(ct){const q=ct.dataset.ctl.split('|');ctlRun(q[0],q[1]);return}});
 document.addEventListener('change',e=>{const st=e.target.closest&&e.target.closest('[data-set]');if(st){const o=setGet();o[st.dataset.set]=st.checked;sv('sl_set',o);applySet();return}if(e.target.id==='lnt'){LNR=e.target.value;$('#app').innerHTML=lineupPage()}});
 document.addEventListener('input',e=>{if(/^kc/.test(e.target.id||''))calcBet()});
+// ================= ПАТЧ 18: ПЕРЕЛЁТЫ =================
+const CITIES=[['Копенгаген','🇩🇰',55.68,12.57],['Кёльн','🇩🇪',50.94,6.96],['Катовице','🇵🇱',50.26,19.02],['Стокгольм','🇸🇪',59.33,18.07],['Остин','🇺🇸',30.27,-97.74],['Рио-де-Жанейро','🇧🇷',-22.91,-43.17],['Дубай','🇦🇪',25.2,55.27],['Шанхай','🇨🇳',31.23,121.47],['Сингапур','🇸🇬',1.35,103.82],['Лондон','🇬🇧',51.5,-0.12],['Париж','🇫🇷',48.86,2.35],['Рим','🇮🇹',41.9,12.5],['Стамбул','🇹🇷',41.01,28.98],['Сеул','🇰🇷',37.57,126.98],['Токио','🇯🇵',35.68,139.69],['Сидней','🇦🇺',-33.87,151.21],['Монреаль','🇨🇦',45.5,-73.57],['Мехико','🇲🇽',19.43,-99.13],['Мумбаи','🇮🇳',19.08,72.88],['Прага','🇨🇿',50.08,14.44],['Рига','🇱🇻',56.95,24.11],['Варшава','🇵🇱',52.23,21.01],['Киев','🇺🇦',50.45,30.52],['Лиссабон','🇵🇹',38.72,-9.14],['Белград','🇷🇸',44.79,20.45]];
+const TCITY={8:0,24:5,25:6};
+function tCity(t){const i=TCITY[t.id]!=null?TCITY[t.id]:(t.id*7)%CITIES.length;return CITIES[i]}
+const HOMES=CITIES.map((c,i)=>[i,c]);
+function flyHome(){const i=ld('sl_home',22);return CITIES[i]||CITIES[22]}
+function kmBetween(a,b){const R=6371,r=x=>x*Math.PI/180,dl=r(b[3]-a[3]),dp=r(b[2]-a[2]),h=Math.sin(dp/2)**2+Math.cos(r(a[2]))*Math.cos(r(b[2]))*Math.sin(dl/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(h)))}
+const FCL={eco:{n:'Эконом',m:.45,sp:750,ic:'💺',d:'Дёшево, бывают задержки'},biz:{n:'Бизнес',m:1.2,sp:850,ic:'🥂',d:'Комфорт и бонус формы +4%'},chr:{n:'Чартер',m:2.6,sp:900,ic:'🛩',d:'Без задержек, бонус формы +8%'}};
+function flyInfo(t,cls){const c=tCity(t),km=kmBetween(flyHome(),c),f=FCL[cls],hrs=Math.max(1,km/f.sp+1.2),price=Math.round((250+km*f.m)/10)*10;return{c,km,hrs,price,f}}
+const FLY=()=>ld('sl_fly',{});
+function flyState(tid){const o=FLY()[tid];if(!o)return null;const now=Date.now(),left=o.at+o.ms-now;return Object.assign({left,done:left<=0,pct:Math.min(100,Math.max(0,100*(now-o.at)/o.ms))},o)}
+function flyBook(tid,cls){const t=TOURS.find(x=>x.id==tid);if(!t||flyState(tid))return;const i=flyInfo(t,cls);if(!spend(i.price))return;
+ const delay=cls==='eco'&&hh('dl'+tid+todayS())%4===0,ms=Math.round(i.hrs*3000+(delay?12000:0)),F=FLY();F[tid]={cls,at:Date.now(),ms,delay,price:i.price,km:i.km};sv('sl_fly',F);toast('✈️ Взлетаем в '+i.c[0]+'!');flyTimer()}
+let flyIv=0;
+function flyTimer(){clearInterval(flyIv);flyIv=setInterval(()=>{const F=FLY();let act=false;Object.keys(F).forEach(k=>{const o=F[k];if(Date.now()<o.at+o.ms){act=true;const e=document.querySelector('[data-fp="'+k+'"]');if(e){const s=flyState(k);e.style.left=s.pct+'%';const l=document.querySelector('[data-fl="'+k+'"]');if(l)l.textContent=Math.ceil(s.left/1000)+' с'}}else if(!o.fin){o.fin=1;sv('sl_fly',F);const t=TOURS.find(x=>x.id==k);toast('🛬 Команда прилетела в '+(t?tCity(t)[0]:'')+(o.delay?' (с задержкой)':'')+'!');if(/#\/(fly|tour)/.test(location.hash))softRoute()}});if(!act)clearInterval(flyIv)},500)}
+function flyBadge(t){const s=flyState(t.id);return s?(s.done?'<span class="tag" style="background:rgba(47,214,168,.25)">✈️ Прилетели</span>':'<span class="tag" style="background:rgba(255,196,77,.25)">✈️ В пути</span>'):'<span class="tag" style="background:rgba(255,92,106,.25)">✈️ Не прилетели</span>'}
+function flyCard(t){const s=flyState(t.id),c=tCity(t),H=flyHome(),km=kmBetween(H,c);
+ if(s)return `<div class="lcc"><div class="pts">${c[1]} ${esc(c[0])} · ${esc(t.date)}</div><b>${esc(t.name)}</b><div class="flyline"><span>${H[1]}</span><i class="flytrack"><u data-fp="${t.id}" style="left:${s.pct}%">✈️</u></i><span>${c[1]}</span></div><div class="pts">${s.done?'Прилетели · '+FCL[s.cls].n+(s.delay?' · была задержка рейса':'')+(FCL[s.cls].m>1?' · бонус формы '+(s.cls==='chr'?'+8%':'+4%'):''):'В пути: осталось <b data-fl="'+t.id+'">'+Math.ceil(s.left/1000)+' с</b>'+(s.delay?' · задержка!':'')}</div></div>`;
+ return `<div class="lcc"><div class="pts">${c[1]} ${esc(c[0])} · ${esc(t.date)} · ${fm(km)} км</div><b>${esc(t.name)}</b>${t.closed&&false?'':''}<div class="flyopts">${Object.keys(FCL).map(k=>{const i=flyInfo(t,k);return `<button class="btn2" type="button" data-fly="${t.id}|${k}">${i.f.ic} ${i.f.n}<br><b class="gold">${fm(i.price)} G</b><br><small>${Math.round(i.hrs)} ч · ${i.f.d}</small></button>`}).join('')}</div></div>`}
+function flyPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';const H=flyHome(),F=FLY(),done=Object.values(F).filter(o=>Date.now()>=o.at+o.ms),km=done.reduce((q,o)=>q+o.km,0),spent=Object.values(F).reduce((q,o)=>q+o.price,0);
+ const upc=TOURS.filter(t=>{const Td=SD.tours[t.id];return !(Td&&Td.phase==='done')});setTimeout(flyTimer,0);
+ return `<div class="box"><span class="kicker">ПЕРЕЛЁТЫ</span><h2 style="margin:10px 0 4px">Лети на турнир</h2><span class="pts">Каждый турнир проходит в своём городе. Закажи рейс заранее: бизнес и чартер дают бонус формы, эконом дешевле, но возможны задержки.</span>
+ <div class="plfilters" style="margin-top:12px"><span class="pts" style="align-self:center">Твой город вылета:</span><select id="homesel">${CITIES.map((c,i)=>`<option value="${i}" ${c===H?'selected':''}>${c[1]} ${c[0]}</option>`).join('')}</select></div>
+ <div class="pstats" style="margin-top:12px"><div><b>${done.length}</b><small>Перелётов</small></div><div><b>${fm(km)}</b><small>Км налетано</small></div><div><b class="gold">${fm(spent)}</b><small>Потрачено G</small></div><div><b>${fm(W)}</b><small>Голда</small></div></div></div>
+ <div class="box"><h2>Турниры</h2><div class="lcg">${upc.map(flyCard).join('')}</div></div>`}
+const _tp3=tourPage;tourPage=function(tid){const html=_tp3(tid),t=TOURS.find(x=>x.id==tid);if(!t||!SD||!myTeamRefs().length)return html;const s=flyState(t.id),c=tCity(t);
+ return `<div class="box" style="padding:10px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span>${c[1]} <b>${esc(c[0])}</b> ${flyBadge(t)}</span><a class="btn2" href="#/fly">${s?'Детали перелёта':'Заказать перелёт'}</a></div>`+html};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fly]');if(b){const q=b.dataset.fly.split('|');flyBook(q[0],q[1]);softRoute()}});
+document.addEventListener('change',e=>{if(e.target.id==='homesel'){sv('sl_home',+e.target.value);softRoute()}});
+flyTimer();
+// ================= ПАТЧ 19: ВНЕШНИЙ ВИД КОМАНДЫ =================
+let TVIMG=undefined;
+const _tp4=teamPage;teamPage=function(ref){const html=_tp4(ref);const t=refTeam(ref);if(!t||!String(ref).startsWith('u:')||!myIds.includes(ref.slice(2)))return html;
+ const a=(t.av&&typeof t.av==='object')?t.av:{},img=TVIMG!==undefined?TVIMG:(a.img||'');
+ return html+`<div class="box" id="tvbox"><h2>Внешний вид команды</h2><span class="pts">Поменяй название, аватар (буквы + цвета) или загрузи свою картинку.</span>
+ <div class="plfilters" style="margin-top:12px;align-items:center"><span id="tvprev">${av(img?{img}:{lg:a.lg||t.name.slice(0,3).toUpperCase(),c1:a.c1||'#2a3b6a',c2:a.c2||'#10182e',fg:a.fg||'#fff'},64)}</span>
+ <input id="tvname" value="${esc(t.name)}" maxlength="20" placeholder="Название команды" style="flex:1;min-width:160px">
+ <input id="tvlg" value="${esc(a.lg||'')}" maxlength="5" placeholder="Буквы" style="width:90px">
+ <label class="pts">Цвет 1 <input id="tvc1" type="color" value="${/^#[0-9a-f]{6}$/i.test(a.c1||'')?a.c1:'#2a3b6a'}"></label><label class="pts">Цвет 2 <input id="tvc2" type="color" value="${/^#[0-9a-f]{6}$/i.test(a.c2||'')?a.c2:'#10182e'}"></label></div>
+ <div class="plfilters"><label class="btn2" style="cursor:pointer">🖼 Загрузить картинку<input id="tvfile" type="file" accept="image/*" style="display:none"></label>${img?'<button class="btn2" type="button" data-tvnoimg>Убрать картинку</button>':''}<button class="btn" type="button" data-tvsave="${ref}">Сохранить</button></div></div>`};
+document.addEventListener('change',e=>{if(e.target.id!=='tvfile')return;const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),S=128;c.width=c.height=S;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);TVIMG=c.toDataURL('image/jpeg',.82);const pv=$('#tvprev');if(pv)pv.innerHTML=av({img:TVIMG},64)};im.onerror=()=>toast('Не удалось открыть картинку','err');im.src=r.result};r.readAsDataURL(f)});
+document.addEventListener('click',e=>{const t=e.target;if(t.closest&&t.closest('[data-tvnoimg]')){TVIMG='';const pv=$('#tvprev');if(pv)pv.innerHTML=av({lg:($('#tvlg').value||'?'),c1:$('#tvc1').value,c2:$('#tvc2').value,fg:'#fff'},64);return}
+ const b=t.closest&&t.closest('[data-tvsave]');if(!b)return;const ref=b.dataset.tvsave,id=ref.slice(2),nm=$('#tvname').value.trim().slice(0,20),lg=($('#tvlg').value.trim()||nm.slice(0,3)).toUpperCase().slice(0,5);if(!nm){toast('Название не может быть пустым','err');return}
+ const c1=$('#tvc1').value,c2=$('#tvc2').value,cur=refTeam(ref),oldImg=cur.av&&cur.av.img,img=TVIMG!==undefined?TVIMG:(oldImg||'');
+ mutate(d=>{const T=d.teams.find(x=>x.id===id);if(!T)return;T.name=nm;T.av=img?{img,lg,c1,c2,fg:'#fff'}:{lg,c1,c2,fg:'#fff'}}).then(()=>{TVIMG=undefined;toast('Команда обновлена');softRoute()})});
 // ---------- роутер ----------
-function route(){const h=location.hash.replace(/^#\/?/,'').split('/'),p=h[0]||'home';const a=$('#app');if(!a)return;
+function route(){const _y=window.scrollY,_h=location.hash;const h=location.hash.replace(/^#\/?/,'').split('/'),p=h[0]||'home';const a=$('#app');if(!a)return;
  $$('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.p===(p==='home'?'':p==='team'?'rank':p==='tour'?'tours':p)));
- const map={home,rank,tours,bets,shop,msgs,create,admin:adminPage,news:newsPage,stats:statsPage,hub,players,cards:cardsPage,mc:mcPage,hof:hofPage,rumors:rumorsPage,live:liveCenter,hq:hqPage,feed:feedPage,betpro:betProPage,goal:goalPage,lineup:lineupPage,help:helpPage,settings:setPage,ctl:ctlPage,pickem:pickemPage,biz:bizPage,scout:scoutPage,hl:hlPage,records:recPage,oracle:oraclePage,transfers:xfPage,arcade:arcadePage,predict:predictPage,duel:duelPage,cal:calPage,bank:bankPage,tops:topsPage,fan:fanPage,playerdle:pdPage,quiz:quizPage,maps:mapsPage};
+ const map={home,rank,tours,bets,shop,msgs,create,admin:adminPage,news:newsPage,stats:statsPage,hub,players,cards:cardsPage,mc:mcPage,hof:hofPage,rumors:rumorsPage,live:liveCenter,hq:hqPage,fly:flyPage,feed:feedPage,betpro:betProPage,goal:goalPage,lineup:lineupPage,help:helpPage,settings:setPage,ctl:ctlPage,pickem:pickemPage,biz:bizPage,scout:scoutPage,hl:hlPage,records:recPage,oracle:oraclePage,transfers:xfPage,arcade:arcadePage,predict:predictPage,duel:duelPage,cal:calPage,bank:bankPage,tops:topsPage,fan:fanPage,playerdle:pdPage,quiz:quizPage,maps:mapsPage};
  if(p==='team')a.innerHTML=teamPage(h[1]);
  else if(p==='tour')a.innerHTML=tourPage(+h[1]);
  else if(p==='player')a.innerHTML=playerPage(h[1]);
  else a.innerHTML=(map[p]||home)();
  try{closeMore();arcStop(p);feedTick();xfTick();xfNotify();if(p==='arcade'&&arcT==='clk')clkAuto();const mm=$('#nav [data-more]');if(mm)mm.classList.toggle('on',MORE.some(x=>x.p===p));streakTick();if(p==='team'&&h[1])trackView(decodeURIComponent(h[1]));checkAch()}catch(e){}
- paintHeader();if(p==='tour')drawPBLines();maybeCine();window.scrollTo(0,0)}
+ paintHeader();if(p==='tour')drawPBLines();maybeCine();window.scrollTo({top:_h!==window._lrh?0:_y,behavior:'instant'});window._lrh=_h}
 document.addEventListener('click',e=>{
  const t=e.target,el=s=>t.closest(s);
  if(el('[data-close]')){closeModal();return}
