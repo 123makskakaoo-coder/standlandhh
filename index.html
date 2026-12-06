@@ -855,7 +855,9 @@ const TOURS=[
  {id:22,name:'Gamers Club Liga',tl:'T5',band:[601,1000],prize:10000,date:'25 дек 2026'},
  {id:23,name:'FastCup Open Series',tl:'T5',band:[601,1000],prize:9000,date:'11 янв 2027'},
  {id:24,name:'LikeDebris Major 2026',tl:'MAJOR',band:[1,40],prize:200000,date:'5–13 дек 2026',closed:true,major:true},
- {id:25,name:'Fireoke Major Winline #3 2026',tl:'MAJOR',band:[1,40],prize:20000000,date:'14–22 дек 2026',closed:true,major:true}];
+ {id:25,name:'Fireoke Major Winline #3 2026',tl:'MAJOR',band:[1,40],prize:20000000,date:'14–22 дек 2026',closed:true,major:true},
+ {id:26,name:'Iron Circuit Major 2027',tl:'MAJOR',band:[1,40],prize:500000,date:'24–31 дек 2026',closed:true,major:true},
+ {id:27,name:'Standland Grand Slam Major 2027',tl:'MAJOR',band:[1,40],prize:1000000,date:'1–9 фев 2027',closed:true,major:true}];
 const bandTxt=t=>`#${fm(t.band[0])}–#${fm(t.band[1])}`;
 function seedRefs(t){const bw=t.band?t.band[1]-t.band[0]+1:BASE.length,drift=SD?Math.min(SD.teams.length,Math.max(0,Math.floor((bw-16)/2))):0,lo=Math.max(0,(t.band?t.band[0]:1)-1),hi=Math.min(BASE.length-1,(t.band?t.band[1]:BASE.length)-1-drift);if(hi<lo)return[];
  const r=rng(7300+t.id*97),span=hi-lo+1,seen=new Set(),out=[];let g=0;while(out.length<15&&g++<9000){const i=lo+Math.floor(r()*span);if(seen.has(i))continue;seen.add(i);out.push('b:'+i)}return out}
@@ -910,7 +912,7 @@ function startPlayoffs(tid){const Td=SD.tours[tid],st=standings(tid);
  else if(size===4){Td.po.sf=mk([[0,3],[1,2]]);Td.phase='sf'}
  else {Td.po.f=mk([[0,1]]);Td.phase='fin'}}
 // ---------- Major: Stage 1 → Stage 2 → Stage 3 (Swiss 16) → плей-офф ----------
-const MG=8,MG2=24,MG3=25,isMj=t=>t==MG||t==MG2||t==MG3;
+const MG=8,MG2=24,MG3=25,MG4=26,MG5=27,isMj=t=>t==MG||t==MG2||t==MG3||t==MG4||t==MG5;
 const mgStageOver=(fld,R)=>fld.every(r=>{const c=swRec(R,r);return c.w>=3||c.l>=3});
 const mgAdv=(fld,R)=>fld.filter(r=>swRec(R,r).w>=3).sort((a,b)=>{const x=swRec(R,a),y=swRec(R,b);return x.l-y.l||((refTeam(b)||{}).pts||1)-((refTeam(a)||{}).pts||1)});
 function majorSets(){
@@ -1423,14 +1425,15 @@ function majorView(tid){const Td=SD.tours[tid],mg=Td&&Td.mg;let html='';
  const po=['qf','sf','fin','done'].includes(Td&&Td.phase);
  html+=`<h2 style="font-size:16px;margin:22px 0 10px">Плей-офф · топ-8 Stage 3</h2>`+(po?playoffBracket(tid):'<div class="pbkwrap '+(compactB?'cmpt':'')+'"><div class="pbk" id="pbk"><div class="pbkcol"><h4>Четвертьфиналы</h4>'+tbdCard().repeat(4)+'</div><div class="pbkcol"><h4>Полуфиналы</h4>'+tbdCard().repeat(2)+'</div><div class="pbkcol"><h4>Гранд-финал</h4>'+tbdCard()+'</div></div></div>');
  return html}
+function cineName(){const h=location.hash.split('/tour/')[1],id=h?parseInt(h):MG,t=TOURS.find(x=>x.id==(isMj(id)?id:MG));return esc((t?t.name:'MAJOR').toUpperCase())}
 function playCine(c){const old=$('#cine');if(old)old.remove();const d=document.createElement('div');d.id='cine';
  const champ=String(c.k).startsWith('champ');let inner='';
  if(champ){const t=refTeam(c.champ),nm=t?t.name:'Чемпион';
-  inner=`<div class="cwrap"><div class="ck">PGL SYNDICATED MAJOR 2027</div><div class="cup">🏆</div><div class="ct">${esc(nm)}</div><div class="cs">поднимает кубок Major · чемпион сезона 26/27</div></div>`}
+  inner=`<div class="cwrap"><div class="ck">${cineName()}</div><div class="cup">🏆</div><div class="ct">${esc(nm)}</div><div class="cs">поднимает кубок Major · чемпион сезона 26/27</div></div>`}
  else{const st=c.n===4?'ПЛЕЙ-ОФФ':'STAGE '+c.n;
   const sub=c.n===4?'Топ-8 Stage 3 выходят в плей-офф Bo3':('Stage '+(c.n-1)+' завершён · 8 команд прошли дальше');
   const avs=(c.adv||[]).map((r,i)=>{const t=refTeam(r);return t?`<span style="animation-delay:${.35+i*.07}s">${av(t.av,46)}<i>${esc(t.name)}</i></span>`:''}).join('');
-  inner=`<div class="cwrap"><div class="ck">PGL SYNDICATED MAJOR 2027</div><div class="ct">${st}</div><div class="cs">${sub}</div><div class="cav">${avs}</div></div>`}
+  inner=`<div class="cwrap"><div class="ck">${cineName()}</div><div class="ct">${st}</div><div class="cs">${sub}</div><div class="cav">${avs}</div></div>`}
  d.innerHTML=inner;document.body.appendChild(d);
  if(champ){for(let i=0;i<80;i++){const s=document.createElement('span');s.className='conf';s.style.left=(Math.random()*100)+'%';s.style.background=['#ffc44d','#ff5c3a','#2fd6a8','#6d8dff','#ffffff'][i%5];s.style.animationDuration=(1.6+Math.random()*2.4)+'s';s.style.animationDelay=(Math.random()*1.4)+'s';d.appendChild(s)}}
  setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),500)},champ?5600:4400);
@@ -1638,6 +1641,8 @@ function newsPage(){if(!SD)return '<div class="box muted">Загрузка…</d
   else items.push({k:'MAJOR',t:'Major собран: 32 команды',d:'#1–8 стартуют в Stage 3, #9–16 — в Stage 2, #17–32 — в Stage 1. Стадии открывает администратор.'})}
  {const T3=SD.tours[MG3];if(T3&&T3.mg){const c=T3.phase==='done'?refTeam(T3.champ):null;items.push({k:'MAJOR',t:T3.phase==='done'?'Fireoke Major Winline #3: кубок у '+(c?c.name:'—'):'Fireoke Major Winline #3: идёт Stage '+T3.mg.stage,d:'Главный турнир сезона, призовой фонд 20 000 000 G.'})}else items.push({k:'MAJOR',t:'Анонс: Fireoke Major Winline #3 2026',d:'20 000 000 G призовых, 32 команды, 3 стадии Swiss и плей-офф. Старт 14 декабря.'})}
  {const T2=SD.tours[MG2];if(T2&&T2.mg){const c=T2.phase==='done'?refTeam(T2.champ):null;items.push({k:'MAJOR',t:T2.phase==='done'?'LikeDebris Major: кубок у '+(c?c.name:'—'):'LikeDebris Major 2026: идёт Stage '+T2.mg.stage,d:T2.phase==='done'?'Победитель забирает 200 000 G призовых.':'Новый Major лиги — сетки всех стадий на странице турнира.'})}else items.push({k:'MAJOR',t:'Анонс: LikeDebris Major 2026',d:'200 000 G призовых, 32 команды, 3 стадии Swiss и плей-офф. Старт 5 декабря.'})}
+ [[26,'Iron Circuit Major 2027','500 000','24 декабря'],[27,'Standland Grand Slam Major 2027','1 000 000','1 февраля']].forEach(([id,nm,pz,st])=>{const Tx=SD.tours[id];if(Tx&&Tx.mg){const c=Tx.phase==='done'?refTeam(Tx.champ):null;items.push({k:'MAJOR',t:Tx.phase==='done'?nm+': кубок у '+(c?c.name:'—'):nm+': идёт Stage '+Tx.mg.stage,d:Tx.phase==='done'?'Победитель забирает '+pz+' G призовых.':'Сетки всех стадий — на странице турнира.'})}else items.push({k:'MAJOR',t:'Анонс: '+nm,d:pz+' G призовых, 32 команды, 3 стадии Swiss и плей-офф. Старт '+st+'.'})});
+ items.push({k:'ОБНОВЛЕНИЕ',t:'Обновление лиги: 2 новых Major',d:'Iron Circuit Major 2027 и Standland Grand Slam Major 2027 добавлены в календарь, на карту, в Pick\'Em и админ-пульт. Теперь в сезоне 5 Major.'});
  SD.xf.filter(x=>x.id.slice(-1)!=='b').slice(-4).reverse().forEach(x=>{const A=refTeam(x.from),B=refTeam(x.to);if(A&&B)items.push({k:'ТРАНСФЕР',t:x.n+' переходит из '+A.name+' в '+B.name,d:'Сумма сделки '+fm(x.fee)+' G. Состав обеих команд обновлён.'})});
  TOURS.forEach(t=>{if(isMj(t.id))return;const Td=SD.tours[t.id];if(Td&&Td.phase==='done'&&Td.champ){const c=refTeam(Td.champ);if(c)items.push({k:t.tl,t:'🏆 '+c.name+' выигрывает '+t.name,d:'Призовой фонд '+fm(t.prize)+' G · +150 VRS за первое место.'})}});
  const top=refTeam(allRefs()[0]);if(top)items.push({k:'VRS',t:top.name+' удерживает #1',d:'Мировой рейтинг: '+fm(top.pts)+' очков VRS. Преследователи уже дышат в спину.'});
@@ -2677,7 +2682,7 @@ document.addEventListener('change',e=>{const st=e.target.closest&&e.target.close
 document.addEventListener('input',e=>{if(/^kc/.test(e.target.id||''))calcBet()});
 // ================= ПАТЧ 18: ПЕРЕЛЁТЫ =================
 const CITIES=[['Копенгаген','🇩🇰',55.68,12.57],['Кёльн','🇩🇪',50.94,6.96],['Катовице','🇵🇱',50.26,19.02],['Стокгольм','🇸🇪',59.33,18.07],['Остин','🇺🇸',30.27,-97.74],['Рио-де-Жанейро','🇧🇷',-22.91,-43.17],['Дубай','🇦🇪',25.2,55.27],['Шанхай','🇨🇳',31.23,121.47],['Сингапур','🇸🇬',1.35,103.82],['Лондон','🇬🇧',51.5,-0.12],['Париж','🇫🇷',48.86,2.35],['Рим','🇮🇹',41.9,12.5],['Стамбул','🇹🇷',41.01,28.98],['Сеул','🇰🇷',37.57,126.98],['Токио','🇯🇵',35.68,139.69],['Сидней','🇦🇺',-33.87,151.21],['Монреаль','🇨🇦',45.5,-73.57],['Мехико','🇲🇽',19.43,-99.13],['Мумбаи','🇮🇳',19.08,72.88],['Прага','🇨🇿',50.08,14.44],['Рига','🇱🇻',56.95,24.11],['Варшава','🇵🇱',52.23,21.01],['Киев','🇺🇦',50.45,30.52],['Лиссабон','🇵🇹',38.72,-9.14],['Белград','🇷🇸',44.79,20.45]];
-const TCITY={8:0,24:5,25:6};
+const TCITY={8:0,24:5,25:6,26:7,27:8};
 function tCity(t){const i=TCITY[t.id]!=null?TCITY[t.id]:(t.id*7)%CITIES.length;return CITIES[i]}
 const HOMES=CITIES.map((c,i)=>[i,c]);
 function flyHome(){const i=ld('sl_home',22);return CITIES[i]||CITIES[22]}
