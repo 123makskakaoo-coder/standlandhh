@@ -756,7 +756,7 @@ function migrateV11(d){if(d.v>=11)return;const teams=d.teams||[];
  d.v=11}
 function migrateV12(d){if(d.v>=12)return;if(d.tours&&d.tours[8])delete d.tours[8];d.v=12}
 function normDoc(d){d=d&&typeof d==='object'?d:{};
- const doc={v:+(d.v||0),teams:Array.isArray(d.teams)?d.teams:[],regs:d.regs&&typeof d.regs==='object'?d.regs:{},tours:d.tours&&typeof d.tours==='object'?d.tours:{},msgs:Array.isArray(d.msgs)?d.msgs:[],adj:d.adj&&typeof d.adj==='object'?d.adj:{},roster:d.roster&&typeof d.roster==='object'?d.roster:{},xf:Array.isArray(d.xf)?d.xf:[],xfS:typeof d.xfS==='number'?d.xfS:null,rev:+d.rev||0};
+ const doc={v:+(d.v||0),teams:Array.isArray(d.teams)?d.teams:[],regs:d.regs&&typeof d.regs==='object'?d.regs:{},tours:d.tours&&typeof d.tours==='object'?d.tours:{},msgs:Array.isArray(d.msgs)?d.msgs:[],adj:d.adj&&typeof d.adj==='object'?d.adj:{},roster:d.roster&&typeof d.roster==='object'?d.roster:{},xf:Array.isArray(d.xf)?d.xf:[],xfS:typeof d.xfS==='number'?d.xfS:null,xadd:d.xadd&&typeof d.xadd==='object'?d.xadd:{},xdel:d.xdel&&typeof d.xdel==='object'?d.xdel:{},rev:+d.rev||0};
  const seed=seedMsgs();
  if(!doc.msgs.length)doc.msgs=seed;
  else if(doc.v<4){const have=new Set(doc.msgs.map(m=>m.id));seed.forEach(s=>{if(!have.has(s.id))doc.msgs.push(s)})}
