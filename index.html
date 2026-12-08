@@ -917,7 +917,9 @@ function seedRefs(t){const bw=t.band?t.band[1]-t.band[0]+1:BASE.length,drift=SD?
 function T(tid){return (SD&&SD.tours[tid])||{phase:'reg',sr:[],po:{}}}
 function regsOf(tid){const t=TOURS.find(x=>x.id==tid);if(!t)return[];const seen=new Set(),out=[];
  const ok=r=>{if(t.closed||!t.band||String(r).startsWith('b:'))return true;const rk=rankOf(r);return rk>=t.band[0]&&rk<=t.band[1]};
- for(const r of seedRefs(t).concat((SD.regs[tid]||[]))){if(!seen.has(r)&&refTeam(r)&&ok(r)){seen.add(r);out.push(r)}}return out}
+ const xd=(SD.xdel&&SD.xdel[tid])||[],xa=(SD.xadd&&SD.xadd[tid])||[];
+ for(const r of seedRefs(t).concat((SD.regs[tid]||[]))){if(!seen.has(r)&&!xd.includes(r)&&refTeam(r)&&ok(r)){seen.add(r);out.push(r)}}
+ for(const r of xa){if(!seen.has(r)&&!xd.includes(r)&&refTeam(r)){seen.add(r);out.push(r)}}return out}
 function phaseLabel(Td){const ph=Td.phase;if(ph==='swiss'&&Td.mg)return `Stage ${Td.mg.stage} · Swiss · раунд ${Td.swR||1}`;switch(ph){case 'swiss':return `Swiss · раунд ${Td.swR||1}`;case 'qf':return 'Плей-офф · 1/4';case 'sf':return 'Плей-офф · 1/2';case 'fin':return 'Финал';case 'done':return 'Завершён';default:return 'Регистрация'}}
 function phaseTag(ph){return ph==='done'?'<span class="tag done">Завершён</span>':(!ph||ph==='reg')?'<span class="tag">Регистрация</span>':'<span class="tag live">Идёт</span>'}
 const tourPhaseTag=(t,Td)=>(t.closed&&(!Td||!Td.phase||Td.phase==='reg'))?'<span class="tag">Приглашения</span>':phaseTag(Td?Td.phase:'reg');
@@ -1534,11 +1536,10 @@ function winChances(tid){const refs=isMj(tid)?majorsAll():regsOf(tid);
  <div class="odds">${top.map((x,i)=>{const t=refTeam(x.ref);return `<div class="oddrow"><span class="num">${i+1}</span><span class="odalign">${av(t.av,20)}<span>${esc(t.name)}</span></span><span class="obar"><i style="width:${Math.max(4,Math.round(x.p/maxP*100))}%"></i></span><span class="opct">${pctTxt(x.p)}</span></div>`}).join('')}</div>`}
 const fillW=m=>{if(m.b==null)m.w='A';else if(m.w==null){const inf=mInfo(m);m.w=Math.random()<inf.pA?'A':'B'}};
 function playAllBox(tid,t,ph){if(ph==='done'||!ADM)return '';
- const mine=myTeamRefs();
- return `<div class="box" style="margin-top:18px;text-align:center"><span class="kicker">ТОЛЬКО ДЛЯ АДМИНИСТРАТОРА</span><h2 style="margin:8px 0">⚡ Сыграть турнир</h2><div class="muted" style="font-size:12px;margin-bottom:12px">${mine.length?'Твои команды заходят в сетку сами. ':''}Турнир «${esc(t.name)}» пройдёт целиком до финала за один клик, очки и ставки пересчитаются сразу.</div><button class="btn" type="button" data-z31="tplayall|${tid}">Сыграть турнир</button></div>`}
+ return `<div class="box" style="margin-top:18px;text-align:center"><span class="kicker">ТОЛЬКО ДЛЯ АДМИНИСТРАТОРА</span><h2 style="margin:8px 0">⚡ Сыграть турнир</h2><div class="muted" style="font-size:12px;margin-bottom:12px">Турнир «${esc(t.name)}» пройдёт целиком до финала за один клик, очки и ставки пересчитаются сразу.</div><button class="btn" type="button" data-z31="tplayall|${tid}">Сыграть турнир</button></div>`}
 async function playTour(tid){if(!ADM||busy||!SD)return;const t=TOURS.find(x=>x.id==tid);if(!t)return;
  const Td0=SD.tours[tid];if(Td0&&Td0.phase==='done')return;
- const major=isMj(tid);if(!major&&(!Td0||!Td0.phase||Td0.phase==='reg')&&regsOf(tid).length<4&&myTeamRefs().length+regsOf(tid).length<4){toast('Для этого турнира мало участников','err');return}
+ const major=isMj(tid);if(!major&&(!Td0||!Td0.phase||Td0.phase==='reg')&&regsOf(tid).length<4){toast('Для этого турнира мало участников','err');return}
  busy=true;
  try{let gain=0;
   await mutate(d=>{const Td=d.tours[tid]=d.tours[tid]||{};
@@ -1550,7 +1551,6 @@ async function playTour(tid){if(!ADM||busy||!SD)return;const t=TOURS.find(x=>x.i
      else{const key=Td.phase==='fin'?'f':Td.phase,list=(Td.po&&Td.po[key])||[];list.forEach(fillW);gain+=mgAdvance(d,tid,Td)}}
     return}
    if(!Td.phase||Td.phase==='reg'){
-    d.regs=d.regs||{};const arr=d.regs[tid]=d.regs[tid]||[];myTeamRefs().forEach(r=>{if(!arr.includes(r))arr.push(r)});
     const regs=regsOf(tid);if(regs.length<4)throw 0;
     const ents=regs.map(r=>{const q=refTeam(r);return {ref:r,pts:q?q.pts:1}}).sort((a,b)=>b.pts-a.pts),size=ents.length,r1=[];
     for(let i=0;i<Math.floor(size/2);i++)r1.push({a:ents[i].ref,b:ents[size-1-i].ref,w:null});
@@ -1570,6 +1570,12 @@ async function playTour(tid){if(!ADM||busy||!SD)return;const t=TOURS.find(x=>x.i
   route()}
  catch(e){toast('Не удалось сыграть турнир','err')}
  finally{busy=false}}
+function xaBox(tid,regs){const set=new Set(regs),opts=allRefs().filter(r=>!set.has(r)&&refTeam(r)).map(r=>`<option value="${r}">#${rankOf(r)} ${esc(refTeam(r).name)}</option>`).join('');
+ return `<div class="phasebar" style="margin-top:12px"><span class="kicker">АДМИН: КОМАНДЫ ТУРНИРА</span><select id="xaSel" style="max-width:320px">${opts}</select><button type="button" data-xadd="${tid}">Добавить команду</button><span class="muted" style="font-size:12px">Чтобы убрать команду, нажми ✕ рядом с ней.</span></div>`}
+async function admAddTeam(tid){if(!ADM||busy)return;const sel=$('#xaSel'),r=sel&&sel.value;if(!r||!refTeam(r))return;busy=true;
+ try{await mutate(d=>{d.xadd=d.xadd||{};d.xdel=d.xdel||{};const a=d.xadd[tid]=d.xadd[tid]||[];if(!a.includes(r))a.push(r);d.xdel[tid]=(d.xdel[tid]||[]).filter(x=>x!==r)});toast('Команда добавлена в турнир');route()}finally{busy=false}}
+async function admDelTeam(tid,r){if(!ADM||busy)return;busy=true;
+ try{await mutate(d=>{d.xadd=d.xadd||{};d.xdel=d.xdel||{};d.xadd[tid]=(d.xadd[tid]||[]).filter(x=>x!==r);if(d.regs&&d.regs[tid])d.regs[tid]=d.regs[tid].filter(x=>x!==r);const x=d.xdel[tid]=d.xdel[tid]||[];if(!x.includes(r))x.push(r)});toast('Команда убрана из турнира');route()}finally{busy=false}}
 function tourPage(tid){const t=TOURS.find(x=>x.id==tid);if(!t||!SD)return '<div class="box">Турнир не найден</div>';
  const Td=SD.tours[tid],regs=regsOf(tid),ph=Td?Td.phase:'reg',isMg=isMj(tid);
  const mine=myTeamRefs().filter(r=>!regs.includes(r));
@@ -1603,7 +1609,7 @@ function tourPage(tid){const t=TOURS.find(x=>x.id==tid);if(!t||!SD)return '<div 
  ${st&&ph!=='reg'?`<h2 style="margin-top:18px">Таблица Swiss</h2><table class="stg"><tr><th>#</th><th>Команда</th><th>Победы</th><th>Пор.</th><th>VRS</th></tr>${st.map((e,i)=>`<tr><td class="num">${i+1}</td><td>${teamLink(e.ref,22)}</td><td><b>${e.wins}</b></td><td>${e.losses||0}</td><td class="pts">${fm(e.pts)}</td></tr>`).join('')}</table>`:''}
  ${Td&&Td.places?`<p class="muted" style="font-size:12px;margin-top:12px">Очки VRS за места: 1-е +150 · 2-е +100 · 3-е +70 · 4-е +50 · 1/4 +25</p>`:''}
  ${isMg?`<h2 style="margin-top:18px">Участники</h2>${majorParticipants(Td)}`:`<h2 style="margin-top:18px">Участники (${regs.length})</h2>
- <div class="reglist">${regs.map((r,i)=>{const x=refTeam(r);return `<div class="regitem">${av(x.av,22)}<span>${esc(x.name)}</span><span class="seed">#${i+1}</span></div>`}).join('')}</div>`}
+ <div class="reglist">${regs.map((r,i)=>{const x=refTeam(r);return `<div class="regitem">${av(x.av,22)}<span>${esc(x.name)}</span><span class="seed">#${i+1}</span>${ADM&&ph==='reg'?`<button type="button" class="linkbtn" data-xdel="${tid}|${r}" title="Убрать из турнира">✕</button>`:''}</div>`}).join('')}</div>${ADM&&ph==='reg'?xaBox(tid,regs):''}`}
  ${ph==='reg'&&ADM&&!isMg?`<p style="margin-top:12px"><button class="linkbtn" type="button" data-reset="${tid}">Сбросить турнир</button></p>`:''}</div>`}
 function bets(){return betsStats()+betsBase()}
 function betsBase(){if(!SD)return '<div class="box muted">Загрузка…</div>';
@@ -3401,6 +3407,8 @@ document.addEventListener('click',e=>{
  const mst=el('[data-mstart]');if(mst){mgStart(+mst.dataset.mstart);return}
  const pg=el('[data-pg]');if(pg){page=+pg.dataset.pg;$('#app').innerHTML=rank();return}
  const avt=el('[data-av]');if(avt){sel=+avt.dataset.av;custom=null;const pv=$('#pv');if(pv)pv.innerHTML=av(sel,64);$$('[data-av]').forEach(x=>x.classList.toggle('sel',x.dataset.av==sel));return}
+ const xad=el('[data-xadd]');if(xad){admAddTeam(+xad.dataset.xadd);return}
+ const xdl=el('[data-xdel]');if(xdl){const v=xdl.dataset.xdel,k=v.indexOf('|');admDelTeam(+v.slice(0,k),v.slice(k+1));return}
  const reg=el('[data-reg]');if(reg){register(+reg.dataset.reg);return}
  const dr=el('[data-draw]');if(dr){draw(+dr.dataset.draw);return}
  const rs=el('[data-reset]');if(rs){resetTour(+rs.dataset.reset);return}
