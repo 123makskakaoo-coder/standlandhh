@@ -619,6 +619,30 @@ body.noanim *,body.noanim *:before,body.noanim *:after{animation:none!important;
 .flyopts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.flyopts .btn2{text-align:center;line-height:1.4;padding:8px 4px}
 .flyline{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:22px}.flytrack{flex:1;position:relative;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}.flytrack u{position:absolute;top:-13px;text-decoration:none;font-size:20px;transform:translateX(-50%)}
 @media(max-width:520px){.flyopts{grid-template-columns:1fr}}
+
+/* ===== v2 design ===== */
+:root{--r:14px;--acc2:var(--red);--fs:14px}
+body{font-size:var(--fs)}
+[data-round="1"] .box,[data-round="1"] .hero,[data-round="1"] .stat,[data-round="1"] .tcard{border-radius:var(--r);border-width:1.5px}
+[data-round="1"] .hero{box-shadow:0 18px 50px -18px rgba(0,0,0,.35)}
+[data-round="1"] button,[data-round="1"] .btn,[data-round="1"] input,[data-round="1"] select,[data-round="1"] textarea{border-radius:10px}
+[data-round="1"] .box{box-shadow:0 8px 24px -14px rgba(0,0,0,.3)}
+[data-acc]{--red:var(--acc2)}
+[data-dense="1"] .box{padding:12px;margin-bottom:12px}[data-dense="1"] td{padding:4px 8px}[data-dense="1"] main{margin-top:12px}
+[data-motion="0"] *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+[data-theme="dark"]{--paper:#0b0e18;--card:#141a2b;--ink:#eaeefb;--mut:#98a2c0;--line:#27304a;--goldbg:#3a2f0d;--gold:#ffc44d;--teal:#38d6b0}
+[data-theme="dark"] body{background-image:none}
+[data-theme="dark"] header{background:rgba(11,14,24,.94)}
+[data-theme="dark"] .logo .lb{background:#eaeefb;color:#0b0e18}
+[data-theme="dark"] button,[data-theme="dark"] .btn{background:var(--acc2);border-color:var(--acc2);color:#fff}
+#sprog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:200;transition:width .1s}
+#totop{position:fixed;right:16px;bottom:18px;z-index:90;width:42px;height:42px;padding:0;border-radius:50%;display:none;font-size:18px}
+#pal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;display:none;align-items:flex-start;justify-content:center;padding-top:12vh}
+#pal.on{display:flex}#pal>div{width:min(520px,92vw);background:var(--card);border:2px solid var(--ink);border-radius:var(--r);padding:12px}
+#pal input{width:100%}#pal a{display:block;padding:8px 10px;border-radius:8px}#pal a.sel,#pal a:hover{background:var(--goldbg)}
+.labg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.labg .lc{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}
+.labg .lc b{display:block;margin-bottom:6px}.sw{display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);margin:2px;cursor:pointer;padding:0}
 </style></head><body>
 <header><div class="hw">
 <a class="logo" href="#/"><span class="lb">SL</span>STAND<b>LAND</b> <span class="tag adm" id="adm" style="display:none">ADMIN</span></a>
@@ -856,8 +880,8 @@ const TOURS=[
  {id:23,name:'FastCup Open Series',tl:'T5',band:[601,1000],prize:9000,date:'11 янв 2027'},
  {id:24,name:'LikeDebris Major 2026',tl:'MAJOR',band:[1,40],prize:200000,date:'5–13 дек 2026',closed:true,major:true},
  {id:25,name:'Fireoke Major Winline #3 2026',tl:'MAJOR',band:[1,40],prize:20000000,date:'14–22 дек 2026',closed:true,major:true},
- {id:26,name:'Iron Circuit Major 2027',tl:'MAJOR',band:[1,40],prize:500000,date:'24–31 дек 2026',closed:true,major:true},
- {id:27,name:'Standland Grand Slam Major 2027',tl:'MAJOR',band:[1,40],prize:1000000,date:'1–9 фев 2027',closed:true,major:true}];
+ {id:26,name:'Frostbyte Major 2026',tl:'MAJOR',band:[1,40],prize:500000,date:'23–31 дек 2026',closed:true,major:true},
+ {id:27,name:'Standland Grand Major 2027',tl:'MAJOR',band:[1,40],prize:1000000,date:'1–9 фев 2027',closed:true,major:true}];
 const bandTxt=t=>`#${fm(t.band[0])}–#${fm(t.band[1])}`;
 function seedRefs(t){const bw=t.band?t.band[1]-t.band[0]+1:BASE.length,drift=SD?Math.min(SD.teams.length,Math.max(0,Math.floor((bw-16)/2))):0,lo=Math.max(0,(t.band?t.band[0]:1)-1),hi=Math.min(BASE.length-1,(t.band?t.band[1]:BASE.length)-1-drift);if(hi<lo)return[];
  const r=rng(7300+t.id*97),span=hi-lo+1,seen=new Set(),out=[];let g=0;while(out.length<15&&g++<9000){const i=lo+Math.floor(r()*span);if(seen.has(i))continue;seen.add(i);out.push('b:'+i)}return out}
@@ -1425,15 +1449,14 @@ function majorView(tid){const Td=SD.tours[tid],mg=Td&&Td.mg;let html='';
  const po=['qf','sf','fin','done'].includes(Td&&Td.phase);
  html+=`<h2 style="font-size:16px;margin:22px 0 10px">Плей-офф · топ-8 Stage 3</h2>`+(po?playoffBracket(tid):'<div class="pbkwrap '+(compactB?'cmpt':'')+'"><div class="pbk" id="pbk"><div class="pbkcol"><h4>Четвертьфиналы</h4>'+tbdCard().repeat(4)+'</div><div class="pbkcol"><h4>Полуфиналы</h4>'+tbdCard().repeat(2)+'</div><div class="pbkcol"><h4>Гранд-финал</h4>'+tbdCard()+'</div></div></div>');
  return html}
-function cineName(){const h=location.hash.split('/tour/')[1],id=h?parseInt(h):MG,t=TOURS.find(x=>x.id==(isMj(id)?id:MG));return esc((t?t.name:'MAJOR').toUpperCase())}
 function playCine(c){const old=$('#cine');if(old)old.remove();const d=document.createElement('div');d.id='cine';
  const champ=String(c.k).startsWith('champ');let inner='';
  if(champ){const t=refTeam(c.champ),nm=t?t.name:'Чемпион';
-  inner=`<div class="cwrap"><div class="ck">${cineName()}</div><div class="cup">🏆</div><div class="ct">${esc(nm)}</div><div class="cs">поднимает кубок Major · чемпион сезона 26/27</div></div>`}
+  inner=`<div class="cwrap"><div class="ck">PGL SYNDICATED MAJOR 2027</div><div class="cup">🏆</div><div class="ct">${esc(nm)}</div><div class="cs">поднимает кубок Major · чемпион сезона 26/27</div></div>`}
  else{const st=c.n===4?'ПЛЕЙ-ОФФ':'STAGE '+c.n;
   const sub=c.n===4?'Топ-8 Stage 3 выходят в плей-офф Bo3':('Stage '+(c.n-1)+' завершён · 8 команд прошли дальше');
   const avs=(c.adv||[]).map((r,i)=>{const t=refTeam(r);return t?`<span style="animation-delay:${.35+i*.07}s">${av(t.av,46)}<i>${esc(t.name)}</i></span>`:''}).join('');
-  inner=`<div class="cwrap"><div class="ck">${cineName()}</div><div class="ct">${st}</div><div class="cs">${sub}</div><div class="cav">${avs}</div></div>`}
+  inner=`<div class="cwrap"><div class="ck">PGL SYNDICATED MAJOR 2027</div><div class="ct">${st}</div><div class="cs">${sub}</div><div class="cav">${avs}</div></div>`}
  d.innerHTML=inner;document.body.appendChild(d);
  if(champ){for(let i=0;i<80;i++){const s=document.createElement('span');s.className='conf';s.style.left=(Math.random()*100)+'%';s.style.background=['#ffc44d','#ff5c3a','#2fd6a8','#6d8dff','#ffffff'][i%5];s.style.animationDuration=(1.6+Math.random()*2.4)+'s';s.style.animationDelay=(Math.random()*1.4)+'s';d.appendChild(s)}}
  setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),500)},champ?5600:4400);
@@ -1639,10 +1662,9 @@ function newsPage(){if(!SD)return '<div class="box muted">Загрузка…</d
   else if(Td8.phase==='swiss'){const adv=Object.values(mg.adv||{}).reduce((a,x)=>a+(x?x.length:0),0);items.push({k:'MAJOR',t:'Major: идёт Stage '+mg.stage,d:'Уже разыграно '+adv+' из 24 путёвок между стадиями. Сетки всех стадий — на странице турнира.'})}
   else if(['qf','sf','fin'].includes(Td8.phase)){items.push({k:'MAJOR',t:'Major: плей-офф',d:'Топ-8 Stage 3 рубятся Bo3 на вылет. Финал — 29 января 2027.'})}
   else items.push({k:'MAJOR',t:'Major собран: 32 команды',d:'#1–8 стартуют в Stage 3, #9–16 — в Stage 2, #17–32 — в Stage 1. Стадии открывает администратор.'})}
- {const T3=SD.tours[MG3];if(T3&&T3.mg){const c=T3.phase==='done'?refTeam(T3.champ):null;items.push({k:'MAJOR',t:T3.phase==='done'?'Fireoke Major Winline #3: кубок у '+(c?c.name:'—'):'Fireoke Major Winline #3: идёт Stage '+T3.mg.stage,d:'Главный турнир сезона, призовой фонд 20 000 000 G.'})}else items.push({k:'MAJOR',t:'Анонс: Fireoke Major Winline #3 2026',d:'20 000 000 G призовых, 32 команды, 3 стадии Swiss и плей-офф. Старт 14 декабря.'})}
+{const T4=SD.tours[MG4],T5=SD.tours[MG5];items.push({k:'MAJOR',t:'Анонс: Frostbyte Major 2026',d:'500 000 G призовых, 32 команды, 3 стадии Swiss и плей-офф. Старт 23 декабря.'});items.push({k:'MAJOR',t:'Анонс: Standland Grand Major 2027',d:'1 000 000 G призовых, финал сезона. Старт 1 февраля.'})}
+  {const T3=SD.tours[MG3];if(T3&&T3.mg){const c=T3.phase==='done'?refTeam(T3.champ):null;items.push({k:'MAJOR',t:T3.phase==='done'?'Fireoke Major Winline #3: кубок у '+(c?c.name:'—'):'Fireoke Major Winline #3: идёт Stage '+T3.mg.stage,d:'Главный турнир сезона, призовой фонд 20 000 000 G.'})}else items.push({k:'MAJOR',t:'Анонс: Fireoke Major Winline #3 2026',d:'20 000 000 G призовых, 32 команды, 3 стадии Swiss и плей-офф. Старт 14 декабря.'})}
  {const T2=SD.tours[MG2];if(T2&&T2.mg){const c=T2.phase==='done'?refTeam(T2.champ):null;items.push({k:'MAJOR',t:T2.phase==='done'?'LikeDebris Major: кубок у '+(c?c.name:'—'):'LikeDebris Major 2026: идёт Stage '+T2.mg.stage,d:T2.phase==='done'?'Победитель забирает 200 000 G призовых.':'Новый Major лиги — сетки всех стадий на странице турнира.'})}else items.push({k:'MAJOR',t:'Анонс: LikeDebris Major 2026',d:'200 000 G призовых, 32 команды, 3 стадии Swiss и плей-офф. Старт 5 декабря.'})}
- [[26,'Iron Circuit Major 2027','500 000','24 декабря'],[27,'Standland Grand Slam Major 2027','1 000 000','1 февраля']].forEach(([id,nm,pz,st])=>{const Tx=SD.tours[id];if(Tx&&Tx.mg){const c=Tx.phase==='done'?refTeam(Tx.champ):null;items.push({k:'MAJOR',t:Tx.phase==='done'?nm+': кубок у '+(c?c.name:'—'):nm+': идёт Stage '+Tx.mg.stage,d:Tx.phase==='done'?'Победитель забирает '+pz+' G призовых.':'Сетки всех стадий — на странице турнира.'})}else items.push({k:'MAJOR',t:'Анонс: '+nm,d:pz+' G призовых, 32 команды, 3 стадии Swiss и плей-офф. Старт '+st+'.'})});
- items.push({k:'ОБНОВЛЕНИЕ',t:'Обновление лиги: 2 новых Major',d:'Iron Circuit Major 2027 и Standland Grand Slam Major 2027 добавлены в календарь, на карту, в Pick\'Em и админ-пульт. Теперь в сезоне 5 Major.'});
  SD.xf.filter(x=>x.id.slice(-1)!=='b').slice(-4).reverse().forEach(x=>{const A=refTeam(x.from),B=refTeam(x.to);if(A&&B)items.push({k:'ТРАНСФЕР',t:x.n+' переходит из '+A.name+' в '+B.name,d:'Сумма сделки '+fm(x.fee)+' G. Состав обеих команд обновлён.'})});
  TOURS.forEach(t=>{if(isMj(t.id))return;const Td=SD.tours[t.id];if(Td&&Td.phase==='done'&&Td.champ){const c=refTeam(Td.champ);if(c)items.push({k:t.tl,t:'🏆 '+c.name+' выигрывает '+t.name,d:'Призовой фонд '+fm(t.prize)+' G · +150 VRS за первое место.'})}});
  const top=refTeam(allRefs()[0]);if(top)items.push({k:'VRS',t:top.name+' удерживает #1',d:'Мировой рейтинг: '+fm(top.pts)+' очков VRS. Преследователи уже дышат в спину.'});
@@ -2232,7 +2254,7 @@ MORE.unshift({p:'all',i:'🧭',n:'Все разделы',d:'Поиск по вк
 MORE.unshift({p:'lotto',i:'🎟',n:'Лотерея',d:'Билеты и тираж'},{p:'dice',i:'🎲',n:'Кости',d:'Больше или меньше'},{p:'sched',i:'🗓',n:'Расписание',d:'Все турниры по датам'},{p:'wmap',i:'🌍',n:'Карта турниров',d:'Города и перелёты'},{p:'trend',i:'📈',n:'Динамика',d:'Рост твоей команды'});
 MORE.unshift({p:'camp',i:'🏋️',n:'Буткемп',d:'Тренировки команды'},{p:'spon',i:'🤝',n:'Спонсоры',d:'Ежедневный доход'},{p:'wheel',i:'🎡',n:'Колесо удачи',d:'Спин раз в день'},{p:'tsim',i:'🧮',n:'Симулятор турнира',d:'Шансы на победу'},{p:'draft',i:'📋',n:'Фэнтези-драфт',d:'Собери состав дня'},{p:'h2h',i:'⚔️',n:'Команда на команду',d:'Сравнение и шансы'},{p:'rec2',i:'🏅',n:'Рекорды лиги',d:'Титулы, MVP, форма'},{p:'wish',i:'🛒',n:'Список желаний',d:'Игроки на покупку'},{p:'guess',i:'❓',n:'Угадай команду',d:'По составу'},{p:'press',i:'🎤',n:'Пресс-центр',d:'Цитаты и заголовки'});
 MORE.unshift({p:'fly',i:'✈️',n:'Перелёты',d:'Долети до турнира'});
-MORE.push({p:'live',i:'📺',n:'Лайв-центр',d:'Все матчи — смотри и ставь'},{p:'pickem',i:'🏆',n:'Pick\'Em',d:'Прогноз на Major'},{p:'biz',i:'💼',n:'Тренеры и мерч',d:'Пассивный доход'},{p:'scout',i:'🔎',n:'Скаут-отчёт',d:'Разбор любой команды'},{p:'hl',i:'🎞',n:'Хайлайты',d:'ACE и клатчи из матчей'},{p:'records',i:'📈',n:'Рекорды',d:'Лидеры по просмотренным'},{p:'oracle',i:'🔮',n:'Оракул',d:'Конверт дня'});
+MORE.push({p:'live',i:'📺',n:'Лайв-центр',d:'Все матчи — смотри и ставь'},{p:'pickem',i:'🏆',n:'Pick\'Em',d:'Прогноз на Major'},{p:'biz',i:'💼',n:'Тренеры и мерч',d:'Пассивный доход'},{p:'scout',i:'🔎',n:'Скаут-отчёт',d:'Разбор любой команды'},{p:'hl',i:'🎞',n:'Хайлайты',d:'ACE и клатчи из матчей'},{p:'records',i:'📈',n:'Рекорды',d:'Лидеры по просмотренным'},{p:'oracle',i:'🔮',n:'Оракул',d:'Конверт дня'},{p:'lab',i:'✨',n:'Новинки 2.0',d:'Тема, палитра, 20 фишек'});
 MORE.push({p:'transfers',i:'🔁',n:'Трансферы',d:'Игроки меняют команды'});
 // ================= ПАТЧ 8: СЛУХИ, АРКАДА, ПРОГНОЗЫ, ДУЭЛИ, КАЛЕНДАРЬ, БАНК, ТОПЫ, БОЛЕЛЬЩИК =================
 MORE.push({p:'rumors',i:'🗞',n:'Слухи дня',d:'10 слухов · правда или фейк'},{p:'arcade',i:'🕹',n:'Аркада',d:'Кликер, мемори, реакция и др.'},{p:'predict',i:'🔮',n:'Прогнозы',d:'Блиц-прогноз и фэнтези'},{p:'duel',i:'⚔️',n:'Дуэли',d:'Игрок vs игрок, команда мечты'},{p:'cal',i:'📅',n:'Календарь',d:'Турниры и ежедневный адвент'},{p:'bank',i:'🏦',n:'Банк',d:'Вклады и лотерея'},{p:'tops',i:'📊',n:'Топы',d:'Лучшие игроки, цены, карты'},{p:'fan',i:'🎖',n:'Болельщик',d:'Уровень, титулы, награды'});
@@ -2632,7 +2654,7 @@ function lineupPage(){if(!SD)return '<div class="box muted">Загрузка…<
  <div class="rumres ${miss.length||avg<tavg?'bad':'good'}" style="margin-top:12px">${miss.length?'Не закрыты роли: <b>'+miss.join(', ')+'</b>. ':'Все роли закрыты. '}${weak?'Слабое звено: <b>'+esc(weak.p.n)+'</b> (OVR '+weak.o+'). ':''}${avg<tavg?'До уровня топ-10 не хватает '+(tavg-avg).toFixed(1)+' OVR.':'Состав на уровне топ-10.'}</div></div>
  <div class="box"><h2>Выгодные покупки</h2><span class="pts">Игроки из топ-200, которые сильнее твоего слабого звена и дают максимум OVR за голду.</span>${pool.map(z=>`<div class="item" style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line)"><span>${pLink(z.x)} <span class="tag">${esc(z.x.p.r)}</span> <span class="pts">${esc(z.x.team)}</span></span><span><b class="gold">OVR ${z.o}</b> · ${fm(z.pr)} G</span></div>`).join('')||'<p class="muted">Подходящих нет.</p>'}</div>`}
 // помощь
-const CHLOG=[['4 дек','Fireoke Major Winline #3 (20 000 000 G), просмотр матчей, лайв-центр, Pick\'Em, мерч и тренеры, скаут-отчёты, хайлайты, оракул'],['3 дек','Трансферы между командами (50 переходов в сутки), реальные логотипы, тир 5 — места 601–1000'],['2 дек','Профили игроков, MVP турниров, зал славы, слухи дня, аркада, прогнозы, дуэли, календарь, банк, топы, уровень болельщика'],['1 дек','Карточки, матч-центр, Playerdle, викторина, карты и вето; LikeDebris Major 2026']];
+const CHLOG=[['8 дек','Новый дизайн и тёмная тема, Frostbyte Major 2026 (500 000 G), Standland Grand Major 2027 (1 000 000 G), страница «Новинки 2.0», палитра команд Ctrl+K'],['4 дек','Fireoke Major Winline #3 (20 000 000 G), просмотр матчей, лайв-центр, Pick\'Em, мерч и тренеры, скаут-отчёты, хайлайты, оракул'],['3 дек','Трансферы между командами (50 переходов в сутки), реальные логотипы, тир 5 — места 601–1000'],['2 дек','Профили игроков, MVP турниров, зал славы, слухи дня, аркада, прогнозы, дуэли, календарь, банк, топы, уровень болельщика'],['1 дек','Карточки, матч-центр, Playerdle, викторина, карты и вето; LikeDebris Major 2026']];
 const FAQ=[['Как повысить место в рейтинге?','Покупай игроков в магазине: каждая покупка даёт +10 VRS. Ещё очки приносят места на турнирах.'],['Как работают ставки?','В лайве или в сетке турнира нажми коэффициент на команде, введи ставку. Когда админ внесёт результат, выигрыш зачисляется автоматически.'],['Что такое Major?','Главный турнир: 32 команды, три стадии Swiss до 3 побед (3-0 и 3-1 проходят, 0-3 и 1-3 вылетают) и плей-офф. Матчи можно смотреть по раундам.'],['Как играют трансферы?','Каждые сутки команды меняются игроками (25 обменов). Составы и рейтинг обновляются сами, всё видно во вкладке «Трансферы».'],['Где мои данные?','Голда, ставки и прогресс хранятся в твоём браузере. Резервная копия: «Настройки» → экспорт. Состав команд и турниры общие для всех.'],['Как получить голду бесплатно?','Бонусы, адвент, оракул, квесты, аркада, бизнес с мерчом, слухи дня и просмотр матчей.']];
 const KEYS=[['g h','Штаб'],['g r','Рейтинг'],['g t','Турниры'],['g b','Ставки'],['g s','Магазин'],['g l','Лайв-центр'],['g f','Лента'],['/ или Ctrl+K','Поиск'],['?','Эта справка']];
 function helpPage(){return `<div class="box"><span class="kicker">ПОМОЩЬ</span><h2 style="margin:10px 0 8px">Как это работает</h2>${FAQ.map(f=>`<details class="faq"><summary>${f[0]}</summary><p class="pts">${f[1]}</p></details>`).join('')}</div>
@@ -2682,7 +2704,7 @@ document.addEventListener('change',e=>{const st=e.target.closest&&e.target.close
 document.addEventListener('input',e=>{if(/^kc/.test(e.target.id||''))calcBet()});
 // ================= ПАТЧ 18: ПЕРЕЛЁТЫ =================
 const CITIES=[['Копенгаген','🇩🇰',55.68,12.57],['Кёльн','🇩🇪',50.94,6.96],['Катовице','🇵🇱',50.26,19.02],['Стокгольм','🇸🇪',59.33,18.07],['Остин','🇺🇸',30.27,-97.74],['Рио-де-Жанейро','🇧🇷',-22.91,-43.17],['Дубай','🇦🇪',25.2,55.27],['Шанхай','🇨🇳',31.23,121.47],['Сингапур','🇸🇬',1.35,103.82],['Лондон','🇬🇧',51.5,-0.12],['Париж','🇫🇷',48.86,2.35],['Рим','🇮🇹',41.9,12.5],['Стамбул','🇹🇷',41.01,28.98],['Сеул','🇰🇷',37.57,126.98],['Токио','🇯🇵',35.68,139.69],['Сидней','🇦🇺',-33.87,151.21],['Монреаль','🇨🇦',45.5,-73.57],['Мехико','🇲🇽',19.43,-99.13],['Мумбаи','🇮🇳',19.08,72.88],['Прага','🇨🇿',50.08,14.44],['Рига','🇱🇻',56.95,24.11],['Варшава','🇵🇱',52.23,21.01],['Киев','🇺🇦',50.45,30.52],['Лиссабон','🇵🇹',38.72,-9.14],['Белград','🇷🇸',44.79,20.45]];
-const TCITY={8:0,24:5,25:6,26:7,27:8};
+const TCITY={8:0,24:5,25:6};
 function tCity(t){const i=TCITY[t.id]!=null?TCITY[t.id]:(t.id*7)%CITIES.length;return CITIES[i]}
 const HOMES=CITIES.map((c,i)=>[i,c]);
 function flyHome(){const i=ld('sl_home',22);return CITIES[i]||CITIES[22]}
@@ -3257,7 +3279,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 // ---------- роутер ----------
 function route(){const _y=window.scrollY,_h=location.hash;const h=location.hash.replace(/^#\/?/,'').split('/'),p=h[0]||'home';const a=$('#app');if(!a)return;
  $$('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.p===(p==='home'?'':p==='team'?'rank':p==='tour'?'tours':p)));
- const map={home,rank,tours,bets,shop,msgs,create,admin:adminPage,news:newsPage,stats:statsPage,hub,players,cards:cardsPage,mc:mcPage,hof:hofPage,rumors:rumorsPage,live:liveCenter,hq:hqPage,fly:flyPage,camp:campPage,slots:slotsPage,bj:bjPage,gnum:gnumPage,rps:rpsPage,timing:timingPage,hang:hangPage,anag:anagPage,mblitz:mblitzPage,gpl:gplPage,notes2:notes2Page,todo:todoPage,timer:timerPage,remind:remindPage,conv:convPage,movers:moversPage,bm:bmPage,csv:csvPage,best:bestPage,invite:invitePage,mytop:mytopPage,poll:pollPage,facts:factsPage,horo:horoPage,logogen:logogenPage,vcal:vcalPage,badges:badgesPage,sound:soundPage,rnd:rndPage,hubg:hubgPage,hubt:hubtPage,hubf:hubfPage,war:warPage,roul:roulPage,mines:minesPage,ttt:tttPage,g2048:g2048Page,simon:simonPage,dice20:dice20Page,namegen:namegenPage,week:weekPage,goldch:goldchPage,mcheck:mcheckPage,rcalc:rcalcPage,notesall:notesallPage,cmp3:cmp3Page,today:todayPage,cities:citiesPage,tactics:tacticsPage,elo:eloPage,advisor:advisorPage,weekly:weeklyPage,gloss:glossPage,mapsinfo:mapsinfoPage,econ:econPage,sens:sensPage,xhair:xhairPage,analytics:analyticsPage,errors:errorsPage,lotto:lottoPage,all:allPage,tx:txPage,net:netPage,find:findPage,dice:dicePage,sched:schedPage,wmap:wmapPage,trend:trendPage,spon:sponPage,wheel:wheelPage,tsim:tsimPage,draft:draftPage,h2h:h2hPage,rec2:rec2Page,wish:wishPage,guess:guessPage,press:pressPage,feed:feedPage,betpro:betProPage,goal:goalPage,lineup:lineupPage,help:helpPage,settings:setPage,ctl:ctlPage,pickem:pickemPage,biz:bizPage,scout:scoutPage,hl:hlPage,records:recPage,oracle:oraclePage,transfers:xfPage,arcade:arcadePage,predict:predictPage,duel:duelPage,cal:calPage,bank:bankPage,tops:topsPage,fan:fanPage,playerdle:pdPage,quiz:quizPage,maps:mapsPage};
+ const map={lab:()=>window.labPage(),home,rank,tours,bets,shop,msgs,create,admin:adminPage,news:newsPage,stats:statsPage,hub,players,cards:cardsPage,mc:mcPage,hof:hofPage,rumors:rumorsPage,live:liveCenter,hq:hqPage,fly:flyPage,camp:campPage,slots:slotsPage,bj:bjPage,gnum:gnumPage,rps:rpsPage,timing:timingPage,hang:hangPage,anag:anagPage,mblitz:mblitzPage,gpl:gplPage,notes2:notes2Page,todo:todoPage,timer:timerPage,remind:remindPage,conv:convPage,movers:moversPage,bm:bmPage,csv:csvPage,best:bestPage,invite:invitePage,mytop:mytopPage,poll:pollPage,facts:factsPage,horo:horoPage,logogen:logogenPage,vcal:vcalPage,badges:badgesPage,sound:soundPage,rnd:rndPage,hubg:hubgPage,hubt:hubtPage,hubf:hubfPage,war:warPage,roul:roulPage,mines:minesPage,ttt:tttPage,g2048:g2048Page,simon:simonPage,dice20:dice20Page,namegen:namegenPage,week:weekPage,goldch:goldchPage,mcheck:mcheckPage,rcalc:rcalcPage,notesall:notesallPage,cmp3:cmp3Page,today:todayPage,cities:citiesPage,tactics:tacticsPage,elo:eloPage,advisor:advisorPage,weekly:weeklyPage,gloss:glossPage,mapsinfo:mapsinfoPage,econ:econPage,sens:sensPage,xhair:xhairPage,analytics:analyticsPage,errors:errorsPage,lotto:lottoPage,all:allPage,tx:txPage,net:netPage,find:findPage,dice:dicePage,sched:schedPage,wmap:wmapPage,trend:trendPage,spon:sponPage,wheel:wheelPage,tsim:tsimPage,draft:draftPage,h2h:h2hPage,rec2:rec2Page,wish:wishPage,guess:guessPage,press:pressPage,feed:feedPage,betpro:betProPage,goal:goalPage,lineup:lineupPage,help:helpPage,settings:setPage,ctl:ctlPage,pickem:pickemPage,biz:bizPage,scout:scoutPage,hl:hlPage,records:recPage,oracle:oraclePage,transfers:xfPage,arcade:arcadePage,predict:predictPage,duel:duelPage,cal:calPage,bank:bankPage,tops:topsPage,fan:fanPage,playerdle:pdPage,quiz:quizPage,maps:mapsPage};
  if(p==='team')a.innerHTML=teamPage(h[1]);
  else if(p==='tour')a.innerHTML=tourPage(+h[1]);
  else if(p==='player')a.innerHTML=playerPage(h[1]);
@@ -3317,4 +3339,84 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if($('#pb
 mqConnect();
 loadShared().then(route);
 setInterval(()=>{if(document.visibilityState==='visible'&&(!MQ||!MQ.connected))mqConnect()},15000);
-</script></body></html>
+</script>
+<script>
+(function(){
+const K='sl_v2',D={theme:'auto',acc:'#d93a1f',round:1,dense:0,fs:14,motion:1,prog:1,top:1,pins:[],recent:[]};
+const gs=()=>{try{return Object.assign({},D,JSON.parse(localStorage.getItem(K))||{})}catch(e){return Object.assign({},D)}};
+const ss=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
+let S=gs();const H=document.documentElement;
+function apply(){const dark=S.theme==='dark'||(S.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+H.dataset.theme=dark?'dark':'light';H.dataset.round=S.round;H.dataset.dense=S.dense;H.dataset.motion=S.motion;H.dataset.acc='1';
+H.style.setProperty('--acc2',S.acc);H.style.setProperty('--fs',S.fs+'px');
+const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#0b0e18':'#f2ecdf';
+const t=document.getElementById('totop');if(t)t.style.display=S.top&&scrollY>400?'block':'none';
+const p=document.getElementById('sprog');if(p)p.style.display=S.prog?'block':'none'}
+const bar=document.createElement('div');bar.id='sprog';document.body.appendChild(bar);
+const tb=document.createElement('button');tb.id='totop';tb.textContent='↑';tb.onclick=()=>scrollTo({top:0});document.body.appendChild(tb);
+addEventListener('scroll',()=>{const h=H.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%';tb.style.display=S.top&&scrollY>400?'block':'none'},{passive:true});
+function pages(){const r=[];(typeof MORE!=='undefined'?MORE:[]).forEach(x=>r.push([x.i+' '+x.n,'#/'+x.p]));
+document.querySelectorAll('#nav a[href]').forEach(a=>r.push([a.textContent.trim(),a.getAttribute('href')]));
+(typeof TOURS!=='undefined'?TOURS:[]).forEach(t=>r.push(['🏟 '+t.name,'#/tour/'+t.id]));return r}
+const pal=document.createElement('div');pal.id='pal';pal.innerHTML='<div><input placeholder="Куда перейти? (Esc — закрыть)"><div id="palr"></div></div>';document.body.appendChild(pal);
+const pi=pal.querySelector('input'),pr=pal.querySelector('#palr');let sel=0,res=[];
+function pf(){const q=pi.value.toLowerCase();res=pages().filter(x=>x[0].toLowerCase().includes(q)).slice(0,9);sel=0;pr.innerHTML=res.map((x,i)=>'<a href="'+x[1]+'" class="'+(i?'':'sel')+'">'+x[0]+'</a>').join('')||'<p class="muted">Ничего не найдено</p>'}
+function po(){pal.classList.add('on');pi.value='';pf();pi.focus()}function pc(){pal.classList.remove('on')}
+pal.onclick=e=>{if(e.target===pal||e.target.tagName==='A')pc()};pi.oninput=pf;
+let gk=0;
+addEventListener('keydown',e=>{const tg=(e.target.tagName||'');
+if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();po();return}
+if(pal.classList.contains('on')){if(e.key==='Escape')pc();if(e.key==='Enter'&&res[sel]){location.hash=res[sel][1];pc()}
+if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:res.length-1))%res.length;[...pr.children].forEach((c,i)=>c.classList.toggle('sel',i===sel))}return}
+if(/INPUT|TEXTAREA|SELECT/.test(tg))return;
+if(e.key==='/'){e.preventDefault();po()}
+else if(e.key==='g'){gk=Date.now()}
+else if(Date.now()-gk<900){const m={h:'#/',t:'#/tours',r:'#/rank',b:'#/bets',s:'#/shop',n:'#/news',l:'#/lab'}[e.key];if(m){location.hash=m;gk=0}}
+else if(e.key==='d'){S.theme=H.dataset.theme==='dark'?'light':'dark';ss(S);apply()}});
+function cur(){return location.hash||'#/'}
+function rec(){const c=cur();S.recent=[c].concat(S.recent.filter(x=>x!==c)).slice(0,8);ss(S);
+document.title=(document.title.split(' · ')[0])+' · '+(pages().find(x=>x[1]===c)||['Standland'])[0].replace(/^\S+\s/,'')}
+addEventListener('hashchange',()=>setTimeout(rec,50));
+const nm=h=>(pages().find(x=>x[1]===h)||[h])[0];
+const sw=['#d93a1f','#0e6b5a','#2f5bff','#8b3dff','#e08a00'];
+window.labPage=function(){S=gs();
+const sel=(k,v)=>S[k]==v?'style="outline:2px solid var(--ink)"':'';
+const mj=(typeof TOURS!=='undefined'?TOURS:[]).filter(t=>t.major);
+return `<div class="box"><span class="kicker">НОВИНКИ 2.0</span><h2 style="margin:10px 0 4px">Дизайн и 20 новых фишек</h2><span class="pts">Все настройки сохраняются в браузере.</span></div>
+<div class="labg">
+<div class="lc"><b>1–2 · Тема</b>${[['auto','Авто'],['light','Светлая'],['dark','Тёмная']].map(a=>`<button type="button" data-lab="theme=${a[0]}" ${sel('theme',a[0])}>${a[1]}</button>`).join(' ')}</div>
+<div class="lc"><b>3 · Акцентный цвет</b>${sw.map(c=>`<button type="button" class="sw" style="background:${c}" data-lab="acc=${c}"></button>`).join('')}</div>
+<div class="lc"><b>4 · Скруглённый стиль</b><button type="button" data-lab="round=${S.round?0:1}">${S.round?'Вкл':'Выкл'}</button></div>
+<div class="lc"><b>5 · Компактный режим</b><button type="button" data-lab="dense=${S.dense?0:1}">${S.dense?'Вкл':'Выкл'}</button></div>
+<div class="lc"><b>6 · Размер шрифта</b>${[13,14,16,18].map(n=>`<button type="button" data-lab="fs=${n}" ${sel('fs',n)}>${n}</button>`).join(' ')}</div>
+<div class="lc"><b>7 · Анимации</b><button type="button" data-lab="motion=${S.motion?0:1}">${S.motion?'Вкл':'Выкл'}</button></div>
+<div class="lc"><b>8 · Полоса прогресса</b><button type="button" data-lab="prog=${S.prog?0:1}">${S.prog?'Вкл':'Выкл'}</button></div>
+<div class="lc"><b>9 · Кнопка «наверх»</b><button type="button" data-lab="top=${S.top?0:1}">${S.top?'Вкл':'Выкл'}</button></div>
+<div class="lc"><b>10 · Палитра команд</b><span class="pts">Ctrl+K или «/» — быстрый переход на любую страницу и турнир.</span><br><button type="button" data-lab="pal">Открыть</button></div>
+<div class="lc"><b>11 · Горячие клавиши</b><span class="pts">g+h главная · g+t турниры · g+r рейтинг · g+b ставки · g+s магазин · g+n новости · g+l эта страница · d — тема</span></div>
+<div class="lc"><b>12 · Закладки</b><button type="button" data-lab="pin">★ Закрепить страницу</button><div class="pts">${S.pins.map(h=>`<div><a href="${h}">${nm(h)}</a> <a href="#/lab" data-lab="unpin=${h}">✕</a></div>`).join('')||'Пока пусто'}</div></div>
+<div class="lc"><b>13 · Недавние страницы</b><div class="pts">${S.recent.slice(1,7).map(h=>`<div><a href="${h}">${nm(h)}</a></div>`).join('')||'Пока пусто'}</div></div>
+<div class="lc"><b>14 · Случайный турнир</b><button type="button" data-lab="rnd">🎲 Куда-нибудь</button></div>
+<div class="lc"><b>15 · Заголовок вкладки</b><span class="pts">Название вкладки теперь показывает текущую страницу.</span></div>
+<div class="lc"><b>16 · Экспорт настроек</b><button type="button" data-lab="exp">Скопировать</button></div>
+<div class="lc"><b>17 · Импорт настроек</b><button type="button" data-lab="imp">Вставить</button></div>
+<div class="lc"><b>18 · Сброс оформления</b><button type="button" data-lab="reset">Сбросить</button></div>
+<div class="lc"><b>19 · Авто-тема по системе</b><span class="pts">Режим «Авто» следует за темой телефона/ПК.</span></div>
+<div class="lc"><b>20 · Цвет адресной строки</b><span class="pts">theme-color на мобильных подстраивается под тему.</span></div>
+</div>
+<div class="box" style="margin-top:22px"><h2>Все Major сезона (${mj.length})</h2><table><tbody>${mj.map(t=>`<tr><td><a href="#/tour/${t.id}"><b>${t.name}</b></a></td><td class="pts">${t.date}</td><td class="pts">${t.prize.toLocaleString('ru')} G</td></tr>`).join('')}</tbody></table></div>`};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lab]');if(!b)return;const v=b.dataset.lab;S=gs();
+if(v==='pal'){po();return}
+if(v==='pin'){const c=S.recent[0]||cur();if(!S.pins.includes('#/lab'))S.pins.push('#/lab');if(!S.pins.includes(c))S.pins.push(c)}
+else if(v==='rnd'){const t=TOURS[Math.floor(Math.random()*TOURS.length)];location.hash='#/tour/'+t.id;return}
+else if(v==='exp'){navigator.clipboard&&navigator.clipboard.writeText(JSON.stringify(S));typeof toast==='function'&&toast('Настройки скопированы');return}
+else if(v==='imp'){const t=prompt('Вставьте настройки (JSON)');try{S=Object.assign({},D,JSON.parse(t))}catch(x){return}}
+else if(v==='reset')S=Object.assign({},D);
+else if(v.startsWith('unpin=')){e.preventDefault();S.pins=S.pins.filter(x=>x!==v.slice(6))}
+else{const i=v.indexOf('=');const k=v.slice(0,i);let x=v.slice(i+1);S[k]=/^(round|dense|motion|prog|top|fs)$/.test(k)?+x:x}
+ss(S);apply();dispatchEvent(new HashChangeEvent('hashchange'))});
+matchMedia('(prefers-color-scheme: dark)').addEventListener&&matchMedia('(prefers-color-scheme: dark)').addEventListener('change',apply);
+apply();rec();
+})();
+</script>
+</body></html>
