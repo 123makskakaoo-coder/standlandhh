@@ -818,9 +818,10 @@ async function logoRun(){const names=BASE.slice(0,300).filter(t=>t.av&&t.av.nm&&
   if(r)document.querySelectorAll('.av.lg[data-ln]').forEach(el=>{if(el.dataset.ln===n&&!el.querySelector('img'))el.insertAdjacentHTML('beforeend',LOGO_IMG(r))});if(i%10===0)save()}};
  await Promise.all([worker(),worker(),worker(),worker()]);save()}
 setTimeout(()=>{try{logoRun()}catch(e){}},2500);
+const SOFT=p=>p<=2400?p:2400+1300*Math.tanh((p-2400)/1024);
 const refTeam=r=>{if(!r)return null;const p=String(r).split(':'),adj=(SD&&SD.adj&&SD.adj[r])||0;
- if(p[0]==='b'){const t=BASE[+p[1]];return t?{ref:r,name:t.name,av:t.av,pts:t.pts+adj,pl:(SD&&SD.roster&&SD.roster[r])||t.pl}:null}
- if(p[0]==='u'&&SD){const t=SD.teams.find(x=>x.id===p[1]);if(t)return {ref:r,name:t.name,av:t.av,pts:(t.pts||1)+adj,pl:t.pl||[],buys:t.buys||[]}}return null};
+ if(p[0]==='b'){const t=BASE[+p[1]];return t?{ref:r,name:t.name,av:t.av,pts:SOFT(t.pts+adj),pl:(SD&&SD.roster&&SD.roster[r])||t.pl}:null}
+ if(p[0]==='u'&&SD){const t=SD.teams.find(x=>x.id===p[1]);if(t)return {ref:r,name:t.name,av:t.av,pts:SOFT((t.pts||1)+adj),pl:t.pl||[],buys:t.buys||[]}}return null};
 const myTeamRefs=()=>(SD?SD.teams:[]).filter(t=>myIds.includes(t.id)).map(t=>'u:'+t.id);
 const allCount=()=>BASE.length+(SD?SD.teams.length:0);
 function allRefs(){const out=BASE.map((_,i)=>'b:'+i);if(SD)SD.teams.forEach(t=>out.push('u:'+t.id));
