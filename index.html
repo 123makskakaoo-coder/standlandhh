@@ -758,7 +758,7 @@ const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mq
 function seedMsgs(){const ts=Date.UTC(2026,10,29,15,0),m=(i,from,ref,to,text,extra={})=>({id:'seed-'+i,from,fromRef:ref,to,text,ts:ts+i*317e3,...extra});return[
  m('pgl','PGL Syndicated Major 2027',null,'b:0','Astralis, вы допущены до закрытых квалификаций PGL Syndicated Major 2027 на 1 stage. Окно проведения: 12–14 января 2027. Подтвердите участие ответным сообщением в этой вкладке.',{off:1}),
  m('322',BASE[1].name,'b:1','b:0','Astralis, скоро матч. Может 322?)) Цена договорная.'),
- m('a',BASE[2].name,'b:2','b:0','Привет, Astralis. Посмотрели ваш пистолетный раунд на Dust2. Соболезнуем.'),
+ m('a',BASE[2].name,'b:2','b:0','Привет, Astralis. Посмотрели ваш пистолетный раунд на Rust. Соболезнуем.'),
  m('b',BASE[3].name,'b:3','b:0','Astralis, продайте dev1ce. Отдадим два ящика скинов и уважение.'),
  m('c',BASE[4].name,'b:4','b:0','Вы собираетесь проходить открытые квалификации или сразу в Major, как обычно? =)'),
  m('d',BASE[5].name,'b:5','b:0','Наши аналитики посчитали: у вас 3.2% шанс взять пистолетку. Мы верим в чудо.'),
@@ -937,9 +937,9 @@ function teamLink(ref,size=28){const t=refTeam(ref);if(!t)return '<span class="m
 const TOURS=[
  {id:1,name:'Standland Open Cup',tl:'T3',band:[201,380],prize:25000,date:'10 дек 2026'},
  {id:2,name:'Winter Gold Rush',tl:'T2',band:[41,200],prize:40000,date:'14 дек 2026'},
- {id:3,name:'Dust Dawn Cup',tl:'T4',band:[381,600],prize:12000,date:'18 дек 2026'},
- {id:4,name:'Mirage Masters Lite',tl:'T5',band:[601,1000],prize:8000,date:'22 дек 2026'},
- {id:5,name:'Golden Inferno Cup',tl:'T3',band:[201,380],prize:25000,date:'27 дек 2026'},
+ {id:3,name:'Rust Dawn Cup',tl:'T4',band:[381,600],prize:12000,date:'18 дек 2026'},
+ {id:4,name:'Dune Masters Lite',tl:'T5',band:[601,1000],prize:8000,date:'22 дек 2026'},
+ {id:5,name:'Golden Sandstone Cup',tl:'T3',band:[201,380],prize:25000,date:'27 дек 2026'},
  {id:6,name:'Standland Tier 1 Invitational',tl:'T1',band:[1,40],prize:80000,date:'3 янв 2027'},
  {id:7,name:'Открытая квалификация #1 · Major 2027',tl:'КВАЛ',band:[401,1000],prize:5000,date:'6 янв 2027',feed:12},
  {id:8,name:'PGL Syndicated Major 2027',tl:'MAJOR',band:[1,40],prize:150000,date:'15–29 янв 2027',closed:true,major:true},
@@ -1018,16 +1018,16 @@ const TOURS=[
  {id:81,name:'Onyx Elite Series',tl:'T1',band:[1,40],prize:90000,date:'10 дек 2026'},
  {id:82,name:'Vanguard Masters',tl:'T1',band:[1,40],prize:140000,date:'12 дек 2026'},
  {id:83,name:'Dominion Grand Cup',tl:'T1',band:[1,40],prize:135000,date:'14 дек 2026'},
- {id:84,name:'Inferno Grand Cup',tl:'T1',band:[1,40],prize:130000,date:'16 дек 2026'},
+ {id:84,name:'Sandstone Grand Cup',tl:'T1',band:[1,40],prize:130000,date:'16 дек 2026'},
  {id:85,name:'Vertex Elite Series',tl:'T1',band:[1,40],prize:125000,date:'18 дек 2026'},
- {id:86,name:'Inferno Invitational',tl:'T1',band:[1,40],prize:120000,date:'20 дек 2026'},
+ {id:86,name:'Sandstone Invitational',tl:'T1',band:[1,40],prize:120000,date:'20 дек 2026'},
  {id:87,name:'Helix Invitational',tl:'T1',band:[1,40],prize:115000,date:'22 дек 2026'},
  {id:88,name:'Cipher Elite Series',tl:'T1',band:[1,40],prize:110000,date:'24 дек 2026'},
- {id:89,name:'Inferno Championship',tl:'T1',band:[1,40],prize:105000,date:'26 дек 2026'},
+ {id:89,name:'Sandstone Championship',tl:'T1',band:[1,40],prize:105000,date:'26 дек 2026'},
  {id:90,name:'Apex Invitational',tl:'T1',band:[1,40],prize:100000,date:'28 дек 2026'},
  {id:91,name:'Helix Championship',tl:'T1',band:[1,40],prize:95000,date:'30 дек 2026'},
  {id:92,name:'Apex Masters',tl:'T1',band:[1,40],prize:90000,date:'1 янв 2027'},
- {id:93,name:'Mirage Invitational',tl:'T1',band:[1,40],prize:140000,date:'3 янв 2027'},
+ {id:93,name:'Dune Invitational',tl:'T1',band:[1,40],prize:140000,date:'3 янв 2027'},
  {id:94,name:'Atlas Elite Series',tl:'T1',band:[1,40],prize:135000,date:'5 янв 2027'},
  {id:95,name:'Helix Grand Cup',tl:'T1',band:[1,40],prize:130000,date:'7 янв 2027'},
  {id:96,name:'Prime Grand Cup',tl:'T1',band:[1,40],prize:125000,date:'9 янв 2027'},
@@ -1058,15 +1058,15 @@ const TOURS=[
  {id:121,name:'Helix Masters',tl:'T1',band:[1,40],prize:110000,date:'28 фев 2027'},
  {id:122,name:'Glacier Championship',tl:'T1',band:[1,40],prize:105000,date:'2 мар 2027'},
  {id:123,name:'Onyx Grand Cup',tl:'T1',band:[1,40],prize:100000,date:'4 мар 2027'},
- {id:124,name:'Mirage Masters',tl:'T1',band:[1,40],prize:95000,date:'6 мар 2027'},
+ {id:124,name:'Dune Masters',tl:'T1',band:[1,40],prize:95000,date:'6 мар 2027'},
  {id:125,name:'Onyx Invitational',tl:'T1',band:[1,40],prize:90000,date:'8 мар 2027'},
  {id:126,name:'Obsidian Elite Series',tl:'T1',band:[1,40],prize:140000,date:'10 мар 2027'},
- {id:127,name:'Mirage Elite Series',tl:'T1',band:[1,40],prize:135000,date:'12 мар 2027'},
+ {id:127,name:'Dune Elite Series',tl:'T1',band:[1,40],prize:135000,date:'12 мар 2027'},
  {id:128,name:'Apex Elite Series',tl:'T1',band:[1,40],prize:130000,date:'14 мар 2027'},
  {id:129,name:'Falcon Invitational',tl:'T1',band:[1,40],prize:125000,date:'16 мар 2027'},
  {id:130,name:'Glacier Invitational',tl:'T1',band:[1,40],prize:120000,date:'18 мар 2027'},
  {id:131,name:'Prime Masters',tl:'T1',band:[1,40],prize:115000,date:'20 мар 2027'},
- {id:132,name:'Mirage Championship',tl:'T1',band:[1,40],prize:110000,date:'22 мар 2027'},
+ {id:132,name:'Dune Championship',tl:'T1',band:[1,40],prize:110000,date:'22 мар 2027'},
  {id:133,name:'Falcon Elite Series',tl:'T1',band:[1,40],prize:105000,date:'24 мар 2027'},
  {id:134,name:'Helix Elite Series',tl:'T1',band:[1,40],prize:100000,date:'26 мар 2027'},
  {id:135,name:'Cipher Championship',tl:'T1',band:[1,40],prize:95000,date:'28 мар 2027'},
@@ -1074,7 +1074,7 @@ const TOURS=[
  {id:137,name:'Aegis Invitational',tl:'T1',band:[1,40],prize:140000,date:'1 апр 2027'},
  {id:138,name:'Rift Championship',tl:'T1',band:[1,40],prize:135000,date:'3 апр 2027'},
  {id:139,name:'Atlas Invitational',tl:'T1',band:[1,40],prize:130000,date:'5 апр 2027'},
- {id:140,name:'Inferno Masters',tl:'T1',band:[1,40],prize:125000,date:'7 апр 2027'},
+ {id:140,name:'Sandstone Masters',tl:'T1',band:[1,40],prize:125000,date:'7 апр 2027'},
  {id:141,name:'Nebula Elite Series',tl:'T1',band:[1,40],prize:120000,date:'9 апр 2027'},
  {id:142,name:'Cobra Championship',tl:'T1',band:[1,40],prize:115000,date:'11 апр 2027'},
  {id:143,name:'Aegis Masters',tl:'T1',band:[1,40],prize:110000,date:'13 апр 2027'},
@@ -1103,7 +1103,7 @@ const TOURS=[
  {id:166,name:'Obsidian Invitational',tl:'T1',band:[1,40],prize:105000,date:'29 май 2027'},
  {id:167,name:'Apex Grand Cup',tl:'T1',band:[1,40],prize:100000,date:'31 май 2027'},
  {id:168,name:'Vanguard Championship',tl:'T1',band:[1,40],prize:95000,date:'2 июн 2027'},
- {id:169,name:'Mirage Grand Cup',tl:'T1',band:[1,40],prize:90000,date:'4 июн 2027'},
+ {id:169,name:'Dune Grand Cup',tl:'T1',band:[1,40],prize:90000,date:'4 июн 2027'},
  {id:170,name:'Zenith Championship',tl:'T1',band:[1,40],prize:140000,date:'6 июн 2027'},
  {id:171,name:'Atlas Grand Cup',tl:'T1',band:[1,40],prize:135000,date:'8 июн 2027'},
  {id:172,name:'Prime Invitational',tl:'T1',band:[1,40],prize:130000,date:'10 июн 2027'},
@@ -1111,7 +1111,7 @@ const TOURS=[
  {id:174,name:'Rift Elite Series',tl:'T1',band:[1,40],prize:120000,date:'14 июн 2027'},
  {id:175,name:'Zenith Grand Cup',tl:'T1',band:[1,40],prize:115000,date:'16 июн 2027'},
  {id:176,name:'Zenith Invitational',tl:'T1',band:[1,40],prize:110000,date:'18 июн 2027'},
- {id:177,name:'Inferno Elite Series',tl:'T1',band:[1,40],prize:105000,date:'20 июн 2027'},
+ {id:177,name:'Sandstone Elite Series',tl:'T1',band:[1,40],prize:105000,date:'20 июн 2027'},
  {id:178,name:'Cobra Masters',tl:'T1',band:[1,40],prize:100000,date:'22 июн 2027'},
  {id:179,name:'Solaris Grand Cup',tl:'T1',band:[1,40],prize:95000,date:'24 июн 2027'},
  {id:180,name:'Nebula Invitational',tl:'T1',band:[1,40],prize:90000,date:'26 июн 2027'}];
@@ -2308,7 +2308,7 @@ function toggleMore(a){if($('#morem')){closeMore();return}
  document.body.appendChild(m)}
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 const pickR=a=>a[Math.floor(Math.random()*a.length)];
-const MAPS=[{id:'Mirage',e:'🏜'},{id:'Inferno',e:'🔥'},{id:'Nuke',e:'☢️'},{id:'Ancient',e:'🏛'},{id:'Anubis',e:'🐍'},{id:'Dust2',e:'🌵'},{id:'Overpass',e:'🌉'}];
+const MAPS=[{id:'Sandstone',e:'🏜'},{id:'Province',e:'🏘'},{id:'Rust',e:'🏭'},{id:'Zone 9',e:'☢️'},{id:'Breeze',e:'🌴'},{id:'Dune',e:'🐪'},{id:'Hanami',e:'🌸'}];
 const mapE=id=>(MAPS.find(m=>m.id===id)||{e:'🗺'}).e;
 const mapWr=(ref,m)=>{const base=50+((hh(ref+'|'+m)%41)-20),adj=Math.max(-4,Math.min(8,(300-rankOf(ref))/50));return Math.max(28,Math.min(82,Math.round(base+adj)))};
 const mapN=(ref,m)=>8+hh(ref+m+'n')%53;
@@ -3327,7 +3327,7 @@ function invitePage(){const u=location.origin+location.pathname,t='Заходи 
 // 20 мой топ-5
 function mytopPage(){if(!SD)return needS();const L=P3().top5||[];return `<div class="box"><span class="kicker">МОЙ ТОП</span><h2 style="margin:10px 0 8px">⭐ Мой топ-5 команд</h2>${[0,1,2,3,4].map(i=>`<div class="plfilters"><b class="gold" style="width:24px">${i+1}</b><select data-z31sel="${i}"><option value="">— выбрать —</option>${allRefs().slice(0,200).map(r=>`<option value="${r}" ${L[i]===r?'selected':''}>#${rankOf(r)} ${esc(refTeam(r).name)}</option>`).join('')}</select></div>`).join('')}<p class="pts" style="margin-top:12px">Средний реальный рейтинг твоего топа: <b class="gold">${L.filter(Boolean).length?'#'+Math.round(L.filter(Boolean).reduce((q,r)=>q+rankOf(r),0)/L.filter(Boolean).length):'—'}</b></p></div>`}
 // 21 опрос дня
-const POLLS=[['Кто выиграет Fireoke Major?',['Фавориты из топ-8','Аутсайдер-сюрприз','Команда из СНГ']],['Какая роль важнее?',['Снайпер','Капитан','Саппорт']],['Лучшая карта?',['Mirage','Inferno','Ancient']],['Что покупать первым?',['Игрока','Усиление','Копить голду']],['Эконом или бизнес-класс?',['Эконом','Бизнес','Чартер']],['Какой Major главный в сезоне?',['Fireoke Major Winline #3','Iron Circuit Major','Standland Grand Slam']],['Сколько стадий Swiss лучше?',['Три, как сейчас','Две','Четыре']],['Лучший формат плей-офф?',['Bo3 на вылет','Bo5 финал','Двойное выбывание']]];
+const POLLS=[['Кто выиграет Fireoke Major?',['Фавориты из топ-8','Аутсайдер-сюрприз','Команда из СНГ']],['Какая роль важнее?',['Снайпер','Капитан','Саппорт']],['Лучшая карта?',['Dune','Sandstone','Hanami']],['Что покупать первым?',['Игрока','Усиление','Копить голду']],['Эконом или бизнес-класс?',['Эконом','Бизнес','Чартер']],['Какой Major главный в сезоне?',['Fireoke Major Winline #3','Iron Circuit Major','Standland Grand Slam']],['Сколько стадий Swiss лучше?',['Три, как сейчас','Две','Четыре']],['Лучший формат плей-офф?',['Bo3 на вылет','Bo5 финал','Двойное выбывание']]];
 function pollPage(){const R=dayR('poll'),q=POLLS[hh(todayS()+'pq')%POLLS.length],o=P3().poll&&P3().poll.d===todayS()?P3().poll:null,w=q[1].map(()=>20+Math.floor(R()*60)),sum=w.reduce((a,b)=>a+b,0);
  return `<div class="box"><span class="kicker">ОПРОС ДНЯ</span><h2 style="margin:10px 0 8px">🗳 ${q[0]}</h2>${q[1].map((x,i)=>{const pct=Math.round((w[i]+(o&&o.v===i?15:0))/(sum+(o?15:0))*100);return `<div style="margin:8px 0">${o?`<div style="display:flex;justify-content:space-between"><span>${x}${o.v===i?' ✓':''}</span><b>${pct}%</b></div><i style="display:block;height:8px;background:rgba(255,255,255,.08);border-radius:4px"><u style="display:block;height:100%;width:${pct}%;background:var(--gold);border-radius:4px"></u></i>`:`<button class="btn2" type="button" data-z31="poll|${i}" style="width:100%">${x}</button>`}</div>`}).join('')}</div>`}
 // 22 факты
@@ -3532,7 +3532,7 @@ const GLOSS=[['eco','раунд экономии: игроки почти нич
 function glossPage(){return sec('ГЛОССАРИЙ','📚 Термины CS',`<input id="glq" placeholder="Найти термин" style="width:100%;margin-bottom:10px"><div id="glr">${glossHtml('')}</div>`)}
 const glossHtml=q=>GLOSS.filter(x=>!q||(x[0]+x[1]).toLowerCase().includes(q.toLowerCase())).map(x=>`<div class="item" style="padding:7px 0;border-top:1px solid var(--line)"><b class="gold">${x[0]}</b> — ${x[1]}</div>`).join('')||'<p class="muted">Ничего не найдено</p>';
 document.addEventListener('input',e=>{if(e.target.id==='glq')$('#glr').innerHTML=glossHtml(e.target.value)});
-const MAPI={Mirage:'Классическая карта с контролем центра. Важны мид и связка A-рампа. Сильные позиции: окно, коннектор.',Inferno:'Узкие проходы и много утилити. Банана — ключ к контролю. Подготовь молотовы заранее.',Nuke:'Вертикальная карта с двумя этажами. Внешняя зона важна для CT. Следи за звуками.',Ancient:'Два входа и открытый мид. Слабая сторона — проход B. Играй от информации.',Anubis:'Много открытых углов. Работает AWP на мид. Контроль канала решает.',Dust2:'Лонги и туннели. Два лёгких пути. Основа — контроль лонга и дымы на кросс.',Overpass:'Много высот и воды. Контроль бара и коннектора даёт преимущество.'};
+const MAPI={Sandstone:'Классика Standoff 2: тесные проходы, арка и мид. Контроль мида и дымы на A решают раунд.',Province:'Деревенская карта с домами и узкими улочками. Важны окна, крыши и быстрые ротации.','Rust':'Промзона с контейнерами и трубами. Много укрытий, сильны быстрые заходы на плент.','Zone 9':'Тесная база с коридорами и лестницами. Ближние дуэли и утилити — основа игры.',Breeze:'Открытая карта с пальмами и длинными линиями. Работает снайпер и контроль центра.',Dune:'Пустыня с руинами и открытым центром. Дальние дуэли и контроль высот дают преимущество.',Hanami:'Японский сад с мостиками и цветущими деревьями. Много флангов — играй от информации.'};
 function mapsinfoPage(){return sec('КАРТЫ','🧱 Описание карт',MAPS.map(m=>`<div class="lcc" style="margin-bottom:8px"><b>${m.e} ${m.id}</b><div class="pts">${MAPI[m.id]||''}</div></div>`).join(''))}
 function econPage(){return sec('ЭКОНОМИКА','💵 Что покупать',`<div class="plfilters"><input id="ecm" type="number" placeholder="Деньги на игрока" style="width:170px"><select id="ecs"><option value="CT">CT</option><option value="T">T</option></select></div><div id="ecr" class="rumres good" style="margin-top:10px">Введи сумму.</div>`)}
 function ecoRec(m,s){if(m<1000)return 'Сэйв: только пистолет и, если хватает, одна граната.';if(m<2000)return 'Экономный раунд: усиленный пистолет и дым. Не форсируй.';if(m<3000)return 'Полу-бай: '+(s==='CT'?'MP9/Mag-7':'MAC-10/Galil')+' и броня.';if(m<4000)return 'Форс: '+(s==='CT'?'FAMAS/MP9':'Galil/MP5')+', броня, 1–2 гранаты.';if(m<5000)return 'Почти фулл-бай: винтовка'+(s==='CT'?' (M4A1-S)':' (AK-47)')+', броня, минимум гранат.';return 'Фулл-бай: винтовка, шлем, полный набор гранат'+(m>=5750?' и AWP при необходимости':'')+'.'}
@@ -3595,7 +3595,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 // ---------- роутер ----------
 function route(){try{ensureOrphans()}catch(e){}const _y=window.scrollY,_h=location.hash;const h=location.hash.replace(/^#\/?/,'').split('/'),p=h[0]||'home';const a=$('#app');if(!a)return;
  $$('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.p===(p==='home'?'':p==='team'?'rank':p==='tour'?'tours':p)));
- const map={home,rank,tours,bets,shop,msgs,create,admin:adminPage,news:newsPage,stats:statsPage,hub,players,cards:cardsPage,mc:mcPage,hof:hofPage,rumors:rumorsPage,live:liveCenter,hq:hqPage,fly:flyPage,camp:campPage,slots:slotsPage,bj:bjPage,gnum:gnumPage,rps:rpsPage,timing:timingPage,hang:hangPage,anag:anagPage,mblitz:mblitzPage,gpl:gplPage,notes2:notes2Page,todo:todoPage,timer:timerPage,remind:remindPage,conv:convPage,movers:moversPage,bm:bmPage,csv:csvPage,best:bestPage,invite:invitePage,mytop:mytopPage,poll:pollPage,facts:factsPage,horo:horoPage,logogen:logogenPage,vcal:vcalPage,badges:badgesPage,sound:soundPage,rnd:rndPage,hubg:hubgPage,hubt:hubtPage,hubf:hubfPage,war:warPage,roul:roulPage,mines:minesPage,ttt:tttPage,g2048:g2048Page,simon:simonPage,dice20:dice20Page,namegen:namegenPage,week:weekPage,goldch:goldchPage,mcheck:mcheckPage,rcalc:rcalcPage,notesall:notesallPage,cmp3:cmp3Page,today:todayPage,cities:citiesPage,tactics:tacticsPage,elo:eloPage,advisor:advisorPage,weekly:weeklyPage,gloss:glossPage,mapsinfo:mapsinfoPage,econ:econPage,sens:sensPage,xhair:xhairPage,analytics:analyticsPage,errors:errorsPage,lotto:lottoPage,all:allPage,tx:txPage,net:netPage,find:findPage,dice:dicePage,sched:schedPage,wmap:wmapPage,trend:trendPage,spon:sponPage,wheel:wheelPage,tsim:tsimPage,draft:draftPage,h2h:h2hPage,rec2:rec2Page,wish:wishPage,guess:guessPage,press:pressPage,feed:feedPage,betpro:betProPage,goal:goalPage,lineup:lineupPage,help:helpPage,settings:setPage,ctl:ctlPage,pickem:pickemPage,biz:bizPage,scout:scoutPage,hl:hlPage,records:recPage,oracle:oraclePage,transfers:xfPage,arcade:arcadePage,predict:predictPage,duel:duelPage,cal:calPage,bank:bankPage,tops:topsPage,fan:fanPage,playerdle:pdPage,quiz:quizPage,maps:mapsPage,connect:connectPage};
+ const map={...XP,home,rank,tours,bets,shop,msgs,create,admin:adminPage,news:newsPage,stats:statsPage,hub,players,cards:cardsPage,mc:mcPage,hof:hofPage,rumors:rumorsPage,live:liveCenter,hq:hqPage,fly:flyPage,camp:campPage,slots:slotsPage,bj:bjPage,gnum:gnumPage,rps:rpsPage,timing:timingPage,hang:hangPage,anag:anagPage,mblitz:mblitzPage,gpl:gplPage,notes2:notes2Page,todo:todoPage,timer:timerPage,remind:remindPage,conv:convPage,movers:moversPage,bm:bmPage,csv:csvPage,best:bestPage,invite:invitePage,mytop:mytopPage,poll:pollPage,facts:factsPage,horo:horoPage,logogen:logogenPage,vcal:vcalPage,badges:badgesPage,sound:soundPage,rnd:rndPage,hubg:hubgPage,hubt:hubtPage,hubf:hubfPage,war:warPage,roul:roulPage,mines:minesPage,ttt:tttPage,g2048:g2048Page,simon:simonPage,dice20:dice20Page,namegen:namegenPage,week:weekPage,goldch:goldchPage,mcheck:mcheckPage,rcalc:rcalcPage,notesall:notesallPage,cmp3:cmp3Page,today:todayPage,cities:citiesPage,tactics:tacticsPage,elo:eloPage,advisor:advisorPage,weekly:weeklyPage,gloss:glossPage,mapsinfo:mapsinfoPage,econ:econPage,sens:sensPage,xhair:xhairPage,analytics:analyticsPage,errors:errorsPage,lotto:lottoPage,all:allPage,tx:txPage,net:netPage,find:findPage,dice:dicePage,sched:schedPage,wmap:wmapPage,trend:trendPage,spon:sponPage,wheel:wheelPage,tsim:tsimPage,draft:draftPage,h2h:h2hPage,rec2:rec2Page,wish:wishPage,guess:guessPage,press:pressPage,feed:feedPage,betpro:betProPage,goal:goalPage,lineup:lineupPage,help:helpPage,settings:setPage,ctl:ctlPage,pickem:pickemPage,biz:bizPage,scout:scoutPage,hl:hlPage,records:recPage,oracle:oraclePage,transfers:xfPage,arcade:arcadePage,predict:predictPage,duel:duelPage,cal:calPage,bank:bankPage,tops:topsPage,fan:fanPage,playerdle:pdPage,quiz:quizPage,maps:mapsPage,connect:connectPage};
  if(p==='team')a.innerHTML=teamPage(h[1]);
  else if(p==='tour')a.innerHTML=tourPage(+h[1]);
  else if(p==='player')a.innerHTML=playerPage(h[1]);
@@ -3670,7 +3670,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();else if
  let ach=0;
  tiers.forEach(([k,i,t,ns,d,c,gs])=>ns.forEach((n,j)=>{const id='z_'+k+n;if(ACH.some(a=>a.id===id))return;ACH.push({id,i,t:t+' '+['I','II','III','IV','V','VI'][j],d:d(n),g:gs[j],c:()=>c(n)});ach++}));
  RUMORS.push(
-  'Говорят, Vitality на закрытом сборе уже месяц тренирует только броски на Anubis.',
+  'Говорят, Vitality на закрытом сборе уже месяц тренирует только броски на Province.',
   'Слух: один из организаторов тайно мечтает о турнире на 200 команд. Календарь это переживёт?',
   'В тир-5 появился игрок, который утверждает, что выиграл все 40 матчей прошлого месяца. Скриншотов нет.',
   'Скауты шепчутся о «новом s1mple» из Монголии. Они шепчутся так про каждого.',
@@ -3715,7 +3715,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();else if
   ['Кто возьмёт Iron Circuit Major?',['Фаворит','Тёмная лошадка','Кто-то из тир-2']],
   ['Какой тир самый зрелищный?',['T1','T2','T3']],
   ['Сколько апсетов будет на Grand Slam?',['1–2','3–5','Больше пяти']],
-  ['Лучшая карта сезона?',['Mirage','Inferno','Ancient']],
+  ['Лучшая карта сезона?',['Dune','Sandstone','Hanami']],
   ['Что важнее в матче?',['Аим','Тактика','Удача']],
   ['Любимый формат турнира?',['Swiss','Single Elimination','Двойное выбывание']],
   ['Кого купить первым?',['Снайпера','Капитана','Саппорта']],
@@ -3780,6 +3780,32 @@ function connToggle(m){
   setTimeout(()=>{connBusy=false;sv('sl_connected',true);toast('Подключено ✅');route()},1800)}
  else{sv('sl_connected',false);toast('Отключено');route()}
 }
+/* ===== Standoff-пак: топы, кейсы, викторина, сборки, оружие, ZQUUTOL ===== */
+let xpT='kd',xpCase=[],xpQ={i:0,s:0,done:false},xpLo=null;
+const xpTop=()=>topPool(400).map(x=>({x,s:pStat(x)}));
+function xpTopsPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';
+ const T=[['kd','🎯 K/D'],['rt','📈 Рейтинг'],['hs','💥 Headshot'],['ov','🔝 OVR']],f={kd:v=>v.toFixed(2),rt:v=>v.toFixed(2),hs:v=>v+'%',ov:v=>v},A=xpTop().sort((a,b)=>b.s[xpT]-a.s[xpT]).slice(0,25);
+ return sec('ТОПЫ','🏅 Лидеры лиги',`<div class="subtabs">${T.map(t=>`<button type="button" class="${xpT===t[0]?'on':''}" data-xp="tab:${t[0]}">${t[1]}</button>`).join('')}</div><div class="topl">${A.map((o,k)=>`<div class="item"><span>${k+1}. ${pLink(o.x)} <span class="pts">${esc(o.x.team)}</span></span><b class="gold">${f[xpT](o.s[xpT])}</b></div>`).join('')}</div>`)}
+const XSK=[['Common','Обычный',60,100,'#9aa3b5'],['Rare','Редкий',25,250,'#4aa3ff'],['Epic','Эпик',10,600,'#b46bff'],['Legendary','Легенда',4,2000,'#ffc44d'],['Mythic','Мифик',1,8000,'#ff2e63']],
+ XW=['AKR','M4','AWM','Desert Eagle','M16','FAMAS','USP','P90','MP7','SPAS-12','Karambit','Butterfly'],XS=['Dragon','Neon','Carbon','Sandstorm','Hanami','Frost','Vortex','Gold Rush','Phantom','Toxic','Inferno','Royal'];
+function xpCasePage(){return gbox('КЕЙСЫ','🎁 Скин-кейс Standoff',`<div class="pts">Открытие — 300 G. Выпадает скин от «Обычного» (+100 G) до «Мифика» (+8 000 G).</div><div style="margin:14px 0">${xpCase.length?xpCase.slice(0,8).map(c=>`<div class="item" style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)"><span style="color:${c.c}"><b>${esc(c.n)}</b> · ${c.r}</span><b class="gold">+${fm(c.g)} G</b></div>`).join(''):'<p class="muted">Пока ничего не открыто.</p>'}</div><button class="btn" type="button" data-xp="case:1">🎁 Открыть · 300 G</button>`)}
+function xpOpen(){if(!spend(300))return;let r=Math.random()*100,k=0;for(;k<4;k++){r-=XSK[k][2];if(r<0)break}const t=XSK[k],n=XW[Math.floor(Math.random()*XW.length)]+' | '+XS[Math.floor(Math.random()*XS.length)];earn(t[3],'🎁 '+n+' ('+t[1]+'): +'+fm(t[3])+' G');xpCase.unshift({n,r:t[1],g:t[3],c:t[4]});softRoute()}
+const XQ=[['Какая карта — японский сад с цветущими деревьями?',['Hanami','Rust','Zone 9','Dune'],0],['Какая карта — пустыня с руинами и открытым центром?',['Province','Dune','Breeze','Rust'],1],['На какой карте промзона с контейнерами и трубами?',['Sandstone','Hanami','Rust','Breeze'],2],['Где играют с пальмами и длинными линиями?',['Breeze','Zone 9','Province','Sandstone'],0],['Какая карта — тесная база с коридорами?',['Dune','Hanami','Zone 9','Rust'],2],['Какая карта — деревня с узкими улочками?',['Province','Breeze','Dune','Sandstone'],0],['Кто в лиге держит K/D 2.38?',['NIV1K','ZQUUTOL','Никто','Любой'],1],['Что даёт выше шанс на пик карты?',['Худший винрейт','Лучший винрейт','Случай','Цвет карты'],1]];
+function xpQuizPage(){const q=XQ[xpQ.i];if(xpQ.done)return gbox('ВИКТОРИНА','🧠 Результат',`<div class="gold" style="font:400 56px 'Bebas Neue'">${xpQ.s}/${XQ.length}</div><p class="pts">${xpQ.s>=6?'+400 G — отлично!':'Нужно 6+ для награды'}</p><button class="btn" type="button" data-xp="qr:1">Ещё раз</button>`);
+ return gbox('ВИКТОРИНА','🧠 Standoff-викторина · '+(xpQ.i+1)+'/'+XQ.length,`<p>${q[0]}</p><div class="plfilters" style="justify-content:center">${q[1].map((o,k)=>`<button class="btn2" type="button" data-xp="qa:${k}">${esc(o)}</button>`).join('')}</div>`)}
+const XR=['Снайпер','Штурмовик','Саппорт','Лёрк','Капитан','Энтри'],XL={Снайпер:['AWM','USP','Дым, флеш'],Штурмовик:['AKR','Desert Eagle','Флеш, граната'],Саппорт:['FAMAS','USP','2 флеша, дым'],Лёрк:['M4','Desert Eagle','Молотов, дым'],Капитан:['M16','P350','Дым, граната'],Энтри:['P90','USP','2 флеша']};
+function xpLoPage(){return gbox('СБОРКА','🎒 Генератор сборки',`<div class="pts">Выбери роль — получишь оружие и утилити.</div><div class="plfilters" style="justify-content:center;margin:12px 0">${XR.map(r=>`<button class="btn2" type="button" data-xp="lo:${r}">${r}</button>`).join('')}</div>${xpLo?`<div class="lcc"><b>${xpLo}</b><div class="pts">Основное: <b class="gold">${XL[xpLo][0]}</b> · Пистолет: <b class="gold">${XL[xpLo][1]}</b> · Утилити: ${XL[xpLo][2]}</div></div>`:''}`)}
+function xpGunPage(){const G=[['AKR','Штурм','Мощная винтовка для середины и дальних дистанций'],['M4','Штурм','Стабильная отдача, универсальна на любой карте'],['M16','Штурм','Серии выстрелов, контроль на длинных линиях'],['FAMAS','Штурм','Лёгкая и манёвренная, любима саппортами'],['AWM','Снайпер','Один выстрел — сильный урон, нужен прострел'],['P90','SMG','Для эко и ближних боёв'],['MP7','SMG','Быстрое перемещение и ранние заходы'],['SPAS-12','Дробовик','Угловые позиции и ближние зоны'],['Desert Eagle','Пистолет','Высокий урон в голову, хорош на эко'],['USP','Пистолет','Точный стартовый пистолет']];
+ return sec('ОРУЖИЕ','🔫 Справочник оружия',G.map(g=>`<div class="lcc" style="margin-bottom:8px"><b>${g[0]}</b> <span class="tag">${g[1]}</span><div class="pts">${g[2]}</div></div>`).join(''))}
+function xpZqPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';const x=findPl('zquutol');if(!x)return sec('ZQUUTOL','Игрок не найден','<p class="muted">В лиге нет игрока ZQUUTOL.</p>');
+ const s=pStat(x),A=xpTop().sort((a,b)=>b.s.kd-a.s.kd),pos=A.findIndex(o=>o.x.r===x.r&&o.x.i===x.i)+1;
+ return sec('ЛЕГЕНДА','👑 '+esc(x.p.n),`<div class="pts">${esc(x.team)} · <a href="#/player/${x.r}~${x.i}">полный профиль</a></div><div class="pstats" style="margin:12px 0"><div><b>${s.kd.toFixed(2)}</b><small>K/D</small></div><div><b>${s.rt.toFixed(2)}</b><small>Рейтинг</small></div><div><b>${s.hs}%</b><small>Headshot</small></div><div><b>${s.ov}</b><small>OVR</small></div><div><b>#${pos||1}</b><small>По K/D</small></div></div>${['Аим','Клатчи','Утилити','Энтри','Стабильность'].map((n,k)=>`<div class="rarbar" style="grid-template-columns:120px 1fr 40px"><span>${n}</span><div class="meter"><i style="width:${s.sk[k]}%"></i></div><b>${s.sk[k]}</b></div>`).join('')}`)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-xp]');if(!b)return;const[a,v]=b.dataset.xp.split(':');
+ if(a==='tab'){xpT=v;route()}else if(a==='case')xpOpen();else if(a==='lo'){xpLo=v;route()}
+ else if(a==='qr'){xpQ={i:0,s:0,done:false};route()}
+ else if(a==='qa'){if(+v===XQ[xpQ.i][2])xpQ.s++;if(++xpQ.i>=XQ.length){xpQ.done=true;if(xpQ.s>=6)earn(400,'🧠 Викторина: +400 G')}route()}});
+const XP={xptops:xpTopsPage,xpcase:xpCasePage,xpquiz:xpQuizPage,xplo:xpLoPage,xpgun:xpGunPage,xpzq:xpZqPage};
+MORE2.push(...[['g','xpcase','🎁','Скин-кейсы','Открой и выиграй G'],['g','xpquiz','🧠','Викторина Standoff','8 вопросов про карты'],['t','xplo','🎒','Генератор сборки','Оружие по роли'],['f','xptops','🏅','Лидеры K/D и рейтинга','Топ-25 лиги'],['f','xpgun','🔫','Справочник оружия','Роли и советы'],['f','xpzq','👑','ZQUUTOL','Легенда лиги']].map(x=>({g:x[0],p:x[1],i:x[2],n:x[3],d:x[4]})));
 window.addEventListener('hashchange',route);
 window.addEventListener('resize',()=>{if($('#pbk'))drawPBLines()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if($('#pbk'))drawPBLines()});
