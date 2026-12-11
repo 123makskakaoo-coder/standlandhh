@@ -1245,13 +1245,14 @@ function trophiesOf(ref,name){const out=[];if(!SD)return out;
   const mv=tourMvp(t.id);out.push({t,place:pl,mvp:!!(mv&&mv.ref===ref&&mv.n===name)})});
  TOURS.forEach(t=>{const Td=SD.tours[t.id];if(!Td||Td.phase!=='done')return;const mv=tourMvp(t.id);if(mv&&mv.ref===ref&&mv.n===name&&!out.some(x=>x.t.id===t.id))out.push({t,place:(Td.places||{})[ref]||9,mvp:true})});
  return out.sort((a,b)=>a.place-b.place)}
+const KD_FIX={'niv1k':2.87};const kdFix=(n,v)=>{const k=String(n||'').trim().toLowerCase();return k in KD_FIX?KD_FIX[k]:v};
 const PLACE_L={1:['🏆','Чемпион'],2:['🥈','Финалист'],3:['🥉','3 место'],4:['4️⃣','4 место'],9:['⭐','']};
 function playerPage(key){if(!SD)return '<div class="box muted">Загрузка…</div>';
  const q=decodeURIComponent(key||'').split('~'),ref=q[0],i=+q[1],t=refTeam(ref);if(!t||!t.pl||!t.pl[i])return '<div class="box">Игрок не найден. <a href="#/players">К списку игроков</a></div>';
  const p=t.pl[i],rk=rankOf(ref),tier=playerTier(ref,i),ti=Math.max(0,TIER_LIST.indexOf(tier)),st=TIER_STARS[tier]||3,ov=ovrOf(ref,i,ti),R=RARITY[ti];
  const tr=trophiesOf(ref,p.n),ti1=tr.filter(x=>x.place===1).length,fin=tr.filter(x=>x.place===2).length,mvps=tr.filter(x=>x.mvp).length,maj=tr.filter(x=>x.t.major&&x.place===1).length;
  const sk=[['Аим',0],['Клатчи',1],['Утилити',2],['Энтри',3],['Стабильность',4]].map(([n,k])=>[n,Math.min(99,Math.round(ov-14+hh(ref+'|'+i+'|s'+k)%22))]);
- const kd=(0.85+ti*.08+(hh(ref+i+'kd')%25)/100).toFixed(2),rating=(0.95+ti*.07+(hh(ref+i+'rt')%20)/100+mvps*.02).toFixed(2),hs=40+ti*3+hh(ref+i+'hs')%12;
+ const kd=kdFix(p.n,(0.85+ti*.08+(hh(ref+i+'kd')%25)/100)).toFixed(2),rating=(0.95+ti*.07+(hh(ref+i+'rt')%20)/100+mvps*.02).toFixed(2),hs=40+ti*3+hh(ref+i+'hs')%12;
  const shelf=tr.length?`<div class="trshelf">${tr.map(x=>{const L=PLACE_L[x.place]||PLACE_L[9];return `<a class="trophy ${x.place===1?'gold1':''}" href="#/tour/${x.t.id}"><span class="tri">${L[0]}${x.mvp&&x.place<9?'⭐':''}</span><b>${esc(x.t.name)}</b><small>${L[1]}${x.mvp?(L[1]?' · ':'')+'MVP':''} · ${esc(x.t.date)}</small></a>`}).join('')}</div>`:'<p class="muted">Трофеев пока нет. Как только команда выиграет турнир, награды появятся здесь.</p>';
  return `<div class="box"><a class="pts" href="#/team/${ref}">← ${esc(t.name)}</a>
  <div class="phead" style="--rc:${R.c}"><div class="pav">${av(t.av,84)}</div><div style="flex:1;min-width:200px"><span class="tag">${esc(p.r)}</span> ${ti1?`<span class="tag" style="background:rgba(255,196,77,.22)">🏆 ×${ti1}</span>`:''}${mvps?`<span class="tag" style="background:rgba(180,107,255,.25)">⭐ MVP ×${mvps}</span>`:''}
@@ -2638,7 +2639,7 @@ function predictPage(){if(!SD)return '<div class="box muted">Загрузка…
 // ---------------------------------------------------------------- ДУЭЛИ
 let DU={a:'',b:''},DR=null;
 function pStat(x){const ti=Math.max(0,TIER_LIST.indexOf(x.tier)),ov=ovP(x),tr=trophiesOf(x.r,x.p.n),mv=tr.filter(z=>z.mvp).length;
- return {ov,rt:+(0.95+ti*.07+(hh(x.r+x.i+'rt')%20)/100+mv*.02).toFixed(2),kd:+(0.85+ti*.08+(hh(x.r+x.i+'kd')%25)/100).toFixed(2),hs:40+ti*3+hh(x.r+x.i+'hs')%12,ti:tr.filter(z=>z.place===1).length,pr:buyoutPrice(x.r,x.tier,x.i),sk:[0,1,2,3,4].map(k=>Math.min(99,Math.round(ov-14+hh(x.r+'|'+x.i+'|s'+k)%22)))}}
+ return {ov,rt:+(0.95+ti*.07+(hh(x.r+x.i+'rt')%20)/100+mv*.02).toFixed(2),kd:+kdFix(x.p.n,(0.85+ti*.08+(hh(x.r+x.i+'kd')%25)/100)).toFixed(2),hs:40+ti*3+hh(x.r+x.i+'hs')%12,ti:tr.filter(z=>z.place===1).length,pr:buyoutPrice(x.r,x.tier,x.i),sk:[0,1,2,3,4].map(k=>Math.min(99,Math.round(ov-14+hh(x.r+'|'+x.i+'|s'+k)%22)))}}
 const findPl=n=>{n=n.trim().toLowerCase();return n?plAll().find(x=>x.p.n.toLowerCase()===n):null};
 function dreamRoll(){const pool=topPool(300),out=ROLES.map(r=>{const c=pool.filter(x=>x.p.r===r);return pickR(c.length?c:pool)});DR=out}
 function duelPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';const pool=topPool(150),A=findPl(DU.a),B=findPl(DU.b);let cmp='';
