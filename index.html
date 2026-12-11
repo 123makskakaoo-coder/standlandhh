@@ -680,7 +680,7 @@ main>*{animation:ndIn .35s ease both}
 </style></head><body>
 <header><div class="hw">
 <a class="logo" href="#/"><span class="lb">SL</span>STAND<b>LAND</b> <span class="tag adm" id="adm" style="display:none">ADMIN</span></a>
-<nav id="nav"><a href="#/" data-p="">Главная</a><a href="#/rank" data-p="rank">Рейтинг</a><a href="#/tours" data-p="tours">Турниры</a><a href="#/bets" data-p="bets">Ставки</a><a href="#/shop" data-p="shop">Магазин</a><a href="#/hub" data-p="hub">Бонусы</a><a href="#/players" data-p="players">Игроки</a><a href="#/news" data-p="news">Новости</a><a href="#/stats" data-p="stats">Статистика</a><a href="#/msgs" data-p="msgs">Сообщения</a><a href="#/create" data-p="create">Создать</a><a href="#/admin" data-p="admin">Админ</a><a href="#" data-more>Ещё ▾</a><a href="#" data-search title="Быстрый поиск (Ctrl+K)">🔍</a></nav>
+<nav id="nav"><a href="#/" data-p="">Главная</a><a href="#/rank" data-p="rank">Рейтинг</a><a href="#/tours" data-p="tours">Турниры</a><a href="#/bets" data-p="bets">Ставки</a><a href="#/shop" data-p="shop">Магазин</a><a href="#/hub" data-p="hub">Бонусы</a><a href="#/players" data-p="players">Игроки</a><a href="#/news" data-p="news">Новости</a><a href="#/stats" data-p="stats">Статистика</a><a href="#/msgs" data-p="msgs">Сообщения</a><a href="#/connect" data-p="connect">Подключить</a><a href="#/create" data-p="create">Создать</a><a href="#/admin" data-p="admin">Админ</a><a href="#" data-more>Ещё ▾</a><a href="#" data-search title="Быстрый поиск (Ctrl+K)">🔍</a></nav>
 <div class="wallet"><span id="wal">0 G</span></div><span class="sync" id="sync"></span>
 </div></header>
 <main id="app"><div class="box muted">Загрузка…</div></main>
@@ -3546,7 +3546,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 // ---------- роутер ----------
 function route(){const _y=window.scrollY,_h=location.hash;const h=location.hash.replace(/^#\/?/,'').split('/'),p=h[0]||'home';const a=$('#app');if(!a)return;
  $$('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.p===(p==='home'?'':p==='team'?'rank':p==='tour'?'tours':p)));
- const map={home,rank,tours,bets,shop,msgs,create,admin:adminPage,news:newsPage,stats:statsPage,hub,players,cards:cardsPage,mc:mcPage,hof:hofPage,rumors:rumorsPage,live:liveCenter,hq:hqPage,fly:flyPage,camp:campPage,slots:slotsPage,bj:bjPage,gnum:gnumPage,rps:rpsPage,timing:timingPage,hang:hangPage,anag:anagPage,mblitz:mblitzPage,gpl:gplPage,notes2:notes2Page,todo:todoPage,timer:timerPage,remind:remindPage,conv:convPage,movers:moversPage,bm:bmPage,csv:csvPage,best:bestPage,invite:invitePage,mytop:mytopPage,poll:pollPage,facts:factsPage,horo:horoPage,logogen:logogenPage,vcal:vcalPage,badges:badgesPage,sound:soundPage,rnd:rndPage,hubg:hubgPage,hubt:hubtPage,hubf:hubfPage,war:warPage,roul:roulPage,mines:minesPage,ttt:tttPage,g2048:g2048Page,simon:simonPage,dice20:dice20Page,namegen:namegenPage,week:weekPage,goldch:goldchPage,mcheck:mcheckPage,rcalc:rcalcPage,notesall:notesallPage,cmp3:cmp3Page,today:todayPage,cities:citiesPage,tactics:tacticsPage,elo:eloPage,advisor:advisorPage,weekly:weeklyPage,gloss:glossPage,mapsinfo:mapsinfoPage,econ:econPage,sens:sensPage,xhair:xhairPage,analytics:analyticsPage,errors:errorsPage,lotto:lottoPage,all:allPage,tx:txPage,net:netPage,find:findPage,dice:dicePage,sched:schedPage,wmap:wmapPage,trend:trendPage,spon:sponPage,wheel:wheelPage,tsim:tsimPage,draft:draftPage,h2h:h2hPage,rec2:rec2Page,wish:wishPage,guess:guessPage,press:pressPage,feed:feedPage,betpro:betProPage,goal:goalPage,lineup:lineupPage,help:helpPage,settings:setPage,ctl:ctlPage,pickem:pickemPage,biz:bizPage,scout:scoutPage,hl:hlPage,records:recPage,oracle:oraclePage,transfers:xfPage,arcade:arcadePage,predict:predictPage,duel:duelPage,cal:calPage,bank:bankPage,tops:topsPage,fan:fanPage,playerdle:pdPage,quiz:quizPage,maps:mapsPage};
+ const map={home,rank,tours,bets,shop,msgs,create,admin:adminPage,news:newsPage,stats:statsPage,hub,players,cards:cardsPage,mc:mcPage,hof:hofPage,rumors:rumorsPage,live:liveCenter,hq:hqPage,fly:flyPage,camp:campPage,slots:slotsPage,bj:bjPage,gnum:gnumPage,rps:rpsPage,timing:timingPage,hang:hangPage,anag:anagPage,mblitz:mblitzPage,gpl:gplPage,notes2:notes2Page,todo:todoPage,timer:timerPage,remind:remindPage,conv:convPage,movers:moversPage,bm:bmPage,csv:csvPage,best:bestPage,invite:invitePage,mytop:mytopPage,poll:pollPage,facts:factsPage,horo:horoPage,logogen:logogenPage,vcal:vcalPage,badges:badgesPage,sound:soundPage,rnd:rndPage,hubg:hubgPage,hubt:hubtPage,hubf:hubfPage,war:warPage,roul:roulPage,mines:minesPage,ttt:tttPage,g2048:g2048Page,simon:simonPage,dice20:dice20Page,namegen:namegenPage,week:weekPage,goldch:goldchPage,mcheck:mcheckPage,rcalc:rcalcPage,notesall:notesallPage,cmp3:cmp3Page,today:todayPage,cities:citiesPage,tactics:tacticsPage,elo:eloPage,advisor:advisorPage,weekly:weeklyPage,gloss:glossPage,mapsinfo:mapsinfoPage,econ:econPage,sens:sensPage,xhair:xhairPage,analytics:analyticsPage,errors:errorsPage,lotto:lottoPage,all:allPage,tx:txPage,net:netPage,find:findPage,dice:dicePage,sched:schedPage,wmap:wmapPage,trend:trendPage,spon:sponPage,wheel:wheelPage,tsim:tsimPage,draft:draftPage,h2h:h2hPage,rec2:rec2Page,wish:wishPage,guess:guessPage,press:pressPage,feed:feedPage,betpro:betProPage,goal:goalPage,lineup:lineupPage,help:helpPage,settings:setPage,ctl:ctlPage,pickem:pickemPage,biz:bizPage,scout:scoutPage,hl:hlPage,records:recPage,oracle:oraclePage,transfers:xfPage,arcade:arcadePage,predict:predictPage,duel:duelPage,cal:calPage,bank:bankPage,tops:topsPage,fan:fanPage,playerdle:pdPage,quiz:quizPage,maps:mapsPage,connect:connectPage};
  if(p==='team')a.innerHTML=teamPage(h[1]);
  else if(p==='tour')a.innerHTML=tourPage(+h[1]);
  else if(p==='player')a.innerHTML=playerPage(h[1]);
@@ -3588,6 +3588,7 @@ document.addEventListener('click',e=>{
  if(el('[data-bonus]')){dailyBonus();return}
  if(el('[data-send]')){sendMsg();return}
  if(el('[data-m322]')){quick322();return}
+ if(el('[data-conn]')){connToggle(el('[data-conn]').dataset.conn);return}
  if(t.id==='go'){submitTeam();return}
 });
 document.addEventListener('input',e=>{
@@ -3710,6 +3711,25 @@ function maybeAurora(){if(!SD)return;const seen=ld('sl_aur_seen',[]);
   seen.push(key);sv('sl_aur_seen',seen.slice(-12));setTimeout(()=>playAurora(t.id),500);break}}
 {const _mc0=maybeCine;maybeCine=function(){_mc0();maybeAurora()}}
 
+/* ===== Подключение ===== */
+let connBusy=false;
+function connectPage(){
+ const on=!!ld('sl_connected',false);
+ const st=connBusy?'<span class="conn-pill" style="background:var(--goldbg)">⏳ Подключение…</span>':on?'<span class="conn-pill" style="background:#c9f0e3">● Подключено</span>':'<span class="conn-pill">○ Не подключено</span>';
+ const btn=connBusy
+  ?'<button disabled style="display:inline-flex;align-items:center;gap:9px"><span class="conn-spin"></span>Загрузка…</button>'
+  :on?'<button data-conn="off" style="background:var(--red);border-color:var(--red)">Отключить</button>'
+     :'<button data-conn="on">Подключить</button>';
+ return '<style>.conn-pill{display:inline-block;border:2px solid var(--ink);border-radius:3px;padding:3px 9px;font:700 11px "IBM Plex Mono"}.conn-spin{width:13px;height:13px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;display:inline-block;animation:connSp .7s linear infinite}@keyframes connSp{to{transform:rotate(360deg)}}</style>'
+ +'<h2>Подключение</h2><div class="box" style="max-width:520px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px"><b>Статус</b>'+st+'</div>'
+ +'<p class="muted" style="margin:0 0 16px">'+(on?'Подключение активно. Можно отключить в любой момент.':'Нажми «Подключить», чтобы установить соединение.')+'</p>'+btn+'</div>';
+}
+function connToggle(m){
+ if(connBusy)return;
+ if(m==='on'){connBusy=true;route();
+  setTimeout(()=>{connBusy=false;sv('sl_connected',true);toast('Подключено ✅');route()},1800)}
+ else{sv('sl_connected',false);toast('Отключено');route()}
+}
 window.addEventListener('hashchange',route);
 window.addEventListener('resize',()=>{if($('#pbk'))drawPBLines()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if($('#pbk'))drawPBLines()});
