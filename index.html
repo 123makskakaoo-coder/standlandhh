@@ -848,14 +848,30 @@ async function mqConnect(){
  const c=window.mqtt.connect(url,{clientId:'sl_'+Math.random().toString(16).slice(2)+Date.now().toString(36),connectTimeout:8000,reconnectPeriod:0,clean:true});
  MQ=c;
  c.on('connect',()=>{mqConnecting=false;syncState='on';paintHeader();c.subscribe(TOPIC,{qos:1});
-  if(dirty){c.publish(TOPIC,JSON.stringify(SD),{retain:true,qos:1},e=>{if(!e){dirty=false;sv('sl_dirty',0);syncState='on';paintHeader()}})}
-  setTimeout(()=>{if(!gotState){resolveWaiters();route()}},1800)});
- c.on('message',(t,p)=>{try{const d=JSON.parse(p.toString());if(!gotState){resolveWaiters();}if(dirty){if(MQ&&MQ.connected&&!pushing){pushing=1;pushShared().finally(()=>{pushing=0})}return}const nd=normDoc(d);docSnap(SD,nd);if((nd.rev||0)<(SD.rev||0)){if(MQ&&MQ.connected&&!pushing){pushing=1;pushShared().finally(()=>{pushing=0})}return}const before=JSON.stringify(SD);SD=nd;saveDoc();settleBets();paintHeader();if(JSON.stringify(SD)!==before)onRemoteChange();}catch(e){}});
+  setTimeout(()=>{if(!gotState){resolveWaiters();if(dirty&&MQ&&MQ.connected&&!pushing){pushing=1;pushShared().finally(()=>{pushing=0})}route()}},1800)});
+ c.on('message',(t,p)=>{try{const d=JSON.parse(p.toString());if(!gotState){resolveWaiters();}
+   const nd=normDoc(d);docSnap(SD,nd);const before=JSON.stringify(SD),ph0=Object.keys(SD.tours||{}).reduce((o,k)=>(o[k]=(SD.tours[k]||{}).phase||'reg',o),{});
+   const mg=mergeDocs(SD,nd),strip=o=>JSON.stringify(Object.assign({},o,{rev:0})),diff=strip(mg)!==strip(nd);
+   SD=mg;SD.rev=Math.max(SD.rev||0,nd.rev||0);saveDoc();
+   if(diff){if(MQ&&MQ.connected&&!pushing){pushing=1;pushShared().finally(()=>{pushing=0})}}
+   else if(dirty){dirty=false;sv('sl_dirty',0)}
+   try{Object.keys(SD.tours||{}).forEach(k=>{const n=(SD.tours[k]||{}).phase||'reg';if((ph0[k]||'reg')==='reg'&&n!=='reg'&&n!=='done'){const tt=TOURS.find(x=>x.id==k);toast('🏁 Начался турнир: '+(tt?tt.name:k))}})}catch(e){}
+   settleBets();paintHeader();if(JSON.stringify(SD)!==before)onRemoteChange();}catch(e){}});
  c.on('close',()=>{mqConnecting=false;syncState='off';paintHeader();setTimeout(mqConnect,4000)});
  c.on('error',()=>{mqConnecting=false});
 }
 function mqPub(data){return new Promise((res,rej)=>{if(!MQ||!MQ.connected)return rej(0);MQ.publish(TOPIC,JSON.stringify(data),{retain:true,qos:1},e=>e?rej(e):res())})}
 async function loadShared(){if(dirty){await pushShared();return}if(!gotState)await Promise.race([new Promise(r=>waiters.push(r)),sleep(2500)])}
+const PH_ORD={reg:0,swiss:1,qf:2,sf:3,fin:4,done:5};
+function tourScore(Td){if(!Td)return -1;let w=0;try{w=(JSON.stringify(Td).match(/"w":"[AB]"/g)||[]).length}catch(e){}
+ return (PH_ORD[Td.phase||'reg']||0)*1e6+((Td.mg&&Td.mg.stage)||0)*1e5+(Td.swR||0)*1e3+w}
+function mergeDocs(a,b){if(!a)return b;if(!b)return a;
+ const base=(a.rev||0)>=(b.rev||0)?a:b,oth=base===a?b:a,cl=o=>JSON.parse(JSON.stringify(o)),m=cl(base);
+ m.tours={};new Set(Object.keys(base.tours||{}).concat(Object.keys(oth.tours||{}))).forEach(id=>{const x=(base.tours||{})[id],y=(oth.tours||{})[id];const pick=tourScore(y)>tourScore(x)?y:x;if(pick)m.tours[id]=cl(pick)});
+ m.regs={};new Set(Object.keys(base.regs||{}).concat(Object.keys(oth.regs||{}))).forEach(id=>{const u=[];((base.regs||{})[id]||[]).concat((oth.regs||{})[id]||[]).forEach(r=>{if(!u.includes(r))u.push(r)});m.regs[id]=u});
+ const ti=new Set((m.teams||[]).map(t=>t&&t.id));(oth.teams||[]).forEach(t=>{if(t&&!ti.has(t.id)){m.teams.push(cl(t));ti.add(t.id)}});
+ const mi=new Set((m.msgs||[]).map(x=>x&&x.id));let added=0;(oth.msgs||[]).forEach(x=>{if(x&&!mi.has(x.id)){m.msgs.push(cl(x));mi.add(x.id);added++}});if(added)m.msgs.sort((p,q)=>(p.ts||0)-(q.ts||0));
+ m.rev=Math.max(a.rev||0,b.rev||0);return m}
 let _lastDocStr='',_pushSeq=0,_quotaWarned=0;
 function saveDoc(){let str;try{str=JSON.stringify(SD)}catch(e){return false}
  try{localStorage.setItem('sl_doc',str);_lastDocStr=str;return true}catch(e){}
@@ -867,7 +883,7 @@ async function pushShared(){SD.rev=(SD.rev||0)+1;dirty=true;sv('sl_dirty',1);sav
  settleBets();paintHeader();}
 function _autoSave(){try{if(!SD)return;const str=JSON.stringify(SD);if(str!==_lastDocStr){if(_lastDocStr===''){_lastDocStr=str;return}pushShared()}}catch(e){}}
 setInterval(()=>{if(document.visibilityState==='visible')_autoSave()},4000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')_autoSave()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')_autoSave();else if(!MQ||!MQ.connected)mqConnect()});
 addEventListener('pagehide',()=>{try{saveDoc()}catch(e){}});
 async function mutate(fn){fn(SD);await pushShared()}
 
