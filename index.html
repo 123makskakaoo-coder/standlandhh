@@ -677,6 +677,14 @@ main>*{animation:ndIn .35s ease both}
 @keyframes ndIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){main>*{animation:none}*{transition:none!important}}
 @media (max-width:700px){.hero{padding:26px 20px}h2{font-size:21px}.box{padding:16px}}
+/* mobile nav: own full-width scrollable row */
+@media(max-width:700px){
+ .hw{flex-wrap:wrap;row-gap:2px;padding:8px 12px}
+ .navw{order:5;flex:0 0 100%;width:100%;min-width:0}
+ #nav{display:flex;width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain;gap:2px;padding-bottom:2px}
+ #nav a{flex:0 0 auto;white-space:nowrap}
+ .wallet{margin-left:auto}
+}
 </style></head><body>
 <header><div class="hw">
 <a class="logo" href="#/"><span class="lb">SL</span>STAND<b>LAND</b> <span class="tag adm" id="adm" style="display:none">ADMIN</span></a>
@@ -842,15 +850,25 @@ async function mqConnect(){
  c.on('connect',()=>{mqConnecting=false;syncState='on';paintHeader();c.subscribe(TOPIC,{qos:1});
   if(dirty){c.publish(TOPIC,JSON.stringify(SD),{retain:true,qos:1},e=>{if(!e){dirty=false;sv('sl_dirty',0);syncState='on';paintHeader()}})}
   setTimeout(()=>{if(!gotState){resolveWaiters();route()}},1800)});
- c.on('message',(t,p)=>{try{const d=JSON.parse(p.toString());if(!gotState){resolveWaiters();}if(dirty){if(MQ&&MQ.connected&&!pushing){pushing=1;pushShared().finally(()=>{pushing=0})}return}const nd=normDoc(d);docSnap(SD,nd);if((nd.rev||0)<(SD.rev||0)){if(MQ&&MQ.connected&&!pushing){pushing=1;pushShared().finally(()=>{pushing=0})}return}const before=JSON.stringify(SD);SD=nd;sv('sl_doc',SD);settleBets();paintHeader();if(JSON.stringify(SD)!==before)onRemoteChange();}catch(e){}});
+ c.on('message',(t,p)=>{try{const d=JSON.parse(p.toString());if(!gotState){resolveWaiters();}if(dirty){if(MQ&&MQ.connected&&!pushing){pushing=1;pushShared().finally(()=>{pushing=0})}return}const nd=normDoc(d);docSnap(SD,nd);if((nd.rev||0)<(SD.rev||0)){if(MQ&&MQ.connected&&!pushing){pushing=1;pushShared().finally(()=>{pushing=0})}return}const before=JSON.stringify(SD);SD=nd;saveDoc();settleBets();paintHeader();if(JSON.stringify(SD)!==before)onRemoteChange();}catch(e){}});
  c.on('close',()=>{mqConnecting=false;syncState='off';paintHeader();setTimeout(mqConnect,4000)});
  c.on('error',()=>{mqConnecting=false});
 }
 function mqPub(data){return new Promise((res,rej)=>{if(!MQ||!MQ.connected)return rej(0);MQ.publish(TOPIC,JSON.stringify(data),{retain:true,qos:1},e=>e?rej(e):res())})}
 async function loadShared(){if(dirty){await pushShared();return}if(!gotState)await Promise.race([new Promise(r=>waiters.push(r)),sleep(2500)])}
-async function pushShared(){SD.rev=(SD.rev||0)+1;dirty=true;sv('sl_dirty',1);sv('sl_doc',SD);
- try{await mqPub(SD);dirty=false;sv('sl_dirty',0);syncState='on'}catch(e){syncState='off'}
+let _lastDocStr='',_pushSeq=0,_quotaWarned=0;
+function saveDoc(){let str;try{str=JSON.stringify(SD)}catch(e){return false}
+ try{localStorage.setItem('sl_doc',str);_lastDocStr=str;return true}catch(e){}
+ try{localStorage.removeItem('sl_docbak');localStorage.removeItem('sl_logos2');localStorage.setItem('sl_doc',str);_lastDocStr=str;return true}catch(e){}
+ if(!_quotaWarned){_quotaWarned=1;try{toast('Память браузера заполнена — результаты могут не сохраниться','err')}catch(e){}}
+ return false}
+async function pushShared(){SD.rev=(SD.rev||0)+1;dirty=true;sv('sl_dirty',1);saveDoc();const my=++_pushSeq;
+ try{await mqPub(SD);if(my===_pushSeq){dirty=false;sv('sl_dirty',0)}syncState='on'}catch(e){syncState='off'}
  settleBets();paintHeader();}
+function _autoSave(){try{if(!SD)return;const str=JSON.stringify(SD);if(str!==_lastDocStr){if(_lastDocStr===''){_lastDocStr=str;return}pushShared()}}catch(e){}}
+setInterval(()=>{if(document.visibilityState==='visible')_autoSave()},4000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')_autoSave()});
+addEventListener('pagehide',()=>{try{saveDoc()}catch(e){}});
 async function mutate(fn){fn(SD);await pushShared()}
 
 // ---------- команды ----------
@@ -1747,7 +1765,7 @@ function tourPage(tid){const t=TOURS.find(x=>x.id==tid);if(!t||!SD)return '<div 
  const hint=ph==='reg'?(isMg?'32 команды: #17–32 стартуют в Stage 1, #9–16 — в Stage 2, #1–8 — в Stage 3. В каждой стадии 16 команд играют Swiss до 3 побед: 3:0, 3:1 и 3:2 идут дальше, 0:3, 1:3 и 2:3 выбывают.':(t.closed?'Закрытый турнир: участники по приглашениям и из квалификаций. Жеребьёвка — Swiss до 3 побед и плей-офф.':'Команды видны всем сразу после регистрации. Жеребьёвка: Swiss до 3 побед и плей-офф с матчем за 3-е место.')):ADM?'Админ-режим: отметьте победителей раунда (✓) и нажмите кнопку дальше, либо «Симулировать».':'Результаты и очки вводит администратор — всё сразу видно всем.';
  return `<div class="box">
  <div class="tour" style="margin-bottom:8px"><div><span class="tag">${esc(t.tl)}</span> <span class="gold">${fm(t.prize)} голды</span> ${tourPhaseTag(t,Td)}
- <h3 style="margin:8px 0 2px;font:400 24px 'Bebas Neue';letter-spacing:.6px">${esc(t.name)}</h3><span class="pts">${t.date} · ${isMg?'32 команды':regs.length+' участников'} · ${sub}</span></div>
+ <h3 style="margin:8px 0 2px;font:400 24px 'Bebas Neue';letter-spacing:.6px">${esc(t.name)}</h3><span class="pts">${t.date} · ${isMg?'32 команды':regs.length+' участников'} · ${sub}</span><div style="margin-top:8px"><button data-tsave>💾 Сохранить</button> <span class="pts" id="tsavest">${syncState==='on'&&!dirty?'сохранено ✓':'есть несохранённые изменения'}</span></div></div>
  <div class="center"><a class="btn btn2" href="#/tours">Все турниры</a></div></div>
  ${champ?`<div class="champ">🏆 <div><b>Победитель: ${esc(champ.name)}</b><br><span class="pts">Приз ${fm(t.prize)} голды · +150 VRS · сетка завершена</span></div></div>`:''}
  ${(()=>{const m=champ?tourMvp(tid):null;if(!m)return '';return `<div class="champ mvpb">⭐ <div><b>MVP турнира: <a class="pn" href="#/player/${m.ref}~${m.i}">${esc(m.n)}</a></b><br><span class="pts">${esc((refTeam(m.ref)||{}).name||'')} · рейтинг ${m.rt}${t.major?' · MVP Major':''}</span></div></div>`})()}
@@ -3588,6 +3606,7 @@ document.addEventListener('click',e=>{
  if(el('[data-bonus]')){dailyBonus();return}
  if(el('[data-send]')){sendMsg();return}
  if(el('[data-m322]')){quick322();return}
+ if(el('[data-tsave]')){const b=el('[data-tsave]');b.disabled=true;b.textContent='⏳ Сохранение…';pushShared().then(()=>{b.disabled=false;b.textContent='💾 Сохранить';const st=$('#tsavest');if(!dirty){toast('Сохранено ✅');if(st)st.textContent='сохранено ✓'}else{toast('Сохранено на этом устройстве, отправится когда появится связь','err');if(st)st.textContent='сохранено локально'}});return}
  if(el('[data-conn]')){connToggle(el('[data-conn]').dataset.conn);return}
  if(t.id==='go'){submitTeam();return}
 });
