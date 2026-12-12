@@ -1964,7 +1964,7 @@ function adminPage(){if(!SD)return '<div class="box muted">Загрузка…</
  if(!ADM)return `<div class="box"><span class="kicker">ТОЛЬКО ДЛЯ АДМИНИСТРАТОРА</span><h2 style="margin:12px 0 6px">Вход в админку</h2><p class="muted" style="margin:0 0 14px">Победителей раундов отмечает администратор. Введите пароль, чтобы открыть панель управления турнирами.</p>
  <div style="max-width:320px"><label>Пароль администратора</label><input id="admpass" type="password" placeholder="••••" autocomplete="off"><div class="err" id="admerr"></div><button class="wide" id="admlogin" type="button">Войти в админ-панель</button></div></div>`;
  return `<div class="box"><div class="phasebar" style="margin-bottom:6px"><div><span class="kicker">АДМИН-ПАНЕЛЬ</span><h2 style="margin:12px 0 0">Управление турнирами</h2></div><div class="center"><span class="tag adm">АДМИН</span><br><button class="btn2" style="margin-top:8px" type="button" data-logout>Выйти</button></div></div><p class="pts" style="margin:0">Отметьте победителей текущего раунда и нажмите кнопку следующего. Изменения сразу видны всем игрокам.</p></div>
- ${TOURS.map(adminTour).join('')}${fqAdmin()}`}
+ ${TOURS.map(adminTour).join('')}`}
 
 // ---------- новости и статистика ----------
 function newsPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';
@@ -3470,7 +3470,7 @@ const NMS=['Shadow Wolves','Iron Legion','Night Owls','Red Dragons','Frozen Peak
 const _create2=create;create=function(){const h=_create2();return `<div class="box"><span class="kicker">СОВЕТЫ</span><h2 style="margin:10px 0 8px">Как собрать сильную команду</h2><ul class="pts" style="margin:0 0 10px 18px;line-height:1.7"><li>Закрой все 5 ролей: Капитан, Снайпер, Люркер, Опенфрагер, Саппорт.</li><li>Выше сложность игрока — выше стартовый рейтинг.</li><li>Потом аватар и название можно поменять на странице команды.</li></ul><div class="pts">Идеи названий:</div><div class="plfilters">${NMS.map(n=>`<button class="btn2" type="button" data-z26="nm|${n}">${n}</button>`).join('')}</div></div>`+h};
 // админ
 const _admin2=adminPage;adminPage=function(){const h=_admin2();if(!SD||!ADM)return h;let doc=0;try{doc=JSON.stringify(SD).length}catch(e){}
- return `<div class="box"><span class="kicker">ПАНЕЛЬ</span><h2 style="margin:10px 0 4px">Состояние лиги</h2>${strip([[syncState==='on'?'онлайн':'офлайн','Связь'],['v'+(SD.rev||0),'Версия данных'],[dirty?'есть':'нет','Неотправленное'],[(doc/1024).toFixed(0)+' КБ','Размер документа'],[SD.teams.length,'Команд игроков']])}${quick([['#/ctl','🛠 Админ-пульт'],['#/settings','⚙️ Копии и настройки'],['#/feed','🔔 Лента'],['#/sched','🗓 Расписание']])}</div>`+h};
+ return `<div class="box"><span class="kicker">ПАНЕЛЬ</span><h2 style="margin:10px 0 4px">Состояние лиги</h2>${strip([[syncState==='on'?'онлайн':'офлайн','Связь'],['v'+(SD.rev||0),'Версия данных'],[dirty?'есть':'нет','Неотправленное'],[(doc/1024).toFixed(0)+' КБ','Размер документа'],[SD.teams.length,'Команд игроков']])}${quick([['#/ctl','🛠 Админ-пульт'],['#/settings','⚙️ Копии и настройки'],['#/feed','🔔 Лента'],['#/sched','🗓 Расписание']])}</div>`+fqAdmin()+h};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-z26]');if(!b)return;const [k,a]=b.dataset.z26.split('|');
  if(k==='rj'){page=Math.floor(+a/50);q='';$('#app').innerHTML=rank();window.scrollTo({top:0,behavior:'instant'})}
  else if(k==='ts'){tsF=a;$('#app').innerHTML=tours()}
