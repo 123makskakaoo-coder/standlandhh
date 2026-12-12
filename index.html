@@ -706,7 +706,7 @@ main>*{animation:ndIn .35s ease both}
 <header><div class="hw">
 <a class="logo" href="#/"><span class="lb">SL</span>STAND<b>LAND</b> <span class="tag adm" id="adm" style="display:none">ADMIN</span></a>
 <nav id="nav"><a href="#/" data-p="">Главная</a><a href="#/faceit" data-p="faceit">FACEIT</a><a href="#/major" data-p="major">Мажор</a><a href="#/train" data-p="train">Тренировка</a><a href="#/rank" data-p="rank">Рейтинг</a><a href="#/tours" data-p="tours">Турниры</a><a href="#/bets" data-p="bets">Ставки</a><a href="#/shop" data-p="shop">Магазин</a><a href="#/hub" data-p="hub">Бонусы</a><a href="#/players" data-p="players">Игроки</a><a href="#/news" data-p="news">Новости</a><a href="#/stats" data-p="stats">Статистика</a><a href="#/msgs" data-p="msgs">Сообщения</a><a href="#/connect" data-p="connect">Подключить</a><a href="#/create" data-p="create">Создать</a><a href="#/admin" data-p="admin">Админ</a><a href="#" data-more>Ещё ▾</a><a href="#" data-search title="Быстрый поиск (Ctrl+K)">🔍</a></nav>
-<div class="wallet"><span id="wal">0 G</span></div><span class="sync" id="sync" onclick="mqHard(true)" style="cursor:pointer" title="Обновить из сети"></span>
+<div class="wallet" id="gdc" onclick="location.hash='#/cal'">📅</div><div class="wallet"><span id="wal">0 G</span></div><span class="sync" id="sync" onclick="mqHard(true)" style="cursor:pointer" title="Обновить из сети"></span>
 </div></header>
 <main id="app"><div class="box muted">Загрузка…</div></main>
 <footer>© Standland 2026/27 · сетки, кефы, магазин игроков · голда — игровая валюта · <a href="#" data-admin id="admbtn">админ</a></footer>
@@ -839,7 +839,7 @@ function migrateV11(d){if(d.v>=11)return;const teams=d.teams||[];
  d.v=11}
 function migrateV12(d){if(d.v>=12)return;if(d.tours&&d.tours[8])delete d.tours[8];d.v=12}
 function normDoc(d){d=d&&typeof d==='object'?d:{};
- const doc={fq:d.fq&&typeof d.fq==='object'?d.fq:{req:[],gr:[]},v:+(d.v||0),teams:Array.isArray(d.teams)?d.teams:[],regs:d.regs&&typeof d.regs==='object'?d.regs:{},tours:d.tours&&typeof d.tours==='object'?d.tours:{},msgs:Array.isArray(d.msgs)?d.msgs:[],adj:d.adj&&typeof d.adj==='object'?d.adj:{},roster:d.roster&&typeof d.roster==='object'?d.roster:{},xf:Array.isArray(d.xf)?d.xf:[],xfS:typeof d.xfS==='number'?d.xfS:null,xadd:d.xadd&&typeof d.xadd==='object'?d.xadd:{},xdel:d.xdel&&typeof d.xdel==='object'?d.xdel:{},rev:+d.rev||0};
+ const doc={fq:d.fq&&typeof d.fq==='object'?d.fq:{req:[],gr:[]},v:+(d.v||0),teams:Array.isArray(d.teams)?d.teams:[],regs:d.regs&&typeof d.regs==='object'?d.regs:{},tours:d.tours&&typeof d.tours==='object'?d.tours:{},msgs:Array.isArray(d.msgs)?d.msgs:[],adj:d.adj&&typeof d.adj==='object'?d.adj:{},roster:d.roster&&typeof d.roster==='object'?d.roster:{},xf:Array.isArray(d.xf)?d.xf:[],xfS:typeof d.xfS==='number'?d.xfS:null,xadd:d.xadd&&typeof d.xadd==='object'?d.xadd:{},xdel:d.xdel&&typeof d.xdel==='object'?d.xdel:{},gd:d.gd&&typeof d.gd==='object'?d.gd:null,rev:+d.rev||0};
  const seed=seedMsgs();
  if(!doc.msgs.length)doc.msgs=seed;
  else if(doc.v<4){const have=new Set(doc.msgs.map(m=>m.id));seed.forEach(s=>{if(!have.has(s.id))doc.msgs.push(s)})}
@@ -899,6 +899,7 @@ function mergeDocs(a,b){if(!a)return b;if(!b)return a;
  const ti=new Set((m.teams||[]).map(t=>t&&t.id));(oth.teams||[]).forEach(t=>{if(t&&!ti.has(t.id)){m.teams.push(cl(t));ti.add(t.id)}});
  const mi=new Set((m.msgs||[]).map(x=>x&&x.id));let added=0;(oth.msgs||[]).forEach(x=>{if(x&&!mi.has(x.id)){m.msgs.push(cl(x));mi.add(x.id);added++}});if(added)m.msgs.sort((p,q)=>(p.ts||0)-(q.ts||0));
  {const A=base.fq||{},B=oth.fq||{},rr={},gg={};(A.req||[]).concat(B.req||[]).forEach(r=>{if(!r||!r.id)return;const o=rr[r.id];if(!o||(o.st==='p'&&r.st!=='p'))rr[r.id]=r});(A.gr||[]).concat(B.gr||[]).forEach(g=>{if(g&&g.id)gg[g.id]=g});m.fq={req:Object.values(rr).sort((x,y)=>x.ts-y.ts).slice(-300),gr:Object.values(gg).sort((x,y)=>x.ts-y.ts).slice(-200)}}
+  {const a1=a.gd,b1=b.gd;if(a1||b1)m.gd=cl((a1&&b1)?((b1.at||0)>(a1.at||0)?b1:a1):(a1||b1))}
   m.rev=Math.max(a.rev||0,b.rev||0);return m}
 let _lastDocStr='',_pushSeq=0,_quotaWarned=0;
 function saveDoc(){let str;try{str=JSON.stringify(SD)}catch(e){return false}
@@ -4274,6 +4275,35 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-kx]');if(
   kxSave();route()}});
 XP.train=trainPage;
 MORE2.push({g:'g',p:'train',i:'🎯',n:'Тренировка',d:'Аим-тренер и экономика раундов'});
+/* ===== Игровая дата (старт 31.12.2025, меняется в админке) ===== */
+document.head.insertAdjacentHTML('beforeend',`<style>#gdc{cursor:pointer;background:rgba(24,200,255,.12)!important;color:#7fe3ff!important;border-color:rgba(24,200,255,.4)!important;font-size:11px!important;padding:6px 9px;white-space:nowrap}
+.gd-r{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.gd-r input,.gd-r select{width:auto;min-width:70px}
+.gd-big{font:400 40px/1 "Bebas Neue";letter-spacing:.5px}</style>`);
+const GDM=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'],GDMF=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],
+GDDEF={y:2025,m:12,d:31,at:Date.UTC(2026,11,11,22,0,0),spd:1},
+GDSP=[[0,'⏸ Пауза'],[1,'1 день = 1 сутки'],[24,'1 день = 1 час'],[144,'1 день = 10 минут'],[1440,'1 день = 1 минута']];
+const gdCfg=()=>Object.assign({},GDDEF,(SD&&SD.gd)||{}),
+gdDate=()=>{const c=gdCfg(),el=c.spd>0?Math.floor(Math.max(0,Date.now()-c.at)/864e5*c.spd):0;return new Date(Date.UTC(c.y,c.m-1,c.d+el))},
+gdFmt=(d,full)=>full?`${d.getUTCDate()} ${GDMF[d.getUTCMonth()]} ${d.getUTCFullYear()}`:`${d.getUTCDate()} ${GDM[d.getUTCMonth()]} ${d.getUTCFullYear()}`,
+gdIso=d=>d.getUTCFullYear()+'.'+String(d.getUTCMonth()+1).padStart(2,'0')+'.'+String(d.getUTCDate()).padStart(2,'0');
+function gdPaint(){const e=$('#gdc');if(!e)return;const d=gdDate();e.textContent='📅 '+gdFmt(d);e.title='Игровая дата: '+gdIso(d)+(gdCfg().spd?'':' (пауза)')}
+const _ph0=paintHeader;paintHeader=function(){_ph0.apply(this,arguments);try{gdPaint()}catch(e){}};
+setInterval(()=>{try{gdPaint()}catch(e){}},20000);
+function gdSet(y,m,d,spd){const dim=new Date(Date.UTC(y,m,0)).getUTCDate();d=Math.min(d,dim);mutate(x=>{x.gd={y,m,d,at:Date.now(),spd:spd==null?gdCfg().spd:spd}}).then(()=>{toast('📅 Игровая дата: '+gdFmt(gdDate()));route()}).catch(()=>{})}
+function gdAdmin(){const d=gdDate(),c=gdCfg(),y=d.getUTCFullYear();
+ return `<div class="box" style="border-top:3px solid #18c8ff"><span class="kicker" style="color:#7fe3ff;background:rgba(24,200,255,.18)">АДМИН · КАЛЕНДАРЬ</span><h2 style="margin:10px 0 4px">📅 Игровая дата</h2>
+ <div class="gd-big">${gdFmt(d,1)}</div><div class="pts">${gdIso(d)} · ${c.spd?GDSP.find(s=>s[0]===c.spd)?GDSP.find(s=>s[0]===c.spd)[1]:'ход времени ×'+c.spd:'⏸ время стоит'} · видят все игроки</div>
+ <h3 style="margin:14px 0 4px">Выставить дату</h3><div class="gd-r"><input id="gdd" type="number" min="1" max="31" value="${d.getUTCDate()}" style="width:74px" aria-label="День"><select id="gdm">${GDMF.map((n,i)=>`<option value="${i+1}" ${i===d.getUTCMonth()?'selected':''}>${n}</option>`).join('')}</select><input id="gdy" type="number" min="1900" max="2999" value="${y}" style="width:96px" aria-label="Год"><button class="btn" type="button" data-gd="set">Установить</button></div>
+ <h3 style="margin:14px 0 4px">Сдвинуть</h3><div class="gd-r">${[['day:-1','−1 день'],['day:1','+1 день'],['day:7','+7 дней'],['mon:-1','−1 месяц'],['mon:1','+1 месяц'],['yr:-1','−1 год'],['yr:1','+1 год']].map(b=>`<button class="btn2" type="button" data-gd="${b[0]}">${b[1]}</button>`).join('')}</div>
+ <h3 style="margin:14px 0 4px">Скорость времени</h3><div class="gd-r"><select id="gds">${GDSP.map(s=>`<option value="${s[0]}" ${s[0]===c.spd?'selected':''}>${s[1]}</option>`).join('')}</select><button class="btn2" type="button" data-gd="spd">Применить</button></div>
+ <div class="gd-r"><button class="btn2" type="button" data-gd="reset">↺ Сбросить на 31.12.2025</button></div></div>`}
+const _adm0=adminPage;adminPage=function(){const h=_adm0.apply(this,arguments);return ADM&&SD?gdAdmin()+h:h};
+const _cal0=calPage;calPage=function(){const h=_cal0.apply(this,arguments);return SD?`<div class="box" style="border-top:3px solid #18c8ff"><span class="kicker" style="color:#7fe3ff;background:rgba(24,200,255,.18)">СЕГОДНЯ В ИГРЕ</span><div class="gd-big" style="margin-top:8px">${gdFmt(gdDate(),1)}</div><div class="pts">${gdIso(gdDate())}</div></div>`+h:h};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gd]');if(!b||!ADM||!SD)return;const a=b.dataset.gd,d=gdDate();let y=d.getUTCFullYear(),m=d.getUTCMonth()+1,dd=d.getUTCDate();
+ if(a==='set'){y=parseInt($('#gdy').value);m=parseInt($('#gdm').value);dd=parseInt($('#gdd').value);if(!(y>=1900&&y<=2999&&m>=1&&m<=12&&dd>=1&&dd<=31)){toast('Проверь день, месяц и год','err');return}gdSet(y,m,dd)}
+ else if(a==='spd'){gdSet(y,m,dd,parseInt($('#gds').value))}
+ else if(a==='reset'){gdSet(2025,12,31,1)}
+ else{const[k,v]=a.split(':'),n=+v;if(k==='day'){const t=new Date(Date.UTC(y,m-1,dd+n));gdSet(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate())}else if(k==='mon'){let mm=m-1+n;y+=Math.floor(mm/12);mm=((mm%12)+12)%12;gdSet(y,mm+1,dd)}else if(k==='yr')gdSet(y+n,m,dd)}});
 window.addEventListener('hashchange',route);
 window.addEventListener('resize',()=>{if($('#pbk'))drawPBLines()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if($('#pbk'))drawPBLines()});
