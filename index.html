@@ -705,7 +705,7 @@ main>*{animation:ndIn .35s ease both}
 </style></head><body>
 <header><div class="hw">
 <a class="logo" href="#/"><span class="lb">SL</span>STAND<b>LAND</b> <span class="tag adm" id="adm" style="display:none">ADMIN</span></a>
-<nav id="nav"><a href="#/" data-p="">Главная</a><a href="#/faceit" data-p="faceit">FACEIT</a><a href="#/major" data-p="major">Мажор</a><a href="#/train" data-p="train">Тренировка</a><a href="#/rank" data-p="rank">Рейтинг</a><a href="#/tours" data-p="tours">Турниры</a><a href="#/bets" data-p="bets">Ставки</a><a href="#/shop" data-p="shop">Магазин</a><a href="#/hub" data-p="hub">Бонусы</a><a href="#/players" data-p="players">Игроки</a><a href="#/news" data-p="news">Новости</a><a href="#/stats" data-p="stats">Статистика</a><a href="#/msgs" data-p="msgs">Сообщения</a><a href="#/connect" data-p="connect">Подключить</a><a href="#/create" data-p="create">Создать</a><a href="#/admin" data-p="admin">Админ</a><a href="#" data-more>Ещё ▾</a><a href="#" data-search title="Быстрый поиск (Ctrl+K)">🔍</a></nav>
+<nav id="nav"><a href="#/" data-p="">Главная</a><a href="#/faceit" data-p="faceit">FACEIT</a><a href="#/major" data-p="major">Мажор</a><a href="#/tmatch" data-p="tmatch">Турнир</a><a href="#/rank" data-p="rank">Рейтинг</a><a href="#/tours" data-p="tours">Турниры</a><a href="#/bets" data-p="bets">Ставки</a><a href="#/shop" data-p="shop">Магазин</a><a href="#/hub" data-p="hub">Бонусы</a><a href="#/players" data-p="players">Игроки</a><a href="#/news" data-p="news">Новости</a><a href="#/stats" data-p="stats">Статистика</a><a href="#/msgs" data-p="msgs">Сообщения</a><a href="#/connect" data-p="connect">Подключить</a><a href="#/create" data-p="create">Создать</a><a href="#/admin" data-p="admin">Админ</a><a href="#" data-more>Ещё ▾</a><a href="#" data-search title="Быстрый поиск (Ctrl+K)">🔍</a></nav>
 <div class="wallet" id="gdc" onclick="location.hash='#/cal'">📅</div><div class="wallet"><span id="wal">0 G</span></div><span class="sync" id="sync" onclick="mqHard(true)" style="cursor:pointer" title="Обновить из сети"></span>
 </div></header>
 <main id="app"><div class="box muted">Загрузка…</div></main>
@@ -894,7 +894,7 @@ function tourScore(Td){if(!Td)return -1;let w=0;try{w=(JSON.stringify(Td).match(
  return (PH_ORD[Td.phase||'reg']||0)*1e6+((Td.mg&&Td.mg.stage)||0)*1e5+(Td.swR||0)*1e3+w}
 function mergeDocs(a,b){if(!a)return b;if(!b)return a;
  const base=(a.rev||0)>=(b.rev||0)?a:b,oth=base===a?b:a,cl=o=>JSON.parse(JSON.stringify(o)),m=cl(base);
- m.tours={};new Set(Object.keys(base.tours||{}).concat(Object.keys(oth.tours||{}))).forEach(id=>{const x=(base.tours||{})[id],y=(oth.tours||{})[id];const pick=tourScore(y)>tourScore(x)?y:x;if(pick)m.tours[id]=cl(pick)});
+ m.tours={};new Set(Object.keys(base.tours||{}).concat(Object.keys(oth.tours||{}))).forEach(id=>{const x=(base.tours||{})[id],y=(oth.tours||{})[id];const gx=(x&&x.gen)||0,gy=(y&&y.gen)||0,pick=gx!==gy?(gy>gx?y:x):(tourScore(y)>tourScore(x)?y:x);if(pick)m.tours[id]=cl(pick)});
  m.regs={};new Set(Object.keys(base.regs||{}).concat(Object.keys(oth.regs||{}))).forEach(id=>{const u=[];((base.regs||{})[id]||[]).concat((oth.regs||{})[id]||[]).forEach(r=>{if(!u.includes(r))u.push(r)});m.regs[id]=u});
  const ti=new Set((m.teams||[]).map(t=>t&&t.id));(oth.teams||[]).forEach(t=>{if(t&&!ti.has(t.id)){m.teams.push(cl(t));ti.add(t.id)}});
  const mi=new Set((m.msgs||[]).map(x=>x&&x.id));let added=0;(oth.msgs||[]).forEach(x=>{if(x&&!mi.has(x.id)){m.msgs.push(cl(x));mi.add(x.id);added++}});if(added)m.msgs.sort((p,q)=>(p.ts||0)-(q.ts||0));
@@ -1840,7 +1840,7 @@ function tourPage(tid){const t=TOURS.find(x=>x.id==tid);if(!t||!SD)return '<div 
  ${Td&&Td.places?`<p class="muted" style="font-size:12px;margin-top:12px">Очки VRS за места: 1-е +150 · 2-е +100 · 3-е +70 · 4-е +50 · 1/4 +25</p>`:''}
  ${isMg?`<h2 style="margin-top:18px">Участники</h2>${majorParticipants(Td)}`:`<h2 style="margin-top:18px">Участники (${regs.length})</h2>
  <div class="reglist">${regs.map((r,i)=>{const x=refTeam(r);return `<div class="regitem">${av(x.av,22)}<span>${esc(x.name)}</span><span class="seed">#${i+1}</span>${ADM&&ph==='reg'?`<button type="button" class="linkbtn" data-xdel="${tid}|${r}" title="Убрать из турнира">✕</button>`:''}</div>`}).join('')}</div>${ADM&&ph==='reg'?xaBox(tid,regs):''}`}
- ${ph==='reg'&&ADM&&!isMg?`<p style="margin-top:12px"><button class="linkbtn" type="button" data-reset="${tid}">Сбросить турнир</button></p>`:''}</div>`}
+ ${ph!=='reg'&&ADM?`<p style="margin-top:12px"><button class="linkbtn" type="button" data-reset="${tid}">Сбросить турнир</button></p>`:''}</div>`}
 function bets(){return betsStats()+betsBase()}
 function betsBase(){if(!SD)return '<div class="box muted">Загрузка…</div>';
  const opens=[];for(const t of TOURS)for(const x of tourMatches(t.id))if(x.m.w==null&&x.m.b)opens.push(x);
@@ -1930,9 +1930,9 @@ async function draw(tid){if(busy)return;busy=true;try{
  Td.phase='swiss';Td.swR=1;Td.sr=[r1];Td.po={};Td.champ=null;Td.awarded=false;Td.places=null});
  toast('Жеребьёвка готова — Swiss-сетка видна всем, ставки открыты');location.hash='#/tour/'+tid;route()}
  catch(e){toast('Нужно минимум 4 участника','err')}finally{busy=false}}
-async function resetTour(tid){if(!ADM)return;if(!confirm('Сбросить сетку и результаты этого турнира?'))return;await mutate(d=>{delete d.tours[tid]});toast('Турнир сброшен');route()}
+async function resetTour(tid){if(!ADM)return;if(!confirm('Сбросить сетку и результаты этого турнира?'))return;await mutate(d=>{d.tours[tid]={phase:'reg',sr:[],po:{},gen:Date.now()}});toast('Турнир сброшен');route()}
 async function resetRound(tid){if(!ADM||busy)return;if(!confirm('Сбросить отметки победителей текущего раунда?'))return;busy=true;
- try{await mutate(()=>{const c=curArr(tid);if(c)c.list.forEach(m=>{if(m.b!=null)m.w=null})});toast('Отметки текущего раунда сброшены');route()}finally{busy=false}}
+ try{await mutate(()=>{const c=curArr(tid);if(c)c.list.forEach(m=>{if(m.b!=null)m.w=null});const Tq=SD.tours[tid];if(Tq)Tq.gen=Date.now()});toast('Отметки текущего раунда сброшены');route()}finally{busy=false}}
 function toggleAdmin(){if(ADM){logoutAdmin();return}
  const p=prompt('Пароль администратора');if(p===null)return;
  if(p.trim()==='322'){ADM=true;sv('sl_admin',1);toast('Админ-режим включён');paintHeader();route()}else toast('Неверный пароль','err')}
@@ -3471,7 +3471,7 @@ const NMS=['Shadow Wolves','Iron Legion','Night Owls','Red Dragons','Frozen Peak
 const _create2=create;create=function(){const h=_create2();return `<div class="box"><span class="kicker">СОВЕТЫ</span><h2 style="margin:10px 0 8px">Как собрать сильную команду</h2><ul class="pts" style="margin:0 0 10px 18px;line-height:1.7"><li>Закрой все 5 ролей: Капитан, Снайпер, Люркер, Опенфрагер, Саппорт.</li><li>Выше сложность игрока — выше стартовый рейтинг.</li><li>Потом аватар и название можно поменять на странице команды.</li></ul><div class="pts">Идеи названий:</div><div class="plfilters">${NMS.map(n=>`<button class="btn2" type="button" data-z26="nm|${n}">${n}</button>`).join('')}</div></div>`+h};
 // админ
 const _admin2=adminPage;adminPage=function(){const h=_admin2();if(!SD||!ADM)return h;let doc=0;try{doc=JSON.stringify(SD).length}catch(e){}
- return `<div class="box"><span class="kicker">ПАНЕЛЬ</span><h2 style="margin:10px 0 4px">Состояние лиги</h2>${strip([[syncState==='on'?'онлайн':'офлайн','Связь'],['v'+(SD.rev||0),'Версия данных'],[dirty?'есть':'нет','Неотправленное'],[(doc/1024).toFixed(0)+' КБ','Размер документа'],[SD.teams.length,'Команд игроков']])}${quick([['#/ctl','🛠 Админ-пульт'],['#/settings','⚙️ Копии и настройки'],['#/feed','🔔 Лента'],['#/sched','🗓 Расписание']])}</div>`+fqAdmin()+h};
+ return `<div class="box"><span class="kicker">ПАНЕЛЬ</span><h2 style="margin:10px 0 4px">Состояние лиги</h2>${strip([[syncState==='on'?'онлайн':'офлайн','Связь'],['v'+(SD.rev||0),'Версия данных'],[dirty?'есть':'нет','Неотправленное'],[(doc/1024).toFixed(0)+' КБ','Размер документа'],[SD.teams.length,'Команд игроков']])}${quick([['#/ctl','🛠 Админ-пульт'],['#/settings','⚙️ Копии и настройки'],['#/feed','🔔 Лента'],['#/sched','🗓 Расписание']])}</div>`+fqAdmin()+tmAdmin()+h};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-z26]');if(!b)return;const [k,a]=b.dataset.z26.split('|');
  if(k==='rj'){page=Math.floor(+a/50);q='';$('#app').innerHTML=rank();window.scrollTo({top:0,behavior:'instant'})}
  else if(k==='ts'){tsF=a;$('#app').innerHTML=tours()}
@@ -4095,7 +4095,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-fc]');if(!
  else if(a==='win'||a==='lose'){if(!fqM||fqS!=='live')return;if(!PH.f){toast('Прикрепи фото сыгранного матча','err');return}const nk=fqNick();if(!nk)return;const win=a==='win',d=fqDelta(win),k=Math.max(0,parseInt(($('#fqk')||{}).value)||0),de=Math.max(0,parseInt(($('#fqd')||{}).value)||0),kd=de?+(k/de).toFixed(2):(k?k:0),id=uid();
   fqSend({id,kind:'f',nick:nk,nk:nk.toLowerCase(),win,map:fqM.map,opp:fqM.opp,k,d:de,kd,delta:d,hub:fqM.hub||'open',ts:Date.now(),st:'p',ph:PH.f});PH.f=null;PHV.f={};
   fqM={...fqM,win,d,dx:d,kd,pend:1};FQ.h.unshift({id,map:fqM.map,win,d:0,kd,sc:'⏳ на проверке',t:todayS(),ts:Date.now(),hub:fqM.hub,pend:1});FQ.h=FQ.h.slice(0,30);fqSave();fqS='done';fqKeep();route()}
- else if(a==='more'){fqLim+=50;route()} else if(a==='reset'){FQ={elo:1000,w:0,l:0,k:0,d:0,st:0,best:1000,h:[]};fqS='idle';fqM=null;fqSave();route()}});
+ else if(a==='more'){fqLim+=50;route()} else if(a==='reset'){const ap=[],ag=[];try{const n=fqNick(true).toLowerCase();((SD&&SD.fq&&SD.fq.req)||[]).forEach(r=>{if(r.nk===n&&r.kind!=='t')ap.push(r.id)});((SD&&SD.fq&&SD.fq.gr)||[]).forEach(g=>{if(g.nk===n)ag.push(g.id)})}catch(e){}FQ={elo:1000,w:0,l:0,k:0,d:0,st:0,best:1000,h:[],ap,ag,mp:FQ.mp||0,mw:FQ.mw||0};fqS='idle';fqM=null;fqKeep();fqSave();toast('ELO сброшен до 1000');route()}});
 setInterval(()=>{if(fqS!=='found'||!fqM||!fqM.ft)return;const left=Math.max(0,Math.ceil((fqM.ft-Date.now())/1000)),a=$('#fqct'),b=$('#fqctb');if(a)a.textContent=left;if(b)b.style.width=(left/20*100)+'%';if(left<=0){fqS='idle';fqM=null;fqKeep();toast('⌛ Время на принятие вышло','err');if(/^#\/?faceit/.test(location.hash))route()}},300);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(fqS==='search'){fqM=fqRoom();fqS='found';fqBeep()}if(fqS==='found'&&fqM)fqM.ft=Date.now()+20000;else if(fqS==='conn'){fqS='live';fqM.ts=Date.now()}if(/^#\/?faceit/.test(location.hash))route()});
 setTimeout(function(){try{if(fqS==='search'){fqM=fqRoom();fqS='found'}if(fqS==='found'&&fqM)fqM.ft=Date.now()+20000;if(fqS==='conn')fqS='live';if(fqS==='veto'&&fqM&&fqM.map)fqS='live';if(fqS==='veto'&&(!fqM||!fqM.vt)){fqS='idle';fqM=null}if(fqS==='found'&&fqM&&!fqM.en){fqS='idle';fqM=null}if(fqS==='live'&&fqM&&!fqM.ts)fqM.ts=Date.now()}catch(e){}},0);
@@ -4104,7 +4104,7 @@ window.addEventListener('pagehide',()=>{try{fqKeep();fqSave()}catch(e){}});
 document.head.insertAdjacentHTML('beforeend','<style>#nav a[data-p="major"]{color:#ff2e63;font-weight:800}#nav a[data-p="major"].on{color:#fff!important}</style>');
 const fqNick=q=>{let n=ld('sl_fqnick','');if(!n&&!q){n=(prompt('Введи свой ник (админ увидит его в заявке)')||'').trim().slice(0,20);if(n)sv('sl_fqnick',n)}return n};
 function fqSync(){if(!SD||!SD.fq)return;const n=fqNick(true).toLowerCase();if(!n)return;FQ.ap=FQ.ap||[];FQ.ag=FQ.ag||[];let ch=0;
- (SD.fq.req||[]).forEach(r=>{if(r.nk!==n||r.st==='p'||FQ.ap.includes(r.id))return;FQ.ap.push(r.id);ch=1;const h=FQ.h.find(z=>z.id===r.id);
+ (SD.fq.req||[]).forEach(r=>{if(r.kind==='t'||r.nk!==n||r.st==='p'||FQ.ap.includes(r.id))return;FQ.ap.push(r.id);ch=1;const h=FQ.h.find(z=>z.id===r.id);
   if(r.st==='a'){if(r.kind==='m'){FQ.mp=(FQ.mp||0)+r.pts;FQ.mw=(FQ.mw||0)+(r.win?1:0);if(h){h.pend=0;h.d=0;h.sc='Мажор · +'+r.pts+' очков'}toast('✅ Мажор принят: +'+r.pts+' очков')}
    else{FQ.elo=Math.max(100,FQ.elo+r.delta);FQ.best=Math.max(FQ.best,FQ.elo);FQ.w+=r.win?1:0;FQ.l+=r.win?0:1;FQ.k+=r.k||0;FQ.d+=r.d||0;FQ.st=r.win?(FQ.st>0?FQ.st+1:1):(FQ.st<0?FQ.st-1:-1);FQ.bs=Math.max(FQ.bs||0,FQ.st);if(h){h.pend=0;h.d=r.delta;h.sc=r.win?'Победа':'Поражение'}toast('✅ Матч принят: '+(r.delta>0?'+':'')+r.delta+' ELO')}}
   else{if(h){h.pend=0;h.rej=1;h.d=0;h.sc='❌ отклонён'}toast('❌ Админ отклонил матч','err')}});
@@ -4112,7 +4112,7 @@ function fqSync(){if(!SD||!SD.fq)return;const n=fqNick(true).toLowerCase();if(!n
  if(ch)fqSave()}
 const _orc=onRemoteChange;onRemoteChange=function(){try{fqSync()}catch(e){}return _orc.apply(this,arguments)};
 function fqSend(rq){try{mutate(x=>{x.fq=x.fq||{req:[],gr:[]};x.fq.req=x.fq.req||[];x.fq.req.push(rq)}).catch(()=>{})}catch(e){}}
-function fqAdmin(){if(!SD)return '';const F=SD.fq||{req:[],gr:[]},P=(F.req||[]).filter(r=>r.st==='p'),D=(F.req||[]).filter(r=>r.st!=='p').slice(-6).reverse(),row=r=>`${r.kind==='m'?'🏟 Мажор':'🎮 FACEIT'} · <b>${esc(r.nick)}</b> · ${esc(r.map)} · ${r.win?'победа':'поражение'}${r.kd?' · K/D '+r.kd:''} · ${r.kind==='m'?'+'+r.pts+' очков':(r.delta>0?'+':'')+r.delta+' ELO'}`;
+function fqAdmin(){if(!SD)return '';const F=SD.fq||{req:[],gr:[]},P=(F.req||[]).filter(r=>r.st==='p'&&r.kind!=='t'),D=(F.req||[]).filter(r=>r.st!=='p'&&r.kind!=='t').slice(-6).reverse(),row=r=>`${r.kind==='m'?'🏟 Мажор':'🎮 FACEIT'} · <b>${esc(r.nick)}</b> · ${esc(r.map)} · ${r.win?'победа':'поражение'}${r.kd?' · K/D '+r.kd:''} · ${r.kind==='m'?'+'+r.pts+' очков':(r.delta>0?'+':'')+r.delta+' ELO'}`;
  return `<div class="box" style="border-top:3px solid #ff5500"><span class="kicker" style="color:#ff5500">FACEIT · МАЖОР</span><h2 style="margin:10px 0">Заявки на проверку (${P.length})</h2>${P.length?P.map(r=>`<div class="fcrow"><span style="flex:1;font-size:13px">${row(r)}<br><span class="pts">соперник ELO ${r.opp||'—'} · ${new Date(r.ts).toLocaleString('ru')}</span>${r.ph?`<br><img src="${r.ph}" data-big style="max-height:100px;border-radius:8px;margin-top:6px;cursor:pointer">`:'<br><span class="pts">⚠️ без фото</span>'}</span><button class="btn2" type="button" data-fa="ok:${r.id}">✅</button><button class="btn2" type="button" data-fa="no:${r.id}">❌</button></div>`).join(''):'<p class="muted">Новых заявок нет.</p>'}
  <h3 style="margin:16px 0 6px">🎁 Выдать ELO</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="fan" class="fqin" style="width:140px" placeholder="Ник игрока"><input id="fam" class="fqin" type="number" placeholder="ELO (±)"><button class="btn" type="button" data-fa="grant">Выдать</button></div>
  ${D.length?'<h3 style="margin:16px 0 6px">Последние решения</h3>'+D.map(r=>`<div class="pts" style="padding:3px 0">${r.st==='a'?'✅':'❌'} ${row(r)}</div>`).join(''):''}</div>`}
@@ -4144,7 +4144,7 @@ function majorPage(){if(!SD)return '<div class="box muted">Загрузка…</
  else a='<button class="btn" type="button" data-mj="find" style="font-size:18px;padding:12px 26px">🏟 Выйти на арену</button>';
  const mine=(SD.fq&&SD.fq.req||[]).filter(r=>r.kind==='m'&&r.nk===n.toLowerCase()).slice(-4).reverse();
  return `<div class="box" style="border-top:3px solid #ff2e63"><span class="kicker" style="color:#ff2e63">MAJOR</span><h2 style="margin:10px 0 4px">${esc(t.name)}</h2><div class="pts">${t.date} · призовые ${fm(t.prize)} G · <b>${PHL[ph]||ph}</b></div><div class="pstats" style="margin-top:12px"><div><b>${(SD.regs[t.id]||[]).length}</b><small>Команд</small></div><div><b>${FQ.mp||0}</b><small>Твои очки</small></div><div><b>${FQ.mw||0}</b><small>Побед</small></div></div><p style="margin-top:10px"><a class="btn2" href="#/tour/${t.id}">Сетка турнира</a> <a class="btn2" href="#/trrate">Рейтинг турниров</a></p></div>
- <div class="box center"><h2 style="margin:0 0 8px">Арена Мажора</h2><div class="pts" style="margin-bottom:8px">Ник: <b>${esc(n||'не задан')}</b> <button class="btn2" type="button" data-fx="nick" style="padding:2px 8px">сменить</button></div>${a}</div>
+ <div class="box center"><h2 style="margin:0 0 8px">Арена Мажора</h2><div class="pts" style="margin-bottom:8px">Ник: <b>${esc(n||'не задан')}</b> <button class="btn2" type="button" data-fx="nick" style="padding:2px 8px">сменить</button></div>${tmView('m')}</div>${tmHist('m')}
  ${mine.length?`<div class="box"><h2>Мои заявки</h2>${mine.map(r=>`<div class="fcrow"><span style="flex:1">${esc(r.map)} · ${r.win?'победа':'поражение'}</span><b>${r.st==='p'?'⏳':r.st==='a'?'✅ +'+r.pts:'❌'}</b></div>`).join('')}</div>`:''}
  <div class="box"><h2>🏆 Топ команд по турнирам</h2>${trRows(C.T,0,5)}<h2 style="margin-top:14px">⭐ Топ игроков по турнирам</h2>${trRows(C.P,1,5)}<a class="btn2" href="#/trrate" style="margin-top:10px;display:inline-block">Весь рейтинг</a></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mj]');if(!b)return;const a=b.dataset.mj,t=mjCur();
@@ -4155,10 +4155,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-mj]');if(!
   fqSend({id,kind:'m',nick:nk,nk:nk.toLowerCase(),win,map:mjM.map,opp:mjM.opp,k,d,kd,pts,ts:Date.now(),st:'p',ph:PH.m});PH.m=null;PHV.m={};FQ.h.unshift({id,map:mjM.map,win,d:0,kd,sc:'🏟 Мажор · на проверке',t:todayS(),pend:1});FQ.h=FQ.h.slice(0,30);fqSave();mjS='done';route()}});
 document.addEventListener('click',e=>{if(!e.target.closest('[data-fx="nick"]'))return;const n=(prompt('Твой ник',ld('sl_fqnick',''))||'').trim().slice(0,20);if(n){sv('sl_fqnick',n);route()}});
 /* ===== Обязательное фото матча ===== */
-const PH={f:null,m:null},PHV={f:{},m:{}};
+const PH={f:null,m:null,t:null},PHV={f:{},m:{},t:{}};
 const PHB=k=>`<div style="margin:8px 0"><label class="btn2" style="cursor:pointer">📷 ${PH[k]?'Заменить фото':'Прикрепить фото матча'}<input type="file" accept="image/*" hidden data-ph="${k}"></label>${PH[k]?`<div><img src="${PH[k]}" style="max-width:100%;max-height:160px;border-radius:10px;margin-top:8px"></div>`:'<div class="pts" style="margin-top:4px">Обязательно: скриншот итогового табло сыгранной катки</div>'}</div>`;
 document.addEventListener('change',e=>{const t=e.target;if(!t||!t.matches||!t.matches('[data-ph]'))return;const k=t.dataset.ph,f=t.files&&t.files[0];if(!f)return;
- const ids=k==='f'?['fqk','fqd']:['mjk','mjd'];PHV[k]={k:($('#'+ids[0])||{}).value||'',d:($('#'+ids[1])||{}).value||''};
+ const ids=k==='f'?['fqk','fqd']:k==='m'?['tmmk','tmmd']:['tmtk','tmtd'];PHV[k]={k:($('#'+ids[0])||{}).value||'',d:($('#'+ids[1])||{}).value||''};
  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),S=Math.min(1,560/Math.max(im.width,im.height));c.width=Math.round(im.width*S);c.height=Math.round(im.height*S);c.getContext('2d').drawImage(im,0,0,c.width,c.height);let q=.6,u=c.toDataURL('image/jpeg',q);while(u.length>70000&&q>.3){q-=.1;u=c.toDataURL('image/jpeg',q)}PH[k]=u;route()};im.onerror=()=>toast('Не удалось открыть фото','err');im.src=r.result};r.readAsDataURL(f)});
 document.addEventListener('click',e=>{const i=e.target.closest('[data-big]');if(!i)return;const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:10px';o.innerHTML='<img src="'+i.src+'" style="max-width:100%;max-height:100%;border-radius:10px">';o.onclick=()=>o.remove();document.body.appendChild(o)});
 /* ===== Тренировка: аим-тренер и экономика раундов ===== */
@@ -4275,6 +4275,97 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-kx]');if(
   kxSave();route()}});
 XP.train=trainPage;
 MORE2.push({g:'g',p:'train',i:'🎯',n:'Тренировка',d:'Аим-тренер и экономика раундов'});
+/* ===== ТУРНИРНЫЕ МАТЧИ: вкладки «Турнир» и «Мажор» ===== */
+document.head.insertAdjacentHTML('beforeend','<style>#nav a[data-p="tmatch"]{color:#ffb020;font-weight:800}#nav a[data-p="tmatch"].on{color:#fff!important}.tm-vs{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0;flex-wrap:wrap}.tm-tm{flex:1;min-width:120px;text-align:center;padding:12px 8px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}.tm-tm.me{border-color:#3ad06a}.tm-tm b{display:block;margin-top:6px}.tm-vsx{font:400 26px "Bebas Neue";opacity:.7}.tm-bo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.tm-bo button{padding:18px 6px;font:400 28px "Bebas Neue";letter-spacing:.8px}.tm-bo small{display:block;font:500 11px "IBM Plex Mono",monospace;opacity:.7;letter-spacing:0}.tm-ord{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}.tm-ord span{padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);font-size:12px}#tmpill{position:fixed;left:12px;bottom:14px;z-index:9000;padding:10px 14px;border-radius:999px;background:#ffb020;color:#111;font-weight:800;font-size:13px;box-shadow:0 6px 24px rgba(0,0,0,.45);text-decoration:none;animation:tmp 1.6s infinite}@keyframes tmp{50%{transform:scale(1.05)}}</style>');
+const TMK=r=>!!r&&r.kind==='t';
+const TMN={t:'Турнир',m:'Мажор'},TMH={t:'#/tmatch',m:'#/major'};
+let TMS={t:{s:'idle',m:null,ts:0},m:{s:'idle',m:null,ts:0}},tmT={t:0,m:0},tmB={t:0,m:0},tmSelK={t:null,m:null};
+try{const r=ld('sl_tm',null);['t','m'].forEach(k=>{const x=r&&r[k];if(x&&x.s&&x.s!=='idle'&&x.m&&Date.now()-(x.ts||0)<432e5)TMS[k]={s:x.s,m:x.m,ts:x.ts}});
+ ['t','m'].forEach(k=>{const S=TMS[k];if(S.s==='search'){S.s='fmt';S.m.srv=S.m.srv||'EU-12';S.m.ping=S.m.ping||24}else if(S.s==='conn')S.s='live'})}catch(e){}
+const tmKeep=()=>sv('sl_tm',{t:TMS.t,m:TMS.m});
+function tmSet(sc,s,m){TMS[sc]={s,m:s==='idle'?null:m,ts:Date.now()};tmKeep()}
+function tmRt(){if(/^#\/?(tmatch|major)/.test(location.hash))route();else tmPill()}
+function tmCands(sc){const out=[];if(!SD)return out;const my=myTeamRefs();if(!my.length)return out;
+ TOURS.forEach(t=>{if(sc==='m'?!isMj(t.id):isMj(t.id))return;const Td=SD.tours[t.id];if(!Td||!Td.phase||Td.phase==='reg'||Td.phase==='done')return;
+  tourMatches(t.id).forEach(x=>{const m=x.m;if(m.w!=null||!m.a||!m.b)return;const mine=my.includes(m.a)?m.a:my.includes(m.b)?m.b:null;if(!mine)return;out.push({t,x,my:mine,opp:mine===m.a?m.b:m.a})})});
+ return out}
+function tmCand(sc){const L=tmCands(sc);return L.find(c=>c.x.key===tmSelK[sc])||L[0]||null}
+function tmPending(key){const n=fqNick(true).toLowerCase();return ((SD&&SD.fq&&SD.fq.req)||[]).some(r=>TMK(r)&&r.key===key&&r.nk===n&&r.st==='p')}
+function tmSeq(bo,N){const seq=[];if(bo===1){for(let i=0;i<N-1;i++)seq.push(['ban',i%2]);return seq}
+ const nb=N-bo,b1=Math.min(2,nb);let t=0;for(let i=0;i<b1;i++)seq.push(['ban',t++%2]);for(let i=0;i<bo-1;i++)seq.push(['pick',i%2]);for(let i=0;i<nb-b1;i++)seq.push(['ban',t++%2]);return seq}
+function tmPlay(sc){const c=tmCand(sc);if(!c){toast('Сейчас у твоей команды нет матча','err');return}if(tmPending(c.x.key)){toast('Результат прошлой игры ещё на модерации','err');return}if(!fqNick())return;
+ tmSet(sc,'search',{tid:c.t.id,tn:c.t.name,key:c.x.key,my:c.my,opp:c.opp,mn:(refTeam(c.my)||{}).name||'Твоя команда',on:(refTeam(c.opp)||{}).name||'Соперник',rl:rlabel(c.x.arr)});
+ clearTimeout(tmT[sc]);tmT[sc]=setTimeout(()=>tmFound(sc),1800+Math.random()*1600);tmRt()}
+function tmFound(sc){const S=TMS[sc];if(S.s!=='search'||!S.m)return;S.m.srv=['EU','CIS','DE','PL','SW'][Math.floor(Math.random()*5)]+'-'+(10+Math.floor(Math.random()*80));S.m.ping=14+Math.floor(Math.random()*40);tmSet(sc,'fmt',S.m);try{fqBeep()}catch(e){}tmRt()}
+function tmFmt(sc,bo){const S=TMS[sc];if(S.s!=='fmt'||!S.m)return;const ids=MAPS.map(x=>x.id);S.m.bo=bo;S.m.vt={seq:tmSeq(bo,ids.length),i:0,left:ids,steps:[],picks:[]};tmSet(sc,'veto',S.m);tmRt()}
+function tmApply(sc,who,map){const S=TMS[sc],m=S.m,v=m&&m.vt;if(S.s!=='veto'||!v||v.i>=v.seq.length)return;const st=v.seq[v.i];if(st[1]!==who||!v.left.includes(map))return;
+ v.left=v.left.filter(x=>x!==map);v.steps.push({a:st[0],w:who,m:map});if(st[0]==='pick')v.picks.push(map);v.i++;
+ if(v.i>=v.seq.length){m.maps=v.picks.concat(v.left);m.map=m.maps[0];m.ts=Date.now();tmSet(sc,'conn',m);tmRt();setTimeout(()=>{if(TMS[sc].s==='conn'){tmSet(sc,'live',TMS[sc].m);tmRt()}},1700)}
+ else{tmSet(sc,'veto',m);tmRt()}}
+function tmBot(sc){const S=TMS[sc],v=S.m&&S.m.vt;if(S.s!=='veto'||!v||v.i>=v.seq.length||v.seq[v.i][1]!==1||tmB[sc])return;
+ tmB[sc]=setTimeout(()=>{tmB[sc]=0;const v2=TMS[sc].m&&TMS[sc].m.vt;if(TMS[sc].s!=='veto'||!v2||v2.i>=v2.seq.length||v2.seq[v2.i][1]!==1)return;tmApply(sc,1,v2.left[Math.floor(Math.random()*v2.left.length)])},900+Math.random()*700)}
+function tmCancel(sc){clearTimeout(tmT[sc]);clearTimeout(tmB[sc]);tmB[sc]=0;tmSet(sc,'idle');tmRt()}
+function tmSubmit(sc,win){const S=TMS[sc],m=S.m;if(S.s!=='live'||!m)return;const pk=sc==='m'?'m':'t';if(!PH[pk]){toast('Прикрепи фото сыгранного матча','err');return}const nk=fqNick();if(!nk)return;
+ const k=Math.max(0,parseInt(($('#tm'+sc+'k')||{}).value)||0),d=Math.max(0,parseInt(($('#tm'+sc+'d')||{}).value)||0),id=uid();
+ fqSend({id,kind:'t',sc,nick:nk,nk:nk.toLowerCase(),win,tid:m.tid,tn:m.tn,key:m.key,my:m.my,opp:m.opp,mn:m.mn,on:m.on,rl:m.rl,bo:m.bo,maps:m.maps||[],k,d,kd:d?+(k/d).toFixed(2):k,ts:Date.now(),st:'p',ph:PH[pk]});
+ PH[pk]=null;PHV[pk]={};tmSet(sc,'done',Object.assign({},m,{rid:id,win,k,d}));tmRt()}
+function tmFind(r){const L=tourMatches(r.tid);let x=L.find(z=>z.key===r.key&&z.m.w==null&&((z.m.a===r.my&&z.m.b===r.opp)||(z.m.a===r.opp&&z.m.b===r.my)));
+ if(!x)x=L.find(z=>z.m.w==null&&((z.m.a===r.my&&z.m.b===r.opp)||(z.m.a===r.opp&&z.m.b===r.my)));return x||null}
+function tmSync(){if(!SD||!SD.fq)return;const n=fqNick(true).toLowerCase();if(!n)return;const L=ld('sl_tmn',[]);let ch=0;
+ (SD.fq.req||[]).forEach(r=>{if(!TMK(r)||r.nk!==n||r.st==='p'||L.includes(r.id))return;L.push(r.id);ch=1;
+  if(r.st==='a')toast('✅ Результат одобрен: '+(r.win?r.mn+' победила':r.mn+' проиграла')+' · внесено в сетку');else toast('❌ Результат отклонён — ничего не засчитано','err')});
+ if(ch)sv('sl_tmn',L.slice(-200))}
+{const _o=onRemoteChange;onRemoteChange=function(){try{tmSync()}catch(e){}return _o.apply(this,arguments)}}
+function tmPill(){let el=document.getElementById('tmpill');const labs={search:'ищу сервер…',fmt:'выбери формат',veto:'бан-пик',conn:'подключение…',live:'матч идёт — внеси результат'};
+ let sc=null;['t','m'].forEach(k=>{if(!sc&&labs[TMS[k].s]&&!new RegExp('^#/?'+(k==='m'?'major':'tmatch')).test(location.hash))sc=k});
+ if(!sc){if(el)el.remove();return}if(!el){el=document.createElement('a');el.id='tmpill';document.body.appendChild(el)}el.href=TMH[sc];el.textContent='🎮 '+TMN[sc]+': '+labs[TMS[sc].s]}
+{const _r=route;route=function(){const r=_r.apply(this,arguments);try{tmPill()}catch(e){}return r}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;['t','m'].forEach(k=>{if(TMS[k].s==='search')tmFound(k)});tmPill()});
+setTimeout(()=>{try{tmPill()}catch(e){}},600);
+const tmTeam=(ref,me)=>{const t=refTeam(ref);return `<div class="tm-tm ${me?'me':''}"><a href="#/team/${ref}">${t?av(t.av,44):''}</a><b>${esc(t?t.name:'—')}</b><span class="pts">${me?'твоя команда':'соперник'}${t?' · VRS '+fm(t.pts):''}</span></div>`};
+function tmVs(m){return `<div class="tm-vs">${tmTeam(m.my,1)}<span class="tm-vsx">VS</span>${tmTeam(m.opp,0)}</div>`}
+function tmView(sc){const S=TMS[sc],m=S.m,pk=sc==='m'?'m':'t';
+ const head=m?`<div class="pts">🏆 <b>${esc(m.tn)}</b> · ${esc(m.rl||'')}</div>`:'';
+ if(S.s==='search')return `<div class="fq-pulse">🔍</div><p><b>Поиск сервера…</b></p><div class="pts">${esc(m.tn)} · ${esc(m.on)}</div>${tmVs(m)}<div class="fcbar fq-ind" style="margin:12px auto;max-width:320px"><i style="height:100%;background:#ffb020"></i></div><button class="btn2" type="button" data-tm="cancel:${sc}">Отмена</button>`;
+ if(S.s==='fmt')return `<div style="font:400 36px 'Bebas Neue';color:#3ad06a;letter-spacing:1px">СЕРВЕР НАЙДЕН</div><div class="pts">${esc(m.srv)} · пинг ${m.ping} мс</div>${head}${tmVs(m)}<p><b>Выбери формат матча</b></p><div class="tm-bo"><button class="btn" type="button" data-tm="fmt:${sc}:1">BO1<small>1 карта</small></button><button class="btn" type="button" data-tm="fmt:${sc}:3">BO3<small>до 2 побед</small></button><button class="btn" type="button" data-tm="fmt:${sc}:5">BO5<small>до 3 побед</small></button></div><button class="btn2" type="button" data-tm="cancel:${sc}">Отмена</button>`;
+ if(S.s==='veto'){const v=m.vt,done=v.i>=v.seq.length,st=!done&&v.seq[v.i],mine=st&&st[1]===0;if(st&&!mine)tmBot(sc);
+  const sub=id=>{const s=v.steps.find(z=>z.m===id);return s?(s.a==='ban'?'бан · '+(s.w?'соперник':'ты'):'пик · '+(s.w?'соперник':'ты')):''};
+  const left=v.seq.length-v.i;
+  return `<div style="font:400 30px 'Bebas Neue';letter-spacing:.6px">${done?'Карты выбраны':mine?(st[0]==='ban'?'Твой ход — забань карту':'Твой ход — выбери карту'):'Соперник '+(st[0]==='ban'?'банит':'выбирает')+' карту…'}</div><div class="pts">BO${m.bo} · шаг ${Math.min(v.i+1,v.seq.length)} из ${v.seq.length} · ${esc(m.mn)} vs ${esc(m.on)}</div>
+  <div class="fq-maps">${MAPS.map(x=>{const s=v.steps.find(z=>z.m===x.id);if(s)return fqMapCard(x.id,s.a==='ban'?'ban':'pick','',sub(x.id));return fqMapCard(x.id,'',mine?`data-tm="v:${sc}:${esc(x.id)}"`:'style="cursor:default;opacity:.8"','')}).join('')}</div>${tmVs(m)}<button class="btn2" type="button" data-tm="cancel:${sc}">Покинуть матч</button>`}
+ if(S.s==='conn')return `<div class="fq-pulse">🔌</div><p class="pts">Подключение к серверу ${esc(m.srv)}…</p><div class="fcbar fq-ind" style="margin:12px auto;max-width:320px"><i style="height:100%;background:#ffb020"></i></div>`;
+ if(S.s==='live')return `<p style="color:#3ad06a;font-size:18px"><b>✅ Подключено · ${esc(m.srv)}</b></p>${head}${tmVs(m)}<div class="pts">Формат BO${m.bo}. Порядок карт:</div><div class="tm-ord">${(m.maps||[]).map((x,i)=>`<span>${i+1}. ${(MAPS.find(z=>z.id===x)||{e:''}).e} ${esc(x)}</span>`).join('')}</div><p class="pts">Матч идёт ${Math.max(0,Math.round((Date.now()-(m.ts||Date.now()))/60000))} мин. Можно сворачивать сайт — матч сохранён на 12 часов. После игры внеси результат: админ проверит и внесёт его в сетку.</p>
+  <div style="display:flex;gap:8px;justify-content:center;margin:10px 0"><input id="tm${sc}k" class="fqin" type="number" min="0" placeholder="Убийства" value="${(PHV[pk]||{}).k||''}"><input id="tm${sc}d" class="fqin" type="number" min="0" placeholder="Смерти" value="${(PHV[pk]||{}).d||''}"></div>${PHB(pk)}
+  <button class="btn" type="button" data-tm="win:${sc}">🏆 Мы выиграли</button> <button class="btn2" type="button" data-tm="lose:${sc}" style="border-color:#ff5c6a">💀 Мы проиграли</button> <button class="btn2" type="button" data-tm="cancel:${sc}">Отмена</button>`;
+ if(S.s==='done'){const r=((SD.fq||{}).req||[]).find(z=>z.id===m.rid),st=r?r.st:'p',c=m.win?'#3ad06a':'#ff5c6a';
+  return `<div style="font:400 48px 'Bebas Neue';color:${c};letter-spacing:1px">${m.win?'ПОБЕДА':'ПОРАЖЕНИЕ'}</div>${tmVs(m)}<p><b>${st==='p'?'⏳ Результат на модерации — в сетку попадёт после одобрения':st==='a'?'✅ Одобрено — результат внесён в сетку':'❌ Отклонено — результат не засчитан'}</b></p><div class="pts">${m.k||0} убийств · ${m.d||0} смертей · BO${m.bo}</div><button class="btn" type="button" data-tm="cancel:${sc}" style="margin-top:12px">${st==='r'?'🔁 Сыграть заново':'Ок'}</button>`}
+ // idle
+ const L=tmCands(sc),c=tmCand(sc);
+ if(!myTeamRefs().length)return `<p class="muted">Чтобы играть турнирные матчи, нужна своя команда.</p><a class="btn" href="#/create">Создать команду</a>`;
+ if(!c){const my=myTeamRefs(),inT=TOURS.filter(t=>(sc==='m'?isMj(t.id):!isMj(t.id))&&regsOf(t.id).some(r=>my.includes(r))&&((SD.tours[t.id]||{}).phase||'reg')!=='done');
+  return `<div style="font-size:46px">⏳</div><p><b>Сейчас у твоей команды нет матча</b></p><p class="pts">${inT.length?'Матч появится, когда админ сделает жеребьёвку или следующий раунд.':(sc==='m'?'Твоя команда не участвует в Major.':'Зарегистрируй команду на турнир во вкладке «Турниры».')}</p>${inT.map(t=>`<div class="fcrow"><span style="flex:1">${esc(t.name)} · ${PHL[(SD.tours[t.id]||{}).phase||'reg']}</span><a class="btn2" href="#/tour/${t.id}">Сетка</a></div>`).join('')}<a class="btn2" href="#/tours" style="margin-top:8px;display:inline-block">К турнирам</a>`}
+ const pend=tmPending(c.x.key);
+ return `${L.length>1?`<div class="plfilters" style="justify-content:center">${L.map(z=>`<button type="button" class="btn2 ${z.x.key===c.x.key?'on':''}" data-tm="sel:${sc}:${esc(z.x.key)}">${esc(z.t.name)}</button>`).join('')}</div>`:''}<div class="pts">🏆 <b>${esc(c.t.name)}</b> · ${esc(rlabel(c.x.arr))} · приз ${fm(c.t.prize)} G</div>${tmVs({my:c.my,opp:c.opp})}${pend?'<p class="pts">⏳ Прошлый результат этого матча ещё на модерации.</p>':''}<button class="btn" type="button" data-tm="play:${sc}" ${pend?'disabled':''} style="font-size:20px;padding:14px 34px">▶ ИГРАТЬ</button>`}
+function tmHist(sc){const n=fqNick(true).toLowerCase(),L=((SD&&SD.fq&&SD.fq.req)||[]).filter(r=>TMK(r)&&r.nk===n&&r.sc===sc).slice(-6).reverse();
+ return L.length?`<div class="box"><h2>Мои результаты</h2>${L.map(r=>`<div class="fcrow"><span style="flex:1">${esc(r.tn)} · vs ${esc(r.on)} · BO${r.bo} · ${r.win?'победа':'поражение'}${r.kd?' · K/D '+r.kd:''}</span><b>${r.st==='p'?'⏳':r.st==='a'?'✅':'❌'}</b></div>`).join('')}</div>`:''}
+function tmPage(){if(!SD)return '<div class="box muted">Загрузка…</div>';try{tmSync()}catch(e){}const n=fqNick(true);
+ return `<div class="box" style="border-top:3px solid #ffb020"><span class="kicker" style="color:#ffb020">ТУРНИР</span><h2 style="margin:10px 0 4px">Турнирный матч</h2><div class="pts">Играешь за свою команду в обычном турнире (не Major). Нажми «Играть» — найдётся сервер, выберешь BO1/BO3/BO5, пройдёшь бан-пик и сыграешь. Потом внеси результат: админ проверит его, и только после одобрения он попадёт в сетку.</div></div>
+ <div class="box center"><div class="pts" style="margin-bottom:8px">Ник: <b>${esc(n||'не задан')}</b> <button class="btn2" type="button" data-fx="nick" style="padding:2px 8px">сменить</button></div>${tmView('t')}</div>${tmHist('t')}`}
+XP.tmatch=tmPage;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(!b)return;const p=b.dataset.tm.split(':'),a=p[0],sc=p[1];
+ if(a==='play')tmPlay(sc);else if(a==='cancel')tmCancel(sc);else if(a==='fmt')tmFmt(sc,+p[2]);else if(a==='v')tmApply(sc,0,p.slice(2).join(':'));
+ else if(a==='win')tmSubmit(sc,true);else if(a==='lose')tmSubmit(sc,false);else if(a==='sel'){tmSelK[sc]=p.slice(2).join(':');route()}});
+/* --- админ: проверка турнирных результатов --- */
+function tmAdmin(){if(!SD)return '';const R=(SD.fq&&SD.fq.req)||[],P=R.filter(r=>TMK(r)&&r.st==='p'),D=R.filter(r=>TMK(r)&&r.st!=='p').slice(-6).reverse();
+ const row=r=>`${r.sc==='m'?'🏟 Мажор':'🎮 Турнир'} · <b>${esc(r.nick)}</b> · ${esc(r.tn)} · ${esc(r.mn)} vs ${esc(r.on)} · BO${r.bo} · <b>${r.win?esc(r.mn)+' победила':esc(r.mn)+' проиграла'}</b>${r.kd!=null?' · '+r.k+'/'+r.d+' (K/D '+r.kd+')':''}`;
+ return `<div class="box" style="border-top:3px solid #ffb020"><span class="kicker" style="color:#ffb020">ТУРНИР · МАЖОР</span><h2 style="margin:10px 0">Результаты матчей на проверку (${P.length})</h2>${P.length?P.map(r=>{const ok=tmFind(r);return `<div class="fcrow"><span style="flex:1;font-size:13px">${row(r)}<br><span class="pts">карты: ${esc((r.maps||[]).join(' → ')||'—')} · ${new Date(r.ts).toLocaleString('ru')}${ok?'':' · ⚠️ матча нет в сетке или он уже сыгран'}</span>${r.ph?`<br><img src="${r.ph}" data-big style="max-height:100px;border-radius:8px;margin-top:6px;cursor:pointer">`:'<br><span class="pts">⚠️ без фото</span>'}</span><button class="btn2" type="button" data-ta="ok:${r.id}">✅</button><button class="btn2" type="button" data-ta="no:${r.id}">❌</button></div>`}).join(''):'<p class="muted">Новых результатов нет.</p>'}${D.length?'<h3 style="margin:16px 0 6px">Последние решения</h3>'+D.map(r=>`<div class="pts" style="padding:3px 0">${r.st==='a'?'✅':'❌'} ${row(r)}</div>`).join(''):''}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ta]');if(!b||!ADM)return;const[a,v]=b.dataset.ta.split(':'),r=((SD.fq||{}).req||[]).find(z=>z.id===v);if(!r||r.st!=='p')return;
+ const fin=st=>mutate(()=>{const q=((SD.fq||{}).req||[]).find(z=>z.id===v);if(q&&q.st==='p'){q.st=st;q.at=Date.now();delete q.ph}});
+ if(a==='ok'){const x=tmFind(r);if(!x){toast('Этого матча нет в сетке или он уже сыгран — отклони заявку или проверь сетку','err');return}
+  const side=x.m.a===r.my?(r.win?'A':'B'):(r.win?'B':'A');
+  mutate(()=>{const y=tmFind(r);if(y&&y.m.w==null)y.m.w=side;const q=((SD.fq||{}).req||[]).find(z=>z.id===v);if(q&&q.st==='p'){q.st='a';q.at=Date.now();delete q.ph}}).then(()=>{toast('Принято — результат внесён в сетку, ставки пересчитаны');route()}).catch(()=>{})}
+ else fin('r').then(()=>{toast('Отклонено — в сетке ничего не изменилось');route()}).catch(()=>{})});
+
 /* ===== Игровая дата (старт 31.12.2025, меняется в админке) ===== */
 document.head.insertAdjacentHTML('beforeend',`<style>#gdc{cursor:pointer;background:rgba(24,200,255,.12)!important;color:#7fe3ff!important;border-color:rgba(24,200,255,.4)!important;font-size:11px!important;padding:6px 9px;white-space:nowrap}
 .gd-r{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.gd-r input,.gd-r select{width:auto;min-width:70px}
