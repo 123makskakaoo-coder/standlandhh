@@ -4417,4 +4417,27 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if($('#pb
 mqConnect();
 loadShared().then(route);
 setInterval(()=>{if(document.visibilityState==='visible'&&(!MQ||!MQ.connected))mqConnect()},15000);
+
+/* ===== АДМИН: выдать VRS и место ===== */
+function vrsBox(){if(!SD||!ADM)return '';const R=allRefs();
+ return `<div class="box" style="border-top:3px solid #18c8ff"><span class="kicker" style="color:#7fe3ff">АДМИН · РЕЙТИНГ</span><h2 style="margin:10px 0 4px">Выдать VRS и место</h2><span class="pts">Выбери команду (начни вводить название), потом нужное действие.</span>
+ <div class="gd-r"><input id="vrsT" list="vrsL" placeholder="Название команды" style="min-width:200px;flex:1" autocomplete="off"><datalist id="vrsL">${R.map(r=>`<option value="${esc((refTeam(r)||{}).name||'')}">`).join('')}</datalist></div>
+ <div class="gd-r"><input id="vrsA" type="number" placeholder="Сколько VRS" style="width:130px"><button class="btn2" type="button" data-vrs="add">➕ Выдать (±)</button><button class="btn2" type="button" data-vrs="set">🎯 Установить VRS</button></div>
+ <div class="gd-r"><input id="vrsP" type="number" min="1" placeholder="Место" style="width:130px"><button class="btn2" type="button" data-vrs="place">🏆 Поставить на место</button></div><div class="pts" id="vrsR"></div></div>`}
+function vrsFind(q){q=(q||'').trim().toLowerCase();if(!q)return null;const R=allRefs(),nm=r=>((refTeam(r)||{}).name||'').toLowerCase();let x=R.find(r=>nm(r)===q);if(x)return x;const m=R.filter(r=>nm(r).includes(q));return m.length===1?m[0]:null}
+function vrsPts(ref,adj){SD.adj=SD.adj||{};const o=SD.adj[ref];SD.adj[ref]=adj;const p=refTeam(ref).pts;if(o===undefined)delete SD.adj[ref];else SD.adj[ref]=o;return p}
+function vrsSolve(ref,target){target=Math.min(Math.max(1,target),3699);let lo=-1e6,hi=1e6;for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(vrsPts(ref,mid)<target)lo=mid;else hi=mid}return Math.round(hi*100)/100}
+async function vrsRun(a){if(!ADM||!SD)return;const ref=vrsFind(($('#vrsT')||{}).value),out=$('#vrsR');
+ if(!ref){toast('Команда не найдена — выбери из списка','err');return}
+ const T=refTeam(ref),cur=T.pts,n=parseFloat(($('#vrsA')||{}).value),pl=parseInt(($('#vrsP')||{}).value);let target;
+ if(a==='add'){if(!isFinite(n)||!n){toast('Укажи сколько VRS','err');return}target=cur+n}
+ else if(a==='set'){if(!isFinite(n)){toast('Укажи значение VRS','err');return}target=n}
+ else{if(!(pl>=1)){toast('Укажи место','err');return}
+  const O=allRefs().filter(r=>r!==ref),N=Math.min(pl,O.length+1),pt=r=>refTeam(r).pts,prev=O[N-2],next=O[N-1];
+  target=next?(prev?(pt(prev)+pt(next))/2:pt(next)+1):(prev?pt(prev)-1:1000)}
+ const adj=vrsSolve(ref,target);await mutate(()=>{SD.adj=SD.adj||{};SD.adj[ref]=adj});
+ const T2=refTeam(ref),rk=rankOf(ref);const msg=T2.name+': VRS '+fm(Math.round(T2.pts))+' · место #'+rk;toast('✅ '+msg);if(out)out.textContent=msg;route()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vrs]');if(b)vrsRun(b.dataset.vrs)});
+{const _c=ctlPage;ctlPage=function(){const h=_c.apply(this,arguments);return ADM&&SD?h+vrsBox():h}}
+{const _a=adminPage;adminPage=function(){const h=_a.apply(this,arguments);return ADM&&SD?vrsBox()+h:h}}
 </script></body></html>
