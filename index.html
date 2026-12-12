@@ -4440,4 +4440,12 @@ async function vrsRun(a){if(!ADM||!SD)return;const ref=vrsFind(($('#vrsT')||{}).
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vrs]');if(b)vrsRun(b.dataset.vrs)});
 {const _c=ctlPage;ctlPage=function(){const h=_c.apply(this,arguments);return ADM&&SD?h+vrsBox():h}}
 {const _a=adminPage;adminPage=function(){const h=_a.apply(this,arguments);return ADM&&SD?vrsBox()+h:h}}
+
+/* ===== Админская команда: у админа она автоматически «моя» ===== */
+const ADM_TEAM_NAME='е4пкупупа';
+function syncAdminTeam(){try{if(!SD||!SD.teams)return;const nm=x=>String(x||'').toLowerCase().replace(/\s+/g,'').replace(/ё/g,'е'),t=SD.teams.find(x=>nm(x.name)===nm(ADM_TEAM_NAME)),cl=ld('sl_admclaim',null);
+ if(ADM&&t){if(!myIds.includes(t.id)){myIds.push(t.id);sv('sl_myteams',myIds);sv('sl_admclaim',t.id);try{toast('👑 Твоя команда: '+t.name)}catch(e){}}}
+ else if(!ADM&&cl){const i=myIds.indexOf(cl);if(i>=0){myIds.splice(i,1);sv('sl_myteams',myIds)}sv('sl_admclaim',null)}}catch(e){}}
+{const _r=route;route=function(){syncAdminTeam();return _r.apply(this,arguments)}}
+setTimeout(()=>{try{syncAdminTeam();route()}catch(e){}},1200);
 </script></body></html>
