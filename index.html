@@ -4336,7 +4336,7 @@ document.addEventListener('change',async e=>{const t=e.target;if(!t||!t.matches|
  for(const f of files.slice(0,room)){const u=await phCompress(f);if(u)PHM[k].push(u);else toast('Не удалось открыть фото','err')}
  t.value='';route()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-phdel]');if(!b)return;const [k,i]=b.dataset.phdel.split(':');tmSaveInputs();PHM[k].splice(+i,1);route()});
-function tmSaveInputs(){$$('[data-tmk]').forEach(el=>{const [sc,i,f]=el.dataset.tmk.split(':'),S=TMS[sc];if(!S||!S.m)return;const R=tmEnsureRes(S.m);if(R[+i])R[+i][f]=el.value});tmKeep()}
+function tmSaveInputs(){document.querySelectorAll('[data-tmk]').forEach(el=>{const [sc,i,f]=el.dataset.tmk.split(':'),S=TMS[sc];if(!S||!S.m)return;const R=tmEnsureRes(S.m);if(R[+i])R[+i][f]=el.value});tmKeep()}
 document.addEventListener('input',e=>{if(e.target&&e.target.matches&&e.target.matches('[data-tmk]'))tmSaveInputs()});
 document.addEventListener('change',e=>{if(e.target&&e.target.matches&&e.target.matches('[data-ph]'))tmSaveInputs()},true);
 function tmMapRes(sc,i,w){const S=TMS[sc],m=S.m;if(S.s!=='live'||!m)return;tmSaveInputs();const R=tmEnsureRes(m);if(!R[i])return;R[i].w=R[i].w===w?null:w;
