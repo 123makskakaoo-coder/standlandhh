@@ -1112,7 +1112,7 @@ function tick(){var s=st(),mt=myTeam(),now=N();apply();
   s.ac.forEach(function(a){tot+=a.sal/30*days});
   s.usd=Math.max(0,s.usd-tot)}
  s.pay=now;acTick(s);market(s);weekly(s);sav(s);
- var w=document.getElementById('ecoW');if(w)w.textContent='$ '+m$(s.usd).slice(1)}
+ var w=document.getElementById('ecoW');if(w)w.textContent='Трансферы · '+m$(s.usd)}
 /* --- истечение контрактов у команд + добор новых игроков --- */
 function market(s){var now=N(),cnt=0;
  teams.forEach(function(t){if(t.me||!(t.players||[]).length)return;(t.players||[]).slice().forEach(function(n){var o=s.ct[n];if(!o){s.ct[n]={end:e0(n)};return}
