@@ -1073,7 +1073,16 @@ function st(){var s=ls(K,null);if(!s||typeof s!=='object')s={};
  if(typeof s.usd!=='number')s.usd=200000;
  ['mv','ct','tb','pe','my','done','bo','te','ban','need'].forEach(function(k){if(!s[k]||typeof s[k]!=='object')s[k]={}});BO=s.bo;
  if(!Array.isArray(s.fa))s.fa=[];if(!Array.isArray(s.log))s.log=[];if(!Array.isArray(s.ac))s.ac=[];
- if(!s.pay)s.pay=N();if(!s.t0)s.t0=N();return s}
+ if(!s.pay)s.pay=N();if(!s.t0)s.t0=N();
+ if(!s.rs1){rsRoster(s);sv(K,s)}
+ return s}
+/* сброс составов и игровой даты к исходным (команда игрока, деньги и бюджеты остаются) */
+function rsRoster(s){var now=Date.now(),old=N(),d=now-old,mv={};
+ Object.keys(s.mv||{}).forEach(function(n){if(s.mv[n]==='@me')mv[n]='@me'});s.mv=mv;
+ s.fa=[];s.ct={};s.ban={};s.need={};s.wk=null;s.log=[];
+ Object.keys(s.my||{}).forEach(function(n){if(s.my[n]&&typeof s.my[n].end==='number')s.my[n].end+=d});
+ (s.ac||[]).forEach(function(a){if(typeof a.s==='number')a.s+=d});
+ s.clk={a:now,g:now,sp:1};CLK=s.clk;s.pay=now;s.t0=now;s.rs1=1}
 function sav(s){s.log=s.log.slice(0,60);sv(K,s)}
 function m$(n){return (n<0?'-':'')+'$'+Math.abs(Math.round(+n||0)).toLocaleString('ru-RU')}
 function dt(ts){return new Date(ts).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'})}
@@ -1148,7 +1157,7 @@ function admClock(){var d=new Date(N()).toISOString().slice(0,10);
  return '<h2 style="margin-top:22px">📅 Админ: игровое время</h2>'+clockLine()+
  '<div class="adm-row" style="flex-wrap:wrap"><button class="btn" type="button" data-eco="sp" data-v="0">⏸ Пауза</button><button class="btn" type="button" data-eco="sp" data-v="1">Реальное</button><button class="btn primary" type="button" data-eco="sp" data-v="1440">1 мин = 1 день</button><button class="btn" type="button" data-eco="sp" data-v="10080">1 мин = 1 нед.</button><button class="btn" type="button" data-eco="sp" data-v="43200">1 мин = 1 мес.</button></div>'+
  '<div class="adm-row" style="flex-wrap:wrap"><input id="ecoSP" type="number" step="any" placeholder="дней за 1 мин" style="'+IN+';width:130px"><button class="btn" type="button" data-eco="sp2">Своя скорость</button></div>'+
- '<div class="adm-row" style="flex-wrap:wrap"><input id="ecoDT" type="date" value="'+d+'" style="'+IN+'"><button class="btn" type="button" data-eco="setd">Установить дату</button><input id="ecoJD" type="number" placeholder="+дней" style="'+IN+';width:100px"><button class="btn" type="button" data-eco="jump">Перемотать</button></div>'}
+ '<div class="adm-row" style="flex-wrap:wrap"><input id="ecoDT" type="date" value="'+d+'" style="'+IN+'"><button class="btn" type="button" data-eco="setd">Установить дату</button><button class="btn primary" type="button" data-eco="rsr">↩ Составы как раньше</button><input id="ecoJD" type="number" placeholder="+дней" style="'+IN+';width:100px"><button class="btn" type="button" data-eco="jump">Перемотать</button></div>'}
 function admMore(){return '<h2 style="margin-top:22px">💰 Админ: заработок и контракты</h2>'+
  '<div class="adm-row" style="flex-wrap:wrap"><input id="ecoEP" list="ecoPL" autocomplete="off" placeholder="Выбери/впиши игрока" style="'+IN+';flex:1;min-width:110px"><input id="ecoEA" type="number" placeholder="Заработок $" style="'+IN+';width:120px"><button class="btn" type="button" data-eco="pgrant">Начислить игроку</button></div>'+
  '<div class="adm-row" style="flex-wrap:wrap"><input id="ecoET" list="ecoTL" autocomplete="off" placeholder="Выбери команду" style="'+IN+';flex:1;min-width:110px"><input id="ecoETA" type="number" placeholder="Заработок $" style="'+IN+';width:120px"><button class="btn" type="button" data-eco="tearn">Начислить команде</button></div>'+
@@ -1223,6 +1232,7 @@ view.addEventListener('click',function(e){var b=e.target.closest&&e.target.close
  else if(a==='exall'){var c=0;(s.wk.list||[]).forEach(function(x){if(!x.done&&runP(s,x))c++});sav(s);say('Проведено: '+c);render()}
  else if(a==='sp'){setClk(s,N(),+b.getAttribute('data-v'));sav(s);say('Скорость: '+spTxt(CLK.sp));render()}
  else if(a==='sp2'){var v3=+q('#ecoSP');if(!(v3>=0)||q('#ecoSP')===''){say('Введи число дней за 1 минуту');return}setClk(s,N(),v3*1440);sav(s);say('Скорость: '+spTxt(CLK.sp));render()}
+ else if(a==='rsr'){if(!confirm('Вернуть составы всех команд к исходным и поставить игровую дату на сегодня? Твоя команда и деньги не изменятся.'))return;rsRoster(s);sav(s);tick();say('Составы и дата сброшены');render()}
  else if(a==='setd'){var t3=Date.parse(q('#ecoDT')+'T12:00:00Z');if(isNaN(t3)){say('Неверная дата');return}setClk(s,t3,CLK.sp);s.pay=t3;sav(s);tick();tick();say('Дата: '+dt(t3));render()}
  else if(a==='jump'){var d4=+q('#ecoJD');if(!d4)return;setClk(s,N()+d4*DAY,CLK.sp);sav(s);tick();tick();tick();say('Прошло '+d4+' дн.');render()}
  else if(a==='pgrant'){var P5=findAny(q('#ecoEP')),v5=+q('#ecoEA');if(!P5||!v5){say('Игрок не найден или нет суммы');return}s.pe[P5]=(s.pe[P5]||0)+v5;log(s,'Админ: '+P5+' заработал +'+m$(v5));sav(s);say(P5+' +'+m$(v5));render()}
