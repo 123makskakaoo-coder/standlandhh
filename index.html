@@ -1065,30 +1065,34 @@ function drawGrant(){var el=document.getElementById('grant');if(!el)return;var m
 
 /* ===================== ECO: доллары, контракты, трансферы ===================== */
 var ECO=(function(){
-var DAY=864e5,K='eco_v1',oc={};
+var DAY=864e5,K='eco_v1',oc={},CLK=null,BO={};
+function N(){if(!CLK)st();return CLK.g+(Date.now()-CLK.a)*CLK.sp}
+function setClk(s,g,sp){s.clk={a:Date.now(),g:g,sp:sp};CLK=s.clk}
 function st(){var s=ls(K,null);if(!s||typeof s!=='object')s={};
+ if(!s.clk||typeof s.clk!=='object'||!(s.clk.sp>=0))s.clk={a:Date.now(),g:Date.now(),sp:1};CLK=s.clk;
  if(typeof s.usd!=='number')s.usd=200000;
- ['mv','ct','tb','pe','my','done'].forEach(function(k){if(!s[k]||typeof s[k]!=='object')s[k]={}});
- if(!Array.isArray(s.fa))s.fa=[];if(!Array.isArray(s.log))s.log=[];
- if(!s.pay)s.pay=Date.now();return s}
+ ['mv','ct','tb','pe','my','done','bo','te','ban','need'].forEach(function(k){if(!s[k]||typeof s[k]!=='object')s[k]={}});BO=s.bo;
+ if(!Array.isArray(s.fa))s.fa=[];if(!Array.isArray(s.log))s.log=[];if(!Array.isArray(s.ac))s.ac=[];
+ if(!s.pay)s.pay=N();if(!s.t0)s.t0=N();return s}
 function sav(s){s.log=s.log.slice(0,60);sv(K,s)}
 function m$(n){return (n<0?'-':'')+'$'+Math.abs(Math.round(+n||0)).toLocaleString('ru-RU')}
 function dt(ts){return new Date(ts).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'})}
-function ovr(n){if(oc[n]==null)oc[n]=pOvr(demoPlayerStats(n));return oc[n]}
+function ovr(n){if(oc[n]==null)oc[n]=pOvr(demoPlayerStats(n));return oc[n]+(BO[n]||0)}
 function ask(n){return Math.round((800+Math.pow(Math.max(0,ovr(n)-40),2.1)*14)/100)*100}
-function ctr(n,s){var o=s.ct[n];if(o&&o.end>Date.now())return o;
- var h=hashName(n),now=Date.now(),end=Date.UTC(2026,0,1)+(h%730)*DAY;while(end<=now)end+=730*DAY;
- return{sal:Math.round(ask(n)*(.85+(h%31)/100)/100)*100,end:end}}
-function mon(end){return Math.max(0,(end-Date.now())/DAY/30)}
+function e0(n){var h=hashName(n),now=N(),end=Date.UTC(2026,0,1)+(h%730)*DAY;while(end<=now)end+=730*DAY;return end}
+function dsal(n){var h=hashName(n);return Math.round(ask(n)*(.85+(h%31)/100)/100)*100}
+function ctr(n,s){var o=s.ct[n];if(o&&o.end>N()){if(o.sal==null)o.sal=dsal(n);return o}return{sal:dsal(n),end:e0(n)}}
+function mon(end){return Math.max(0,(end-N())/DAY/30)}
 function fee(n,s){var c=ctr(n,s);return Math.round(ask(n)*(3+mon(c.end)*.6)/1000)*1000}
-function eTeam(t,s){return Math.round(Math.pow(Math.max(1,t.p||1),1.55)*18/100)*100}
-function ePl(n,s){return Math.round((Math.pow(Math.max(1,ovr(n)-35),2.6)*35+hashName(n)%5000)/100)*100+(s.pe[n]||0)}
+function eTeam(t,s){return Math.round(Math.pow(Math.max(1,t.p||1),1.55)*18/100)*100+((s.te&&s.te[t.n])||0)}
+function ePl(n,s){return Math.round((Math.pow(Math.max(1,ovr(n)-35),2.6)*35+hashName(n)%5000)/100)*100+(s.pe[n]||0)+accr(n,s)}
+function accr(n,s){var mt=myTeam();if(mt&&(mt.pl||[]).indexOf(n)>=0)return 0;return Math.round(Math.max(0,(N()-(s.t0||N()))/DAY)*ctr(n,s).sal/30)}
 function teamOf(n){var r=null;teams.some(function(t){if((t.players||[]).indexOf(n)>=0){r=t;return true}});return r}
 function findP(q){q=String(q||'').trim().toLowerCase();var r=null;if(!q)return null;teams.some(function(t){return(t.players||[]).some(function(n){if(n.toLowerCase()===q){r=n;return true}})});return r}
 function findT(q){q=String(q||'').trim().toLowerCase();var r=null;teams.some(function(t){if(String(t.n).toLowerCase()===q){r=t;return true}});return r}
 function say(x){var d=document.createElement('div');d.textContent=x;d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1b222b;color:#fff;border:1px solid #4b91cf;border-radius:8px;padding:11px 16px;z-index:9999;max-width:90vw;font:14px/1.4 inherit;box-shadow:0 6px 20px rgba(0,0,0,.5)';document.body.appendChild(d);setTimeout(function(){d.remove()},3600)}
 function go(h){if((location.hash||'')==='#'+h)render();else location.hash=h}
-function log(s,x){s.log.unshift({t:Date.now(),x:x})}
+function log(s,x){s.log.unshift({t:N(),x:x})}
 /* --- ростеры: применяем переходы --- */
 function apply(){var mv=st().mv;
  teams.forEach(function(t){if(!t.pl0)t.pl0=(t.players||[]).slice()});
@@ -1099,17 +1103,56 @@ function moveTo(s,n,tn){s.mv[n]=tn;s.fa=s.fa.filter(function(x){return x!==n})}
 function weakest(t){var w=null;(t.players||[]).forEach(function(n){if(w==null||ovr(n)<ovr(w))w=n});return w}
 function joinPro(s,n,t){if((t.players||[]).length>=5){var w=weakest(t);release(s,w);t.players=t.players.filter(function(x){return x!==w})}moveTo(s,n,t.n);t.players=(t.players||[]).concat([n])}
 /* --- моя команда --- */
-function ensure(s){var mt=myTeam();if(!mt)return;(mt.pl||[]).forEach(function(n){if(!s.my[n]){var h=hashName(n);s.my[n]={sal:Math.round(ask(n)*(.9+(h%21)/100)/100)*100,end:Date.now()+(1+h%12)*30*DAY}}})}
+function ensure(s){var mt=myTeam();if(!mt)return;(mt.pl||[]).forEach(function(n){if(!s.my[n]){var h=hashName(n);s.my[n]={sal:Math.round(ask(n)*(.9+(h%21)/100)/100)*100,end:N()+(1+h%12)*30*DAY}}})}
 function dropMine(n,s){var mt=myTeam();if(!mt)return;var i=(mt.pl||[]).indexOf(n);if(i<0)return;mt.pl.splice(i,1);if(mt.roles)mt.roles.splice(i,1);sv('myTeam_v1',mt);delete s.my[n]}
-function tick(){var s=st(),mt=myTeam(),now=Date.now();apply();
- if(mt){ensure(s);var days=Math.min(90,(now-s.pay)/DAY),tot=0;
+function tick(){var s=st(),mt=myTeam(),now=N();apply();
+ if(mt){ensure(s);var days=Math.max(0,Math.min(90,(now-s.pay)/DAY)),tot=0;
   (mt.pl||[]).slice().forEach(function(n){var c=s.my[n];if(!c)return;var p=c.sal/30*Math.min(days,Math.max(0,(c.end-s.pay)/DAY+0.0001));tot+=p;s.pe[n]=(s.pe[n]||0)+p;
    if(c.end<=now){dropMine(n,s);release(s,n);log(s,'Контракт '+n+' истёк — ушёл свободным агентом')}});
+  s.ac.forEach(function(a){tot+=a.sal/30*days});
   s.usd=Math.max(0,s.usd-tot)}
- s.pay=now;weekly(s);sav(s);
+ s.pay=now;acTick(s);market(s);weekly(s);sav(s);
  var w=document.getElementById('ecoW');if(w)w.textContent='$ '+m$(s.usd).slice(1)}
+/* --- истечение контрактов у команд + добор новых игроков --- */
+function market(s){var now=N(),cnt=0;
+ teams.forEach(function(t){if(t.me||!(t.players||[]).length)return;(t.players||[]).slice().forEach(function(n){var o=s.ct[n];if(!o){s.ct[n]={end:e0(n)};return}
+  if(o.end<=now&&cnt<80){cnt++;delete s.ct[n];var h=hashName(n+Math.floor(now/DAY));
+   if(h%2===0)s.ct[n]={end:now+(6+h%19)*30*DAY};
+   else{release(s,n);t.players=t.players.filter(function(x){return x!==n});s.ban[n]=t.n;s.need[t.n]=(s.need[t.n]||0)+1;log(s,n+' покинул '+t.n+' (контракт истёк)')}}})});
+ var fa=s.fa.slice().sort(function(a,b){return ovr(b)-ovr(a)});
+ teams.slice().sort(function(a,b){return a.rank-b.rank}).forEach(function(t){var k=s.need[t.n]||0;
+  while(k>0&&fa.length){var i=-1;for(var j=0;j<fa.length;j++){if(s.ban[fa[j]]!==t.n){i=j;break}}if(i<0)break;
+   var y=fa.splice(i,1)[0];moveTo(s,y,t.n);t.players=(t.players||[]).concat([y]);s.ct[y]={end:now+(6+hashName(y)%19)*30*DAY};k--;log(s,t.n+' подписали '+y+' взамен ушедшего')}
+  while(k>0){var nm=rname(),y2;y2=nm;moveTo(s,y2,t.n);t.players=(t.players||[]).concat([y2]);s.ct[y2]={end:now+(6+hashName(y2)%19)*30*DAY};k--;log(s,t.n+' взяли нового игрока '+y2+' взамен ушедшего')}
+  delete s.need[t.n]})}
+function rname(){var r=function(){return NA[Math.floor(Math.random()*NA.length)]},nm;do{nm=r()+r()+(10+Math.floor(Math.random()*90))}while(findP(nm));return nm}
+/* --- академия --- */
+var NA=['kid','nova','vex','rift','zyn','kai','ryo','tix','blaze','sol','mira','dex','jin','orb','pax','lux','ven','ash','rex','zed'];
+function acTick(s){var now=N();s.ac.forEach(function(a){var m=Math.min(a.pot||10,Math.max(0,Math.floor((now-a.s)/(30*DAY)))),d=m-(a.g||0);if(d>0){s.bo[a.n]=(s.bo[a.n]||0)+d;a.g=m}})}
+function recruit(){var s=st(),mt=myTeam();if(!mt){say('Сначала создай команду');return}if(s.ac.length>=5){say('Академия заполнена (5)');return}if(s.usd<5000){say('Нужно $5 000');return}
+ var nm,r=function(){return NA[Math.floor(Math.random()*NA.length)]};do{nm=r()+r()+(10+Math.floor(Math.random()*90))}while(findP(nm)||s.ac.some(function(a){return a.n===nm}));
+ s.usd-=5000;s.bo[nm]=-8;s.ac.push({n:nm,s:N(),sal:500,g:0,pot:6+Math.floor(Math.random()*10)});log(s,'В академию набран '+nm);sav(s);say(nm+' в академии');render()}
+function promote(n){var s=st(),mt=myTeam();if(!mt)return;if((mt.pl||[]).length>=5){say('В основе уже 5 игроков');return}
+ s.ac=s.ac.filter(function(a){return a.n!==n});mt.pl=(mt.pl||[]).concat([n]);mt.roles=(mt.roles||[]).concat(['']);sv('myTeam_v1',mt);s.mv[n]='@me';s.my[n]={sal:ask(n),end:N()+12*30*DAY};log(s,n+' переведён из академии в основу');sav(s);say(n+' в основе');render()}
+function acFire(n){var s=st();s.ac=s.ac.filter(function(a){return a.n!==n});log(s,'Из академии уволен '+n);sav(s);render()}
+function acHtml(s,mt){if(!mt)return '';var h='<h2 style="margin-top:18px">🎓 Академия</h2><div class="count">Набирай молодых игроков ($5 000, зарплата $500/мес). Каждый игровой месяц они растут, потом переводи в основу.</div>';
+ h+=s.ac.length?s.ac.map(function(a){return '<div class="adm-row" style="flex-wrap:wrap;gap:6px 12px"><b style="flex:1">'+esc(a.n)+'</b><span class="count">OVR '+ovr(a.n)+' · '+m$(a.sal)+'/мес</span><button class="btn primary" type="button" data-eco="acp" data-n="'+esc(a.n)+'">В основу</button><button class="btn" type="button" data-eco="acf" data-n="'+esc(a.n)+'">Уволить</button></div>'}).join(''):'<div class="msg">Академия пуста.</div>';
+ return h+(s.ac.length<5?'<div class="ctl"><button class="btn" type="button" data-eco="acr">+ Набрать игрока ($5 000)</button></div>':'')}
+/* --- время и админ-блоки --- */
+function spTxt(sp){return sp===0?'пауза':sp===1?'реальное время':(Math.round(sp/1440*100)/100)+' дн. за 1 мин'}
+function clockLine(){st();return '<div class="adm-row" style="flex-wrap:wrap"><div style="flex:1"><div class="count">📅 Игровая дата</div><b style="font-size:20px">'+dt(N())+'</b></div><div class="count">Скорость: '+spTxt(CLK.sp)+'</div></div>'}
+function findAny(q){var p=findP(q);if(p)return p;q=String(q||'').trim().toLowerCase();var mt=myTeam(),r=null,s=st();if(mt)(mt.pl||[]).forEach(function(n){if(n.toLowerCase()===q)r=n});s.ac.forEach(function(a){if(a.n.toLowerCase()===q)r=a.n});s.fa.forEach(function(n){if(n.toLowerCase()===q)r=n});return r}
+function admClock(){var d=new Date(N()).toISOString().slice(0,10);
+ return '<h2 style="margin-top:22px">📅 Админ: игровое время</h2>'+clockLine()+
+ '<div class="adm-row" style="flex-wrap:wrap"><button class="btn" type="button" data-eco="sp" data-v="0">⏸ Пауза</button><button class="btn" type="button" data-eco="sp" data-v="1">Реальное</button><button class="btn primary" type="button" data-eco="sp" data-v="1440">1 мин = 1 день</button><button class="btn" type="button" data-eco="sp" data-v="10080">1 мин = 1 нед.</button><button class="btn" type="button" data-eco="sp" data-v="43200">1 мин = 1 мес.</button></div>'+
+ '<div class="adm-row" style="flex-wrap:wrap"><input id="ecoSP" type="number" step="any" placeholder="дней за 1 мин" style="'+IN+';width:130px"><button class="btn" type="button" data-eco="sp2">Своя скорость</button></div>'+
+ '<div class="adm-row" style="flex-wrap:wrap"><input id="ecoDT" type="date" value="'+d+'" style="'+IN+'"><button class="btn" type="button" data-eco="setd">Установить дату</button><input id="ecoJD" type="number" placeholder="+дней" style="'+IN+';width:100px"><button class="btn" type="button" data-eco="jump">Перемотать</button></div>'}
+function admMore(){return '<h2 style="margin-top:22px">💰 Админ: заработок и контракты</h2>'+
+ '<div class="adm-row" style="flex-wrap:wrap"><input id="ecoEP" placeholder="Ник игрока" style="'+IN+';flex:1;min-width:110px"><input id="ecoEA" type="number" placeholder="Заработок $" style="'+IN+';width:120px"><button class="btn" type="button" data-eco="pgrant">Начислить игроку</button></div>'+
+ '<div class="adm-row" style="flex-wrap:wrap"><input id="ecoET" placeholder="Команда" style="'+IN+';flex:1;min-width:110px"><input id="ecoETA" type="number" placeholder="Заработок $" style="'+IN+';width:120px"><button class="btn" type="button" data-eco="tearn">Начислить команде</button></div>'+
+ '<div class="adm-row" style="flex-wrap:wrap"><input id="ecoCP" placeholder="Ник игрока" style="'+IN+';flex:1;min-width:110px"><input id="ecoCS" type="number" placeholder="Зарплата $/мес" style="'+IN+';width:130px"><input id="ecoCD" type="date" style="'+IN+'"><button class="btn" type="button" data-eco="cset">Задать контракт</button><button class="btn" type="button" data-eco="cexp">Истечь сейчас</button></div><div class="count">Без даты контракт = +12 мес. «Истечь сейчас»: игрок уходит из команды, команда берёт нового свободного агента.</div>'}
 /* --- авто-трансферы (слабый игрок → замена) --- */
-function weekly(s){var w=Math.floor(Date.now()/(7*DAY));
+function weekly(s){var w=Math.floor(N()/(7*DAY));
  if(!s.wk||s.wk.w!==w){var used={},L=[],ts=teams.filter(function(t){return(t.players||[]).length&&t.rank<=120}).map(function(t){var x=weakest(t);return{t:t,x:x,o:ovr(x)}}).sort(function(a,b){return a.o-b.o}).slice(0,12);
   ts.forEach(function(e){if(L.length>=8||used[e.x])return;var h=hashName(e.t.n+w),y=null,from='';
    if(h%3===0&&s.fa.length){var b=s.fa.filter(function(n){return !used[n]}).sort(function(a,b){return ovr(b)-ovr(a)})[0];if(b&&ovr(b)>e.o+2){y=b;from='fa'}}
@@ -1117,7 +1160,7 @@ function weekly(s){var w=Math.floor(Date.now()/(7*DAY));
     for(var k=0;k<pool.length&&!y;k++){var B=pool[(h+k*7)%pool.length],bp=(B.players||[]).filter(function(n){return !used[n]&&ovr(n)>e.o+4}).sort(function(a,b){return ovr(b)-ovr(a)})[0];if(bp){y=bp;from=B.n}}}
    if(y){used[e.x]=used[y]=1;L.push({id:w+'|'+e.x+'|'+y,a:e.t.n,x:e.x,y:y,b:from,d:1+h%6})}});
   s.wk={w:w,list:L}}
- s.wk.list.forEach(function(p){if(!p.done&&Date.now()>=s.wk.w*7*DAY+p.d*DAY)runP(s,p)})}
+ s.wk.list.forEach(function(p){if(!p.done&&N()>=s.wk.w*7*DAY+p.d*DAY)runP(s,p)})}
 function runP(s,p){var A=findT(p.a),B=p.b==='fa'?null:findT(p.b);p.done=1;
  if(!A||(A.players||[]).indexOf(p.x)<0)return false;
  if(p.b==='fa'){if(s.fa.indexOf(p.y)<0)return false;moveTo(s,p.y,A.n);A.players=A.players.filter(function(n){return n!==p.x}).concat([p.y]);release(s,p.x);log(s,A.n+' подписали '+p.y+' (свободный агент), '+p.x+' ушёл из команды')}
@@ -1126,21 +1169,21 @@ function runP(s,p){var A=findT(p.a),B=p.b==='fa'?null:findT(p.b);p.done=1;
 /* --- предложение контракта --- */
 function offer(n,sal,mo){var s=st(),a=ask(n),r=sal/a,p=.10;if(r<1)p=Math.min(.85,.10+(1-r)*1.6);else if(r>=1.2)p=.04;
  if(Math.random()<p){var T=teams.filter(function(t){return t.rank>8&&t.rank<=150}),B=T[Math.floor(Math.random()*T.length)];dropMine(n,s);if(B){joinPro(s,n,B);log(s,n+' отказался продлевать и ушёл в '+B.n)}else release(s,n);sav(s);say(n+' отказался'+(B?' и ушёл в '+B.n:''));go('myteam');return}
- s.my[n]={sal:Math.round(sal),end:Date.now()+mo*30*DAY};log(s,'Контракт '+n+': '+m$(sal)+'/мес на '+mo+' мес.');sav(s);say(n+' согласился: '+m$(sal)+'/мес на '+mo+' мес.');render()}
-function kick(n){var s=st(),c=s.my[n]||{sal:0,end:Date.now()},pen=Math.round(c.sal*mon(c.end)*.5);if(s.usd<pen){say('Не хватает на штраф '+m$(pen));return}
+ s.my[n]={sal:Math.round(sal),end:N()+mo*30*DAY};log(s,'Контракт '+n+': '+m$(sal)+'/мес на '+mo+' мес.');sav(s);say(n+' согласился: '+m$(sal)+'/мес на '+mo+' мес.');render()}
+function kick(n){var s=st(),c=s.my[n]||{sal:0,end:N()},pen=Math.round(c.sal*mon(c.end)*.5);if(s.usd<pen){say('Не хватает на штраф '+m$(pen));return}
  if(!confirm('Выгнать '+n+'? Штраф '+m$(pen)))return;s.usd-=pen;dropMine(n,s);release(s,n);log(s,'Кикнут '+n+', штраф '+m$(pen));sav(s);say(n+' выгнан');go('myteam')}
 function hire(n,mt,price,from){var s=st();if(!mt){say('Сначала создай команду');return}if((mt.pl||[]).length>=5){say('В команде уже 5 игроков — сначала кикни кого-то');return}
  if(s.usd<price){say('Не хватает денег: нужно '+m$(price));return}
  if(Math.random()<.10){say(n+' отказался переходить в твою команду');log(s,n+' отказался перейти в твою команду');sav(s);return}
- s.usd-=price;if(from){s.tb[from.n]=(s.tb[from.n]||0)+price;from.players=(from.players||[]).filter(function(x){return x!==n})}
+ s.usd-=price;if(from){s.need[from.n]=(s.need[from.n]||0)+1;s.tb[from.n]=(s.tb[from.n]||0)+price;from.players=(from.players||[]).filter(function(x){return x!==n})}
  s.fa=s.fa.filter(function(x){return x!==n});s.mv[n]='@me';mt.pl=(mt.pl||[]).concat([n]);mt.roles=(mt.roles||[]).concat(['']);sv('myTeam_v1',mt);
- var mo=3+Math.floor(Math.random()*10);s.my[n]={sal:ask(n),end:Date.now()+mo*30*DAY};log(s,'Ты '+(from?'выкупил '+n+' у '+from.n+' за '+m$(price):'подписал свободного агента '+n));sav(s);say(n+' теперь в твоей команде ('+mo+' мес.)');go('myteam')}
+ var mo=3+Math.floor(Math.random()*10);s.my[n]={sal:ask(n),end:N()+mo*30*DAY};log(s,'Ты '+(from?'выкупил '+n+' у '+from.n+' за '+m$(price):'подписал свободного агента '+n));sav(s);say(n+' теперь в твоей команде ('+mo+' мес.)');go('myteam')}
 /* --- блоки UI --- */
 var IN='background:#1b222b;border:1px solid var(--line);border-radius:5px;color:var(--text);padding:9px;font:inherit;min-width:0';
 function row(a,b){return '<div class="rng"><b>'+a+'</b><span>'+b+'</span></div>'}
 function pl(name,ti){var s=st(),mt=myTeam(),mine=mt&&(mt.pl||[]).indexOf(name)>=0,host=view.querySelector('.player-hero');if(!host)return;ensure(s);s=st();
  var a=ask(name),h='<h2 style="margin-top:16px">Контракт</h2>';
- if(mine){var c=s.my[name]||{sal:a,end:Date.now()},left=Math.ceil((c.end-Date.now())/DAY);
+ if(mine){var c=s.my[name]||{sal:a,end:N()},left=Math.ceil((c.end-N())/DAY);
   h+=row('Зарплата',m$(c.sal)+' / мес')+row('Действует до',dt(c.end)+' · '+left+' дн.'+(left<=14?' ⚠️':''))+row('Хочет сейчас','≈ '+m$(a)+' / мес')+row('Заработал за карьеру',m$(ePl(name,s)))+
    '<div class="adm-row" style="flex-wrap:wrap;margin-top:10px"><input id="ecoSal" type="number" min="500" step="100" value="'+c.sal+'" style="'+IN+';width:120px"><select id="ecoMon" style="'+IN+'"><option value="1">1 мес</option><option value="3">3 мес</option><option value="6" selected>6 мес</option><option value="12">12 мес</option><option value="24">24 мес</option></select><button class="btn primary" type="button" data-eco="offer" data-n="'+esc(name)+'">Предложить контракт</button><button class="btn" type="button" data-eco="kick" data-n="'+esc(name)+'">Выгнать</button></div><div class="count">Предложишь меньше, чем он хочет — шанс отказа выше. Даже при хорошей сумме ≈10% что откажется и уйдёт в другую команду.</div>'}
  else{var c2=ctr(name,s),T=teamOf(name),f=fee(name,s);
@@ -1152,27 +1195,40 @@ function team(t){var s=st(),me=!!t.me,tn=t.n,ps=(t.players||[]);if(me)ensure(s),
  ps.forEach(function(n){var c=me?(s.my[n]||ctr(n,s)):ctr(n,s);h+='<div class="adm-row" style="flex-wrap:wrap;gap:6px 12px"><b style="flex:1 1 100%">'+esc(n)+'</b><span class="count">'+m$(c.sal)+'/мес · до '+dt(c.end)+'</span><span class="count">заработал '+m$(ePl(n,s))+'</span></div>'});
  view.insertAdjacentHTML('beforeend',h)}
 function adm(){if(!isAdm())return '';
- return '<h2 style="margin-top:22px">💵 Админ: доллары и трансферы</h2><div class="adm-row" style="flex-wrap:wrap"><input id="ecoGA" type="number" placeholder="Сумма $" style="'+IN+';width:130px"><button class="btn primary" type="button" data-eco="grant">Выдать мне $</button></div>'+
+ return admClock()+'<h2 style="margin-top:22px">💵 Админ: доллары и трансферы</h2><div class="adm-row" style="flex-wrap:wrap"><input id="ecoGA" type="number" placeholder="Сумма $" style="'+IN+';width:130px"><button class="btn primary" type="button" data-eco="grant">Выдать мне $</button></div>'+
  '<div class="adm-row" style="flex-wrap:wrap"><input id="ecoGT" placeholder="Команда" style="'+IN+';flex:1;min-width:120px"><input id="ecoGTA" type="number" placeholder="Сумма $" style="'+IN+';width:110px"><button class="btn" type="button" data-eco="tgrant">В бюджет команды</button></div>'+
- '<div class="adm-row" style="flex-wrap:wrap"><input id="ecoMP" placeholder="Ник игрока" style="'+IN+';flex:1;min-width:110px"><input id="ecoMT" placeholder="В команду (или free)" style="'+IN+';flex:1;min-width:110px"><button class="btn" type="button" data-eco="mtransfer">Провести трансфер</button></div>'}
+ '<div class="adm-row" style="flex-wrap:wrap"><input id="ecoMP" placeholder="Ник игрока" style="'+IN+';flex:1;min-width:110px"><input id="ecoMT" placeholder="В команду (или free)" style="'+IN+';flex:1;min-width:110px"><button class="btn" type="button" data-eco="mtransfer">Провести трансфер</button></div>'+admMore()}
 function page(){var s=st(),mt=myTeam();ensure(s);s=st();
  var out=0;if(mt)(mt.pl||[]).forEach(function(n){out+=(s.my[n]||{sal:0}).sal});
- var h='<h1>Трансферы</h1><div class="adm-row" style="flex-wrap:wrap"><div style="flex:1"><div class="count">Твой баланс</div><b style="font-size:26px;color:#3ad06a">'+m$(s.usd)+'</b></div><div class="count">Зарплаты: '+m$(out)+'/мес'+(mt?'':' · команды нет')+'</div></div>';
+ var h='<h1>Трансферы</h1>'+clockLine()+'<div class="adm-row" style="flex-wrap:wrap"><div style="flex:1"><div class="count">Твой баланс</div><b style="font-size:26px;color:#3ad06a">'+m$(s.usd)+'</b></div><div class="count">Зарплаты: '+m$(out)+'/мес'+(mt?'':' · команды нет')+'</div></div>';
  h+='<h2 style="margin-top:18px">Ближайшие трансферы команд</h2>'+((s.wk&&s.wk.list.length)?s.wk.list.map(function(p){var when=dt(s.wk.w*7*DAY+p.d*DAY);return '<div class="adm-row" style="flex-wrap:wrap;gap:6px 12px"><div style="flex:1;min-width:200px"><b>'+esc(p.a)+'</b>: '+esc(p.x)+' слабо играет → '+esc(p.y)+(p.b==='fa'?' (свободный агент)':' из '+esc(p.b))+'<br><span class="count">'+(p.done?'✅ проведён':'⏳ пройдёт '+when)+'</span></div>'+(isAdm()&&!p.done?'<button class="btn primary" type="button" data-eco="ex" data-id="'+esc(p.id)+'">Провести сейчас</button>':'')+'</div>'}).join('')+(isAdm()?'<div class="ctl"><button class="btn" type="button" data-eco="exall">Провести все</button></div>':''):'<div class="msg">Пока тихо.</div>');
  h+='<h2 style="margin-top:18px">Свободные агенты</h2>'+(s.fa.length?s.fa.map(function(n){return '<div class="adm-row" style="flex-wrap:wrap;gap:6px 12px"><b style="flex:1">'+esc(n)+'</b><span class="count">OVR '+ovr(n)+' · хочет '+m$(ask(n))+'/мес</span>'+(mt?'<button class="btn primary" type="button" data-eco="sign" data-n="'+esc(n)+'">Подписать</button>':'')+'</div>'}).join(''):'<div class="msg">Свободных агентов нет.</div>');
- h+='<h2 style="margin-top:18px">История</h2>'+(s.log.length?s.log.slice(0,15).map(function(l){return '<div class="rng"><b>'+esc(l.x)+'</b><span>'+dt(l.t)+'</span></div>'}).join(''):'<div class="msg">Пока пусто.</div>')+adm();
+ h+=acHtml(s,mt);h+='<h2 style="margin-top:18px">История</h2>'+(s.log.length?s.log.slice(0,15).map(function(l){return '<div class="rng"><b>'+esc(l.x)+'</b><span>'+dt(l.t)+'</span></div>'}).join(''):'<div class="msg">Пока пусто.</div>')+adm();
  view.innerHTML=h}
 view.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-eco]');if(!b)return;var a=b.getAttribute('data-eco'),n=b.getAttribute('data-n'),s=st(),q=function(i){var el=view.querySelector(i);return el?el.value:''};
  if(a==='offer'){var sal=+q('#ecoSal'),mo=+q('#ecoMon');if(!(sal>=500)){say('Минимум $500 в месяц');return}offer(n,sal,mo)}
  else if(a==='kick')kick(n);
  else if(a==='buy'){var T=teamOf(n);hire(n,myTeam(),fee(n,s),T)}
  else if(a==='sign')hire(n,myTeam(),0,null);
+ else if(a==='acr')recruit();
+ else if(a==='acp')promote(n);
+ else if(a==='acf')acFire(n);
  else if(!isAdm())return;
  else if(a==='grant'){var v=+q('#ecoGA');if(!v)return;s.usd=Math.max(0,s.usd+v);log(s,'Админ выдал '+m$(v));sav(s);say('Выдано '+m$(v));render()}
  else if(a==='tgrant'){var T2=findT(q('#ecoGT')),v2=+q('#ecoGTA');if(!T2||!v2){say('Команда не найдена или нет суммы');return}s.tb[T2.n]=(s.tb[T2.n]||0)+v2;log(s,'Админ: '+T2.n+' +'+m$(v2));sav(s);say('Готово');render()}
- else if(a==='mtransfer'){var P=findP(q('#ecoMP')),dest=q('#ecoMT').trim();if(!P){say('Игрок не найден');return}var F=teamOf(P);if(dest.toLowerCase()==='free'){release(s,P);if(F)F.players=F.players.filter(function(x){return x!==P});log(s,'Админ: '+P+' → свободный агент')}else{var D=findT(dest);if(!D){say('Команда не найдена');return}if(F)F.players=F.players.filter(function(x){return x!==P});joinPro(s,P,D);log(s,'Админ: '+P+(F?' '+F.n:'')+' → '+D.n)}sav(s);say('Трансфер проведён');render()}
+ else if(a==='mtransfer'){var P=findP(q('#ecoMP')),dest=q('#ecoMT').trim();if(!P){say('Игрок не найден');return}var F=teamOf(P);if(dest.toLowerCase()==='free'){release(s,P);if(F)F.players=F.players.filter(function(x){return x!==P});log(s,'Админ: '+P+' → свободный агент')}else{var D=findT(dest);if(!D){say('Команда не найдена');return}if(F){F.players=F.players.filter(function(x){return x!==P});s.need[F.n]=(s.need[F.n]||0)+1}joinPro(s,P,D);log(s,'Админ: '+P+(F?' '+F.n:'')+' → '+D.n)}sav(s);say('Трансфер проведён');render()}
  else if(a==='ex'){var p=(s.wk.list||[]).filter(function(x){return x.id===n||x.id===b.getAttribute('data-id')})[0];if(p&&runP(s,p)){sav(s);say('Трансфер проведён')}else say('Уже неактуален');render()}
- else if(a==='exall'){var c=0;(s.wk.list||[]).forEach(function(x){if(!x.done&&runP(s,x))c++});sav(s);say('Проведено: '+c);render()}});
+ else if(a==='exall'){var c=0;(s.wk.list||[]).forEach(function(x){if(!x.done&&runP(s,x))c++});sav(s);say('Проведено: '+c);render()}
+ else if(a==='sp'){setClk(s,N(),+b.getAttribute('data-v'));sav(s);say('Скорость: '+spTxt(CLK.sp));render()}
+ else if(a==='sp2'){var v3=+q('#ecoSP');if(!(v3>=0)||q('#ecoSP')===''){say('Введи число дней за 1 минуту');return}setClk(s,N(),v3*1440);sav(s);say('Скорость: '+spTxt(CLK.sp));render()}
+ else if(a==='setd'){var t3=Date.parse(q('#ecoDT')+'T12:00:00Z');if(isNaN(t3)){say('Неверная дата');return}setClk(s,t3,CLK.sp);s.pay=t3;sav(s);tick();tick();say('Дата: '+dt(t3));render()}
+ else if(a==='jump'){var d4=+q('#ecoJD');if(!d4)return;setClk(s,N()+d4*DAY,CLK.sp);sav(s);tick();tick();tick();say('Прошло '+d4+' дн.');render()}
+ else if(a==='pgrant'){var P5=findAny(q('#ecoEP')),v5=+q('#ecoEA');if(!P5||!v5){say('Игрок не найден или нет суммы');return}s.pe[P5]=(s.pe[P5]||0)+v5;log(s,'Админ: '+P5+' заработал +'+m$(v5));sav(s);say(P5+' +'+m$(v5));render()}
+ else if(a==='tearn'){var qt=q('#ecoET'),T6=findT(qt),mt6=myTeam();if(!T6&&mt6&&String(mt6.n).toLowerCase()===qt.trim().toLowerCase())T6=mt6;var v6=+q('#ecoETA');if(!T6||!v6){say('Команда не найдена или нет суммы');return}s.te[T6.n]=(s.te[T6.n]||0)+v6;log(s,'Админ: '+T6.n+' заработок +'+m$(v6));sav(s);say('Готово');render()}
+ else if(a==='cset'){var P7=findAny(q('#ecoCP'));if(!P7){say('Игрок не найден');return}var mt7=myTeam(),mine7=mt7&&(mt7.pl||[]).indexOf(P7)>=0,old7=mine7?(s.my[P7]||{sal:ask(P7)}):ctr(P7,s),sal7=+q('#ecoCS')||old7.sal,dv7=q('#ecoCD'),end7=dv7?Date.parse(dv7+'T12:00:00Z'):N()+360*DAY;if(isNaN(end7)){say('Неверная дата');return}
+  if(mine7)s.my[P7]={sal:Math.round(sal7),end:end7};else s.ct[P7]={sal:Math.round(sal7),end:end7};log(s,'Админ: контракт '+P7+' '+m$(sal7)+'/мес до '+dt(end7));sav(s);say('Контракт обновлён');render()}
+ else if(a==='cexp'){var P8=findAny(q('#ecoCP'));if(!P8){say('Игрок не найден');return}var mt8=myTeam();if(mt8&&(mt8.pl||[]).indexOf(P8)>=0){s.my[P8]={sal:(s.my[P8]||{sal:ask(P8)}).sal,end:N()-1}}else s.ct[P8]={end:N()-1};sav(s);tick();tick();say('Контракт '+P8+' истёк');render()}});
+setInterval(function(){try{tick();if((location.hash||'')==='#transfers'&&view){var ae=document.activeElement;if(!(ae&&ae.matches&&ae.matches('input,select'))){var ins=view.querySelectorAll('input:not([type=date])'),ok=true;for(var i=0;i<ins.length;i++)if(ins[i].value)ok=false;if(ok)page()}}}catch(e){}},8000);
 return{tick:tick,apply:apply,pl:pl,team:team,adm:adm,page:page}})();
 
 function render(){try{ECO.tick()}catch(e){}onInbox=null;bdRedraw=null;try{applyTheme();qMark('visit')}catch(e){}if(aimT){clearInterval(aimT);aimT=null}chatRedraw=null;subGrant();var h=(location.hash||'#home').slice(1);document.querySelectorAll('.items a').forEach(function(a){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(h==='profile')FQX.profile();else if(h==='awards')FQX.awards();else if(h==='faceit')FQX.render();else if(h==='rankings')renderRanking();else if(h==='tiers')renderTiers();else if(h==='admin')renderAdmin();else if(h==='transfers')ECO.page();else if(h==='tmatch')renderTM('t');else if(h==='major')renderTM('m');else if(h==='myteam')renderMyTeam();else if(h==='events')renderEvents();else if(h.indexOf('event-')===0)renderEvent(parseInt(h.slice(6),10));else if(h==='teams')renderPlain('teams');else if(h==='home')renderHome();else if(h.indexOf('cteam-')===0)renderCTeam(h.slice(6));else if(h.indexOf('team-')===0){var idx=parseInt(h.slice(5),10);var t=teams.find(function(x){return Number(x.rank)===idx+1});if(t)renderTeam(t);else renderRanking()}else if(h.indexOf('player-')===0){var bits=h.slice(7).split('-');var tl=bits.pop();var teamIdx=tl==='me'?'me':parseInt(tl,10);var playerName=decodeURIComponent(bits.join('-'));renderPlayer(playerName,teamIdx)}else renderPlain(h)}
