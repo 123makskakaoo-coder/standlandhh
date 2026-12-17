@@ -70,9 +70,9 @@ body.big .card{font-size:18px}body.big .count{font-size:15px}</style>
   <nav aria-label="Основное меню">
     <a class="logo" href="#home" aria-label="На главную"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 24C10 12 20 7 28 6c-6 3-10 7-12 12 3-2 6-3 9-3-4 2-8 5-10 9-3 0-7-.5-11 0Z" fill="#fff"/></svg></a>
     <div class="items"><a href="#news">News</a><a href="#matches">Matches</a><a href="#results">Results</a><a href="#events">Events</a></div>
-    <button class="more" id="more" aria-expanded="false" aria-controls="drop" aria-label="Ещё">•••</button>
+    <button class="more" id="qs" aria-label="Быстрый поиск" title="Быстрый поиск (Ctrl+K или /)" style="margin-right:6px">🔎</button><button class="more" id="more" aria-expanded="false" aria-controls="drop" aria-label="Ещё">•••</button>
   </nav>
-  <div class="drop" id="drop"><a href="#faceit" style="color:#ff5500;font-weight:700">FACEIT</a><a href="#tmatch" style="color:#ffb020;font-weight:700">Турнир</a><a href="#major" style="color:#ffb020;font-weight:700">Мажор</a><a href="#stats">Stats</a><a href="#rankings">Rankings</a><a href="#players">Players</a><a href="#teams">Teams</a><a href="#compare">Сравнить</a><a href="#community">Сообщество</a><a href="#games" style="font-weight:700;color:#3ad06a">Игры</a><a href="#chat">Чат</a><a href="#quests" style="font-weight:700">Задания</a><a href="#settings">Настройки</a><a href="#search">Поиск</a><a href="#forums">Forums</a><a href="#profile" style="font-weight:700">Профиль</a><a href="#awards" style="font-weight:700">Награды</a><a href="#transfers" id="ecoW" style="font-weight:700;color:#3ad06a">$ Трансферы</a><a href="#myteam">Моя команда</a><a href="#tiers">Тиры</a><a href="#admin">Админка</a></div>
+  <div class="drop" id="drop"><a href="#faceit" style="color:#ff5500;font-weight:700">FACEIT</a><a href="#tmatch" style="color:#ffb020;font-weight:700">Турнир</a><a href="#major" style="color:#ffb020;font-weight:700">Мажор</a><a href="#stats">Stats</a><a href="#rankings">Rankings</a><a href="#players">Players</a><a href="#teams">Teams</a><a href="#compare">Сравнить</a><a href="#community">Сообщество</a><a href="#games" style="font-weight:700;color:#3ad06a">Игры</a><a href="#tools" style="font-weight:700;color:#3ad06a">🧰 Инструменты</a><a href="#ach" style="font-weight:700;color:#ffb020">🏅 Достижения</a><a href="#fav" style="font-weight:700;color:#ffb020">⭐ Избранное</a><a href="#backup" style="font-weight:700;color:#3ad06a">💾 Перенос данных</a><a href="#countries" style="font-weight:700">🌍 Страны</a><a href="#hub" style="font-weight:700;color:#ffb020">🎮 Казино</a><a href="#wheel" style="font-weight:700;color:#ff5db1">🎡 Колесо</a><a href="#cases" style="font-weight:700;color:#8847ff">📦 Кейсы</a><a href="#crash" style="font-weight:700;color:#eb4b4b">🚀 Краш</a><a href="#chat">Чат</a><a href="#quests" style="font-weight:700">Задания</a><a href="#settings">Настройки</a><a href="#search">Поиск</a><a href="#forums">Forums</a><a href="#profile" style="font-weight:700">Профиль</a><a href="#awards" style="font-weight:700">Награды</a><a href="#transfers" id="ecoW" style="font-weight:700;color:#3ad06a">$ Трансферы</a><a href="#myteam">Моя команда</a><a href="#tiers">Тиры</a><a href="#admin">Админка</a></div>
 </header>
 <main><div class="card" id="view"><p class="sub">Загружаем рейтинг Valve...</p></div></main>
 <script>
@@ -538,7 +538,7 @@ function renderStatsPg(){var a=TL(),pl=0,sum=0,tr={},done=0,live=0,ch={},mt=myTe
  var c=function(v,l){return '<div class="adm-row" style="flex-direction:column;align-items:center;flex:1 1 140px"><b style="font-size:26px">'+v+'</b><span class="count">'+l+'</span></div>'},top=Object.keys(ch).sort(function(x,y){return ch[y]-ch[x]}).slice(0,8);
  view.innerHTML='<h1>Статистика</h1><p class="sub">Сводка по рейтингу и турнирам портала.</p><div style="display:flex;gap:10px;flex-wrap:wrap">'+c(a.length,'команд в рейтинге')+c(pl,'игроков')+c(a.length?Math.round(sum/a.length).toLocaleString('en-US'):0,'средний VRS')+c(EVENTS.length,'турниров всего')+c(live,'идёт сейчас')+c(done,'завершено')+(mt?c('#'+effPlace(mt),'твоё место'):'')+'</div><h2 style="margin-top:20px">Топ-10 по VRS</h2>'+a.slice(0,10).map(function(t){return '<div class="adm-row" data-t="'+(t.rank-1)+'" style="cursor:pointer;gap:10px"><span class="count" style="width:34px">#'+t.rank+'</span>'+logo(t.n)+'<b style="flex:1">'+esc(t.n)+'</b><span class="count">'+(+t.p||0).toLocaleString('en-US')+' pts</span></div>'}).join('')+(top.length?'<h2 style="margin-top:20px">Больше всего побед в турнирах</h2>'+top.map(function(n){return '<div class="adm-row"><span style="flex:1;display:flex;align-items:center;gap:8px">🏆 '+logo(n)+'<b>'+esc(n)+'</b></span><span class="count">'+ch[n]+'</span></div>'}).join(''):'');
  view.querySelectorAll('[data-t]').forEach(function(r){r.addEventListener('click',function(){location.hash='team-'+r.dataset.t})})}
-function renderHome(){var n=bdAll('news').slice(0,3),mt=myTeam(),lk=[['#faceit','FACEIT','#ff5500'],['#tmatch','Турнир','#ffb020'],['#major','Мажор','#ffb020'],['#events','Сетки',''],['#rankings','Рейтинг',''],['#myteam',mt?'Моя команда':'Создать команду',''],['#quests','Задания 🔥',''],['#games','Игры 🎮','#3ad06a']];
+function renderHome(){var n=bdAll('news').slice(0,3),mt=myTeam(),lk=[['#faceit','FACEIT','#ff5500'],['#tmatch','Турнир','#ffb020'],['#major','Мажор','#ffb020'],['#events','Сетки',''],['#rankings','Рейтинг',''],['#myteam',mt?'Моя команда':'Создать команду',''],['#quests','Задания 🔥',''],['#games','Игры 🎮','#3ad06a'],['#hub','Казино 🎰','#ffb020'],['#ach','Достижения 🏅',''],['#tools','Инструменты 🧰','#3ad06a']];
  view.innerHTML='<h1>CS2 Portal</h1><p class="sub">Рейтинг Valve VRS, турниры, Мажор и FACEIT в одном месте.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0">'+lk.map(function(x){return '<a class="btn" href="'+x[0]+'" style="text-align:center;text-decoration:none;padding:16px 8px;'+(x[2]?'border-color:'+x[2]+';color:'+x[2]+';font-weight:700':'')+'">'+x[1]+'</a>'}).join('')+'</div><h2 style="margin-top:20px">Последние новости</h2><div id="bdList"></div><p><a href="#news" style="color:var(--accent)">Все новости ›</a></p>'+favHTML()+'<h2 style="margin-top:20px">Топ-5 мира</h2>'+TL().slice(0,5).map(function(t){return '<div class="adm-row" data-t="'+(t.rank-1)+'" style="cursor:pointer;gap:10px"><span class="count" style="width:34px">#'+t.rank+'</span>'+logo(t.n)+'<b style="flex:1">'+esc(t.n)+'</b><span class="count">'+(+t.p||0).toLocaleString('en-US')+' pts</span></div>'}).join('');
  var box=view.querySelector('#bdList'),d=function(){box.innerHTML=bdAll('news').slice(0,3).map(function(x){return newsCard(x,false)}).join('');bindNews(box)};bdRedraw=d;d();view.querySelectorAll('[data-t]').forEach(function(r){r.addEventListener('click',function(){location.hash='team-'+r.dataset.t})})}
 
@@ -1243,7 +1243,7 @@ view.addEventListener('click',function(e){var b=e.target.closest&&e.target.close
 setInterval(function(){try{tick();if((location.hash||'')==='#transfers'&&view){var ae=document.activeElement;if(!(ae&&ae.matches&&ae.matches('input,select'))){var ins=view.querySelectorAll('input:not([type=date])'),ok=true;for(var i=0;i<ins.length;i++)if(ins[i].value)ok=false;if(ok)page()}}}catch(e){}},8000);
 return{tick:tick,apply:apply,pl:pl,team:team,adm:adm,page:page}})();
 
-function render(){try{ECO.tick()}catch(e){}onInbox=null;bdRedraw=null;try{applyTheme();qMark('visit')}catch(e){}if(aimT){clearInterval(aimT);aimT=null}chatRedraw=null;subGrant();var h=(location.hash||'#home').slice(1);document.querySelectorAll('.items a').forEach(function(a){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(h==='profile')FQX.profile();else if(h==='awards')FQX.awards();else if(h==='faceit')FQX.render();else if(h==='rankings')renderRanking();else if(h==='tiers')renderTiers();else if(h==='admin')renderAdmin();else if(h==='transfers')ECO.page();else if(h==='tmatch')renderTM('t');else if(h==='major')renderTM('m');else if(h==='myteam')renderMyTeam();else if(h==='events')renderEvents();else if(h.indexOf('event-')===0)renderEvent(parseInt(h.slice(6),10));else if(h==='teams')renderPlain('teams');else if(h==='home')renderHome();else if(h.indexOf('cteam-')===0)renderCTeam(h.slice(6));else if(h.indexOf('team-')===0){var idx=parseInt(h.slice(5),10);var t=teams.find(function(x){return Number(x.rank)===idx+1});if(t)renderTeam(t);else renderRanking()}else if(h.indexOf('player-')===0){var bits=h.slice(7).split('-');var tl=bits.pop();var teamIdx=tl==='me'?'me':parseInt(tl,10);var playerName=decodeURIComponent(bits.join('-'));renderPlayer(playerName,teamIdx)}else renderPlain(h)}
+function render(){try{ECO.tick()}catch(e){}onInbox=null;bdRedraw=null;try{applyTheme();qMark('visit')}catch(e){}if(aimT){clearInterval(aimT);aimT=null}chatRedraw=null;subGrant();var h=(location.hash||'#home').slice(1);document.querySelectorAll('.items a').forEach(function(a){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(h==='profile')FQX.profile();else if(h==='awards')FQX.awards();else if(h==='fav')favPage();else if(h==='ach')FQX.ach();else if(h==='sim')FQX.sim();else if(h==='tools')FQX.tools();else if(h==='tour8')FQX.tour8();else if(h==='veto')FQX.veto();else if(h==='vrs')FQX.vrs();else if(h==='sens')FQX.sens();else if(h==='cfg')FQX.cfg();else if(h==='c4')FQX.c4();else if(h==='econ')FQX.econ();else if(h==='nick')FQX.nick();else if(h==='oracle')FQX.oracle();else if(h==='lotto')FQX.lotto();else if(h==='react')FQX.react();else if(h==='guess')FQX.guess();else if(h==='whoami')FQX.whoami();else if(h==='clk')FQX.clk();else if(h==='backup')bkPage();else if(h==='countries')countriesPage();else if(h==='wheel')FQX.wheel();else if(h==='cases')FQX.cases();else if(h==='hub')FQX.hub();else if(h==='mines')FQX.mines();else if(h==='slots')FQX.slots();else if(h==='flip')FQX.flip();else if(h==='swap')FQX.swap();else if(h==='dice')FQX.dice();else if(h==='bj')FQX.bj();else if(h==='bonus')FQX.bonus();else if(h==='crash')FQX.crash();else if(h==='faceit')FQX.render();else if(h==='rankings')renderRanking();else if(h==='tiers')renderTiers();else if(h==='admin')renderAdmin();else if(h==='transfers')ECO.page();else if(h==='tmatch')renderTM('t');else if(h==='major')renderTM('m');else if(h==='myteam')renderMyTeam();else if(h==='events')renderEvents();else if(h.indexOf('event-')===0)renderEvent(parseInt(h.slice(6),10));else if(h==='teams')renderPlain('teams');else if(h==='home')renderHome();else if(h.indexOf('cteam-')===0)renderCTeam(h.slice(6));else if(h.indexOf('team-')===0){var idx=parseInt(h.slice(5),10);var t=teams.find(function(x){return Number(x.rank)===idx+1});if(t)renderTeam(t);else renderRanking()}else if(h.indexOf('player-')===0){var bits=h.slice(7).split('-');var tl=bits.pop();var teamIdx=tl==='me'?'me':parseInt(tl,10);var playerName=decodeURIComponent(bits.join('-'));renderPlayer(playerName,teamIdx)}else renderPlain(h)}
 function setOpen(o){drop.classList.toggle('open',o);more.setAttribute('aria-expanded',String(o))}more.addEventListener('click',function(e){e.stopPropagation();setOpen(!drop.classList.contains('open'))});document.addEventListener('click',function(e){if(!drop.contains(e.target)&&e.target!==more)setOpen(false)});window.addEventListener('hashchange',function(){setOpen(false);render()});
 /* ===================== FACEIT (перенесено из Standland) ===================== */
 var FQX={};
@@ -1777,10 +1777,618 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
  if(!xgdAmt){toast('Укажи сумму','err');return}
  if(v==='all'){if(!xgdAll){xgdAll=true;xAdmin();return}xgdAll=false;var q=nkOf(xgdQ),c=0;Object.keys(XS.pf).forEach(function(id){var n=nkOf(XS.pf[id].n||'');if(n&&(!q||n.indexOf(q)>=0)){gdSend(id,xgdAmt);c++}});toast('💵 Выдано по $'+xgdAmt.toLocaleString('ru-RU')+' · игроков '+c);xAdmin();return}
  var p=v.split(':'),id=p.slice(1).join(':'),nm=(XS.pf[id]||{}).n||'Игрок';gdSend(id,p[0]==='g'?xgdAmt:-xgdAmt);toast(p[0]==='g'?'💵 '+nm+': +$'+xgdAmt.toLocaleString('ru-RU'):'💸 '+nm+': −$'+xgdAmt.toLocaleString('ru-RU'));xAdmin()});
+
+/* ===================== 🎡 КОЛЕСО ФОРТУНЫ ===================== */
+var WH_P=[
+ {t:'$10 000',u:10000,w:24,c:'#2e8b57'},{t:'🪙 200 G',g:200,w:24,c:'#3a6ea5'},
+ {t:'$50 000',u:50000,w:14,c:'#1f9d8a'},{t:'😅 Пусто',w:16,c:'#4a4f57'},
+ {t:'🪙 1 000 G',g:1000,w:12,c:'#7a4fc2'},{t:'$250 000',u:250000,w:5,c:'#d98a1f'},
+ {t:'🪙 5 000 G',g:5000,w:4,c:'#c2417a'},{t:'💎 $1 000 000',u:1000000,w:1,c:'#e0b400'}];
+var whRot=0,whBusy=false,WH_COST=1000;
+function whState(){var o=ls('wheel_v1',null);if(!o||typeof o!=='object')o={};if(!Array.isArray(o.h))o.h=[];return o}
+function whMult(st){return 1+Math.min(Math.max(st-1,0),6)*0.25}
+function whPick(){var tot=0;WH_P.forEach(function(p){tot+=p.w});var r=Math.random()*tot;for(var i=0;i<WH_P.length;i++){r-=WH_P[i].w;if(r<0)return i}return 0}
+function whSvg(){var n=WH_P.length,a=360/n,o='';
+ WH_P.forEach(function(p,i){var a0=(i*a-a/2-90)*Math.PI/180,a1=(i*a+a/2-90)*Math.PI/180,x0=150+140*Math.cos(a0),y0=150+140*Math.sin(a0),x1=150+140*Math.cos(a1),y1=150+140*Math.sin(a1);
+  o+='<path d="M150 150L'+x0.toFixed(1)+' '+y0.toFixed(1)+'A140 140 0 0 1 '+x1.toFixed(1)+' '+y1.toFixed(1)+'Z" fill="'+p.c+'" stroke="#0e1319" stroke-width="2"/>'+
+  '<text x="150" y="'+(150-96)+'" transform="rotate('+(i*a)+' 150 150)" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" style="paint-order:stroke;stroke:#0008;stroke-width:3px">'+p.t+'</text>'});
+ return '<svg id="whSvg" viewBox="0 0 300 300" style="width:100%;max-width:340px;display:block;margin:0 auto;transition:transform 5.2s cubic-bezier(.12,.68,.08,1);transform:rotate('+whRot+'deg)">'+o+'<circle cx="150" cy="150" r="26" fill="#0e1319" stroke="#ffb020" stroke-width="4"/><text x="150" y="157" text-anchor="middle" font-size="20">🎡</text></svg>'}
+function whPrizeApply(p,m){var txt='';
+ if(p.u){var v=Math.round(p.u*m),es=ls('eco_v1',null);if(!es||typeof es!=='object')es={};es.usd=Math.max(0,(typeof es.usd==='number'?es.usd:200000)+v);sv('eco_v1',es);txt='$'+v.toLocaleString('ru-RU')}
+ else if(p.g){var g=Math.round(p.g*m);FQ.gold=(FQ.gold||0)+g;fqSave();txt='🪙 '+g.toLocaleString('ru-RU')+' G'}
+ else txt='ничего, повезёт в следующий раз';return txt}
+function whStat(){var w=whState(),today=todayS(),free=w.d!==today,st=w.st||0,next=free?(w.d===new Date(Date.now()-864e5).toDateString()?st+1:1):st;
+ return {w:w,free:free,st:st,next:next,m:whMult(next)}}
+function whInfo(){var x=whStat(),h=x.w.h.slice(0,6).map(function(e){return '<div class="rng"><b>'+esc(e.p)+'</b><span>'+esc(e.r)+(e.m>1?' · x'+e.m:'')+'</span></div>'}).join('');
+ return '<p class="count" style="text-align:center;margin:12px 0 4px">Серия: <b>'+x.st+' дн.</b> · множитель призов сейчас <b>x'+x.m+'</b> (до x2.5 за 7 дней подряд)</p>'+
+ '<div style="text-align:center;margin:10px 0"><button class="btn primary" id="whGo" type="button" style="font-size:17px;padding:12px 26px">'+(x.free?'🎁 Крутить бесплатно':'Крутить за '+WH_COST+' G')+'</button><div class="count" style="margin-top:6px">У тебя: 🪙 '+(FQ.gold||0).toLocaleString('ru-RU')+' G · бесплатный спин раз в день</div></div>'+
+ '<div id="whRes" style="text-align:center;font-size:18px;font-weight:700;min-height:26px;margin:6px 0"></div>'+
+ (h?'<h2 style="margin-top:18px">Последние призы</h2>'+h:'')}
+FQX.wheel=function(){var v=document.getElementById('view');
+ v.innerHTML='<h1 style="text-align:center">🎡 Колесо фортуны</h1><p class="sub" style="text-align:center">Доллары идут на баланс «Трансферы», голда — в FACEIT. Заходи каждый день: серия увеличивает призы!</p>'+
+ '<div style="position:relative;max-width:340px;margin:14px auto 0"><div style="position:absolute;left:50%;top:-6px;transform:translateX(-50%);z-index:2;font-size:30px;line-height:1;filter:drop-shadow(0 2px 3px #000a)">🔻</div>'+whSvg()+'</div><div id="whInfo">'+whInfo()+'</div>';
+ var b=document.getElementById('whGo');if(b)b.onclick=whSpin};
+function whSpin(){if(whBusy)return;var x=whStat();
+ if(!x.free){if((FQ.gold||0)<WH_COST){toast('Не хватает голды: нужно '+WH_COST+' G','err');return}FQ.gold-=WH_COST;fqSave()}
+ whBusy=true;var w=x.w,i=whPick(),p=WH_P[i],n=WH_P.length,a=360/n;
+ if(x.free){w.st=x.next;w.d=todayS()}
+ var m=x.free?x.m:1,txt=whPrizeApply(p,m);
+ w.h.unshift({p:p.t,r:txt,m:m>1?m:0,t:Date.now()});w.h=w.h.slice(0,10);sv('wheel_v1',w);
+ var off=(Math.random()-.5)*a*.7,want=((-(i*a)+off)%360+360)%360,cur=((whRot%360)+360)%360,delta=((want-cur)%360+360)%360+360*6;whRot+=delta;
+ var sv2=document.getElementById('whSvg');var gb=document.getElementById('whGo');if(gb){gb.disabled=true;gb.style.opacity='.5'}
+ if(sv2){void sv2.getBoundingClientRect();sv2.style.transform='rotate('+whRot+'deg)'}
+ setTimeout(function(){whBusy=false;var r=document.getElementById('whRes');
+  if(!document.getElementById('whInfo'))return;
+  var inf=document.getElementById('whInfo');inf.innerHTML=whInfo();r=document.getElementById('whRes');var g2=document.getElementById('whGo');if(g2)g2.onclick=whSpin;
+  if(r){r.textContent=p.u||p.g?'🎉 Выигрыш: '+txt+(m>1?' (x'+m+')':''):'😅 '+txt;r.style.color=(p.u||p.g)?'#3ad06a':'#9aa4b0'}
+  toast(p.u||p.g?'🎡 Выиграно: '+txt:'🎡 Пусто — повезёт в другой раз');try{if(p.u===1000000)toast('💎 ДЖЕКПОТ!!!')}catch(e){}},5400)}
+
+/* ===================== 📦 КЕЙСЫ ===================== */
+var CS_C=[{n:'Бронзовый кейс',p:500,e:'🥉'},{n:'Серебряный кейс',p:2000,e:'🥈'},{n:'Золотой кейс',p:10000,e:'🥇'}];
+var CS_R=[
+ {k:'Mil-spec',c:'#4b69ff',m:.4,w:7000,n:['MP9 | Hot Rod','Glock-18 | Candy Apple','P250 | Sand Dune','Nova | Walnut','MAC-10 | Silver']},
+ {k:'Restricted',c:'#8847ff',m:.9,w:2000,n:['AK-47 | Slate','M4A4 | Desert-Strike','USP-S | Orion','SSG 08 | Dragonfire']},
+ {k:'Classified',c:'#d32ce6',m:2,w:700,n:['AWP | Redline','M4A1-S | Hyper Beast','Desert Eagle | Blaze']},
+ {k:'Covert',c:'#eb4b4b',m:5,w:250,n:['AK-47 | Fire Serpent','AWP | Asiimov','M4A4 | Howl']},
+ {k:'★ Редкий нож',c:'#ffd700',m:25,w:50,n:['★ Karambit | Fade','★ Butterfly Knife | Doppler','★ M9 Bayonet | Crimson Web']}];
+var csSel=1,csBusy=false;
+function csRoll(p){var t=0;CS_R.forEach(function(r){t+=r.w});var x=Math.random()*t,r=CS_R[0];for(var i=0;i<CS_R.length;i++){x-=CS_R[i].w;if(x<0){r=CS_R[i];break}}return {r:r,n:r.n[Math.floor(Math.random()*r.n.length)],v:Math.round(p*r.m)}}
+function csItemH(it){return '<div style="flex:0 0 108px;height:108px;margin:0 2px;background:#1b222b;border-radius:8px;border-bottom:4px solid '+it.r.c+';display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px;box-sizing:border-box"><div style="font-size:26px">'+(it.r.m>=25?'🔪':it.r.m>=5?'🔫':'🎯')+'</div><div style="font-size:11px;line-height:1.2;color:#cfd6df;overflow-wrap:anywhere">'+esc(it.n)+'</div><div style="font-size:12px;font-weight:700;color:'+it.r.c+'">'+it.v+' G</div></div>'}
+function csHist(){var h=ls('cases_v1',[]);if(!Array.isArray(h))h=[];return h}
+function csInfo(){var c=CS_C[csSel],h=csHist().slice(0,8);
+ return '<div style="text-align:center;margin:12px 0"><button class="btn primary" id="csGo" type="button" style="font-size:17px;padding:12px 26px">Открыть за '+c.p.toLocaleString('ru-RU')+' G</button><div class="count" style="margin-top:6px">У тебя: 🪙 '+(FQ.gold||0).toLocaleString('ru-RU')+' G</div></div><div id="csRes" style="text-align:center;font-size:18px;font-weight:700;min-height:26px"></div>'+
+ (h.length?'<h2 style="margin-top:16px">Последние дропы</h2>'+h.map(function(e){return '<div class="rng"><b style="color:'+e.c+'">'+esc(e.n)+'</b><span>'+e.v+' G · '+esc(e.k)+'</span></div>'}).join(''):'')}
+FQX.cases=function(){var v=document.getElementById('view');
+ v.innerHTML='<h1 style="text-align:center">📦 Кейсы</h1><p class="sub" style="text-align:center">Платишь голдой, выбиваешь скин — его цена сразу падает на баланс G. Шанс на ★ нож: 0.5%.</p>'+
+ '<div id="csPick" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0">'+CS_C.map(function(c,i){return '<button class="btn'+(i===csSel?' primary':'')+'" type="button" data-cs="'+i+'">'+c.e+' '+c.n+'<br><span class="count">'+c.p.toLocaleString('ru-RU')+' G</span></button>'}).join('')+'</div>'+
+ '<div style="position:relative;overflow:hidden;border-radius:10px;background:#0e1319;border:1px solid var(--line);height:124px" id="csVp"><div id="csStrip" style="display:flex;align-items:center;height:100%;will-change:transform">'+Array.from({length:12}).map(function(){return csItemH(csRoll(CS_C[csSel].p))}).join('')+'</div><div style="position:absolute;left:50%;top:0;bottom:0;width:3px;background:#ffb020;transform:translateX(-50%);box-shadow:0 0 10px #ffb020"></div></div><div id="csInfo">'+csInfo()+'</div>';
+ document.getElementById('csPick').onclick=function(e){var b=e.target.closest('[data-cs]');if(!b||csBusy)return;csSel=+b.dataset.cs;FQX.cases()};
+ document.getElementById('csGo').onclick=csOpen};
+function csOpen(){if(csBusy)return;var c=CS_C[csSel];if((FQ.gold||0)<c.p){toast('Не хватает голды: нужно '+c.p+' G','err');return}
+ FQ.gold-=c.p;var win=csRoll(c.p);FQ.gold+=win.v;fqSave();csBusy=true;
+ var h=csHist();h.unshift({n:win.n,v:win.v,k:win.r.k,c:win.r.c});sv('cases_v1',h.slice(0,20));
+ var st=document.getElementById('csStrip'),vp=document.getElementById('csVp'),WI=34,html='';
+ for(var i=0;i<42;i++)html+=csItemH(i===WI?win:csRoll(c.p));
+ st.style.transition='none';st.style.transform='translateX(0)';st.innerHTML=html;void st.offsetWidth;
+ var go=document.getElementById('csGo');if(go){go.disabled=true;go.style.opacity='.5'}
+ var tx=WI*112+56-vp.clientWidth/2+(Math.random()-.5)*60;
+ st.style.transition='transform 5.5s cubic-bezier(.1,.6,.05,1)';st.style.transform='translateX('+(-tx)+'px)';
+ setTimeout(function(){csBusy=false;if(!document.getElementById('csInfo'))return;document.getElementById('csInfo').innerHTML=csInfo();document.getElementById('csGo').onclick=csOpen;
+  var r=document.getElementById('csRes');r.style.color=win.r.c;r.textContent=win.n+' · +'+win.v.toLocaleString('ru-RU')+' G'+(win.v>=c.p?' 🎉':'');
+  toast(win.r.m>=25?'🔪 НОЖ!!! '+win.n+' · '+win.v+' G':'📦 '+win.n+' · '+win.v+' G')},5700)}
+
+/* ===================== 🚀 КРАШ ===================== */
+var cr={on:false,bet:500,m:1,cp:1,t0:0,auto:0,raf:0};
+function crHist(){var h=ls('crash_h',[]);return Array.isArray(h)?h:[]}
+function crChips(){return crHist().slice(0,14).map(function(x){return '<span style="padding:3px 8px;border-radius:12px;background:#1b222b;font-size:12px;font-weight:700;color:'+(x>=2?'#3ad06a':'#eb4b4b')+'">'+x.toFixed(2)+'x</span>'}).join(' ')}
+function crBal(){var e=document.getElementById('crBal');if(e)e.textContent='🪙 '+(FQ.gold||0).toLocaleString('ru-RU')+' G'}
+FQX.crash=function(){var v=document.getElementById('view');cr.on=false;
+ v.innerHTML='<h1 style="text-align:center">🚀 Краш</h1><p class="sub" style="text-align:center">Ставь голду, ракета растёт — успей забрать до взрыва. Чем выше, тем больше множитель.</p>'+
+ '<div style="text-align:center;background:#0e1319;border:1px solid var(--line);border-radius:12px;padding:22px 10px;margin:12px 0"><div id="crM" style="font-size:56px;font-weight:800;font-variant-numeric:tabular-nums">1.00x</div><div id="crSt" class="count" style="min-height:20px">Сделай ставку и запускай</div></div>'+
+ '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:8px"><input id="crBet" type="number" min="10" step="10" inputmode="numeric" value="'+cr.bet+'" style="width:130px"><input id="crAuto" type="number" min="1.1" step="0.1" inputmode="decimal" placeholder="Авто x" value="'+(cr.auto||'')+'" style="width:100px"></div>'+
+ '<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px">'+[100,500,1000,5000].map(function(x){return '<button class="btn" type="button" data-crb="'+x+'">'+x+'</button>'}).join('')+'<button class="btn" type="button" data-crb="max">Всё</button></div>'+
+ '<div style="text-align:center"><button class="btn primary" id="crBtn" type="button" style="font-size:18px;padding:13px 34px">🚀 Старт</button><div id="crBal" class="count" style="margin-top:8px"></div></div><h2 style="margin-top:16px">История</h2><div id="crH" style="display:flex;gap:6px;flex-wrap:wrap">'+(crChips()||'<span class="count">пока пусто</span>')+'</div>';
+ crBal();
+ v.onclick=function(e){var b=e.target.closest&&e.target.closest('[data-crb]');if(!b||cr.on)return;var i=document.getElementById('crBet'),x=b.dataset.crb;i.value=x==='max'?Math.min(FQ.gold||0,100000):x};
+ document.getElementById('crBtn').onclick=crClick};
+function crClick(){if(cr.on){crOut(false);return}
+ var bet=Math.floor(+document.getElementById('crBet').value)||0,au=+document.getElementById('crAuto').value||0;
+ if(bet<10){toast('Минимальная ставка 10 G','err');return}if(bet>100000){toast('Максимум 100 000 G','err');return}
+ if(bet>(FQ.gold||0)){toast('Не хватает голды','err');return}
+ cr.bet=bet;cr.auto=au>=1.1?au:0;FQ.gold-=bet;fqSave();crBal();
+ var r=Math.random();cr.cp=Math.min(500,Math.max(1,Math.floor(96/(1-r))/100));cr.m=1;cr.on=true;cr.t0=performance.now();
+ var b=document.getElementById('crBtn');b.textContent='💰 Забрать';document.getElementById('crSt').textContent='Ракета летит...';
+ cr.raf=requestAnimationFrame(crFrame)}
+function crFrame(now){if(!cr.on)return;
+ if(location.hash!=='#crash'||!document.getElementById('crM')){crEnd(false,cr.m,true);return}
+ var m=Math.exp(.09*(now-cr.t0)/1000);
+ if(m>=cr.cp){cr.m=cr.cp;crEnd(false,cr.cp);return}
+ cr.m=m;if(cr.auto&&m>=cr.auto){cr.m=cr.auto;crOut(true);return}
+ var e=document.getElementById('crM');e.textContent=m.toFixed(2)+'x';e.style.color=m>=5?'#ffb020':m>=2?'#3ad06a':'#fff';
+ cr.raf=requestAnimationFrame(crFrame)}
+function crOut(){if(!cr.on)return;crEnd(true,cr.m)}
+function crEnd(won,m,silent){cr.on=false;cancelAnimationFrame(cr.raf);
+ var h=crHist();h.unshift(+cr.cp.toFixed(2));sv('crash_h',h.slice(0,30));
+ var pay=0;if(won){pay=Math.floor(cr.bet*m);FQ.gold=(FQ.gold||0)+pay;fqSave()}
+ if(silent)return;
+ var e=document.getElementById('crM'),st=document.getElementById('crSt'),b=document.getElementById('crBtn');if(!e)return;
+ e.textContent=(won?m:cr.cp).toFixed(2)+'x';e.style.color=won?'#3ad06a':'#eb4b4b';
+ st.textContent=won?'🎉 Забрал +'+(pay-cr.bet).toLocaleString('ru-RU')+' G (ракета улетела бы до '+cr.cp.toFixed(2)+'x)':'💥 Взрыв на '+cr.cp.toFixed(2)+'x — ставка '+cr.bet.toLocaleString('ru-RU')+' G потеряна';
+ b.textContent='🚀 Ещё раз';crBal();var hh=document.getElementById('crH');if(hh)hh.innerHTML=crChips();
+ if(won)toast('🚀 +'+(pay-cr.bet)+' G (x'+m.toFixed(2)+')')}
+
+/* ===================== 🎮 КАЗИНО: хаб, мины, слоты, монетка, обмен ===================== */
+function gAdd(d){FQ.gold=Math.max(0,(FQ.gold||0)+d);fqSave()}
+function usdGet(){var e=ls('eco_v1',null);return e&&typeof e.usd==='number'?e.usd:200000}
+function usdAdd(d){var e=ls('eco_v1',null);if(!e||typeof e!=='object')e={};e.usd=Math.max(0,(typeof e.usd==='number'?e.usd:200000)+d);sv('eco_v1',e)}
+function gBetBox(id,val){return '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:8px"><input id="'+id+'" type="number" min="10" step="10" inputmode="numeric" value="'+val+'" style="width:140px"></div><div data-bp="'+id+'" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px">'+[100,500,1000,5000].map(function(x){return '<button class="btn" type="button" data-b="'+x+'">'+x+'</button>'}).join('')+'<button class="btn" type="button" data-b="max">Всё</button></div>'}
+function gBetRead(id){var b=Math.floor(+document.getElementById(id).value)||0;if(b<10){toast('Минимальная ставка 10 G','err');return 0}if(b>100000){toast('Максимум 100 000 G','err');return 0}if(b>(FQ.gold||0)){toast('Не хватает голды','err');return 0}return b}
+function gBetWire(v){v.onclick=function(e){var b=e.target.closest&&e.target.closest('[data-b]');if(!b)return;var i=document.getElementById(b.parentNode.dataset.bp);if(i)i.value=b.dataset.b==='max'?Math.min(FQ.gold||0,100000):b.dataset.b}}
+function gBal(){return '<div class="count" id="gBal" style="text-align:center;margin:6px 0">🪙 '+(FQ.gold||0).toLocaleString('ru-RU')+' G · 💵 $'+usdGet().toLocaleString('ru-RU')+'</div>'}
+function gBalUp(){var e=document.getElementById('gBal');if(e)e.innerHTML='🪙 '+(FQ.gold||0).toLocaleString('ru-RU')+' G · 💵 $'+usdGet().toLocaleString('ru-RU')}
+
+FQX.hub=function(){var T=[['wheel','🎡','Колесо фортуны','Бесплатный спин раз в день'],['cases','📦','Кейсы','Скины и ★ ножи'],['crash','🚀','Краш','Забери до взрыва'],['mines','💣','Мины','Открывай, не подорвись'],['slots','🎰','Слоты','x250 за три 💎'],['flip','🪙','Орёл/решка','Удваивай серией'],['sim','⚔','Симулятор матча','Ставки на команды'],['tour8','🏆','Турнир-симулятор','Ставка на чемпиона'],['lotto','🎟','Лотерея','Тираж каждый день'],['oracle','🔮','Оракул дня','Бонус удачи'],['react','⚡','Тест реакции','Быстрее — больше G'],['guess','🧠','Угадай команду','По составу'],['whoami','🕶','Кто ты в CS?','Тест на роль'],['clk','🖱','Кликер','Фарми голду'],['dice','🎲','Кости','Меньше или больше'],['bj','🃏','Блэкджек','Обыграй дилера'],['bonus','🎁','Ежедневный бонус','Награда за серию'],['swap','💱','Обмен','$ ↔ G']];
+ document.getElementById('view').innerHTML='<h1 style="text-align:center">🎮 Казино</h1><p class="sub" style="text-align:center">Все игры на голду. Деньги и голда — виртуальные, только для этого сайта.</p>'+gBal()+
+ '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px">'+T.map(function(t){return '<a href="#'+t[0]+'" style="display:block;background:#1b222b;border:1px solid var(--line);border-radius:12px;padding:16px 12px;text-align:center;text-decoration:none;color:var(--text)"><div style="font-size:34px">'+t[1]+'</div><b>'+t[2]+'</b><div class="count">'+t[3]+'</div></a>'}).join('')+'</div>'};
+
+/* --- 💣 мины --- */
+var mn={on:false,bet:500,n:5,mines:[],open:[],k:0};
+function mnMult(k,n){var m=1;for(var i=0;i<k;i++)m*=(25-i)/(25-n-i);return m*.96}
+function mnGrid(end){var o='';for(var i=0;i<25;i++){var op=mn.open.indexOf(i)>=0,mi=mn.mines.indexOf(i)>=0,show=op||(end&&mi),t=show?(mi?'💣':'💎'):'',bg=show?(mi?'#6b1d1d':'#17462f'):'#1b222b';o+='<button type="button" data-mi="'+i+'" style="aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:'+bg+';font-size:24px;cursor:pointer;opacity:'+(end&&!op&&!mi?.45:1)+'">'+t+'</button>'}return o}
+function mnInfo(){var pay=Math.floor(mn.bet*mnMult(mn.k,mn.n));return mn.on?'<button class="btn primary" id="mnOut" type="button" style="font-size:17px;padding:12px 26px"'+(mn.k?'':' disabled')+'>💰 Забрать '+pay.toLocaleString('ru-RU')+' G (x'+mnMult(mn.k,mn.n).toFixed(2)+')</button><div class="count" style="margin-top:6px">Следующая ячейка: x'+mnMult(mn.k+1,mn.n).toFixed(2)+'</div>':'<button class="btn primary" id="mnGo" type="button" style="font-size:17px;padding:12px 26px">💣 Начать</button>'}
+FQX.mines=function(){var v=document.getElementById('view');mn.on=false;
+ v.innerHTML='<h1 style="text-align:center">💣 Мины</h1><p class="sub" style="text-align:center">Открывай ячейки: за каждую безопасную растёт множитель. Попал на мину — ставка сгорает.</p>'+gBal()+gBetBox('mnBet',mn.bet)+
+ '<div style="text-align:center;margin-bottom:10px">Мин: '+[3,5,8,12].map(function(x){return '<button class="btn'+(x===mn.n?' primary':'')+'" type="button" data-mn="'+x+'">'+x+'</button>'}).join(' ')+'</div>'+
+ '<div id="mnG" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:340px;margin:0 auto 12px">'+mnGrid(false)+'</div><div id="mnI" style="text-align:center">'+mnInfo()+'</div><div id="mnR" style="text-align:center;font-weight:700;font-size:17px;min-height:24px;margin-top:8px"></div>';
+ gBetWire(v);var base=v.onclick;
+ v.onclick=function(e){base(e);var n=e.target.closest&&e.target.closest('[data-mn]');if(n&&!mn.on){mn.n=+n.dataset.mn;FQX.mines();return}
+  var c=e.target.closest&&e.target.closest('[data-mi]');if(c&&mn.on)mnPick(+c.dataset.mi);
+  if(e.target.id==='mnGo')mnStart();if(e.target.id==='mnOut')mnEnd(true)}};
+function mnStart(){var b=gBetRead('mnBet');if(!b)return;mn.bet=b;gAdd(-b);mn.on=true;mn.k=0;mn.open=[];mn.mines=[];while(mn.mines.length<mn.n){var r=Math.floor(Math.random()*25);if(mn.mines.indexOf(r)<0)mn.mines.push(r)}
+ document.getElementById('mnG').innerHTML=mnGrid(false);document.getElementById('mnI').innerHTML=mnInfo();document.getElementById('mnR').textContent='';gBalUp()}
+function mnPick(i){if(mn.open.indexOf(i)>=0)return;
+ if(mn.mines.indexOf(i)>=0){mn.open.push(i);mnEnd(false);return}
+ mn.open.push(i);mn.k++;if(mn.k>=25-mn.n){mnEnd(true);return}
+ document.getElementById('mnG').innerHTML=mnGrid(false);document.getElementById('mnI').innerHTML=mnInfo()}
+function mnEnd(won){if(!mn.on)return;mn.on=false;var pay=won?Math.floor(mn.bet*mnMult(mn.k,mn.n)):0;if(won)gAdd(pay);
+ document.getElementById('mnG').innerHTML=mnGrid(true);document.getElementById('mnI').innerHTML=mnInfo();var r=document.getElementById('mnR');
+ r.style.color=won?'#3ad06a':'#eb4b4b';r.textContent=won?'🎉 +'+(pay-mn.bet).toLocaleString('ru-RU')+' G':'💥 Мина! −'+mn.bet.toLocaleString('ru-RU')+' G';gBalUp();if(won)toast('💣 Мины: +'+(pay-mn.bet)+' G')}
+
+/* --- 🎰 слоты --- */
+var SL=[{e:'🎯',w:40,x:3},{e:'🔫',w:28,x:6},{e:'💣',w:18,x:15},{e:'🔪',w:10,x:50},{e:'💎',w:4,x:250}],slBusy=false;
+function slPick(){var r=Math.random()*100;for(var i=0;i<SL.length;i++){r-=SL[i].w;if(r<0)return i}return 0}
+function slReel(i,e){return '<div class="slR" style="width:84px;height:96px;background:#0e1319;border:2px solid '+(i==='w'?'#3ad06a':'var(--line)')+';border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:46px">'+e+'</div>'}
+FQX.slots=function(){var v=document.getElementById('view');
+ v.innerHTML='<h1 style="text-align:center">🎰 Слоты</h1><p class="sub" style="text-align:center">Три одинаковых — выигрыш: 🎯 x3 · 🔫 x6 · 💣 x15 · 🔪 x50 · 💎 x250. Две одинаковых — возврат 80% ставки.</p>'+gBal()+
+ '<div id="slB" style="display:flex;gap:8px;justify-content:center;margin:14px 0">'+[0,1,2].map(function(){return slReel('',SL[0].e)}).join('')+'</div>'+gBetBox('slBet',500)+'<div style="text-align:center"><button class="btn primary" id="slGo" type="button" style="font-size:18px;padding:13px 34px">🎰 Крутить</button></div><div id="slR" style="text-align:center;font-weight:700;font-size:18px;min-height:26px;margin-top:10px"></div>';
+ gBetWire(v);document.getElementById('slGo').onclick=slSpin};
+function slSpin(){if(slBusy)return;var b=gBetRead('slBet');if(!b)return;gAdd(-b);gBalUp();slBusy=true;
+ var res=[slPick(),slPick(),slPick()],pay=0,t=document.getElementById('slR'),box=document.getElementById('slB');t.textContent='';
+ var cnt={};res.forEach(function(x){cnt[x]=(cnt[x]||0)+1});var tri=null,pair=false;Object.keys(cnt).forEach(function(k){if(cnt[k]===3)tri=+k;else if(cnt[k]===2)pair=true});
+ if(tri!==null)pay=b*SL[tri].x;else if(pair)pay=Math.floor(b*.8);
+ var stop=[false,false,false],tm=setInterval(function(){if(!document.getElementById('slB')){clearInterval(tm);slBusy=false;return}box.innerHTML=[0,1,2].map(function(i){return slReel('',stop[i]?SL[res[i]].e:SL[Math.floor(Math.random()*5)].e)}).join('')},80);
+ [700,1200,1700].forEach(function(ms,i){setTimeout(function(){stop[i]=true},ms)});
+ setTimeout(function(){clearInterval(tm);slBusy=false;if(!document.getElementById('slB')){if(pay)gAdd(pay);return}
+  box.innerHTML=[0,1,2].map(function(i){return slReel(tri!==null?'w':'',SL[res[i]].e)}).join('');if(pay)gAdd(pay);gBalUp();
+  t.style.color=pay>b?'#3ad06a':pay?'#ffb020':'#eb4b4b';t.textContent=tri!==null?'🎉 ДЖЕКПОТ x'+SL[tri].x+': +'+(pay-b).toLocaleString('ru-RU')+' G':pair?'Две одинаковых: вернулось '+pay.toLocaleString('ru-RU')+' G':'Мимо −'+b.toLocaleString('ru-RU')+' G';
+  if(tri!==null&&SL[tri].x>=50)toast('🎰 Крупный выигрыш: +'+(pay-b)+' G')},2000)}
+
+/* --- 🪙 орёл/решка серией --- */
+var fl={on:false,pot:0,bet:500};
+function flUI(msg,col){var o=document.getElementById('flB');if(!o)return;
+ o.innerHTML=fl.on?'<div style="font-size:15px;margin-bottom:8px">Банк: <b>'+fl.pot.toLocaleString('ru-RU')+' G</b> · следующий удачный x1.94 → '+Math.floor(fl.pot*1.94).toLocaleString('ru-RU')+' G</div><button class="btn primary" type="button" data-f="0">🦅 Орёл</button> <button class="btn primary" type="button" data-f="1">🔵 Решка</button> <button class="btn" type="button" data-f="out">💰 Забрать</button>':'<button class="btn primary" id="flGo" type="button" style="font-size:17px;padding:12px 26px">🪙 Поставить</button>';
+ var r=document.getElementById('flR');r.style.color=col||'';r.textContent=msg||'';gBalUp()}
+FQX.flip=function(){var v=document.getElementById('view');fl.on=false;
+ v.innerHTML='<h1 style="text-align:center">🪙 Орёл/решка</h1><p class="sub" style="text-align:center">Угадал — банк x1.94. Можно забрать или рискнуть ещё раз. Ошибся — всё сгорает.</p>'+gBal()+
+ '<div id="flC" style="font-size:80px;text-align:center;margin:10px 0;transition:transform .6s">🪙</div>'+gBetBox('flBet',fl.bet)+'<div id="flB" style="text-align:center"></div><div id="flR" style="text-align:center;font-weight:700;font-size:18px;min-height:26px;margin-top:10px"></div>';
+ gBetWire(v);var base=v.onclick;flUI();
+ v.onclick=function(e){base(e);if(e.target.id==='flGo'){var b=gBetRead('flBet');if(!b)return;fl.bet=b;gAdd(-b);fl.pot=b;fl.on=true;flUI('Выбери сторону')}
+  var f=e.target.closest&&e.target.closest('[data-f]');if(f&&fl.on)flFlip(f.dataset.f)}};
+function flFlip(c){if(c==='out'){gAdd(fl.pot);var p=fl.pot;fl.on=false;flUI('💰 Забрал '+p.toLocaleString('ru-RU')+' G','#3ad06a');toast('🪙 +'+(p-fl.bet)+' G');return}
+ var side=Math.random()<.5?'0':'1',coin=document.getElementById('flC'),b=document.getElementById('flB');b.innerHTML='';coin.style.transform='rotateY('+(Math.random()<.5?1080:1260)+'deg)';
+ setTimeout(function(){if(!document.getElementById('flC'))return;coin.style.transition='none';coin.style.transform='none';void coin.offsetWidth;coin.style.transition='transform .6s';coin.textContent=side==='0'?'🦅':'🔵';
+  if(c===side){fl.pot=Math.floor(fl.pot*1.94);flUI('✅ Угадал! Банк '+fl.pot.toLocaleString('ru-RU')+' G','#3ad06a')}else{fl.on=false;var lost=fl.pot;fl.pot=0;flUI('❌ Не угадал: −'+lost.toLocaleString('ru-RU')+' G','#eb4b4b')}},650)}
+
+/* --- 💱 обмен --- */
+FQX.swap=function(){var v=document.getElementById('view');
+ v.innerHTML='<h1 style="text-align:center">💱 Обмен</h1><p class="sub" style="text-align:center">$ → G по курсу 100 к 1. G → $ по курсу 1 к 80. Так связываются трансферы и FACEIT.</p>'+gBal()+
+ '<div class="xbox" style="max-width:420px;margin:12px auto"><h2>$ → 🪙 G</h2><input id="swA" type="number" min="100" step="100" inputmode="numeric" placeholder="Сколько $ отдать" style="width:100%;margin-bottom:6px"><div id="swAp" class="count" style="margin-bottom:8px"></div><button class="btn primary" id="swAb" type="button">Обменять $ на G</button></div>'+
+ '<div class="xbox" style="max-width:420px;margin:12px auto"><h2>🪙 G → $</h2><input id="swB" type="number" min="1" step="1" inputmode="numeric" placeholder="Сколько G отдать" style="width:100%;margin-bottom:6px"><div id="swBp" class="count" style="margin-bottom:8px"></div><button class="btn primary" id="swBb" type="button">Обменять G на $</button></div><div id="swR" style="text-align:center;font-weight:700;min-height:24px"></div>';
+ var a=document.getElementById('swA'),b=document.getElementById('swB');
+ a.oninput=function(){document.getElementById('swAp').textContent='Получишь: '+Math.floor((+a.value||0)/100).toLocaleString('ru-RU')+' G'};
+ b.oninput=function(){document.getElementById('swBp').textContent='Получишь: $'+Math.floor((+b.value||0)*80).toLocaleString('ru-RU')};
+ document.getElementById('swAb').onclick=function(){var d=Math.floor(+a.value)||0,g=Math.floor(d/100);if(g<1){toast('Минимум $100','err');return}if(d>usdGet()){toast('Не хватает долларов','err');return}usdAdd(-g*100);gAdd(g);a.value='';gBalUp();document.getElementById('swR').textContent='✅ Получено '+g.toLocaleString('ru-RU')+' G';toast('💱 +'+g+' G')};
+ document.getElementById('swBb').onclick=function(){var g=Math.floor(+b.value)||0;if(g<1){toast('Минимум 1 G','err');return}if(g>(FQ.gold||0)){toast('Не хватает голды','err');return}gAdd(-g);usdAdd(g*80);b.value='';gBalUp();document.getElementById('swR').textContent='✅ Получено $'+(g*80).toLocaleString('ru-RU');toast('💱 +$'+(g*80).toLocaleString('ru-RU'))}};
+
+/* ===================== 🎲 КОСТИ, 🃏 БЛЭКДЖЕК, 🎁 БОНУС ===================== */
+var dc={over:false,t:50,busy:false};
+function dcChance(){return dc.over?100-dc.t:dc.t}
+function dcMult(){return .96*100/dcChance()}
+function dcInfo(){var m=dcMult(),b=Math.floor(+(document.getElementById('dcBet')||{}).value)||500;var e=document.getElementById('dcI');if(e)e.innerHTML='Шанс: <b>'+dcChance()+'%</b> · множитель <b>x'+m.toFixed(2)+'</b> · выигрыш <b>'+Math.floor(b*m).toLocaleString('ru-RU')+' G</b>'}
+FQX.dice=function(){var v=document.getElementById('view');
+ v.innerHTML='<h1 style="text-align:center">🎲 Кости</h1><p class="sub" style="text-align:center">Выпадает число 0–99.99. Выбери «меньше» или «больше» и порог — чем меньше шанс, тем выше множитель.</p>'+gBal()+
+ '<div id="dcR" style="font-size:64px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:8px 0">--.--</div>'+
+ '<div style="text-align:center;margin-bottom:8px"><button class="btn'+(dc.over?'':' primary')+'" type="button" data-dc="u">⬇ Меньше</button> <button class="btn'+(dc.over?' primary':'')+'" type="button" data-dc="o">⬆ Больше</button></div>'+
+ '<div style="max-width:380px;margin:0 auto 8px;text-align:center"><input id="dcT" type="range" min="5" max="95" value="'+dc.t+'" style="width:100%"><div>Порог: <b id="dcTv">'+dc.t+'</b></div></div><div id="dcI" class="count" style="text-align:center;margin-bottom:8px"></div>'+gBetBox('dcBet',500)+
+ '<div style="text-align:center"><button class="btn primary" id="dcGo" type="button" style="font-size:18px;padding:13px 34px">🎲 Бросить</button></div><div id="dcM" style="text-align:center;font-weight:700;font-size:18px;min-height:26px;margin-top:10px"></div>';
+ gBetWire(v);var base=v.onclick;dcInfo();
+ document.getElementById('dcT').oninput=function(){dc.t=+this.value;document.getElementById('dcTv').textContent=dc.t;dcInfo()};
+ document.getElementById('dcBet').oninput=dcInfo;
+ v.onclick=function(e){base(e);var b=e.target.closest&&e.target.closest('[data-dc],[data-b]');if(!b)return;if(b.dataset.dc){dc.over=b.dataset.dc==='o';FQX.dice();return}dcInfo()};
+ document.getElementById('dcGo').onclick=dcRoll};
+function dcRoll(){if(dc.busy)return;var b=gBetRead('dcBet');if(!b)return;gAdd(-b);gBalUp();dc.busy=true;
+ var roll=Math.floor(Math.random()*10000)/100,win=dc.over?roll>dc.t:roll<dc.t,pay=win?Math.floor(b*dcMult()):0,el=document.getElementById('dcR'),m=document.getElementById('dcM');m.textContent='';
+ var tm=setInterval(function(){var e=document.getElementById('dcR');if(!e){clearInterval(tm);return}e.textContent=(Math.random()*100).toFixed(2);e.style.color=''},60);
+ setTimeout(function(){clearInterval(tm);dc.busy=false;if(pay)gAdd(pay);var e=document.getElementById('dcR');if(!e)return;e.textContent=roll.toFixed(2);e.style.color=win?'#3ad06a':'#eb4b4b';gBalUp();
+  m.style.color=win?'#3ad06a':'#eb4b4b';m.textContent=win?'🎉 +'+(pay-b).toLocaleString('ru-RU')+' G':'Мимо −'+b.toLocaleString('ru-RU')+' G';if(win&&dcMult()>=5)toast('🎲 x'+dcMult().toFixed(1)+': +'+(pay-b)+' G')},900)}
+
+/* --- 🃏 блэкджек --- */
+var bj={on:false,bet:500,deck:[],p:[],d:[],dbl:false};
+function bjDeck(){var d=[],S=['♠','♥','♦','♣'],R=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];S.forEach(function(s){R.forEach(function(r){d.push({r:r,s:s})})});for(var i=d.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=d[i];d[i]=d[j];d[j]=t}return d}
+function bjVal(h){var t=0,a=0;h.forEach(function(c){if(c.r==='A'){a++;t+=11}else t+=('JQK'.indexOf(c.r)>=0)?10:+c.r});while(t>21&&a>0){t-=10;a--}return t}
+function bjCard(c,hide){if(hide)return '<span style="display:inline-block;width:46px;height:64px;margin:3px;border-radius:7px;background:repeating-linear-gradient(45deg,#2b3a63,#2b3a63 6px,#1d2745 6px,#1d2745 12px);border:1px solid #3b4a7a"></span>';var red=c.s==='♥'||c.s==='♦';return '<span style="display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:46px;height:64px;margin:3px;border-radius:7px;background:#f4f4f2;color:'+(red?'#c0262c':'#15191f')+';font-weight:800;font-size:17px;line-height:1.1;border:1px solid #bbb"><span>'+c.r+'</span><span>'+c.s+'</span></span>'}
+function bjDraw(){if(bj.deck.length<10)bj.deck=bjDeck();return bj.deck.pop()}
+function bjUI(msg,col,hide){var o=document.getElementById('bjT');if(!o)return;
+ o.innerHTML='<div class="count">Дилер'+(hide?'':' · '+bjVal(bj.d))+'</div><div>'+bj.d.map(function(c,i){return bjCard(c,hide&&i===1)}).join('')+'</div><div class="count" style="margin-top:8px">Ты · '+bjVal(bj.p)+(bj.dbl?' · x2':'')+'</div><div>'+bj.p.map(function(c){return bjCard(c)}).join('')+'</div>';
+ var a=document.getElementById('bjA');a.innerHTML=bj.on?'<button class="btn primary" type="button" data-bj="hit">Ещё</button> <button class="btn primary" type="button" data-bj="stand">Хватит</button>'+(bj.p.length===2&&(FQ.gold||0)>=bj.bet?' <button class="btn" type="button" data-bj="dbl">x2</button>':''):'<button class="btn primary" id="bjGo" type="button" style="font-size:17px;padding:12px 26px">🃏 Раздать</button>';
+ var r=document.getElementById('bjR');r.style.color=col||'';r.textContent=msg||'';gBalUp()}
+FQX.bj=function(){var v=document.getElementById('view');bj.on=false;
+ v.innerHTML='<h1 style="text-align:center">🃏 Блэкджек</h1><p class="sub" style="text-align:center">Набери 21 или ближе к нему, чем дилер. Блэкджек платит 3:2, дилер берёт до 17.</p>'+gBal()+
+ '<div id="bjT" style="text-align:center;background:#0f3b2a;border:1px solid #1d6a49;border-radius:12px;padding:14px 8px;margin:10px 0;min-height:170px"></div>'+gBetBox('bjBet',bj.bet)+'<div id="bjA" style="text-align:center"></div><div id="bjR" style="text-align:center;font-weight:700;font-size:18px;min-height:26px;margin-top:10px"></div>';
+ gBetWire(v);var base=v.onclick;bj.p=[];bj.d=[];bjUI();document.getElementById('bjT').innerHTML='<div class="count" style="padding:60px 0">Сделай ставку и раздай карты</div>';
+ v.onclick=function(e){base(e);if(e.target.id==='bjGo')bjStart();var b=e.target.closest&&e.target.closest('[data-bj]');if(b&&bj.on)bjAct(b.dataset.bj)}};
+function bjStart(){var b=gBetRead('bjBet');if(!b)return;bj.bet=b;gAdd(-b);bj.dbl=false;bj.deck=bj.deck.length<20?bjDeck():bj.deck;bj.p=[bjDraw(),bjDraw()];bj.d=[bjDraw(),bjDraw()];bj.on=true;
+ if(bjVal(bj.p)===21){bjFin()}else bjUI('',null,true)}
+function bjAct(a){if(a==='hit'){bj.p.push(bjDraw());if(bjVal(bj.p)>21){bjFin();return}if(bjVal(bj.p)===21){bjFin();return}bjUI('',null,true)}
+ else if(a==='dbl'){gAdd(-bj.bet);bj.bet*=2;bj.dbl=true;bj.p.push(bjDraw());bjFin()}
+ else bjFin()}
+function bjFin(){bj.on=false;var pv=bjVal(bj.p),nat=bj.p.length===2&&pv===21&&!bj.dbl;
+ if(pv<=21&&!nat)while(bjVal(bj.d)<17)bj.d.push(bjDraw());
+ var dv=bjVal(bj.d),pay=0,msg,col;
+ if(pv>21){msg='Перебор −'+bj.bet.toLocaleString('ru-RU')+' G';col='#eb4b4b'}
+ else if(nat&&!(bj.d.length===2&&dv===21)){pay=Math.floor(bj.bet*2.5);msg='🎉 Блэкджек! +'+(pay-bj.bet).toLocaleString('ru-RU')+' G';col='#3ad06a'}
+ else if(dv>21||pv>dv){pay=bj.bet*2;msg='🎉 Победа +'+bj.bet.toLocaleString('ru-RU')+' G';col='#3ad06a'}
+ else if(pv===dv){pay=bj.bet;msg='Ничья — ставка возвращена';col='#ffb020'}
+ else{msg='Дилер выиграл −'+bj.bet.toLocaleString('ru-RU')+' G';col='#eb4b4b'}
+ if(pay)gAdd(pay);bjUI(msg,col,false);if(pay>bj.bet&&nat)toast('🃏 Блэкджек! +'+(pay-bj.bet)+' G')}
+
+/* --- 🎁 ежедневный бонус --- */
+function bnState(){var o=ls('bonus_v1',null);return o&&typeof o==='object'?o:{d:'',st:0}}
+function bnReward(day){return {g:300+(day-1)*150,u:day===7?50000:0}}
+FQX.bonus=function(){var v=document.getElementById('view'),w=bnState(),today=todayS(),y=new Date(Date.now()-864e5).toDateString(),can=w.d!==today,cont=w.d===y||w.d===today,cur=can?(cont?(w.st%7)+1:1):((w.st-1)%7)+1;
+ v.innerHTML='<h1 style="text-align:center">🎁 Ежедневный бонус</h1><p class="sub" style="text-align:center">Заходи каждый день: награда растёт 7 дней подряд, на 7-й день ещё и $50 000. Пропустишь день — серия начнётся заново.</p>'+gBal()+
+ '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px;margin:14px 0">'+[1,2,3,4,5,6,7].map(function(d){var r=bnReward(d),done=!can&&d<=cur||(can&&d<cur),now=can&&d===cur;return '<div style="text-align:center;padding:10px 4px;border-radius:10px;background:'+(done?'#17462f':now?'#3b2f10':'#1b222b')+';border:2px solid '+(now?'#ffb020':'var(--line)')+'"><div class="count">День '+d+'</div><div style="font-size:22px">'+(done?'✅':d===7?'💎':'🪙')+'</div><b>'+r.g+' G</b>'+(r.u?'<div class="count">+$50 000</div>':'')+'</div>'}).join('')+'</div>'+
+ '<div style="text-align:center"><button class="btn primary" id="bnGo" type="button" style="font-size:18px;padding:13px 34px"'+(can?'':' disabled')+'>'+(can?'🎁 Забрать награду':'Приходи завтра')+'</button><div class="count" style="margin-top:8px">Серия: '+(can&&!cont?0:w.st)+' дн.</div></div>';
+ document.getElementById('bnGo').onclick=function(){var w2=bnState();if(w2.d===todayS())return;var st=(w2.d===y)?w2.st+1:1,day=((st-1)%7)+1,r=bnReward(day);w2.st=st;w2.d=todayS();sv('bonus_v1',w2);gAdd(r.g);if(r.u)usdAdd(r.u);toast('🎁 День '+day+': +'+r.g+' G'+(r.u?' и +$50 000':''));FQX.bonus()}};
+
+/* ===================== 🏅 ДОСТИЖЕНИЯ ===================== */
+var ACH=[
+ {id:'g1',i:'🪙',n:'Копилка',d:'Накопить 5 000 G',t:5000,r:200,c:function(x){return x.gold}},
+ {id:'g2',i:'💰',n:'Богач',d:'Накопить 50 000 G',t:50000,r:1000,c:function(x){return x.gold}},
+ {id:'u1',i:'💵',n:'Миллионер',d:'Баланс $1 000 000',t:1000000,r:500,c:function(x){return x.usd}},
+ {id:'f1',i:'⭐',n:'Коллекционер',d:'5 команд/игроков в избранном',t:5,r:150,c:function(x){return x.fav}},
+ {id:'f2',i:'🌟',n:'Фанат',d:'15 в избранном',t:15,r:400,c:function(x){return x.fav}},
+ {id:'t1',i:'🏗',n:'Менеджер',d:'Создать свою команду',t:1,r:300,c:function(x){return x.team}},
+ {id:'e1',i:'🎮',n:'Дебют на FACEIT',d:'Сыграть первый матч',t:1,r:100,c:function(x){return x.games}},
+ {id:'e2',i:'🎖',n:'Ветеран',d:'Сыграть 25 матчей',t:25,r:500,c:function(x){return x.games}},
+ {id:'e3',i:'🏆',n:'Победитель',d:'Выиграть 10 матчей',t:10,r:400,c:function(x){return x.wins}},
+ {id:'e4',i:'👑',n:'Мастер ELO',d:'Достичь ELO 1500',t:1500,r:800,c:function(x){return x.best}},
+ {id:'e5',i:'🔥',n:'В огне',d:'Серия из 5 побед',t:5,r:350,c:function(x){return x.streak}},
+ {id:'w1',i:'🎡',n:'Везунчик',d:'3 дня подряд крутить колесо',t:3,r:200,c:function(x){return x.wh}},
+ {id:'w2',i:'🎰',n:'Фортуна',d:'7 дней подряд крутить колесо',t:7,r:700,c:function(x){return x.wh}},
+ {id:'b1',i:'🎁',n:'Постоянство',d:'7 дней подряд забирать бонус',t:7,r:600,c:function(x){return x.bn}},
+ {id:'c1',i:'📦',n:'Открыватель',d:'Открыть 10 кейсов',t:10,r:300,c:function(x){return x.cs}},
+ {id:'c2',i:'🔪',n:'Нож в кармане',d:'Выбить ★ нож из кейса',t:1,r:1500,c:function(x){return x.knife}},
+ {id:'q1',i:'📅',n:'Усердный',d:'Серия заданий 7 дней',t:7,r:500,c:function(x){return x.qs}}];
+var ACH_T=[[0,'Новичок'],[3,'Любитель'],[6,'Игрок'],[9,'Профи'],[12,'Эксперт'],[15,'Легенда']];
+function achCtx(){var f=FQ,e=ls('eco_v1',{}),w=ls('wheel_v1',{}),b=ls('bonus_v1',{}),c=ls('cases_v1',[]),q=ls('quest_v1',{}),fv=favGet();c=Array.isArray(c)?c:[];
+ return {gold:f.gold||0,usd:typeof e.usd==='number'?e.usd:200000,fav:fv.t.length+fv.p.length,team:myTeam()?1:0,games:(f.w||0)+(f.l||0),wins:f.w||0,best:f.best||0,streak:f.st>0?f.st:0,wh:w.st||0,bn:b.st||0,cs:c.length,knife:c.some(function(x){return String(x.k||'').charAt(0)==='★'})?1:0,qs:Math.max(q.best||0,q.streak||0)}}
+function achSt(){var o=ls('ach_v1',null);if(!o||typeof o!=='object')o={};if(!o.cl||typeof o.cl!=='object')o.cl={};return o}
+function achRow(a,x,st){var cur=Math.min(a.c(x),a.t),ok=a.c(x)>=a.t,cl=!!st.cl[a.id],pc=Math.round(cur/a.t*100);
+ return '<div class="adm-row" style="align-items:center;gap:10px;opacity:'+(ok?1:.8)+'"><div style="font-size:30px;filter:'+(ok?'none':'grayscale(1)')+'">'+a.i+'</div><div style="flex:1;min-width:0"><b>'+a.n+'</b> <span class="count">'+a.d+'</span><div style="height:6px;border-radius:3px;background:#1b222b;margin-top:6px;overflow:hidden"><div style="height:100%;width:'+pc+'%;background:'+(ok?'#3ad06a':'#ffb020')+'"></div></div><div class="count" style="margin-top:3px">'+(a.t>=1000?cur.toLocaleString('ru-RU')+' / '+a.t.toLocaleString('ru-RU'):cur+' / '+a.t)+' · награда '+a.r+' G</div></div>'+
+ (cl?'<span class="count">✓ получено</span>':ok?'<button class="btn primary" type="button" data-ach="'+a.id+'">Забрать</button>':'<span class="count">'+pc+'%</span>')+'</div>'}
+FQX.ach=function(){var v=document.getElementById('view'),x=achCtx(),st=achSt(),done=ACH.filter(function(a){return a.c(x)>=a.t}).length,ti=0;ACH_T.forEach(function(t,i){if(done>=t[0])ti=i});
+ var nx=ACH_T[ti+1],claim=ACH.filter(function(a){return a.c(x)>=a.t&&!st.cl[a.id]});
+ v.innerHTML='<h1 style="text-align:center">🏅 Достижения</h1><div style="text-align:center;margin:10px 0"><div style="font-size:13px" class="count">Твоё звание</div><div style="font-size:30px;font-weight:800;color:#ffb020">'+ACH_T[ti][1]+'</div><div class="count">Открыто '+done+' из '+ACH.length+(nx?' · до «'+nx[1]+'» ещё '+(nx[0]-done):' · максимум!')+'</div><div style="height:8px;max-width:360px;margin:8px auto;border-radius:4px;background:#1b222b;overflow:hidden"><div style="height:100%;width:'+Math.round(done/ACH.length*100)+'%;background:linear-gradient(90deg,#ff5500,#ffb020)"></div></div>'+(claim.length?'<button class="btn primary" id="achAll" type="button">🎁 Забрать всё ('+claim.reduce(function(s,a){return s+a.r},0).toLocaleString('ru-RU')+' G)</button>':'')+'</div>'+
+ ACH.slice().sort(function(a,b){var ra=st.cl[a.id]?2:a.c(x)>=a.t?0:1,rb=st.cl[b.id]?2:b.c(x)>=b.t?0:1;return ra-rb}).map(function(a){return achRow(a,x,st)}).join('');
+ v.onclick=function(e){var b=e.target.closest&&e.target.closest('[data-ach]'),all=e.target.id==='achAll';if(!b&&!all)return;var s2=achSt(),x2=achCtx(),sum=0;
+  ACH.forEach(function(a){if((all||(b&&b.dataset.ach===a.id))&&a.c(x2)>=a.t&&!s2.cl[a.id]){s2.cl[a.id]=1;sum+=a.r}});
+  if(sum){sv('ach_v1',s2);gAdd(sum);toast('🏅 Награда: +'+sum.toLocaleString('ru-RU')+' G')}FQX.ach()}};
+
+/* ===================== 🎉 РАЗВЛЕЧЕНИЯ: симулятор матча, реакция, угадайка, тест, кликер ===================== */
+function dayCap(key,cap,add){var o=ls(key,null);if(!o||typeof o!=='object'||o.d!==todayS())o={d:todayS(),e:0,n:0,b:o&&o.b||0,s:o&&o.s||0};var room=Math.max(0,cap-o.e),g=Math.min(add,room);o.e+=g;o.n++;sv(key,o);return g}
+/* --- ⚔ симулятор матча со ставками --- */
+var SIM_MAPS=['Mirage','Inferno','Nuke','Ancient','Anubis','Dust2','Overpass'],simBusy=false;
+function simTeam(q){q=String(q||'').trim().toLowerCase();if(!q)return null;var T=TL();return T.filter(function(t){return String(t.n).toLowerCase()===q})[0]||T.filter(function(t){return String(t.n).toLowerCase().indexOf(q)>=0})[0]||null}
+function simP(a,b){var x=Math.max(1,+a.p||1),y=Math.max(1,+b.p||1);return 1/(1+Math.pow(y/x,3))}
+function simMap(pm){var pr=.5+(pm-.5)*.45,a=0,b=0,L=[];function rd(){if(Math.random()<pr)a++;else b++;L.push([a,b])}
+ while(a<13&&b<13)rd();if(a===13&&b===13||(a===12&&b===12)){}
+ if(a===12&&b===12){while(true){var x=0,y=0;for(var i=0;i<6&&x<4&&y<4;i++){if(Math.random()<pr)x++;else y++;L.push([a+x,b+y])}if(x>=4||y>=4){a+=x;b+=y;break}a+=x;b+=y}}
+ return {a:a,b:b,w:a>b?0:1,L:L}}
+FQX.sim=function(){var v=document.getElementById('view'),T=TL().slice(0,150);
+ v.innerHTML='<h1 style="text-align:center">⚔ Симулятор матча</h1><p class="sub" style="text-align:center">Выбери две команды, поставь голду на победителя — матч разыграется по картам, раунд за раундом. Шансы считаются по очкам Valve VRS.</p>'+gBal()+
+ '<datalist id="simL">'+T.map(function(t){return '<option value="'+esc(t.n)+'">'}).join('')+'</datalist>'+
+ '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0"><input id="simA" list="simL" placeholder="Команда 1" autocomplete="off" style="flex:1 1 140px;min-width:120px"><input id="simB" list="simL" placeholder="Команда 2" autocomplete="off" style="flex:1 1 140px;min-width:120px"></div>'+
+ '<div style="text-align:center;margin-bottom:8px"><button class="btn" id="simRnd" type="button">🎲 Случайный матч</button> <select id="simF"><option value="1">BO1</option><option value="3" selected>BO3</option><option value="5">BO5</option></select></div><div id="simO" style="text-align:center;margin:8px 0"></div>'+
+ '<div id="simBet" style="display:none"><div style="text-align:center;margin-bottom:6px">На кого ставишь?</div><div style="text-align:center;margin-bottom:8px"><button class="btn primary" type="button" data-sw="0" id="simPA"></button> <button class="btn" type="button" data-sw="1" id="simPB"></button></div>'+gBetBox('simBetI',500)+'<div style="text-align:center"><button class="btn primary" id="simGo" type="button" style="font-size:17px;padding:12px 26px">▶ Начать матч</button></div></div><div id="simLive" style="margin-top:14px"></div>';
+ gBetWire(v);var side=0,A=null,B=null,fmt=3;
+ function odds(){A=simTeam(document.getElementById('simA').value);B=simTeam(document.getElementById('simB').value);fmt=+document.getElementById('simF').value;var o=document.getElementById('simO'),bx=document.getElementById('simBet');
+  if(!A||!B||A===B){o.textContent='';bx.style.display='none';return}
+  var pm=.5+(simP(A,B)-.5)*.8,n=Math.ceil(fmt/2),ps=seriesP(pm,n),oa=.95/ps,ob=.95/(1-ps);
+  o.innerHTML='<b>'+esc(A.n)+'</b> <span class="count">#'+A.rank+'</span> <b style="color:#ffb020">vs</b> <b>'+esc(B.n)+'</b> <span class="count">#'+B.rank+'</span><div class="count">Шанс победы: '+Math.round(ps*100)+'% / '+Math.round((1-ps)*100)+'%</div>';
+  bx.style.display='';var pa=document.getElementById('simPA'),pb=document.getElementById('simPB');pa.innerHTML=esc(A.n)+' x'+oa.toFixed(2);pb.innerHTML=esc(B.n)+' x'+ob.toFixed(2);pa.className='btn'+(side===0?' primary':'');pb.className='btn'+(side===1?' primary':'');odds.oa=oa;odds.ob=ob;odds.pm=pm;odds.n=n}
+ function seriesP(p,n){var tot=0;for(var k=0;k<n;k++){tot+=comb(n-1+k,k)*Math.pow(p,n)*Math.pow(1-p,k)}return tot}
+ function comb(n,k){var r=1;for(var i=1;i<=k;i++)r=r*(n-k+i)/i;return r}
+ ['simA','simB'].forEach(function(id){document.getElementById(id).oninput=odds});document.getElementById('simF').onchange=odds;
+ document.getElementById('simRnd').onclick=function(){var T2=TL().slice(0,60),a=T2[Math.floor(Math.random()*T2.length)],b;do{b=T2[Math.floor(Math.random()*T2.length)]}while(b===a);document.getElementById('simA').value=a.n;document.getElementById('simB').value=b.n;odds()};
+ var base=v.onclick;v.onclick=function(e){base(e);var s2=e.target.closest&&e.target.closest('[data-sw]');if(s2){side=+s2.dataset.sw;odds()}};
+ document.getElementById('simGo').onclick=function(){if(simBusy||!A||!B)return;var bet=gBetRead('simBetI');if(!bet)return;gAdd(-bet);gBalUp();simBusy=true;
+  var pm=odds.pm,n=odds.n,wins=[0,0],maps=[],pool=SIM_MAPS.slice().sort(function(){return Math.random()-.5});
+  while(wins[0]<n&&wins[1]<n){var m=simMap(pm);m.name=pool[maps.length%pool.length];wins[m.w]++;maps.push(m)}
+  var winner=wins[0]>wins[1]?0:1,live=document.getElementById('simLive'),mi=0,ri=0,done=[];live.innerHTML='';
+  var tm=setInterval(function(){var el=document.getElementById('simLive');if(!el){clearInterval(tm);simBusy=false;if(side===winner)gAdd(Math.floor(bet*(winner===0?odds.oa:odds.ob)));return}
+   var m=maps[mi],sc=m.L[Math.min(ri,m.L.length-1)],fin=ri>=m.L.length-1;
+   var html=done.map(function(d){return '<div class="rng"><b>'+d.name+'</b><span>'+d.a+' : '+d.b+'</span></div>'}).join('');
+   html+='<div class="adm-row" style="flex-direction:column;align-items:center"><div class="count">Карта '+(mi+1)+' · '+m.name+(fin?' · завершена':' · идёт')+'</div><div style="font-size:40px;font-weight:800;font-variant-numeric:tabular-nums">'+sc[0]+' : '+sc[1]+'</div><div class="count">Серия: '+wins[0]*0+(done.filter(function(d){return d.w===0}).length)+' : '+(done.filter(function(d){return d.w===1}).length)+'</div></div>';
+   el.innerHTML=html;
+   if(fin){done.push(m);mi++;ri=0;if(mi>=maps.length){clearInterval(tm);simBusy=false;var W=winner===0?A:B,pay=side===winner?Math.floor(bet*(winner===0?odds.oa:odds.ob)):0;if(pay)gAdd(pay);gBalUp();
+     el.innerHTML=done.map(function(d){return '<div class="rng"><b>'+d.name+'</b><span>'+d.a+' : '+d.b+'</span></div>'}).join('')+'<div style="text-align:center;font-size:20px;font-weight:800;margin-top:12px;color:'+(pay?'#3ad06a':'#eb4b4b')+'">🏆 '+esc(W.n)+' победили '+Math.max(wins[0],wins[1])+':'+Math.min(wins[0],wins[1])+'<br>'+(pay?'+'+(pay-bet).toLocaleString('ru-RU')+' G':'−'+bet.toLocaleString('ru-RU')+' G')+'</div>';
+     if(pay>bet*2)toast('⚔ Андердог зашёл! +'+(pay-bet)+' G')}else ri=0}else ri++},110)}};
+/* --- ⚡ тест реакции --- */
+var rc={st:'idle',t0:0,to:0};
+FQX.react=function(){var v=document.getElementById('view'),h=ls('react_v1',{});rc.st='idle';
+ v.innerHTML='<h1 style="text-align:center">⚡ Тест реакции</h1><p class="sub" style="text-align:center">Жди, пока экран станет зелёным, и жми как можно быстрее. Награда: до 100 G (первые 10 попыток в день).</p>'+gBal()+
+ '<div id="rcB" style="user-select:none;cursor:pointer;height:240px;border-radius:14px;background:#1b222b;display:flex;align-items:center;justify-content:center;text-align:center;font-size:22px;font-weight:800;padding:12px">Нажми, чтобы начать</div><div id="rcR" class="count" style="text-align:center;margin-top:10px;min-height:22px">Рекорд: '+(h.b?h.b+' мс':'—')+'</div>';
+ var b=document.getElementById('rcB');
+ b.onclick=function(){if(rc.st==='idle'||rc.st==='res'){rc.st='wait';b.style.background='#8a1f1f';b.textContent='Жди зелёного…';rc.to=setTimeout(function(){if(rc.st!=='wait'||!document.getElementById('rcB'))return;rc.st='go';b.style.background='#1f8a46';b.textContent='ЖМИ!!!';rc.t0=performance.now()},1000+Math.random()*3000)}
+  else if(rc.st==='wait'){clearTimeout(rc.to);rc.st='res';b.style.background='#1b222b';b.textContent='Слишком рано! Нажми, чтобы повторить'}
+  else if(rc.st==='go'){var ms=Math.round(performance.now()-rc.t0);rc.st='res';var o=ls('react_v1',{});if(!o.b||ms<o.b){o.b=ms;sv('react_v1',o)}
+   var rw=ms<180?100:ms<230?60:ms<280?35:ms<350?15:ms<500?5:0,rd=ls('react_d',{}),tries=rd.d===todayS()?(rd.n||0):0,g=(rw&&tries<10)?dayCap('react_d',1000,rw):0;
+   b.style.background='#1b222b';b.innerHTML=ms+' мс<div class="count" style="font-weight:400">'+(ms<200?'Профи-реакция 🔥':ms<300?'Отлично':ms<400?'Нормально':'Можно быстрее')+(g?' · +'+g+' G':'')+'</div><div class="count" style="font-weight:400">Нажми для нового раунда</div>';
+   if(g)gAdd(g);
+   document.getElementById('rcR').textContent='Рекорд: '+(ls('react_v1',{}).b||ms)+' мс';gBalUp()}}};
+/* --- 🧠 угадай команду по составу --- */
+var gs={t:null,opts:[],streak:0};
+function gsNext(){var T=TL().filter(function(t){return t.rank<=150&&(t.players||[]).length>=4}),t=T[Math.floor(Math.random()*T.length)],o=[t];while(o.length<4){var x=T[Math.floor(Math.random()*T.length)];if(o.indexOf(x)<0)o.push(x)}gs.t=t;gs.opts=o.sort(function(){return Math.random()-.5})}
+FQX.guess=function(){var v=document.getElementById('view');if(!gs.t)gsNext();var best=ls('guess_v1',{}).best||0;
+ v.innerHTML='<h1 style="text-align:center">🧠 Угадай команду</h1><p class="sub" style="text-align:center">По составу определи команду. Серия растёт — награда тоже (до 100 G за ответ, до 1000 G в день).</p>'+gBal()+
+ '<div style="text-align:center;margin:12px 0"><div class="count">Серия: <b>'+gs.streak+'</b> · рекорд '+best+'</div><div style="font-size:24px;font-weight:800;margin:14px 0;line-height:1.5">'+gs.t.players.slice(0,5).map(function(n){return '<span style="background:#1b222b;border-radius:8px;padding:4px 10px;margin:3px;display:inline-block">'+esc(n)+'</span>'}).join('')+'</div></div>'+
+ '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;max-width:520px;margin:0 auto">'+gs.opts.map(function(t,i){return '<button class="btn" type="button" data-gs="'+i+'" style="padding:14px">'+esc(countryFor(t)[0]+' '+t.n)+'</button>'}).join('')+'</div><div id="gsR" style="text-align:center;font-weight:700;font-size:18px;min-height:26px;margin-top:12px"></div>';
+ v.onclick=function(e){var b=e.target.closest&&e.target.closest('[data-gs]');if(!b||v.dataset.lock)return;var ok=gs.opts[+b.dataset.gs]===gs.t;v.dataset.lock='1';
+  b.style.background=ok?'#17462f':'#6b1d1d';var r=document.getElementById('gsR');
+  if(ok){gs.streak++;var g=dayCap('guess_d',1000,Math.min(100,10+gs.streak*5)),o=ls('guess_v1',{});if(gs.streak>(o.best||0)){o.best=gs.streak;sv('guess_v1',o)}if(g)gAdd(g);r.style.color='#3ad06a';r.textContent='✅ Верно! '+esc(gs.t.n)+(g?' · +'+g+' G':'')}
+  else{r.style.color='#eb4b4b';r.textContent='❌ Это была команда '+gs.t.n+' (#'+gs.t.rank+')';gs.streak=0}
+  gBalUp();setTimeout(function(){delete v.dataset.lock;gsNext();if((location.hash||'')==='#guess')FQX.guess()},1400)}};
+/* --- 🕶 кто ты в CS --- */
+var WHO=[
+ {q:'Раунд начинается. Твой первый шаг?',a:[['Бегу первым на точку',{E:2}],['Занимаю позицию с AWP',{A:2}],['Говорю план команде',{I:2}],['Иду в обход, один',{L:2}],['Держу ритм и закрываю тылы',{S:2}]]},
+ {q:'Что ты любишь больше всего?',a:[['Мульти-килл',{E:1,A:1}],['Выигранный клатч 1v3',{L:2}],['Идеальный тайм-аут',{I:2}],['Утилити, которая спасла раунд',{S:2}],['Хедшот через смок',{A:2}]]},
+ {q:'Любимое оружие?',a:[['AK-47',{E:2}],['AWP',{A:2}],['M4A1-S',{S:1,I:1}],['Deagle',{L:1,E:1}],['Дымы и флешки',{S:2}]]},
+ {q:'Как ты ведёшь себя в проигранном раунде?',a:[['Успокаиваю всех',{I:2}],['Тихо думаю, где ошибся',{L:1,S:1}],['Требую ре-вайп',{E:2}],['Сохраняю ствол',{L:2}],['Закупаю команде',{S:2}]]},
+ {q:'Идеальный вечер?',a:[['Катка до утра',{E:1,I:1}],['Разбор демок',{I:2}],['Тренировка эймов',{A:2}],['Помогаю друзьям апнуться',{S:2}],['Хожу один, никто не знает где я',{L:2}]]}];
+var WR={I:['🧠 IGL','Капитан','Ты видишь игру целиком, ведёшь команду и принимаешь решения. Без тебя все бегают без плана.'],A:['🎯 AWPer','Снайпер','Один выстрел — одно убийство. Ты любишь ответственность и красивые игры.'],E:['⚡ Entry','Входной фраггер','Ты открываешь раунд и всегда первым в бою. Риск — твоя стихия.'],L:['🕶 Lurker','Лёрк','Хитрость и терпение: ты появляешься там, где тебя не ждут, и забираешь клатчи.'],S:['🛡 Support','Саппорт','Ты делаешь работу, которую не видно в таблице, но без неё команда не выигрывает.']};
+var wh={i:0,sc:{}};
+FQX.whoami=function(){var v=document.getElementById('view');
+ if(wh.i>=WHO.length){var k=Object.keys(wh.sc).sort(function(a,b){return wh.sc[b]-wh.sc[a]})[0]||'E',r=WR[k],P=allPlayers().filter(function(x){return x.t.rank<=40}),sig=Object.keys(wh.sc).map(function(x){return x+wh.sc[x]}).join(''),pr=P.length?P[hashName(sig+Date.now().toString().slice(0,-8))%P.length]:null;
+  v.innerHTML='<h1 style="text-align:center">🕶 Кто ты в CS?</h1><div style="text-align:center;margin:20px 0"><div style="font-size:54px;font-weight:800">'+r[0]+'</div><div class="count">'+r[1]+'</div><p style="max-width:420px;margin:12px auto">'+r[2]+'</p>'+(pr?'<div class="adm-row" style="justify-content:center">Ты похож на <a href="'+pHref(pr.n,pr.t)+'" style="margin-left:6px"><b>'+esc(pr.n)+'</b> ('+esc(pr.t.n)+')</a></div>':'')+'<div style="margin-top:14px"><button class="btn primary" id="whAgain" type="button">Пройти ещё раз</button></div></div>';
+  document.getElementById('whAgain').onclick=function(){wh={i:0,sc:{}};FQX.whoami()};return}
+ var q=WHO[wh.i];v.innerHTML='<h1 style="text-align:center">🕶 Кто ты в CS?</h1><p class="sub" style="text-align:center">Вопрос '+(wh.i+1)+' из '+WHO.length+'</p><div style="text-align:center;font-size:21px;font-weight:700;margin:14px 0">'+q.q+'</div><div style="display:grid;gap:8px;max-width:440px;margin:0 auto">'+q.a.map(function(a,i){return '<button class="btn" type="button" data-wa="'+i+'" style="padding:13px">'+a[0]+'</button>'}).join('')+'</div>';
+ v.onclick=function(e){var b=e.target.closest&&e.target.closest('[data-wa]');if(!b)return;var pts=q.a[+b.dataset.wa][1];Object.keys(pts).forEach(function(k){wh.sc[k]=(wh.sc[k]||0)+pts[k]});wh.i++;FQX.whoami()}};
+/* --- 🖱 кликер --- */
+var CK=[{n:'🖱 Мышка',b:30,m:1.25,k:'c',d:'+1 за клик'},{n:'🤖 Бот',b:100,m:1.22,k:'a',d:'+1 в секунду'},{n:'🏭 Ферма',b:900,m:1.25,k:'f',d:'+10 в секунду'}],ckT=0;
+function ckGet(){var o=ls('clk_v1',null);if(!o||typeof o!=='object')o={pts:0,c:0,a:0,f:0,t:Date.now()};var dt=Math.min(3600,Math.max(0,(Date.now()-(o.t||Date.now()))/1000));o.pts+=dt*(o.a+o.f*10);o.t=Date.now();return o}
+function ckCost(o,u){return Math.round(u.b*Math.pow(u.m,o[u.k]))}
+FQX.clk=function(){var v=document.getElementById('view');clearInterval(ckT);
+ function draw(){var o=ckGet(),rate=o.a+o.f*10,el=document.getElementById('ckP');if(!el){clearInterval(ckT);return}sv('clk_v1',o);
+  el.textContent=Math.floor(o.pts).toLocaleString('ru-RU');document.getElementById('ckS').textContent='+'+(1+o.c)+' за клик · '+rate+'/сек (офлайн до 1 часа)';
+  document.getElementById('ckShop').innerHTML=CK.map(function(u,i){var c=ckCost(o,u);return '<div class="adm-row" style="align-items:center"><div style="flex:1"><b>'+u.n+'</b> <span class="count">ур. '+o[u.k]+' · '+u.d+'</span></div><button class="btn'+(o.pts>=c?' primary':'')+'" type="button" data-cu="'+i+'">'+c.toLocaleString('ru-RU')+'</button></div>'}).join('');
+  var cap=ls('clk_d',{}),left=cap.d===todayS()?Math.max(0,500-cap.e):500;document.getElementById('ckX').textContent='Обмен: 100 очков = 1 G · сегодня можно обменять ещё до '+left+' G'}
+ v.innerHTML='<h1 style="text-align:center">🖱 Кликер</h1><p class="sub" style="text-align:center">Жми на AWP, копи очки, качай автоматику — она работает даже когда ты не на сайте.</p>'+gBal()+
+ '<div style="text-align:center;margin:10px 0"><div id="ckP" style="font-size:44px;font-weight:800;font-variant-numeric:tabular-nums">0</div><div id="ckS" class="count"></div><button id="ckB" type="button" style="font-size:90px;background:none;border:0;cursor:pointer;margin:10px;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .05s">🔫</button></div><div id="ckShop"></div><div style="text-align:center;margin-top:12px"><button class="btn primary" id="ckEx" type="button">💱 Обменять очки на голду</button><div id="ckX" class="count" style="margin-top:6px"></div></div>';
+ draw();ckT=setInterval(draw,1000);
+ var b=document.getElementById('ckB');b.onmousedown=b.ontouchstart=function(){b.style.transform='scale(.9)'};b.onmouseup=b.onmouseleave=b.ontouchend=function(){b.style.transform=''};
+ b.onclick=function(){var o=ckGet();o.pts+=1+o.c;sv('clk_v1',o);document.getElementById('ckP').textContent=Math.floor(o.pts).toLocaleString('ru-RU')};
+ v.onclick=function(e){var u=e.target.closest&&e.target.closest('[data-cu]');if(u){var o=ckGet(),it=CK[+u.dataset.cu],c=ckCost(o,it);if(o.pts<c){toast('Не хватает очков','err');return}o.pts-=c;o[it.k]++;sv('clk_v1',o);draw();return}
+  if(e.target.id==='ckEx'){var o2=ckGet(),cap=ls('clk_d',{});if(cap.d!==todayS())cap={d:todayS(),e:0};var g=Math.min(Math.floor(o2.pts/100),500-cap.e);if(g<1){toast(cap.e>=500?'Дневной лимит обмена исчерпан':'Нужно хотя бы 100 очков','err');return}o2.pts-=g*100;cap.e+=g;sv('clk_d',cap);sv('clk_v1',o2);gAdd(g);gBalUp();draw();toast('🖱 +'+g+' G')}}};
+
+/* ===================== 🧰 ИНСТРУМЕНТЫ и ещё развлечения ===================== */
+function tHead(t,sub){return '<h1 style="text-align:center">'+t+'</h1>'+(sub?'<p class="sub" style="text-align:center">'+sub+'</p>':'')}
+function copyTxt(t,ok){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast(ok||'📋 Скопировано')},function(){prompt('Скопируй вручную:',t)});else prompt('Скопируй вручную:',t)}
+var IN2='background:#1b222b;border:1px solid var(--line);border-radius:6px;color:var(--text);padding:10px;font:inherit;box-sizing:border-box';
+FQX.tools=function(){var T=[['tour8','🏆','Турнир-симулятор','Сетка из 8 команд, ставка на чемпиона'],['veto','🗺','Вето карт','BO3 против ИИ'],['vrs','📈','Калькулятор VRS','Сколько очков до места'],['sens','🎯','Конвертер сенсы','eDPI, cm/360, игры'],['cfg','⚙','Генератор конфига','Бинды, радар, прицел'],['c4','💣','C4-тренажёр','Таймер дефуза'],['econ','💲','Экономика CS','Что покупать в раунде'],['nick','🏷','Генератор ников','Идеи для никнейма'],['oracle','🔮','Оракул дня','Удача и магический шар'],['lotto','🎟','Лотерея','Тираж каждый день']];
+ document.getElementById('view').innerHTML=tHead('🧰 Инструменты','Полезное для игроков и болельщиков CS2')+'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px">'+T.map(function(t){return '<a href="#'+t[0]+'" style="display:block;background:#1b222b;border:1px solid var(--line);border-radius:12px;padding:16px 12px;text-align:center;text-decoration:none;color:var(--text)"><div style="font-size:34px">'+t[1]+'</div><b>'+t[2]+'</b><div class="count">'+t[3]+'</div></a>'}).join('')+'</div>'};
+
+/* --- 🏆 турнир на 8 команд --- */
+function ts8P(a,b){var pm=.5+(simP(a,b)-.5)*.8;return pm*pm*(3-2*pm)}
+var t8={teams:null,busy:false};
+function t8New(){var T=TL().slice(0,32).slice().sort(function(){return Math.random()-.5}).slice(0,8).sort(function(a,b){return a.rank-b.rank});t8.teams=T}
+function t8Sim(T){var r=[],cur=[[T[0],T[7]],[T[3],T[4]],[T[1],T[6]],[T[2],T[5]]],st=['Четвертьфинал','Полуфинал','Финал'];
+ for(var s2=0;s2<3;s2++){var res=[],nx=[];cur.forEach(function(m){var a=m[0],b=m[1],w=Math.random()<ts8P(a,b)?a:b,l=w===a?b:a,sc=Math.random()<.55?'2:0':'2:1';res.push({a:a,b:b,w:w,sc:sc});nx.push(w)});r.push({n:st[s2],m:res});cur=[];for(var i=0;i<nx.length;i+=2)if(nx[i+1])cur.push([nx[i],nx[i+1]])}return r}
+function t8Odds(T){var c={};T.forEach(function(t){c[t.n]=0});for(var i=0;i<3000;i++){var r=t8Sim(T),ch=r[2].m[0].w;c[ch.n]++}return T.map(function(t){return Math.max(.01,c[t.n]/3000)})}
+FQX.tour8=function(){var v=document.getElementById('view');if(!t8.teams)t8New();var T=t8.teams,pr=t8Odds(T),pick=-1;
+ v.innerHTML=tHead('🏆 Турнир-симулятор','Плей-офф на 8 команд, все матчи BO3. Поставь голду на будущего чемпиона — коэффициент зависит от силы команды.')+gBal()+
+ '<div style="text-align:center;margin-bottom:8px"><button class="btn" id="t8N" type="button">🎲 Другие команды</button></div><div id="t8L">'+T.map(function(t,i){var od=.9/pr[i];return '<div class="adm-row" data-tp="'+i+'" style="cursor:pointer;align-items:center"><b style="flex:1">'+(i+1)+'. '+esc(countryFor(t)[0]+' '+t.n)+' <span class="count">#'+t.rank+'</span></b><span class="count">'+Math.round(pr[i]*100)+'%</span><b style="color:#ffb020;min-width:58px;text-align:right">x'+od.toFixed(2)+'</b></div>'}).join('')+'</div>'+
+ gBetBox('t8Bet',500)+'<div style="text-align:center"><button class="btn primary" id="t8Go" type="button" style="font-size:17px;padding:12px 26px">▶ Сыграть турнир</button></div><div id="t8R" style="margin-top:14px"></div>';
+ gBetWire(v);var base=v.onclick;
+ v.onclick=function(e){base(e);var r=e.target.closest&&e.target.closest('[data-tp]');if(r){pick=+r.dataset.tp;v.querySelectorAll('[data-tp]').forEach(function(x){x.style.outline=+x.dataset.tp===pick?'2px solid #ffb020':''})}
+  if(e.target.id==='t8N'&&!t8.busy){t8New();FQX.tour8()}};
+ document.getElementById('t8Go').onclick=function(){if(t8.busy)return;if(pick<0){toast('Выбери команду-чемпиона','err');return}var bet=gBetRead('t8Bet');if(!bet)return;gAdd(-bet);gBalUp();t8.busy=true;
+  var r=t8Sim(T),ch=r[2].m[0].w,win=T[pick]===ch,od=.9/pr[pick],out=document.getElementById('t8R'),i=0;out.innerHTML='';
+  var tm=setInterval(function(){var o=document.getElementById('t8R');if(!o){clearInterval(tm);t8.busy=false;if(win)gAdd(Math.floor(bet*od));return}
+   if(i<r.length){var st=r[i];o.insertAdjacentHTML('beforeend','<h2 style="margin-top:12px">'+st.n+'</h2>'+st.m.map(function(m){return '<div class="rng"><b>'+(m.w===m.a?'<u>'+esc(m.a.n)+'</u>':esc(m.a.n))+' vs '+(m.w===m.b?'<u>'+esc(m.b.n)+'</u>':esc(m.b.n))+'</b><span>'+esc(m.w.n)+' '+m.sc+'</span></div>'}).join(''));i++}
+   else{clearInterval(tm);t8.busy=false;var pay=win?Math.floor(bet*od):0;if(pay)gAdd(pay);gBalUp();o.insertAdjacentHTML('beforeend','<div style="text-align:center;font-size:21px;font-weight:800;margin-top:14px;color:'+(win?'#3ad06a':'#eb4b4b')+'">🏆 Чемпион: '+esc(ch.n)+'<br>'+(win?'+'+(pay-bet).toLocaleString('ru-RU')+' G':'−'+bet.toLocaleString('ru-RU')+' G')+'</div>');if(win&&od>=4)toast('🏆 Чемпион угадан! +'+(pay-bet)+' G')}},1100)}};
+
+/* --- 🗺 вето карт --- */
+var vt={maps:[],log:[],step:0,A:[],B:[]};
+var VT_ST=[['A','ban'],['B','ban'],['A','pick'],['B','pick'],['A','ban'],['B','ban']],VT_M=['Mirage','Inferno','Nuke','Ancient','Anubis','Dust2','Overpass'];
+function vtNew(){vt={maps:VT_M.map(function(m){return {n:m,s:''}}),log:[],step:0}}
+function vtAi(){var free=vt.maps.filter(function(m){return !m.s});return free[Math.floor(Math.random()*free.length)]}
+function vtDo(m,who){var st=VT_ST[vt.step];m.s=st[1]==='ban'?'ban':'pick';m.by=who;vt.log.push((who==='A'?'Ты':'Соперник')+(st[1]==='ban'?' убрал ':' выбрал ')+m.n);vt.step++}
+FQX.veto=function(){var v=document.getElementById('view');if(!vt.maps.length)vtNew();
+ while(vt.step<VT_ST.length&&VT_ST[vt.step][0]==='B')vtDo(vtAi(),'B');
+ var done=vt.step>=VT_ST.length,dec=done?vt.maps.filter(function(m){return !m.s})[0]:null,st=VT_ST[vt.step];
+ v.innerHTML=tHead('🗺 Вето карт (BO3)','Ты — команда A. Чередуйте бан/пик: бан, бан, пик, пик, бан, бан — последняя карта становится решающей.')+
+ '<div style="text-align:center;margin:10px 0;font-weight:700">'+(done?'Вето завершено':'Твой ход: '+(st[1]==='ban'?'🚫 убери карту':'✅ выбери карту'))+'</div>'+
+ '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px">'+vt.maps.map(function(m,i){var c=m.s==='ban'?'#6b1d1d':m.s==='pick'?(m.by==='A'?'#17462f':'#3b2f10'):(done&&m===dec?'#1d3a6b':'#1b222b');return '<button type="button" '+(m.s||done?'disabled':'data-vm="'+i+'"')+' style="padding:18px 6px;border-radius:10px;border:1px solid var(--line);background:'+c+';color:var(--text);font-weight:700;cursor:pointer;opacity:'+(m.s==='ban'?.5:1)+'">'+m.n+'<div class="count">'+(m.s==='ban'?'🚫 '+(m.by==='A'?'ты':'соперник'):m.s==='pick'?'✅ '+(m.by==='A'?'твоя':'соперника'):(done&&m===dec?'⚖ решающая':''))+'</div></button>'}).join('')+'</div>'+
+ (done?'<h2 style="margin-top:16px">Порядок карт</h2>'+vt.maps.filter(function(m){return m.s==='pick'}).map(function(m,i){return '<div class="rng"><b>Карта '+(i+1)+'</b><span>'+m.n+' ('+(m.by==='A'?'твоя':'соперника')+')</span></div>'}).join('')+'<div class="rng"><b>Карта 3</b><span>'+dec.n+' (решающая)</span></div>':'')+
+ '<div class="count" style="margin-top:12px">'+vt.log.join(' → ')+'</div><div style="text-align:center;margin-top:12px"><button class="btn primary" id="vtN" type="button">↻ Заново</button></div>';
+ v.onclick=function(e){if(e.target.id==='vtN'){vtNew();FQX.veto();return}var b=e.target.closest&&e.target.closest('[data-vm]');if(!b||done)return;vtDo(vt.maps[+b.dataset.vm],'A');FQX.veto()}};
+
+/* --- 📈 калькулятор VRS --- */
+FQX.vrs=function(){var v=document.getElementById('view'),T=TL();
+ v.innerHTML=tHead('📈 Калькулятор VRS','Выбери команду — увидишь отрыв от соседей и порогов Top-8/16/32, а также куда она поднимется после набора очков.')+
+ '<datalist id="vrL">'+T.map(function(t){return '<option value="'+esc(t.n)+'">'}).join('')+'</datalist><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0"><input id="vrT" list="vrL" placeholder="Название команды" autocomplete="off" style="'+IN2+';flex:1 1 200px;max-width:320px"><input id="vrA" type="number" inputmode="numeric" placeholder="+ очков" style="'+IN2+';width:110px"></div><div style="text-align:center;margin-bottom:8px">'+[50,100,200,300].map(function(x){return '<button class="btn" type="button" data-vq="'+x+'">+'+x+'</button>'}).join(' ')+'</div><div id="vrO"></div>';
+ function calc(){var t=simTeam(document.getElementById('vrT').value),o=document.getElementById('vrO');if(!t){o.innerHTML='<p class="count" style="text-align:center">Введи название команды</p>';return}
+  var add=+document.getElementById('vrA').value||0,np=(+t.p||0)+add,nr=T.filter(function(x){return x!==t&&(+x.p||0)>np}).length+1,up=T[t.rank-2],dn=T[t.rank],th=function(r){var x=T[r-1];return x?x.p-t.p:null};
+  var row=function(a,b){return '<div class="rng"><b>'+a+'</b><span>'+b+'</span></div>'};
+  o.innerHTML='<div class="adm-row" style="flex-direction:column;align-items:center"><div class="count">'+esc(countryFor(t)[0]+' '+t.n)+'</div><div style="font-size:34px;font-weight:800">#'+t.rank+' · '+(+t.p||0).toLocaleString('en-US')+'</div>'+(add?'<div style="font-size:18px;color:'+(nr<t.rank?'#3ad06a':'#9aa4b0')+'">После +'+add+': #'+nr+' · '+np.toLocaleString('en-US')+(nr<t.rank?' (▲'+(t.rank-nr)+')':'')+'</div>':'')+'</div>'+
+  (up?row('До места выше ('+esc(up.n)+')',(up.p-t.p+1).toLocaleString('en-US')+' очков'):'')+(dn?row('Отрыв от места ниже ('+esc(dn.n)+')',(t.p-dn.p).toLocaleString('en-US')+' очков'):'')+
+  [8,16,32,64,100].map(function(r){var d=th(r);return d==null?'':t.rank<=r?row('Запас до вылета из топ-'+r,(t.p-(T[r]?T[r].p:0)).toLocaleString('en-US')+' очков'):row('До топ-'+r+' ('+esc(T[r-1].n)+')',(d+1).toLocaleString('en-US')+' очков')}).join('')}
+ document.getElementById('vrT').oninput=calc;document.getElementById('vrA').oninput=calc;v.onclick=function(e){var b=e.target.closest&&e.target.closest('[data-vq]');if(b){document.getElementById('vrA').value=b.dataset.vq;calc()}};calc()};
+
+/* --- 🎯 конвертер сенсы --- */
+var SENS_G=[['CS2 / CS:GO',.022],['Valorant',.07],['Overwatch 2',.0066],['Apex Legends',.022],['Quake / TF2',.022]];
+FQX.sens=function(){var v=document.getElementById('view'),sv0=ls('sens_v1',{dpi:800,s:1,g:0});
+ v.innerHTML=tHead('🎯 Конвертер чувствительности','eDPI, расстояние на 360° и эквивалент в других играх.')+'<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0"><label class="count">DPI<br><input id="seD" type="number" step="50" value="'+sv0.dpi+'" style="'+IN2+';width:100px"></label><label class="count">Сенса<br><input id="seS" type="number" step="0.01" value="'+sv0.s+'" style="'+IN2+';width:100px"></label><label class="count">Игра<br><select id="seG" style="'+IN2+'">'+SENS_G.map(function(g,i){return '<option value="'+i+'"'+(i===sv0.g?' selected':'')+'>'+g[0]+'</option>'}).join('')+'</select></label></div><div id="seO"></div>';
+ function calc(){var d=+document.getElementById('seD').value,s=+document.getElementById('seS').value,g=+document.getElementById('seG').value,o=document.getElementById('seO');if(!(d>0&&s>0)){o.innerHTML='<p class="count" style="text-align:center">Введи DPI и сенсу</p>';return}
+  sv('sens_v1',{dpi:d,s:s,g:g});var yaw=SENS_G[g][1],cm=360*2.54/(d*s*yaw),ed=d*s;
+  o.innerHTML='<div class="adm-row" style="flex-wrap:wrap;gap:14px;justify-content:center"><div style="text-align:center"><div class="count">eDPI</div><b style="font-size:26px">'+Math.round(ed*10)/10+'</b></div><div style="text-align:center"><div class="count">cm / 360°</div><b style="font-size:26px">'+cm.toFixed(1)+'</b></div><div style="text-align:center"><div class="count">in / 360°</div><b style="font-size:26px">'+(cm/2.54).toFixed(1)+'</b></div></div><h2 style="margin-top:14px">Эквивалент в других играх (тот же DPI)</h2>'+SENS_G.map(function(x){var ss=360*2.54/(d*x[1]*cm);return '<div class="rng"><b>'+x[0]+'</b><span>'+(ss<1?ss.toFixed(3):ss.toFixed(2))+'</span></div>'}).join('')+'<p class="count" style="margin-top:8px">'+(ed<600?'Низкая чувствительность — классика для AWP и точного эйма.':ed<1100?'Средняя — самый популярный диапазон у про-игроков.':'Высокая — быстрая, но требует аккуратной руки.')+'</p>'}
+ ['seD','seS','seG'].forEach(function(id){document.getElementById(id).oninput=calc;document.getElementById(id).onchange=calc});calc()};
+
+/* --- ⚙ генератор конфига --- */
+FQX.cfg=function(){var v=document.getElementById('view');
+ var F=[['jt','Jump-throw бинд (клавиша ниже)',1],['buy','Бинды закупки (F1 AK/M4, F2 броня+дефуза, F3 гранаты)',1],['radar','Радар: меньше и не по центру',1],['vm','Viewmodel (оружие ближе к краю)',1],['fps','Показывать FPS',0],['cross','Прицел: тонкий зелёный с точкой',0]];
+ v.innerHTML=tHead('⚙ Генератор конфига','Отметь нужное — получишь готовый autoexec.cfg. Перед использованием проверь команды в консоли игры.')+
+ '<div style="max-width:460px;margin:0 auto">'+F.map(function(f){return '<label class="adm-row" style="gap:8px;cursor:pointer"><input type="checkbox" data-cf="'+f[0]+'"'+(f[2]?' checked':'')+'> '+f[1]+'</label>'}).join('')+'<div class="adm-row" style="gap:8px;align-items:center">Клавиша jump-throw: <input id="cfK" value="alt" style="'+IN2+';width:90px"></div></div>'+
+ '<textarea id="cfO" rows="14" readonly style="width:100%;box-sizing:border-box;margin-top:12px;'+IN2+';font-family:monospace;font-size:13px"></textarea><div style="text-align:center;margin-top:10px"><button class="btn primary" id="cfC" type="button">📋 Копировать</button> <button class="btn" id="cfD" type="button">⬇ Скачать autoexec.cfg</button></div><p class="count" style="text-align:center">Файл кладётся в папку игры: game/csgo/cfg/autoexec.cfg</p>';
+ function gen(){var on=function(k){return v.querySelector('[data-cf='+k+']').checked},L=['// CS2 portal config generator'],key=document.getElementById('cfK').value.trim()||'alt';
+  if(on('jt'))L.push('','// jump-throw','alias "+jumpthrow" "+jump;-attack"','alias "-jumpthrow" "-jump"','bind "'+key+'" "+jumpthrow"');
+  if(on('buy'))L.push('','// закупка','bind "F1" "buy ak47; buy m4a1; buy m4a1_silencer"','bind "F2" "buy vesthelm; buy vest; buy defuser"','bind "F3" "buy hegrenade; buy flashbang; buy smokegrenade"');
+  if(on('radar'))L.push('','// радар','cl_radar_always_centered 0','cl_radar_scale 0.4','cl_hud_radar_scale 1.1');
+  if(on('vm'))L.push('','// viewmodel','viewmodel_fov 68','viewmodel_offset_x 2.5','viewmodel_offset_y 0','viewmodel_offset_z -1.5');
+  if(on('fps'))L.push('','cl_showfps 1');
+  if(on('cross'))L.push('','// прицел','cl_crosshairstyle 4','cl_crosshairsize 2','cl_crosshairgap -2','cl_crosshairthickness 1','cl_crosshaircolor 1','cl_crosshairdot 1','cl_crosshair_drawoutline 1');
+  L.push('','host_writeconfig');document.getElementById('cfO').value=L.join('\n')}
+ v.oninput=gen;v.onchange=gen;gen();
+ document.getElementById('cfC').onclick=function(){copyTxt(document.getElementById('cfO').value,'📋 Конфиг скопирован')};
+ document.getElementById('cfD').onclick=function(){var b=new Blob([document.getElementById('cfO').value],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='autoexec.cfg';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400)}};
+
+/* --- 💣 C4-тренажёр --- */
+var c4={on:false,t0:0,raf:0,df:null};
+FQX.c4=function(){var v=document.getElementById('view');cancelAnimationFrame(c4.raf);c4.on=false;c4.df=null;
+ v.innerHTML=tHead('💣 C4-тренажёр','Бомба взрывается через 40 секунд. Дефуз: 5 с с китом, 10 с без. Успеешь начать вовремя?')+
+ '<div style="text-align:center"><div id="c4T" style="font-size:72px;font-weight:800;font-variant-numeric:tabular-nums;margin:12px 0">40.00</div><div id="c4S" class="count" style="min-height:22px"></div><label class="count"><input type="checkbox" id="c4K" checked> Есть дефуз-кит</label><div style="margin:14px 0"><button class="btn" id="c4P" type="button">💣 Поставить бомбу</button> <button class="btn primary" id="c4D" type="button" disabled>🔧 Начать дефуз</button></div><div id="c4R" style="font-size:20px;font-weight:800;min-height:28px"></div></div>';
+ var T=document.getElementById('c4T'),S=document.getElementById('c4S'),R=document.getElementById('c4R'),D=document.getElementById('c4D'),P=document.getElementById('c4P');
+ function loop(now){if(!c4.on)return;if(!document.getElementById('c4T')){c4.on=false;return}var el=(now-c4.t0)/1000,left=40-el;
+  if(c4.df){var need=c4.df.need,dleft=need-(now-c4.df.t)/1000;S.textContent='Дефуз… '+Math.max(0,dleft).toFixed(1)+' с';if(dleft<=0){if(left>0){c4.on=false;T.textContent=Math.max(0,left).toFixed(2);R.style.color='#3ad06a';R.textContent='✅ Разминировано! Запас '+left.toFixed(2)+' с';D.disabled=true;return}}}
+  if(left<=0){c4.on=false;T.textContent='0.00';R.style.color='#eb4b4b';R.textContent='💥 Бомба взорвалась'+(c4.df?' — не успел':'');D.disabled=true;return}
+  T.textContent=left.toFixed(2);T.style.color=left<10?'#eb4b4b':left<20?'#ffb020':'';c4.raf=requestAnimationFrame(loop)}
+ P.onclick=function(){cancelAnimationFrame(c4.raf);c4.on=true;c4.df=null;c4.t0=performance.now();D.disabled=false;R.textContent='';S.textContent='Бомба установлена';c4.raf=requestAnimationFrame(loop)};
+ D.onclick=function(){if(!c4.on||c4.df)return;var need=document.getElementById('c4K').checked?5:10;c4.df={t:performance.now(),need:need};D.disabled=true;S.textContent='Дефуз…'}};
+
+/* --- 💲 экономика CS --- */
+FQX.econ=function(){var v=document.getElementById('view');
+ v.innerHTML=tHead('💲 Экономика CS2','Прикинь, на что хватит денег в следующем раунде.')+'<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0"><label class="count">Деньги у игрока сейчас<br><input id="ecM" type="number" value="1500" style="'+IN2+';width:140px"></label><label class="count">Серия поражений<br><select id="ecL" style="'+IN2+';width:140px">'+[0,1,2,3,4].map(function(i){return '<option value="'+i+'">'+i+(i>=4?'+':'')+'</option>'}).join('')+'</select></label><label class="count">Прошлый раунд<br><select id="ecR" style="'+IN2+';width:160px"><option value="w">Победа</option><option value="l" selected>Поражение</option><option value="lp">Поражение (бомба поставлена)</option></select></label></div><div id="ecO"></div>';
+ function calc(){var m=+document.getElementById('ecM').value||0,ls2=+document.getElementById('ecL').value,r=document.getElementById('ecR').value,inc,lbl;
+  if(r==='w'){inc=3250;lbl='Победа: +$3 250 каждому'}else{var b=1400+500*Math.min(ls2,4);inc=b+(r==='lp'?800:0);lbl='Бонус поражения: +$'+inc.toLocaleString('ru-RU')+(r==='lp'?' (включая +$800 за установку бомбы)':'')}
+  var tot=Math.min(16000,m+inc),rec=tot>=4700?['🟢 Фулл-бай','Хватает на винтовку, броню и гранаты'] : tot>=3000?['🟡 Полуэко / форс','Можно взять SMG/дробовик и броню, либо сэкономить'] : tot>=1800?['🟠 Форс-бай пистолеты','Броня и хороший пистолет'] : ['🔴 Эко','Копи деньги — в следующий раунд будет больше'];
+  document.getElementById('ecO').innerHTML='<div class="adm-row" style="flex-direction:column;align-items:center"><div class="count">'+lbl+'</div><div style="font-size:36px;font-weight:800">$'+tot.toLocaleString('ru-RU')+'</div><div style="font-size:22px;font-weight:800;margin-top:6px">'+rec[0]+'</div><div class="count">'+rec[1]+'</div></div><h2 style="margin-top:14px">Шпаргалка</h2><div class="rng"><b>Бонус за серию поражений</b><span>$1400 → $1900 → $2400 → $2900 → $3400</span></div><div class="rng"><b>Победа</b><span>$3250</span></div><div class="rng"><b>AK-47 / M4A1-S / M4A4</b><span>$2700 / $2900 / $3100</span></div><div class="rng"><b>AWP</b><span>$4750</span></div><div class="rng"><b>Броня + шлем / дефуз</b><span>$1000 / $400</span></div><p class="count">Цены и бонусы могут меняться с обновлениями игры.</p>'}
+ v.oninput=calc;v.onchange=calc;calc()};
+
+/* --- 🏷 генератор ников --- */
+FQX.nick=function(){var v=document.getElementById('view');
+ var P=['shadow','ghost','nova','vex','kilo','frost','zen','rift','blaze','hyper','toxic','silent','lunar','storm','iron','neo','dark','swift','rogue','pixel'],S=['x','z','ie','on','ix','ly','er','yy','os','a','o','k','ex','ra'],W=['sniper','wolf','hawk','ace','clutch','peek','smoke','flash','rush','kid','king','dog','cat','fox'];
+ function pk(a){return a[Math.floor(Math.random()*a.length)]}
+ function leet(s){return s.replace(/a/g,'4').replace(/e/g,'3').replace(/o/g,'0').replace(/i/g,'1')}
+ function gen(){var st=document.getElementById('nkS').value,out=[];for(var i=0;i<10;i++){var n;if(st==='short')n=pk(P).slice(0,3)+pk(S);else if(st==='pro')n=pk(P)+pk(S);else if(st==='cool')n=pk(W)+pk(['_','-',''])+pk(P);else n=pk(P)+Math.floor(Math.random()*99);if(document.getElementById('nkL').checked)n=leet(n);out.push(n)}
+  document.getElementById('nkO').innerHTML=out.map(function(n){return '<button class="btn" type="button" data-nk="'+esc(n)+'" style="margin:4px;font-size:16px">'+esc(n)+'</button>'}).join('')}
+ v.innerHTML=tHead('🏷 Генератор ников','Нажми на ник, чтобы скопировать.')+'<div style="text-align:center;margin:12px 0"><select id="nkS" style="'+IN2+'"><option value="pro">Как у про</option><option value="short">Короткие</option><option value="cool">Грозные</option><option value="num">С цифрами</option></select> <label class="count"><input type="checkbox" id="nkL"> leet (4=a, 3=e)</label> <button class="btn primary" id="nkG" type="button">🎲 Ещё</button></div><div id="nkO" style="text-align:center"></div>';
+ gen();document.getElementById('nkG').onclick=gen;document.getElementById('nkS').onchange=gen;document.getElementById('nkL').onchange=gen;
+ v.onclick=function(e){var b=e.target.closest&&e.target.closest('[data-nk]');if(b)copyTxt(b.dataset.nk,'📋 '+b.dataset.nk)}};
+
+/* --- 🔮 оракул дня --- */
+var ORC_A=['Определённо да','Скорее всего да','Знаки говорят «да»','Спроси позже','Не рассчитывай на это','Скорее нет','Звёзды против','Сначала сделай смок'];
+FQX.oracle=function(){var v=document.getElementById('view'),td=todayS(),seed=hashName((ls('pf_pid','x')||'x')+td),luck=seed%100+1,W=['AK-47','AWP','M4A1-S','Deagle','Galil','Famas','Glock-18','USP-S'],M=['Mirage','Inferno','Nuke','Ancient','Anubis','Dust2','Overpass'],st=ls('oracle_v1',{});
+ var can=st.d!==td,rw=Math.round(30+luck*1.5);
+ v.innerHTML=tHead('🔮 Оракул дня','Узнай свою удачу, счастливое оружие и карту. Раз в день — бонус по уровню удачи.')+
+ '<div class="adm-row" style="flex-direction:column;align-items:center"><div class="count">Удача сегодня</div><div style="font-size:52px;font-weight:800;color:'+(luck>70?'#3ad06a':luck>40?'#ffb020':'#eb4b4b')+'">'+luck+'%</div><div style="height:8px;width:80%;max-width:320px;border-radius:4px;background:#1b222b;overflow:hidden"><div style="height:100%;width:'+luck+'%;background:linear-gradient(90deg,#ff5500,#3ad06a)"></div></div></div>'+
+ '<div class="rng"><b>🔫 Оружие дня</b><span>'+W[(seed>>3)%W.length]+'</span></div><div class="rng"><b>🗺 Карта дня</b><span>'+M[(seed>>6)%M.length]+'</span></div><div class="rng"><b>🔢 Счастливое число</b><span>'+((seed>>9)%30+1)+'</span></div>'+
+ '<div style="text-align:center;margin:14px 0"><button class="btn primary" id="orB" type="button"'+(can?'':' disabled')+'>'+(can?'🎁 Забрать бонус удачи (+'+rw+' G)':'Бонус уже получен — приходи завтра')+'</button></div>'+
+ '<h2>🎱 Магический шар</h2><div style="text-align:center"><input id="orQ" placeholder="Задай вопрос…" style="'+IN2+';width:min(360px,90%)"> <button class="btn" id="orS" type="button">Спросить</button><div id="orA" style="font-size:22px;font-weight:800;margin:12px 0;min-height:30px"></div></div>';
+ document.getElementById('orB').onclick=function(){var s2=ls('oracle_v1',{});if(s2.d===todayS())return;s2.d=todayS();sv('oracle_v1',s2);gAdd(rw);toast('🔮 +'+rw+' G');FQX.oracle()};
+ document.getElementById('orS').onclick=function(){var a=document.getElementById('orA');a.style.opacity=0;setTimeout(function(){a.textContent='🎱 '+ORC_A[Math.floor(Math.random()*ORC_A.length)];a.style.transition='opacity .5s';a.style.opacity=1},200)}};
+
+/* --- 🎟 лотерея --- */
+function lotDate(off){return new Date(Date.now()-(off||0)*864e5).toISOString().slice(0,10)}
+function lotNum(d){return hashName('lotto|'+d)%50+1}
+function lotResolve(){var o=ls('lotto_v1',{tk:[]}),td=lotDate(0),res=[],keep=[];o.tk=o.tk||[];o.tk.forEach(function(t){if(t.d<td){var w=lotNum(t.d),pay=t.n===w?4000:Math.abs(t.n-w)===1?300:0;res.push({d:t.d,n:t.n,w:w,pay:pay});if(pay)gAdd(pay)}else keep.push(t)});o.tk=keep;if(res.length){o.h=(res.concat(o.h||[])).slice(0,12)}sv('lotto_v1',o);return res}
+FQX.lotto=function(){var v=document.getElementById('view'),won=lotResolve(),o=ls('lotto_v1',{tk:[],h:[]}),td=lotDate(0),mine=(o.tk||[]).filter(function(t){return t.d===td});
+ v.innerHTML=tHead('🎟 Лотерея','Билет — 100 G, до 5 билетов в день. Тираж каждый день в 00:00 (UTC): совпало число — 4 000 G, промах на 1 — 300 G.')+gBal()+
+ (won.length?'<div class="adm-row" style="flex-direction:column;align-items:center">'+won.map(function(r){return '<div>'+r.d+': твоё '+r.n+' · выпало '+r.w+' · '+(r.pay?'<b style="color:#3ad06a">+'+r.pay+' G</b>':'<span class="count">мимо</span>')+'</div>'}).join('')+'</div>':'')+
+ '<div style="text-align:center;margin:12px 0"><div class="count">Выбери число от 1 до 50</div><div id="loG" style="display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:420px;margin:8px auto">'+Array.from({length:50},function(_,i){var n=i+1,m=mine.some(function(t){return t.n===n});return '<button type="button" data-ln="'+n+'" style="padding:8px 0;border-radius:6px;border:1px solid var(--line);background:'+(m?'#3b2f10':'#1b222b')+';color:var(--text);font-weight:700;cursor:pointer">'+n+'</button>'}).join('')+'</div><div class="count">Куплено на сегодня: '+mine.length+' / 5 — результат завтра</div></div>'+
+ ((o.h||[]).length?'<h2>Последние результаты</h2>'+o.h.map(function(r){return '<div class="rng"><b>'+r.d+' · выпало '+r.w+'</b><span>твоё '+r.n+' · '+(r.pay?'+'+r.pay+' G':'мимо')+'</span></div>'}).join(''):'');
+ v.onclick=function(e){var b=e.target.closest&&e.target.closest('[data-ln]');if(!b)return;var o2=ls('lotto_v1',{tk:[],h:[]}),d=lotDate(0),c=(o2.tk||[]).filter(function(t){return t.d===d}).length;if(c>=5){toast('Лимит 5 билетов в день','err');return}if((FQ.gold||0)<100){toast('Нужно 100 G','err');return}
+  gAdd(-100);o2.tk=(o2.tk||[]).concat([{d:d,n:+b.dataset.ln}]);sv('lotto_v1',o2);toast('🎟 Билет №'+b.dataset.ln+' куплен');FQX.lotto()}};
 FQX.chip=function(){var k=awCd(awActive());return k?k[6]+' '+k[1]:''};
 })();
 /* ===================== /FACEIT ===================== */
 
+
+/* ===================== ⭐ ИЗБРАННОЕ · 🔎 БЫСТРЫЙ ПОИСК · 🌍 СТРАНЫ ===================== */
+function favGet(){var o=ls('fav_v1',null);if(!o||typeof o!=='object')o={};if(!Array.isArray(o.t))o.t=[];if(!Array.isArray(o.p))o.p=[];return o}
+function favHas(k,n){return favGet()[k].indexOf(n)>=0}
+function favTog(k,n){var o=favGet(),i=o[k].indexOf(n);if(i>=0)o[k].splice(i,1);else o[k].push(n);sv('fav_v1',o);return i<0}
+function fTost(m){var d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1b222b;color:#fff;border:1px solid #2c3641;padding:10px 16px;border-radius:10px;z-index:99999;font-size:14px';document.body.appendChild(d);setTimeout(function(){d.remove()},2200)}
+function tHref(t){return '#team-'+(t.rank-1)}
+function pHref(n,t){return '#player-'+encodeURIComponent(n)+'-'+(t.me?'me':(t.rank-1))}
+function allPlayers(){var a=[];TL().forEach(function(t){(t.players||[]).filter(Boolean).forEach(function(n){a.push({n:n,t:t})})});return a}
+function favPage(){var o=favGet(),T=TL(),tm=o.t.map(function(n){return T.filter(function(t){return t.n===n})[0]}).filter(Boolean),P=allPlayers(),pl=o.p.map(function(n){return P.filter(function(x){return x.n===n})[0]}).filter(Boolean);
+ var row=function(h,l,sub,k,n){return '<div class="adm-row" style="align-items:center"><a href="'+h+'" style="flex:1;color:inherit;text-decoration:none;min-width:0"><b>'+l+'</b><div class="count">'+sub+'</div></a><button class="btn" type="button" data-fv="'+k+'|'+esc(n)+'">★ Убрать</button></div>'};
+ view.innerHTML='<h1>⭐ Избранное</h1><p class="sub">Твои команды и игроки в одном месте. Добавляй звёздочкой на странице команды/игрока или через быстрый поиск 🔎.</p><div style="margin:10px 0"><button class="btn primary" id="favAdd" type="button">🔎 Найти и добавить</button></div>'+
+ '<h2>Команды <span class="count">'+tm.length+'</span></h2>'+(tm.map(function(t){var c=countryFor(t);return row(tHref(t),esc(c[0]+' '+t.n),'#'+t.rank+' · '+Number(t.p||0).toLocaleString('en-US')+' VRS · '+esc((t.players||[]).join(', ')),'t',t.n)}).join('')||'<p class="count">Пока пусто.</p>')+
+ '<h2 style="margin-top:18px">Игроки <span class="count">'+pl.length+'</span></h2>'+(pl.map(function(x){return row(pHref(x.n,x.t),esc(x.n),esc(x.t.n)+' · #'+x.t.rank,'p',x.n)}).join('')||'<p class="count">Пока пусто.</p>');
+ view.querySelector('#favAdd').onclick=function(){qsOpen()};
+ view.onclick=function(e){var b=e.target.closest&&e.target.closest('[data-fv]');if(!b)return;var p=b.dataset.fv.split('|');favTog(p[0],p.slice(1).join('|'));favPage()}}
+function countriesPage(){var T=TL(),g={};T.forEach(function(t){var c=countryFor(t),k=c[1];if(!g[k])g[k]={f:c[0],n:k,c:0,sum:0,best:t};g[k].c++;g[k].sum+=(+t.p||0);if(t.rank<g[k].best.rank)g[k].best=t});
+ var a=Object.keys(g).map(function(k){return g[k]}).sort(function(x,y){return y.sum-x.sum}),mx=a.length?a[0].sum:1;
+ view.innerHTML='<h1>🌍 Страны и регионы</h1><p class="sub">Сводка по топ-'+T.length+' Valve VRS: где больше всего сильных команд.</p>'+
+ '<div class="adm-row" style="flex-wrap:wrap;gap:14px"><div><div class="count">Стран/регионов</div><b style="font-size:24px">'+a.length+'</b></div><div><div class="count">Лидер по очкам</div><b style="font-size:24px">'+(a[0]?esc(a[0].f+' '+a[0].n):'—')+'</b></div></div>'+
+ a.map(function(x,i){return '<div class="adm-row" style="flex-direction:column;align-items:stretch;gap:6px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="flex:1;min-width:120px">'+(i+1)+'. '+esc(x.f+' '+x.n)+'</b><span class="count">'+x.c+' ком. · ср. '+Math.round(x.sum/x.c).toLocaleString('en-US')+' · сумма '+x.sum.toLocaleString('en-US')+'</span></div><div style="height:8px;border-radius:4px;background:#1b222b;overflow:hidden"><div style="height:100%;width:'+Math.max(2,Math.round(x.sum/mx*100))+'%;background:linear-gradient(90deg,#ff5500,#ffb020)"></div></div><a href="'+tHref(x.best)+'" style="color:inherit" class="count">Лучшая: #'+x.best.rank+' '+esc(x.best.n)+'</a></div>'}).join('')}
+/* быстрый поиск (Ctrl+K или /) */
+var qsEl=null;
+function qsClose(){if(qsEl){qsEl.remove();qsEl=null}}
+function qsOpen(){if(qsEl){qsClose();return}
+ qsEl=document.createElement('div');qsEl.style.cssText='position:fixed;inset:0;background:#000b;z-index:99998;display:flex;justify-content:center;align-items:flex-start;padding:70px 12px 12px';
+ qsEl.innerHTML='<div style="width:100%;max-width:560px;background:var(--card,#141a21);border:1px solid var(--line,#2c3641);border-radius:14px;overflow:hidden"><input id="qsI" type="search" placeholder="Команда или игрок… (Esc — закрыть)" autocomplete="off" style="width:100%;box-sizing:border-box;padding:14px;font-size:16px;border:0;border-bottom:1px solid var(--line,#2c3641);background:transparent;color:var(--text,#fff);outline:none"><div id="qsR" style="max-height:60vh;overflow:auto;padding:6px"></div></div>';
+ document.body.appendChild(qsEl);var inp=qsEl.querySelector('#qsI'),R=qsEl.querySelector('#qsR');
+ qsEl.addEventListener('mousedown',function(e){if(e.target===qsEl)qsClose()});
+ function draw(){var q=inp.value.trim().toLowerCase(),T=TL(),items=[];
+  if(!q){items=T.slice(0,8).map(function(t){return{k:'t',h:tHref(t),l:t.n,s:'#'+t.rank,f:countryFor(t)[0],id:t.n}})}
+  else{T.filter(function(t){return String(t.n).toLowerCase().indexOf(q)>=0}).slice(0,8).forEach(function(t){items.push({k:'t',h:tHref(t),l:t.n,s:'команда · #'+t.rank,f:countryFor(t)[0],id:t.n})});
+   if(q.length>=2)allPlayers().filter(function(x){return x.n.toLowerCase().indexOf(q)>=0}).slice(0,10).forEach(function(x){items.push({k:'p',h:pHref(x.n,x.t),l:x.n,s:'игрок · '+x.t.n,f:'👤',id:x.n})})}
+  R.innerHTML=items.map(function(it,i){var fv=favHas(it.k,it.id);return '<a href="'+it.h+'" data-i="'+i+'" style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;text-decoration:none;color:inherit'+(i===0?';background:#1b222b':'')+'"><span style="font-size:20px">'+it.f+'</span><span style="flex:1;min-width:0"><b>'+esc(it.l)+'</b><div class="count">'+esc(it.s)+'</div></span><button type="button" data-fk="'+it.k+'|'+esc(it.id)+'" class="btn" style="padding:4px 10px">'+(fv?'★':'☆')+'</button></a>'}).join('')||'<p class="count" style="padding:10px">Ничего не найдено</p>'}
+ inp.oninput=draw;draw();inp.focus();
+ R.onclick=function(e){var f=e.target.closest('[data-fk]');if(f){e.preventDefault();e.stopPropagation();var p=f.dataset.fk.split('|'),on=favTog(p[0],p.slice(1).join('|'));f.textContent=on?'★':'☆';fTost(on?'⭐ Добавлено в избранное':'Убрано из избранного');if((location.hash||'')==='#fav')favPage();return}if(e.target.closest('a'))setTimeout(qsClose,0)};
+ inp.onkeydown=function(e){if(e.key==='Enter'){var a=R.querySelector('a');if(a){location.hash=a.getAttribute('href');qsClose()}}if(e.key==='Escape')qsClose()}}
+document.addEventListener('keydown',function(e){var tg=e.target&&e.target.tagName,typing=tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT'||(e.target&&e.target.isContentEditable);
+ if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==='k'){e.preventDefault();qsOpen()}else if(e.key==='/'&&!typing){e.preventDefault();qsOpen()}else if(e.key==='Escape')qsClose()});
+var qsB=document.getElementById('qs');if(qsB)qsB.addEventListener('click',function(e){e.stopPropagation();qsOpen()});
+/* звёздочки на страницах команды/игрока + виджет на главной */
+function favStar(k,id){var h=view.querySelector('h1'),b='<button type="button" class="btn" id="favS" style="margin:6px 0">'+(favHas(k,id)?'★ В избранном':'☆ В избранное')+'</button>';if(h)h.insertAdjacentHTML('afterend',b);else view.insertAdjacentHTML('afterbegin',b);
+ var e=document.getElementById('favS');if(e)e.onclick=function(){var on=favTog(k,id);e.textContent=on?'★ В избранном':'☆ В избранное';fTost(on?'⭐ Добавлено в избранное':'Убрано из избранного')}}
+var _rTeam=renderTeam;renderTeam=function(t){_rTeam(t);try{if(!t.me)favStar('t',t.n)}catch(e){}};
+var _rPl=renderPlayer;renderPlayer=function(n,ti){_rPl(n,ti);try{favStar('p',n)}catch(e){}};
+var _rHome=renderHome;renderHome=function(){_rHome();try{var o=favGet(),T=TL(),tm=o.t.map(function(n){return T.filter(function(t){return t.n===n})[0]}).filter(Boolean).slice(0,6);
+ if(tm.length)view.insertAdjacentHTML('beforeend','<h2 style="margin-top:18px">⭐ Избранное</h2>'+tm.map(function(t){return '<a href="'+tHref(t)+'" class="adm-row" style="text-decoration:none;color:inherit"><b style="flex:1">'+esc(countryFor(t)[0]+' '+t.n)+'</b><span class="count">#'+t.rank+' · '+Number(t.p||0).toLocaleString('en-US')+'</span></a>'}).join('')+'<a href="#fav" class="count">Всё избранное →</a>')}catch(e){}};
+
+/* ===================== 💾 ПЕРЕНОС ДАННЫХ / РЕЗЕРВНАЯ КОПИЯ ===================== */
+var BK_KEYS=['aim_v1','aimlvl_v1','aw_v1','awd_v1','bd_v1','bonus_v1','cases_v1','chat_v1','cmpA','cmpB','crash_h','dream_v1','duel_v1','eco_v1','fav_v1','favp_v1','gg_seen','gr_seen','grants_v1','mvp_v1','mvpd_v1','myTeam_v1','nick_v1','pf_pid','pf_v1','photos_v1','pickem_v1','plog_v1','pnotes_v1','pred_v1','pubL_v1','pubT_v1','quest_v1','quiz_v1','regs_v1','sent_v1','sl_am','sl_fc','sl_fqm','sl_fqnick','sl_lb','srch_v1','theme_v1','tour_v1','wheel_v1','tiersProgress_v1','ach_v1','react_v1','react_d','guess_v1','guess_d','clk_v1','clk_d','sens_v1','oracle_v1','lotto_v1'];
+function bkPack(withPhotos){var d={},n=0;BK_KEYS.forEach(function(k){if(k==='photos_v1'&&!withPhotos)return;try{var v=localStorage.getItem(k);if(v!=null){d[k]=v;n++}}catch(e){}});return {v:1,t:Date.now(),d:d,n:n}}
+function bkEnc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+function bkDec(t){t=String(t||'').trim();var o;try{o=JSON.parse(t)}catch(e){try{o=JSON.parse(decodeURIComponent(escape(atob(t.replace(/\s+/g,'')))))}catch(e2){return null}}return o&&o.v===1&&o.d&&typeof o.d==='object'?o:null}
+function bkApply(o){var n=0;Object.keys(o.d).forEach(function(k){if(BK_KEYS.indexOf(k)<0||typeof o.d[k]!=='string')return;try{localStorage.setItem(k,o.d[k]);n++}catch(e){}});return n}
+function bkPage(){var fq=ls('sl_fc',{}),eco=ls('eco_v1',{}),fv=favGet(),mt=myTeam(),p=bkPack(false),kb=Math.max(1,Math.round(JSON.stringify(p.d).length/1024)),last=ls('bkp_last',0);
+ var card=function(a,b){return '<div class="adm-row" style="flex-direction:column;align-items:center;flex:1 1 130px"><b style="font-size:22px">'+a+'</b><span class="count">'+b+'</span></div>'};
+ view.innerHTML='<h1>💾 Перенос данных</h1><p class="sub">Весь прогресс хранится только в этом браузере. Сохрани копию, чтобы не потерять его и перенести на другой телефон или компьютер.</p>'+
+ '<div class="adm-row" style="flex-wrap:wrap;gap:8px">'+card('🪙 '+(fq.gold||0).toLocaleString('ru-RU'),'голда')+card('💵 $'+(typeof eco.usd==='number'?eco.usd:200000).toLocaleString('ru-RU'),'доллары')+card('⭐ '+(fv.t.length+fv.p.length),'в избранном')+card(mt?esc(mt.name):'—','моя команда')+'</div>'+
+ '<p class="count" style="margin:8px 0">В копию попадёт: '+p.n+' разделов данных, около '+kb+' КБ. '+(last?'Последняя копия: '+new Date(last).toLocaleString('ru-RU'):'Копий ещё не делал.')+'</p>'+
+ '<label class="count" style="display:block;margin-bottom:10px"><input type="checkbox" id="bkPh"> Включить загруженные фото (файл может быть большим)</label>'+
+ '<div class="adm-row" style="flex-wrap:wrap;gap:8px"><button class="btn primary" id="bkDl" type="button">⬇ Скачать файл</button><button class="btn" id="bkCp" type="button">📋 Копировать код</button></div>'+
+ '<h2 style="margin-top:20px">Восстановить</h2><p class="count">Вставь код или выбери файл копии. Данные на этом устройстве будут заменены.</p>'+
+ '<textarea id="bkTx" rows="4" placeholder="Вставь код копии сюда…" style="width:100%;box-sizing:border-box;background:#1b222b;border:1px solid var(--line);border-radius:6px;color:var(--text);padding:10px;font:inherit"></textarea>'+
+ '<div class="adm-row" style="flex-wrap:wrap;gap:8px"><button class="btn primary" id="bkRs" type="button">♻ Восстановить из кода</button><label class="btn" style="cursor:pointer">📂 Из файла<input id="bkFl" type="file" accept=".json,application/json,text/plain" style="display:none"></label></div><div id="bkMsg" style="font-weight:700;min-height:22px;margin-top:6px"></div>'+
+ '<h2 style="margin-top:20px">Сбросить всё</h2><p class="count">Удалит прогресс на этом устройстве: голду, доллары, команду, избранное и т.д. Лучше сначала сделать копию.</p><button class="btn" id="bkRst" type="button">🗑 Сбросить мои данные</button>';
+ var msg=function(t,ok){var m=document.getElementById('bkMsg');m.style.color=ok?'#3ad06a':'#eb4b4b';m.textContent=t};
+ var doRestore=function(txt){var o=bkDec(txt);if(!o){msg('Не удалось прочитать копию: проверь код или файл.');return}
+  var n=Object.keys(o.d).filter(function(k){return BK_KEYS.indexOf(k)>=0}).length;if(!n){msg('В копии нет данных этого сайта.');return}
+  if(!confirm('Восстановить '+n+' разделов данных от '+new Date(o.t||0).toLocaleString('ru-RU')+'? Текущие данные на этом устройстве будут заменены.'))return;
+  bkApply(o);msg('✅ Готово, перезагружаю…',true);setTimeout(function(){location.reload()},700)};
+ document.getElementById('bkDl').onclick=function(){var o=bkPack(document.getElementById('bkPh').checked),b=new Blob([JSON.stringify(o)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='cs2-portal-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);sv('bkp_last',Date.now());msg('✅ Файл скачан',true)};
+ document.getElementById('bkCp').onclick=function(){var code=bkEnc(bkPack(document.getElementById('bkPh').checked));sv('bkp_last',Date.now());
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(function(){msg('✅ Код скопирован ('+Math.round(code.length/1024)+' КБ) — вставь его на другом устройстве',true)},function(){prompt('Скопируй код вручную:',code)})}else prompt('Скопируй код вручную:',code)};
+ document.getElementById('bkRs').onclick=function(){doRestore(document.getElementById('bkTx').value)};
+ document.getElementById('bkFl').onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){doRestore(String(r.result||''))};r.readAsText(f)};
+ document.getElementById('bkRst').onclick=function(){if(prompt('Это удалит весь твой прогресс на этом устройстве. Напиши СБРОС, чтобы подтвердить:')!=='СБРОС')return;BK_KEYS.forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});msg('Данные удалены, перезагружаю…',true);setTimeout(function(){location.reload()},600)}}
 updBadge();try{FQX.badge()}catch(e){}if(isAdm())mqUp();
 render();loadVRS();
 })();
